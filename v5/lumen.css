@@ -1,0 +1,317 @@
+body[data-app='lumen'] {
+  --lumen-lacquer: #4d1028;
+  --lumen-blue: #20264b;
+  --lumen-gilt: #f2c684;
+  --lumen-leaf: #fff3df;
+  --lumen-fold: #dfbda3;
+  --lumen-edge: #c39989;
+}
+body[data-app='lumen'] .masthead.reading {
+  --bar-color: #360c20;
+  --masthead-accent: var(--lumen-gilt);
+  color: var(--lumen-leaf);
+  box-shadow: 0 1px 0 #f2c68447;
+}
+
+/* Facing leaves pair the optics plate with its recall question. */
+body[data-app='lumen'] .lumen-library {
+  padding: clamp(94px, 9vw, 154px) max(6vw, 20px) clamp(70px, 7.5vw, 122px);
+  color: var(--app-foreground);
+  background: radial-gradient(ellipse at 13% 84%, #701738, transparent 59%),
+    linear-gradient(118deg, #3a0a20, var(--lumen-lacquer) 60%, #280c1c);
+}
+.lumen-book {
+  display: grid;
+  grid-template-columns: 1.04fr 1fr;
+  width: min(100%, 1180px);
+  margin: auto;
+  padding: 5px 5px 7px;
+  background: linear-gradient(103deg, #a22551, #d44b76 8%, #650e30 51%, #b2335f);
+  border: 1px solid #e0628c;
+  border-radius: 5px 7px 7px 5px;
+  box-shadow: 0 2px 0 #c49b68, 0 4px 0 var(--lumen-leaf), 0 6px 0 #64597c,
+    0 9px 0 var(--lumen-blue), 0 10px 0 #b38c58, 0 22px 35px -12px #150814b8;
+}
+.lumen-plate {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(24px, 3.2vw, 50px) 0 clamp(20px, 2.8vw, 42px);
+  overflow: hidden;
+  color: var(--lumen-leaf);
+  background: linear-gradient(148deg, #20203d, #26152c 65%, #171222);
+  box-shadow: inset -15px 0 20px -17px #06030b;
+}
+.lumen-plate figcaption, .lumen-plate-key {
+  margin-inline: clamp(20px, 3.1vw, 50px);
+}
+.lumen-plate figcaption {
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e8bf854f;
+  font: italic 500 clamp(21px, 2.2vw, 33px)/1.05 var(--display);
+}
+.lumen-prism {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  aspect-ratio: 1.55;
+  mask-image: linear-gradient(transparent, black 7%, black 90%, transparent);
+}
+.lumen-prism-art { position: absolute; top: 50%; left: 0; width: 100%; aspect-ratio: 5 / 4; transform: translateY(-48%); }
+.lumen-prism img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.lumen-lit-glass { clip-path: inset(0 calc(100% - var(--light-front, 5.5%)) 0 0); }
+.lumen-wavefront {
+  position: absolute;
+  left: var(--light-front, 5.5%);
+  top: var(--front-top, 50.8%);
+  width: clamp(2px, .22vw, 4px);
+  min-height: 3px;
+  height: var(--front-size, 0%);
+  border-radius: 50%;
+  background: linear-gradient(#fff5d8, #ffd7ab 25%, #e1edba 44%, #c0cdee 70%, #d0abf6);
+  box-shadow: 0 0 7px #ffeceab8;
+  transform: translate(-50%, -1px);
+  pointer-events: none;
+}
+.has-arrived .lumen-wavefront { visibility: hidden; }
+.lumen-red-ray {
+  position: absolute;
+  top: 55.6%;
+  left: 86%;
+  width: 8px;
+  height: 8px;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--lumen-leaf);
+  border-radius: 50%;
+  opacity: 0;
+}
+.lumen-red-ray::before {
+  content: '';
+  position: absolute;
+  right: 2px;
+  bottom: 5px;
+  height: clamp(21px, 2.6vw, 42px);
+  border-right: 1px solid var(--lumen-leaf);
+  transform-origin: bottom;
+}
+.lumen-red-ray span {
+  position: absolute;
+  left: 0;
+  bottom: calc(8px + clamp(21px, 2.6vw, 42px));
+  transform: translateX(-40%);
+  color: var(--lumen-leaf);
+  font: 500 clamp(16px, 1.5vw, 21px)/1 var(--display);
+}
+.is-turned .has-spectrum .lumen-red-ray { opacity: 1; }
+.lumen-plate-key, .lumen-subject {
+  font: 500 11px/1.5 var(--body);
+}
+.lumen-plate-key { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 8px; padding-top: 10px; border-top: 1px solid #e8bf854f; color: #f2dfd4; }
+.lumen-ray-state { color: var(--lumen-gilt); text-align: right; }
+.lumen-scroll-hint, :is(.story-scroll, .story-flow) .lumen-manual-hint { display: none; }
+:is(.story-scroll, .story-flow) .lumen-scroll-hint { display: inline; }
+.lumen-plate-key input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 31px;
+  margin: 0;
+  appearance: none;
+  color-scheme: dark;
+  background: transparent;
+  cursor: pointer;
+  accent-color: var(--lumen-gilt);
+}
+.lumen-plate-key input::-webkit-slider-runnable-track { height: 2px; background: #b6977d; }
+.lumen-plate-key input::-moz-range-track { height: 2px; background: #b6977d; }
+.lumen-plate-key input::-webkit-slider-thumb {
+  width: 13px; height: 13px; margin-top: -5.5px; appearance: none;
+  border: 3px solid #302036; border-radius: 50%; background: var(--lumen-gilt); box-shadow: 0 0 0 1px var(--lumen-gilt);
+}
+.lumen-plate-key input::-moz-range-thumb { width: 8px; height: 8px; border: 2px solid #302036; border-radius: 50%; background: var(--lumen-gilt); box-shadow: 0 0 0 1px var(--lumen-gilt); }
+.lumen-plate-key input:focus-visible { outline: 2px solid var(--lumen-gilt); outline-offset: 2px; }
+.lumen-next { width: min(100%, 1180px); margin: 19px auto 0; text-align: end; }
+.lumen-next a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; color: #ffe2ac; font: 500 13px/1.4 var(--body); }
+.lumen-next a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.lumen-recall {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(24px, 3.2vw, 50px) clamp(22px, 3.2vw, 54px);
+  position: relative;
+  background: linear-gradient(90deg, var(--lumen-fold), var(--lumen-leaf) 5.5%);
+}
+.lumen-recall::after {
+  content: '';
+  position: absolute;
+  right: 9%;
+  top: -5px;
+  width: clamp(13px, 1.35vw, 21px);
+  height: clamp(30px, 3.3vw, 50px);
+  background: linear-gradient(90deg, #ab783b, var(--lumen-gilt) 48%, #bd8748);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 79%, 0 100%);
+}
+.lumen-subject { text-transform: uppercase; letter-spacing: .1em; color: var(--app-accent); }
+.lumen-subject { padding: 5px 26px 13px 0; border-bottom: 1px solid var(--lumen-edge); }
+.lumen-subject span { margin-inline: .3em; }
+.lumen-leaves {
+  display: grid;
+  perspective: 1150px;
+  isolation: isolate;
+}
+.lumen-leaf {
+  grid-area: 1 / 1;
+  align-content: center;
+  display: grid;
+  gap: 22px;
+  padding-block: clamp(30px, 3.8vw, 66px);
+}
+.lumen-leaf h2 {
+  margin: 0;
+  max-width: 100%;
+  font: 500 clamp(45px, 5.7vw, 91px)/.93 var(--display);
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.lumen-leaf h2 i { color: var(--app-accent); }
+.lumen-leaf p { max-width: 34ch; color: var(--app-secondary); font: 400 clamp(15px, 1.18vw, 19px)/1.55 var(--body); }
+.lumen-leaf-question {
+  background: var(--lumen-leaf);
+  transform-origin: left center;
+  backface-visibility: hidden;
+}
+.lumen-leaf-question::after {
+  position: absolute;
+  content: '';
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--app-accent) 22%, transparent), transparent 78%);
+}
+.lumen-leaf-answer { visibility: hidden; }
+.is-turned .lumen-leaf-answer { visibility: visible; }
+.is-turned .lumen-leaf-question { transform: rotateY(-100deg); pointer-events: none; }
+.is-turned .lumen-leaf-question::after { opacity: 1; }
+.lumen-turn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 47px;
+  padding-top: 6px;
+  border-top: 1px solid var(--app-accent);
+  color: var(--app-accent);
+  text-align: start;
+  font: 500 14px/1.4 var(--body);
+}
+.lumen-turn i { font: normal 26px/1 var(--display); }
+@media (hover: hover) and (pointer: fine) {
+  .lumen-turn:hover { color: var(--app-foreground); }
+}
+.lumen-turn:focus-visible { outline-color: var(--app-accent); }
+body[data-app='lumen'] .study-close {
+  color: var(--lumen-leaf);
+  background: linear-gradient(116deg, var(--lumen-lacquer), #350c21 74%);
+  border-top: 5px double var(--lumen-gilt);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .turn-by-pointer .lumen-leaf-question { transition: transform 220ms var(--ease); }
+  .turn-by-pointer.is-turned .lumen-leaf-question { transition-duration: 280ms; }
+  .turn-by-pointer .lumen-leaf-question::after { transition: opacity 160ms ease; }
+  /* Keep the answer underneath the returning leaf until the paper covers it. */
+  .turn-by-pointer .lumen-leaf-answer { transition: visibility 0s 220ms; }
+  .turn-by-pointer.is-turned .lumen-leaf-answer { transition-delay: 0s; }
+  .turn-by-pointer .lumen-red-ray { transition: opacity 120ms ease; }
+  .turn-by-pointer .lumen-red-ray::before { transform: scaleY(.15); transition: transform 180ms var(--ease); }
+  .turn-by-pointer .lumen-red-ray span { opacity: 0; transition: opacity 120ms ease; }
+  .turn-by-pointer.is-turned .has-spectrum .lumen-red-ray::before { transform: none; }
+  .turn-by-pointer.is-turned .has-spectrum .lumen-red-ray span { opacity: 1; transition-delay: 90ms; }
+}
+@media (max-width: 760px) {
+  body[data-app='lumen'] .lumen-library { padding: 32px max(4vw, 14px) 24px; }
+  .lumen-book { grid-template-columns: 1fr; max-width: 520px; }
+  .lumen-plate { padding: 17px 0 13px; position: relative; }
+  .lumen-plate figcaption { font-size: 21px; margin-inline: 19px; padding-bottom: 6px; }
+  .lumen-prism { width: 100%; aspect-ratio: 1.6; }
+  .lumen-prism-art { transform: translateY(-44%); }
+  .lumen-plate-key { margin-inline: 19px; padding-top: 8px; }
+  .lumen-recall { padding: 20px clamp(19px, 5vw, 30px) 14px; }
+  .lumen-subject { padding: 2px 20px 8px 0; }
+  .lumen-recall::after { height: 26px; top: 0; }
+  .lumen-leaf { gap: 13px; padding-block: 23px; min-height: 220px; }
+  .lumen-leaf h2 { max-width: 12ch; font-size: clamp(43px, 9.8vw, 65px); }
+  .lumen-leaf p { font-size: 15px; }
+}
+@media (max-width: 900px) and (pointer: coarse) {
+  .lumen-plate-key { font-size: 12px; }
+  .lumen-plate-key input, .lumen-next a { min-height: 44px; }
+  .lumen-plate-key input::-webkit-slider-thumb { width: 19px; height: 19px; margin-top: -8.5px; }
+  .lumen-plate-key input::-moz-range-thumb { width: 13px; height: 13px; }
+}
+
+/* Both pages share the space left below the masthead. Height limits the book
+   and its type on wide displays, where width alone would oversize the study. */
+body[data-app='lumen'] .lumen-library.story-scroll {
+  --reading-room: calc(100svh - var(--story-header));
+  --book-width: min(100%, 1180px, calc(var(--reading-room) * 1.9));
+  display: grid;
+  align-content: center;
+  min-height: var(--reading-room);
+  padding-block: clamp(6px, 2svh, 26px);
+}
+.story-scroll :is(.lumen-book, .lumen-next) { width: var(--book-width); }
+.story-scroll .lumen-next { margin-top: clamp(4px, 1.3svh, 14px); }
+@media (min-width: 761px), (orientation: landscape) {
+  .story-scroll .lumen-book { grid-template-columns: 1.04fr 1fr; max-width: none; }
+  .story-scroll .lumen-plate { padding-block: clamp(8px, 3svh, 40px) clamp(4px, 2.2svh, 32px); }
+  .story-scroll .lumen-plate figcaption { padding-bottom: clamp(4px, 1svh, 12px); font-size: clamp(19px, 3.5svh, 33px); }
+  .story-scroll .lumen-plate-key { padding-top: clamp(3px, .9svh, 10px); }
+  .story-scroll .lumen-prism {
+    height: clamp(88px, min(33vw, calc(var(--reading-room) * .66 - 98px)), 430px);
+    aspect-ratio: auto;
+  }
+  .story-scroll .lumen-prism-art {
+    width: min(100%, max(215px, calc(var(--reading-room) * 1.14 - 98px)));
+    left: 50%;
+    transform: translate(-50%, -45%);
+  }
+  .story-scroll .lumen-recall { padding: clamp(9px, 3.6svh, 50px) clamp(17px, 3vw, 52px); }
+  .story-scroll .lumen-subject { padding-block: 0 clamp(4px, 1.2svh, 13px); }
+  .story-scroll .lumen-leaf { min-height: 0; padding-block: clamp(8px, 2.8svh, 38px); gap: clamp(7px, 1.8svh, 22px); }
+  .story-scroll .lumen-leaf h2 { font-size: clamp(30px, min(5.7vw, calc(var(--reading-room) * .101)), 91px); }
+  .story-scroll .lumen-leaf p { font-size: clamp(13px, min(1.23vw, 2.17svh), 19px); line-height: 1.48; }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  body[data-app='lumen'] .lumen-library.story-scroll {
+    --book-width: min(100%, 520px);
+    padding-block: clamp(4px, .9svh, 14px);
+  }
+  .story-scroll .lumen-next { margin-top: 4px; }
+  .story-scroll .lumen-subject { padding-bottom: 4px; }
+  .story-scroll .lumen-plate { padding-block: clamp(8px, 1.55svh, 15px) 5px; }
+  .story-scroll .lumen-prism { height: clamp(174px, min(62vw, calc(var(--reading-room) * .55 - 145px)), 300px); aspect-ratio: auto; }
+  .story-scroll .lumen-recall { padding-block: clamp(8px, 1.7svh, 18px) 5px; }
+  .story-scroll .lumen-leaf { min-height: 0; gap: clamp(7px, 1.4svh, 13px); padding-block: clamp(7px, calc(var(--reading-room) * .06 - 22px), 23px); }
+  .story-scroll .lumen-leaf h2 { font-size: clamp(32px, min(10.8vw, calc(var(--reading-room) * .073)), 62px); }
+  .story-scroll .lumen-leaf p { font-size: 15px; line-height: 1.45; }
+}
+@media (max-width: 900px) and (max-height: 460px) and (orientation: landscape) {
+  body[data-app='lumen'] .lumen-library { padding: 24px max(4vw, 14px); }
+  body[data-app='lumen'] .lumen-library.story-scroll { --book-width: min(100%, 800px); padding-block: 6px; }
+  .lumen-library .lumen-book { grid-template-columns: 1.04fr 1fr; max-width: 800px; }
+  .lumen-library .lumen-plate { padding-block: 9px 4px; }
+  .lumen-library .lumen-prism { height: clamp(118px, calc(100svh - 255px), 175px); aspect-ratio: auto; container-type: size; }
+  .lumen-library .lumen-prism-art {
+    width: min(100%, 156cqh);
+    left: 50%;
+    transform: translate(-50%, -44%);
+    mask-image: linear-gradient(90deg, transparent, black 7% 93%, transparent);
+  }
+  .lumen-library .lumen-recall { padding: 12px clamp(16px, 3vw, 26px); }
+  .lumen-library .lumen-leaf { min-height: 0; padding-block: 10px; gap: 8px; }
+  .lumen-library .lumen-leaf h2 { font-size: clamp(32px, 4vw, 40px); }
+  .lumen-library .lumen-leaf p { font-size: 15px; line-height: 1.48; }
+}

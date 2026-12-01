@@ -1,0 +1,251 @@
+body[data-app='expenses'] {
+  --expense-leather: #211a17;
+  --expense-graphite: #191719;
+  --expense-brass: var(--app-metal);
+}
+body[data-app='expenses'] .masthead.reading {
+  --bar-color: #1c1818;
+  --masthead-accent: var(--expense-brass);
+  box-shadow: 0 1px 0 #bba58740;
+}
+
+.study-material.expense-print {
+  --stage-width: 1220px;
+  position: relative;
+  color: var(--app-foreground);
+  background:
+    radial-gradient(ellipse at 24% 36%, #654a3347, transparent 52%),
+    linear-gradient(115deg, #29211d, #19171a 65%, #131215);
+  padding: clamp(100px, 9vw, 146px) max(6vw, 24px) clamp(42px, 4vw, 75px);
+}
+.expense-print.story-scroll {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - var(--story-header));
+  padding-block: clamp(20px, 5vh, 64px) clamp(18px, 3vh, 38px);
+}
+.expense-print-spread, .expense-print-foot {
+  width: min(100%, var(--stage-width));
+  margin-inline: auto;
+}
+.expense-print-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: clamp(48px, 9vw, 150px);
+  align-items: center;
+}
+.expense-print-copy { grid-area: 1 / 2; }
+.expense-print-copy h2 {
+  font: 600 clamp(48px, 5.9vw, 98px)/.98 Manrope, sans-serif;
+  letter-spacing: -.064em;
+}
+.expense-print-copy h2 { margin: 0 0 24px; max-width: 8.7ch; text-wrap: balance; }
+.expense-print-copy h2 em { color: var(--expense-brass); font: inherit; }
+.expense-print-controls { margin-top: 30px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.expense-feed {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 46px;
+  padding: 8px 16px 8px 13px;
+  background: linear-gradient(105deg, #e4c6a2, var(--expense-brass) 70%);
+  color: var(--expense-graphite);
+  border: 1px solid var(--expense-brass);
+  border-radius: 3px;
+  font: 600 14px/1.35 Manrope, sans-serif;
+  text-align: left;
+}
+.expense-feed:focus-visible { outline: 2px solid var(--app-foreground); outline-offset: 4px; }
+.expense-feed-icon { border-bottom: 1px solid; width: 16px; font: 400 20px/17px var(--body); text-align: center; }
+.expense-print-count { font: 400 12px/1.5 var(--body); color: var(--app-secondary); font-variant-numeric: tabular-nums; }
+
+.expense-printer {
+  --feed: 0;
+  --line-height: clamp(58px, 5.6vw, 83px);
+  --receipt-stock: #eee2c9;
+  --receipt-ink: #33271e;
+  position: relative;
+  grid-area: 1 / 1;
+  justify-self: center;
+  width: min(100%, 475px);
+  transform: rotate(-2deg);
+}
+.expense-print-head {
+  position: relative;
+  isolation: isolate;
+  height: clamp(88px, 8vw, 122px);
+  padding: 0 7% 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #796750;
+  border-bottom: 3px solid #151313;
+  border-radius: 12px 12px 7px 7px;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 2px, #ffffff05 2px 3px),
+    linear-gradient(161deg, #655446, #393534 18%, #292627 52%, #191719 90%);
+  box-shadow: inset 0 2px 0 #fff5, inset 0 -6px 9px #0006, 4px 11px 22px #09070866;
+}
+.expense-print-head::after {
+  content: '';
+  position: absolute;
+  inset: auto 4.5% 7px;
+  height: 8px;
+  border-radius: 8px;
+  border-bottom: 1px solid #ad9877;
+  background: #0c0b0c;
+  box-shadow: inset 0 2px 3px #000;
+}
+.expense-printer-brand { display: flex; align-items: center; gap: 8px; color: var(--app-foreground); font: 600 clamp(13px, 1.15vw, 17px)/1 Manrope, sans-serif; letter-spacing: -.045em; }
+.expense-printer-brand img { width: 30px; height: 30px; }
+.expense-meter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 12px;
+  border: 1px solid #594e43;
+  border-radius: 4px;
+  color: #f1c790;
+  background: linear-gradient(160deg, #352b21, #1c1a18 75%);
+  box-shadow: inset 0 2px 3px #070609c2, 0 1px 0 #e4cead33;
+}
+.expense-meter > span { font: 600 9px/1.18 Manrope,sans-serif; text-transform: uppercase; letter-spacing: .11em; }
+.expense-register {
+  position: relative;
+  overflow: hidden;
+  min-width: 4ch;
+  font: 600 clamp(23px, 2.2vw, 36px)/1.1 Manrope,sans-serif;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.055em;
+}
+.expense-slip-total { display: block; font: inherit; }
+.expense-drum { display: none; }
+.expense-paper-path {
+  position: relative;
+  isolation: isolate;
+  z-index: 1;
+  width: 79%;
+  margin: -13px auto 0;
+  overflow: clip;
+  filter: drop-shadow(7px 15px 12px #06050566);
+}
+.expense-paper-path::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 17px;
+  pointer-events: none;
+  background: linear-gradient(180deg, #2a211ca6, transparent);
+}
+.expense-slip {
+  position: relative;
+  padding: 10px 8% 24px;
+  transform: translateY(calc((var(--feed) - 1) * 2 * var(--line-height)));
+  transition-property: none;
+  font-family: 'Courier New', monospace;
+  color: var(--receipt-ink);
+  background:
+    linear-gradient(108deg, transparent 27%, #9d876817 48%, #fff4 70%, transparent 88%),
+    var(--receipt-stock);
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 6px) no-repeat,
+    conic-gradient(from -45deg at bottom, #000 90deg, transparent 0) bottom / 12px 7px repeat-x;
+}
+.expense-slip-lines { list-style: none; margin: 0; padding: 0; }
+.expense-slip-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: var(--line-height);
+  border-bottom: 1px dashed #82715c;
+  font-size: clamp(14px, 1.4vw, 21px);
+  line-height: 1.16;
+}
+.expense-slip-line time { display: block; margin-bottom: 4px; font-size: .71em; font-variant-numeric: tabular-nums; }
+.expense-slip-line strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.expense-slip-foot { padding-top: 16px; display: flex; align-items: baseline; justify-content: space-between; font: 700 clamp(15px, 1.45vw, 23px)/1.2 'Courier New',monospace; letter-spacing: -.065em; }
+.expense-slip-foot span:last-child { font-size: .55em; letter-spacing: .08em; }
+.expense-print-perf {
+  width: 40%;
+  height: 11px;
+  margin-top: 8px;
+  background: repeating-linear-gradient(90deg, #423528 0 1px, transparent 1px 3px, #423528 3px 6px, transparent 6px 8px, #423528 8px 10px, transparent 10px 13px);
+}
+.expense-print-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: clamp(30px, 7vh, 90px);
+  border-top: 1px dashed #a28d7257;
+  color: var(--app-secondary);
+  font: 500 12px/1.4 var(--body);
+}
+.expense-scroll-note { visibility: hidden; }
+.story-scroll .expense-scroll-note { visibility: visible; }
+.expense-print-foot a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--app-hover); }
+.expense-print-foot a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.expense-print-foot a:focus-visible { outline-offset: 1px; }
+@media (hover: hover) and (pointer: fine) {
+  .expense-feed:hover { background: var(--app-hover); border-color: var(--app-hover); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .printing-step .expense-slip { transition: transform 240ms var(--ease); }
+  .expense-print:not(:has(.expense-feed:focus-visible)) .expense-slip-total { opacity: 0; }
+  .expense-print:not(:has(.expense-feed:focus-visible)) .expense-drum {
+    display: grid;
+    position: absolute;
+    inset: 0 0 auto;
+    transform: translateY(calc(var(--entry, 0) * -1.1em));
+    transition: transform 190ms var(--ease);
+  }
+  .expense-feed-icon { transition: transform 120ms var(--ease); }
+  .expense-feed:active:not(:focus-visible) .expense-feed-icon { transform: translateY(2px); }
+}
+
+body[data-app='expenses'] .study-close {
+  border-top: 3px double #a88d6b6b;
+  background: linear-gradient(110deg, var(--expense-leather), #191619 73%);
+  color: var(--app-foreground);
+}
+
+@media (max-width: 760px) and (orientation: portrait), (max-width: 540px) {
+  .study-material.expense-print { padding: 42px max(6vw, 18px) 28px; }
+  .expense-print-spread { grid-template-columns: 1fr; gap: 0; max-width: 480px; }
+  .expense-print-copy { display: contents; }
+  .expense-print-copy h2 { grid-row: 1; max-width: none; margin-bottom: 12px; font-size: clamp(33px, 8.1vw, 56px); }
+  .expense-print-copy .study-prose { grid-row: 2; }
+  .expense-printer { --line-height: clamp(48px, 7.4svh, 66px); grid-area: 4/1; width: min(94%, 360px); margin-top: 25px; }
+  .expense-print-head { height: clamp(69px, 10svh, 92px); padding-inline: 6%; }
+  .expense-meter { gap: 7px; padding: 5px 8px; }
+  .expense-printer-brand img { width: 24px; height: 24px; }
+  .expense-slip { padding: 8px 7% 20px; }
+  .expense-print-controls { grid-row: 3; margin: 16px 0 0; gap: 8px 12px; }
+  .expense-print-foot { max-width: 480px; margin-top: 28px; }
+  .expense-print.story-scroll { padding: 14px max(6vw, 18px) 6px; }
+  .expense-print.story-scroll .expense-print-foot { margin-top: clamp(14px, 4vh, 36px); }
+}
+@media (max-width: 760px) and (max-height: 680px) and (orientation: portrait) {
+  .expense-print.story-scroll { padding-block: 8px 0; }
+  .expense-print.story-scroll .expense-printer { --line-height: 40px; margin-top: 16px; }
+  .expense-print-controls { margin-top: 10px; }
+  .expense-print.story-scroll .expense-print-head { height: 63px; }
+  .expense-print.story-scroll .expense-print-copy h2 { margin-bottom: 6px; }
+  .expense-print.story-scroll .study-prose { font-size: 14px; line-height: 1.45; }
+  .expense-print.story-scroll .expense-print-foot { margin-top: 10px; }
+}
+@media (min-width: 761px) and (max-height: 640px),
+       (min-width: 541px) and (orientation: landscape) and (max-height: 460px) {
+  .expense-print.story-scroll { padding-block: 10px 0; }
+  .expense-print.story-scroll .expense-printer { --line-height: 40px; width: min(100%, 350px); }
+  .expense-print.story-scroll .expense-print-head { height: 64px; }
+  .expense-print.story-scroll .expense-print-foot { margin-top: 7px; }
+}
+@media (min-width: 541px) and (max-width: 900px) and (max-height: 460px) and (orientation: landscape) {
+  .expense-print:not(.story-scroll) { padding: 32px max(5vw, 18px) 18px; }
+  .expense-print-spread { gap: 4vw; }
+  .expense-print-copy h2 { font-size: clamp(32px, 5vw, 44px); margin-bottom: 12px; }
+  .expense-print-controls { margin-top: 14px; gap: 8px; }
+}

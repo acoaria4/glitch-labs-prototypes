@@ -1,0 +1,14 @@
+/* Name-dot colors from the studio's product typography. */
+[data-wordmark="expenses"] { --name-dot: #d9b793; }
+[data-wordmark="aura"] { --name-dot: #a36932; }
+[data-wordmark="lumen"] { --name-dot: #edbb55; }
+
+[data-wordmark] { white-space: nowrap; }
+.name-dot { color: var(--name-dot); letter-spacing: 0; }
+
+/* Separate the period from tightly tracked display letters and bright metal in the photo. */
+.story-cover .name-dot {
+  margin-inline-start: .045em;
+  text-shadow: 0 0 .045em var(--cover-shadow), 0 0 .023em var(--cover-shadow), 0 0 .01em var(--cover-shadow);
+}
+.product-label [data-wordmark="lumen"] .name-dot { text-shadow: 0 0 1px var(--app-accent); }

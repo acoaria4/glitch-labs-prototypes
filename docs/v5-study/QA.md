@@ -1,6 +1,12 @@
 # V5 browser verification
 
-Verified on 1 December 2026 with a loopback HTTP server and Chrome. These captures show the collection and the three chapter openings on desktop, plus the portrait arrangement. [Desktop journeys](desktop-journeys.webp) · [Phone collection](phone-collection.webp)
+Verified on 1 December 2026 with a loopback HTTP server and Chrome. The captures show how the three opening photographs are framed on desktop and phones. [Desktop journeys](desktop-journeys.webp) · [Phone collection](phone-collection.webp) · [Phone app pages](phone-heroes.webp)
+
+Each chapter opens with direct store or beta links. One interactive scene leads into a text-only product overview and the closing links. [Compare the three scenes](story-interiors.webp)
+
+Chrome’s computed styles matched all nine base chapter color tokens to the corresponding studio product section. The browser theme color follows the photograph on entry, matches the reading masthead on scroll, and returns to the collection color on exit. AURA’s reading masthead uses the same deep plum as the lunar study. [Studio product palettes](../../v1/product-themes.css)
+
+Hero text was checked against the photographed pixels behind its letters on all three pages at nine viewport sizes. Large titles measured at least 3.39:1, platform and beta labels at least 7.42:1, and store names at least 10.82:1. The studio headline measured at least 4.12:1 across six viewport sizes. The centered studio signature uses the freestanding dot mark, with the tiled mark reserved for the browser tab.
 
 ## Comparison with the reference
 
@@ -8,17 +14,28 @@ The live Chapter II selector and v5 both display three objects in a row on deskt
 
 | Viewport | Cartier title top | V5 title top |
 | --- | ---: | ---: |
-| 1440 × 900 | 659 | 667 |
-| 768 × 1024 | 848 | 777 |
-| 390 × 844 | 708 | 662 |
+| 1440 × 900 | 659 | 669 |
+| 768 × 1024 | 848 | 806 |
+| 390 × 844 | 708 | 694 |
 
 V5 uses original generated still lifes, studio artwork, and a new fabric shader. The title measurements and interaction checks describe the comparison with Cartier. Exact source shader behavior and animation timings remain unverified.
 
 ## Verified behavior
 
 - **Collection and navigation.** All three objects open their chapters. Index links switch chapters directly. Close, Escape and the closing link return to the collection. Browser Back and Forward restore the corresponding route. Six rapid hash changes during view transitions settled on the last requested chapter with no runtime errors.
-- **Drawing and product tasks.** Scrolling forward and backward moved the drawing comparison between 94% and 50% finished. Manual range input retained the chosen position. Keyboard and touch reached the drawing and all task controls. Both ends of each slider were captured and compared. The dinner split, three planetary positions and geometry explanation produced the expected results.
+- **Navigation motion.** Chrome showed the selected emblem travelling on entry and returning on close. Interrupting the index transition, changing the motion preference during a route change, and navigating without View Transitions all preserved the destination and its focus. Keyboard activation of Explore the story placed the focused heading beneath the masthead immediately.
+- **Wordmarks.** The period is part of each visible app wordmark and is hidden from assistive technology. The three hero dot colors matched the studio values at all nine tested viewport sizes. Their minimum measured contrasts against the photography were 6.38:1 for Expenses, 3.46:1 for AURA and 5.74:1 for Lumen. [Compare the three wordmarks](download-controls.webp)
+- **Product typography.** At 320 × 568, 1440 × 900 and 1904 × 936, each overview’s headline, feature rows and closing divider settled on first entry and stayed settled on reverse scroll. At 390 × 844 with reduced motion, Chrome recorded zero editorial transitions.
+- **Live motion preferences.** On each chapter, switching the system preference in either direction preserved the selected story step and keyboard focus. The product overview and closing download link held their position as the pin was removed and restored. These checks ran at 320 × 568, 390 × 844 and 1440 × 900.
+- **Expenses.** Scrolling fed the same paper strip through coffee, bus fare and lunch. Forward and reverse travel, the keyboard print button and restarting the tape gave the expected ₹35, ₹55 and ₹185 totals.
+- **Lumen.** Page scrolling advanced the beam from the incident ray to the interior of the glass and into the spectrum, then retraced its path in reverse. The question stayed open after the spectrum appeared. Activating the page turn revealed the red ray and explanation. Keyboard users could also trace the beam with the slider.
+- **Prism sizing.** Chrome wheel input drove the pinned book at 1523 × 749, 1904 × 936, 1920 × 800, 1600 × 800 and 1366 × 660. At 850 × 255 the book followed the page and the ray still traced in both directions.
+- **AURA.** Desktop wheel and emulated phone swipes advanced the Moon from new through full and back to new. Reverse scrolling retraced the illumination, and all eight named phases were available by keyboard. Browsers without WebGL displayed the illustrated phases.
 - **Viewport coverage.** The collection, index and all chapters passed at 320 × 568, 390 × 844, 844 × 390, 768 × 1024, 1024 × 768 and 1440 × 900. No horizontal overflow was observed. The phone checks used browser touch emulation.
+- **Phone layout.** In portrait, the collection’s emblem and wordmark share a full-width tap target. Each chapter frames its own photograph above the title and store links. At 320 × 568 and 390 × 844 the product overviews use 16px body text and keep both headline phrases readable. At 568 × 320 and 844 × 390 all three index entries and the sound control fit on screen.
+- **Phone stories.** Chrome touch emulation covered all three stories at 320 × 568, 360 × 740, 390 × 844, 667 × 375 and 844 × 390 in both motion settings. The print control sits above the receipt in portrait. AURA’s 46px phase selector fits all eight options on short screens. Lumen’s beam tracks the page while the book scrolls naturally on short portrait screens.
+- **App content and access.** All six hero links initiated navigation to their studio-listed store or beta URL. Chrome showed both links before scrolling on every app at 320 × 568, 390 × 844, 844 × 390, 1440 × 900 and 1904 × 936. The story shortcuts focused the closing download region, with the store links and all twelve studio support and policy destinations available there. The text-only overviews fit the tested widths. Keyboard navigation, chapter changes and browser history also passed.
+- **Download controls.** Each hero and footer uses the same platform marks and includes beta or invitation status where applicable. All twelve links responded to touch and keyboard focus with a 54px-tall target. On pointer hover, the underline extends and the arrow moves diagonally. With reduced motion, the arrow stays in place and the underline changes immediately. [Compare the three controls](download-controls.webp)
 - **Rendering and sound.** The site-clone probe measured one viewport-sized WebGL 1 canvas after its first draw. The fabric stopped rendering after input settled and while offscreen. The static photograph remained visible under reduced motion, context loss and disabled WebGL. Audio started on an explicit gesture and suspended when switched off. The home and index switches stayed synchronized.
 - **Fallbacks.** With WebGL and the View Transitions API disabled, chapters still opened and closed. With JavaScript disabled, the three emblems linked to their product pages. Reduced-motion screenshots remained still at rest.
-- **Repository checks.** JavaScript syntax checks passed for all four v5 modules. The repository validator passed 59 HTML pages and 1,485 local references, including fragment targets and version isolation.
+- **Repository checks.** JavaScript syntax checks passed for all twelve v5 modules. The repository validator passed 59 HTML pages and 1,492 local references, including fragment targets and version isolation.

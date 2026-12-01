@@ -21,8 +21,9 @@ Open the [version directory](http://127.0.0.1:8089/). No build step or package i
 | [v2](v2/README.md) | Everyday, considered — cinematic studio | Existing interactive prototype, moved intact from its former `v1/` location |
 | [v3](v3/README.md) | Portal, Signal, Orbit, and Nocturne / Folio / Chroma studies | Six direction tabs, nineteen current styles; eight earlier logo treatments under Drafts |
 | [v4](v4/README.md) | The app collection | Local hero preview for Expenses, AURA, and Lumen |
+| [v5](v5/README.md) | The Everyday Collection | Scroll-led stories for Expenses, AURA, and Lumen |
 
-Preview routes are `/v1/`, `/v2/`, `/v3/`, and `/v4/`. Open the [V4 hero](http://127.0.0.1:8089/v4/) directly after starting the server. Each version keeps its runtime resources in its own directory. The catalog uses v2's local fonts and favicon.
+Preview routes are `/v1/`, `/v2/`, `/v3/`, `/v4/`, and `/v5/`. After starting the server, open the [V4 hero](http://127.0.0.1:8089/v4/) or [The Everyday Collection](http://127.0.0.1:8089/v5/). Each version keeps its runtime resources in its own directory. The catalog uses v2's local fonts and favicon.
 
 ## Structure
 
@@ -36,6 +37,7 @@ v1/                         Original Releases site and local assets
 v2/                         Cinematic studio prototype and local dependencies
 v3/                         Spatial concepts, visual picker, and local assets
 v4/                         App collection hero and local assets
+v5/                         The Everyday Collection and local assets
 drafts/round-01/            Archived Blue, Dark, and Color explorations
 ```
 

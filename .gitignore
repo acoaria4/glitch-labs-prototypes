@@ -1,4 +1,5 @@
 .cache/
+/output/playwright/
 __pycache__/
 *.pyc
 *.log

@@ -1,0 +1,352 @@
+/* Static-art fallback. The live scene shades the cloth and mist in WebGL. */
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: inherit;
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.atmosphere::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    radial-gradient(ellipse 39% 26% at 50% 54%, rgb(30 29 34 / 0.22), transparent 100%),
+    radial-gradient(ellipse 68% 58% at 50% 48%, transparent 42%, rgb(10 12 18 / 0.16) 100%);
+}
+
+.mist {
+  --mist-warm: 245 225 192;
+  --mist-mid: 218 199 167;
+  --mist-cool: 143 160 185;
+  --mist-reflection-color: 255 243 218;
+  --mist-angle: -8deg;
+  --mist-hot-x: 40%;
+  --mist-edge-y: 58%;
+  --mist-edge-level: 0.18;
+  --mist-rise-left: -16%;
+  --mist-rise-angle: 21deg;
+  --mist-rise-top: -77%;
+  --mist-side: -1;
+  --mist-side-offset: 25%;
+  --mist-side-color: var(--mist-mid);
+  --mist-side-height: 32%;
+  --mist-side-y: 47%;
+  --mist-drift-x: -2.5%;
+  --mist-drift-y: 2%;
+  position: absolute;
+  left: var(--mist-x, 50%);
+  top: calc(var(--mist-y, 50%) + var(--mist-size, 180px) * 0.45);
+  width: min(calc(var(--mist-size, 180px) * 3), 810px);
+  height: min(calc(var(--mist-size, 180px) * 1.85), 485px);
+  opacity: 0.24;
+  mix-blend-mode: overlay;
+  transform: translate(-50%, -50%) scale(0.48, 0.40);
+  transition:
+    opacity 800ms cubic-bezier(0.24, 0.65, 0.3, 1),
+    transform 950ms cubic-bezier(0.24, 0.65, 0.3, 1);
+}
+
+.mist[data-app="expenses"] {
+  --mist-rise-top: -84%;
+  --mist-side-height: 38%;
+  --mist-side-y: 43%;
+}
+
+.mist[data-app="aura"] {
+  --mist-warm: 255 184 90;
+  --mist-mid: 249 164 70;
+  --mist-cool: 233 154 56;
+  --mist-reflection-color: 255 244 208;
+  --mist-angle: 5deg;
+  --mist-hot-x: 56%;
+  --mist-rise-left: 18%;
+  --mist-rise-angle: -20deg;
+  --mist-side: 1;
+  --mist-side-color: var(--mist-cool);
+  --mist-drift-x: 2%;
+  --mist-drift-y: -2%;
+}
+
+.mist[data-app="lumen"] {
+  --mist-warm: 255 136 177;
+  --mist-mid: 226 152 194;
+  --mist-cool: 79 164 255;
+  --mist-reflection-color: 255 221 151;
+  --mist-angle: -8deg;
+  --mist-hot-x: 47%;
+  --mist-rise-left: 19%;
+  --mist-rise-angle: -24deg;
+  --mist-side: 1;
+  --mist-side-color: var(--mist-cool);
+  --mist-side-strength: 1.14;
+  --mist-drift-x: 2.8%;
+  --mist-drift-y: -2.4%;
+}
+
+.mist::before,
+.mist-reflection {
+  position: absolute;
+  inset: 4% 1% 5%;
+}
+
+/* The tint in the nearest fold stays anchored to the artwork. */
+.mist::before {
+  content: "";
+  background:
+    var(--mist-contact-join, none),
+    radial-gradient(ellipse 17% 8.4% at var(--mist-hot-x) calc(var(--mist-edge-y) + 1.2%),
+      rgb(var(--mist-warm) / calc(0.88 * var(--mist-edge-level))),
+      rgb(var(--mist-warm) / calc(0.20 * var(--mist-edge-level))) 65%, transparent 100%),
+    radial-gradient(ellipse 22% 21% at 45% 51%, rgb(var(--mist-warm) / 0.46), transparent 96%),
+    radial-gradient(ellipse 26% 24% at 54% 48%, rgb(var(--mist-mid) / 0.21), transparent 96%),
+    radial-gradient(ellipse 27% 25% at 63% 43%, rgb(var(--mist-cool) / 0.16), transparent 96%);
+  transform: rotate(var(--mist-angle));
+}
+
+/* The reflection slides along the edge with less travel than the cloud. */
+.mist-reflection {
+  background: radial-gradient(ellipse 14% 2.9% at var(--mist-hot-x) var(--mist-edge-y),
+    rgb(var(--mist-reflection-color) / var(--mist-edge-level)),
+    rgb(var(--mist-reflection-color) / calc(0.44 * var(--mist-edge-level))) 48%, transparent 100%);
+  transform:
+    translate(calc(var(--mist-shift-x, 0px) * 0.40), calc(var(--mist-shift-y, 0px) * 0.09))
+    rotate(var(--mist-angle));
+  transition: transform 210ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+/* Side spill overlaps the higher and lower folds through the full sweep. */
+.mist::after {
+  position: absolute;
+  inset: -62% -7% -8%;
+  content: "";
+  opacity: 0;
+  background:
+    var(--mist-corner-pool, none),
+    radial-gradient(ellipse 14% var(--mist-side-height) at calc(50% + var(--mist-side) * var(--mist-side-offset)) var(--mist-side-y),
+      rgb(var(--mist-side-color) / calc(0.74 * var(--mist-side-strength, 1))),
+      rgb(var(--mist-side-color) / calc(0.44 * var(--mist-side-strength, 1))) 43%,
+      rgb(var(--mist-side-color) / 0.09) 74%, transparent 100%),
+    radial-gradient(ellipse 15% 23% at calc(50% + var(--mist-side) * 15%) 64%,
+      rgb(var(--mist-mid) / 0.47), rgb(var(--mist-mid) / 0.23) 47%, rgb(var(--mist-mid) / 0.06) 76%, transparent 100%),
+    var(--mist-diagonal-fill, none);
+  transform:
+    translate(calc(var(--mist-shift-x, 0px) * 0.58), calc(var(--mist-shift-y, 0px) * 0.77))
+    rotate(var(--mist-angle));
+  transition: transform 210ms cubic-bezier(0.2, 0.65, 0.3, 1), opacity 280ms ease;
+}
+
+.mist-fold {
+  position: absolute;
+  inset: 2% -3% 2%;
+  transform: rotate(var(--mist-angle));
+  filter: blur(clamp(5px, calc(var(--mist-size, 180px) * 0.024), 10px));
+  animation: v4-mist-drift 25s ease-in-out infinite alternate paused;
+}
+
+.mist-fold::before,
+.mist-fold::after {
+  position: absolute;
+  content: "";
+  -webkit-mask-image: url("./assets/atmosphere/mist-density-v2.png");
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: 100% 100%;
+  mask-image: url("./assets/atmosphere/mist-density-v2.png");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: 100% 100%;
+  mask-mode: alpha;
+}
+
+.mist-fold::before {
+  inset: 0;
+  background:
+    radial-gradient(ellipse 23% 21% at var(--mist-hot-x) 57%,
+      rgb(var(--mist-warm) / 0.94), rgb(var(--mist-warm) / 0.46) 48%, rgb(var(--mist-warm) / 0.08) 76%, transparent 100%),
+    radial-gradient(ellipse 25% 24% at 54% 55%,
+      rgb(var(--mist-mid) / 0.82), rgb(var(--mist-mid) / 0.32) 48%, rgb(var(--mist-mid) / 0.06) 77%, transparent 100%),
+    radial-gradient(ellipse 24% 22% at 64% 53%,
+      rgb(var(--mist-cool) / 0.66), rgb(var(--mist-cool) / 0.22) 53%, rgb(var(--mist-cool) / 0.05) 78%, transparent 100%);
+  transform: translate(calc(var(--mist-shift-x, 0px) * 0.72), calc(var(--mist-shift-y, 0px) * 0.58));
+  transition: transform 210ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+/* The upper fold follows the pointer farther than the lower spill. */
+.mist-fold::after {
+  top: var(--mist-rise-top);
+  left: var(--mist-rise-left);
+  width: 78%;
+  height: 114%;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse 26% 24% at 65% 43%,
+      rgb(var(--mist-cool) / 0.94), rgb(var(--mist-cool) / 0.34) 52%, rgb(var(--mist-cool) / 0.07) 78%, transparent 100%),
+    radial-gradient(ellipse 30% 27% at 46% 58%,
+      rgb(var(--mist-mid) / 0.71), rgb(var(--mist-mid) / 0.24) 50%, rgb(var(--mist-mid) / 0.06) 77%, transparent 100%),
+    radial-gradient(ellipse 20% 18% at 32% 63%, rgb(var(--mist-warm) / 0.18), transparent 100%);
+  transform:
+    translate(var(--mist-shift-x, 0px), var(--mist-shift-y, 0px))
+    rotate(var(--mist-rise-angle))
+    scale(var(--mist-reach-x, 1), var(--mist-reach-y, 1));
+  transition:
+    transform 190ms cubic-bezier(0.2, 0.65, 0.3, 1),
+    top 620ms cubic-bezier(0.24, 0.65, 0.3, 1),
+    opacity 280ms ease;
+}
+
+.mist:is(.is-preview, .is-selected)::after {
+  opacity: 1;
+}
+
+.mist:is(.is-preview, .is-selected) .mist-fold::after {
+  opacity: var(--mist-upper-weight, 1);
+}
+
+@supports (transform: scale(calc(1 + abs(-10px) / 400px))) {
+  .mist-fold::after {
+    --mist-reach-x: calc(1 + min(0.09, abs(var(--mist-shift-x, 0px)) / 960px));
+    --mist-reach-y: calc(1 + min(0.075, abs(var(--mist-shift-y, 0px)) / 960px));
+  }
+}
+
+.mist.is-preview {
+  --mist-edge-level: 0.54;
+  --mist-side-height: 34%;
+  opacity: 0.58;
+  transform: translate(-50%, -50%) scale(0.72, 0.66);
+  transition-duration: 280ms, 620ms;
+}
+
+.mist.is-preview[data-app="expenses"] {
+  --mist-rise-top: -88%;
+  --mist-side-height: 41%;
+  --mist-side-y: 42%;
+}
+
+@supports (opacity: calc(abs(-1px) / 1px)) and (color: color-mix(in srgb, white, transparent)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .mist {
+      --mist-corner-x: clamp(-1, calc(var(--mist-shift-x, 0px)
+        / max(28px, min(86px, calc(var(--mist-size, 180px) * 0.41)))), 1);
+      --mist-corner-y: clamp(-1, calc(var(--mist-shift-y, 0px)
+        / max(24px, min(72px, calc(var(--mist-size, 180px) * 0.34)))), 1);
+      --mist-corner-lift: clamp(0, calc(
+        (min(abs(var(--mist-shift-x, 0px)), abs(var(--mist-shift-y, 0px))) - 6px)
+        / max(24px, calc(var(--mist-size, 180px) * 0.24))
+      ), 1);
+      --mist-corner-color: color-mix(in srgb,
+        rgb(var(--mist-warm)) calc(56% + var(--mist-corner-y) * 35% + var(--mist-corner-warmth, 0%)),
+        rgb(var(--mist-cool)));
+      --mist-corner-pool: radial-gradient(
+        ellipse var(--mist-corner-radius-x, 12%) var(--mist-corner-radius-y, 8%) at
+        calc(50% + var(--mist-corner-x) * var(--mist-corner-span-x, 17%))
+        calc(var(--mist-corner-base-y, 44%) + var(--mist-corner-y) * var(--mist-corner-span-y, 26%)),
+        color-mix(in srgb, var(--mist-corner-color) calc(94% * var(--mist-corner-lift)), transparent),
+        color-mix(in srgb, var(--mist-corner-color) calc(68% * var(--mist-corner-lift)), transparent) 43%,
+        color-mix(in srgb, var(--mist-corner-color) calc(19% * var(--mist-corner-lift)), transparent) 76%,
+        transparent 100%);
+      --mist-diagonal-fill: radial-gradient(
+        ellipse var(--mist-diagonal-width, 34%) var(--mist-diagonal-height, 40%) at
+        calc(50% - var(--mist-shift-x, 0px) * 0.58)
+        calc(var(--mist-corner-base-y, 44%) - var(--mist-shift-y, 0px) * 0.77),
+        rgb(var(--mist-mid) / calc(0.36 * var(--mist-corner-lift))),
+        rgb(var(--mist-mid) / calc(0.31 * var(--mist-corner-lift))) 55%,
+        rgb(var(--mist-mid) / calc(0.19 * var(--mist-corner-lift))) 77%,
+        rgb(var(--mist-mid) / calc(0.04 * var(--mist-corner-lift))) 94%, transparent 100%);
+    }
+
+    .mist[data-app="expenses"] {
+      --mist-expenses-upper-right: max(0, min(var(--mist-corner-x), calc(-1 * var(--mist-corner-y))));
+      --mist-corner-warmth: calc(var(--mist-expenses-upper-right) * 20%);
+      --mist-upper-weight: calc(1 - var(--mist-expenses-upper-right) * 0.84);
+    }
+
+    .mist.is-selected {
+      --mist-corner-radius-x: 10%;
+      --mist-corner-radius-y: 6.5%;
+      --mist-corner-span-x: 10.5%;
+      --mist-corner-span-y: 16.5%;
+      --mist-corner-base-y: 50%;
+      --mist-diagonal-width: 27%;
+      --mist-diagonal-height: 30%;
+    }
+  }
+}
+
+.mist.is-preview[data-app="aura"] {
+  --mist-contact-join: radial-gradient(ellipse 15% 18% at 71% 60%,
+    rgb(var(--mist-cool) / 0.26), rgb(var(--mist-cool) / 0.13) 43%,
+    rgb(var(--mist-cool) / 0.04) 76%, transparent 100%);
+}
+
+.mist.is-preview[data-app="lumen"] {
+  --mist-contact-join: radial-gradient(ellipse 16% 20% at 72% 62%,
+    rgb(var(--mist-mid) / 0.28), rgb(var(--mist-mid) / 0.15) 43%,
+    rgb(var(--mist-mid) / 0.05) 75%, transparent 100%);
+}
+
+.mist.is-selected {
+  --mist-edge-y: 56%;
+  --mist-edge-level: 0.62;
+  --mist-rise-top: -55%;
+  --mist-side-offset: 19%;
+  opacity: 0.91;
+  transform: translate(-50%, -50%) scale(0.91, 0.89);
+  transition-duration: 800ms, 950ms;
+}
+
+.mist.is-selected .mist-fold {
+  animation-play-state: running;
+}
+
+@keyframes v4-mist-drift {
+  from {
+    transform: rotate(var(--mist-angle)) translate(0, 0);
+  }
+
+  to {
+    transform: rotate(calc(var(--mist-angle) + 3deg)) translate(var(--mist-drift-x), var(--mist-drift-y));
+  }
+}
+
+@media (max-width: 640px) {
+  .mist {
+    width: min(calc(var(--mist-size, 150px) * 2.8), 470px);
+    height: min(calc(var(--mist-size, 150px) * 1.85), 345px);
+  }
+
+  .mist.is-selected {
+    opacity: 0.83;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mist,
+  .mist.is-preview,
+  .mist.is-selected {
+    transition: opacity 120ms linear;
+  }
+
+  .mist-fold {
+    animation: none;
+  }
+
+  .mist-fold::before {
+    transform: none;
+    transition: none;
+  }
+
+  .mist-reflection,
+  .mist::after {
+    transform: rotate(var(--mist-angle));
+    transition: none;
+  }
+
+  .mist-fold::after {
+    transform: rotate(var(--mist-rise-angle));
+    transition: none;
+  }
+}

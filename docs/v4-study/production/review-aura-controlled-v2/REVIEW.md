@@ -1,0 +1,11 @@
+# AURA controlled v2
+
+11 November 2026, Asia/Calcutta.
+
+The upward crescent now has a shallow crown and a continuous rounded shoulder. Four paired arcs carry the profile into both tips. The domed orb, the gap below it, the ivory tile and the thin gold rim retain the existing composition. The model follows the refreshed raster’s proportions as a native interpretation of the mark. [Raster reference](G:/Programs/glitch-labs-prototypes/v4/assets/icons/aura-hero-v1.png)
+
+The exported model was reimported in Blender and rendered at 384 × 384 with a 242 px front silhouette. The front and angled views show a continuous crescent highlight. Moving the key light shifts the highlight across the crown, and the neutral render retains the crescent and orb profiles. [Front](G:/Programs/glitch-labs-prototypes/docs/v4-study/production/review-aura-controlled-v2/01-front.png) · [Left 25°](G:/Programs/glitch-labs-prototypes/docs/v4-study/production/review-aura-controlled-v2/02-left25.png) · [Changed light](G:/Programs/glitch-labs-prototypes/docs/v4-study/production/review-aura-controlled-v2/06-front-second-light.png) · [Neutral](G:/Programs/glitch-labs-prototypes/docs/v4-study/production/review-aura-controlled-v2/07-front-neutral.png)
+
+The 394,716-byte GLB has five meshes, 20,754 triangles and two scalar PBR materials. Reimport found zero nonfinite vertices, zero zero-area faces and zero texture images. The tile is 2 × 2 with a total depth of 0.144. Blender axes are +X front and +Z up. [GLB](G:/Programs/glitch-labs-prototypes/v4/assets/models/aura-controlled-v2.glb) · [Reimport report](G:/Programs/glitch-labs-prototypes/docs/v4-study/production/review-aura-controlled-v2/report.json)
+
+The GLB hash remained `230c232024a3595b6c07d29695be2e602aaff7c14067d8e1059f8f0ec6fe94d0` through reimport. The gold uses the shared champagne base with a roughness of 0.25. Fine brushing is a scene material treatment, so the isolated GLB renders show smooth gold. [Blender source](G:/Programs/glitch-labs-prototypes/docs/v4-study/production/aura-controlled-v2/source.blend) · [Build script](G:/Programs/glitch-labs-prototypes/docs/v4-study/production/build_aura_controlled_v2.py) · [Build record](G:/Programs/glitch-labs-prototypes/docs/v4-study/production/aura-controlled-v2/build-report.json)

@@ -8,7 +8,7 @@ In PowerShell:
 
 ```powershell
 Set-Location 'G:\Programs\glitch-labs-prototypes'
-python -m http.server 8089 --bind 127.0.0.1
+python -m http.server 8089 --bind 127.0.0.1 --protocol HTTP/1.1
 ```
 
 Open the [version directory](http://127.0.0.1:8089/). No build step or package installation is required.
@@ -20,8 +20,9 @@ Open the [version directory](http://127.0.0.1:8089/). No build step or package i
 | [v1](v1/README.md) | Original site from `gLitCh-Labs-Releases` | Local snapshot, including studio, product, download, and resource pages |
 | [v2](v2/README.md) | Everyday, considered — cinematic studio | Existing interactive prototype, moved intact from its former `v1/` location |
 | [v3](v3/README.md) | Portal, Signal, Orbit, and Nocturne / Folio / Chroma studies | Six direction tabs, nineteen current styles; eight earlier logo treatments under Drafts |
+| [v4](v4/README.md) | The app collection | Local hero preview for Expenses, AURA, and Lumen |
 
-Preview routes: `/v1/`, `/v2/`, and `/v3/`. Each version owns its runtime resources and works independently of the other versions. The catalog uses v2's local fonts and favicon. Continue new work in `v3/`; preserve earlier versions.
+Preview routes are `/v1/`, `/v2/`, `/v3/`, and `/v4/`. Open the [V4 hero](http://127.0.0.1:8089/v4/) directly after starting the server. Each version keeps its runtime resources in its own directory. The catalog uses v2's local fonts and favicon.
 
 ## Structure
 
@@ -33,7 +34,8 @@ docs/v1-migration.json      Releases site snapshot provenance and hashes
 docs/v2-migration.json      Original cinematic extraction provenance and hashes
 v1/                         Original Releases site and local assets
 v2/                         Cinematic studio prototype and local dependencies
-v3/                         Current spatial concepts, visual picker, and local assets
+v3/                         Spatial concepts, visual picker, and local assets
+v4/                         App collection hero and local assets
 drafts/round-01/            Archived Blue, Dark, and Color explorations
 ```
 
@@ -47,6 +49,8 @@ node --check v2/scripts/prototype.js
 node --check v2/scripts/expenses-demo.js
 node --check v2/scripts/aura-scene.js
 node --check v2/scripts/lumen-scene.js
+node --check v4/hero.js
+node --check v4/scene.js
 ```
 
 The checker validates local HTML/CSS resources, heading counts, unique IDs, fragment links, and version isolation. It rejects references that escape a version folder, external runtime resources, and symbolic links. Outbound store, support, email, and production product links are intentional. For interaction changes, also check the affected scene in a browser at desktop and phone sizes and with motion disabled.

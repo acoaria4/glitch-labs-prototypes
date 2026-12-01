@@ -1,0 +1,18 @@
+{
+  "glb": "G:\\Programs\\glitch-labs-prototypes\\v4\\assets\\models\\lumen-controlled-v2.glb",
+  "blend": "G:\\Programs\\glitch-labs-prototypes\\v4\\assets\\models\\lumen-controlled-v2.blend",
+  "axis": "+X front, +Z up, +Y screen right",
+  "sources": {
+    "G:\\Programs\\glitch-labs-prototypes\\v3\\assets\\images\\lumen-symbol.svg": "02589ee59538fd759d133e130893e42ee9f5939f4022cdf9874f89b07b75d698",
+    "G:\\Programs\\glitch-labs-prototypes\\v4\\assets\\icons\\lumen-hero-v1.png": "add588d41c57ac1baa722111f03ed94db165154aa1cd4c707f40aa9c74f79a18",
+    "G:\\Programs\\glitch-labs-prototypes\\v4\\assets\\models\\lumen-controlled-v1.glb": "270564357a2e561ac31d4e19fa0cef60d9813f86a61d088de051447ef4070c21"
+  },
+  "tile": {
+    "width": 2,
+    "height": 2,
+    "base_depth": 0.1
+  },
+  "objects": 30,
+  "glb_sha256": "7b291ce735e3768df6a6e2d2ac0267c59f57bfc37830e0bef6d218a37f06c074",
+  "note": "Eight independently curled leaves, three rounded stars, four rays and shared champagne trim. Portable PBR scalars and native geometry."
+}

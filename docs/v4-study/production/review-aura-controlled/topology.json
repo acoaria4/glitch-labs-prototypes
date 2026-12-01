@@ -1,0 +1,57 @@
+{
+  "source_sha256": "94479fcf6fd5d438fde78fba1c21520cdca3f3395c87c83f3075c5c6403a4103",
+  "method": "Each primitive positions welded only in analysis at 1e-7 local units; source unchanged",
+  "meshes": [
+    {
+      "mesh": "AURA gold flattened domed orb",
+      "source_vertices": 1921,
+      "geometric_vertices": 1729,
+      "triangles": 3454,
+      "degenerate": 0,
+      "boundary_edges": 0,
+      "edges_above_two_faces": 0,
+      "inconsistent_oriented_two_face_edges": 0
+    },
+    {
+      "mesh": "AURA smooth upward crescent cubic path",
+      "source_vertices": 4622,
+      "geometric_vertices": 4032,
+      "triangles": 8060,
+      "degenerate": 0,
+      "boundary_edges": 0,
+      "edges_above_two_faces": 0,
+      "inconsistent_oriented_two_face_edges": 0
+    },
+    {
+      "mesh": "AURA solid ivory front plate",
+      "source_vertices": 768,
+      "geometric_vertices": 512,
+      "triangles": 1020,
+      "degenerate": 0,
+      "boundary_edges": 0,
+      "edges_above_two_faces": 0,
+      "inconsistent_oriented_two_face_edges": 0
+    },
+    {
+      "mesh": "AURA solid ivory rear inset",
+      "source_vertices": 768,
+      "geometric_vertices": 512,
+      "triangles": 1020,
+      "degenerate": 0,
+      "boundary_edges": 0,
+      "edges_above_two_faces": 0,
+      "inconsistent_oriented_two_face_edges": 0
+    },
+    {
+      "mesh": "AURA solid shallow gold-rim body",
+      "source_vertices": 1024,
+      "geometric_vertices": 768,
+      "triangles": 1532,
+      "degenerate": 0,
+      "boundary_edges": 0,
+      "edges_above_two_faces": 0,
+      "inconsistent_oriented_two_face_edges": 0
+    }
+  ],
+  "limitations": "Not a self-intersection test. Closed overlapping parts are intentional layered construction."
+}

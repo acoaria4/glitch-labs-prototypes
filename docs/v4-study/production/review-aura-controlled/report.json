@@ -1,0 +1,452 @@
+{
+  "source": "G:\\Programs\\glitch-labs-prototypes\\v4\\assets\\models\\aura-controlled-v1.glb",
+  "source_bytes": 344044,
+  "sha256_before": "94479fcf6fd5d438fde78fba1c21520cdca3f3395c87c83f3075c5c6403a4103",
+  "status": "complete",
+  "glb": {
+    "version": 2,
+    "declared_bytes": 344044,
+    "asset": {
+      "generator": "Khronos glTF Blender I/O v5.2.41",
+      "version": "2.0"
+    },
+    "extensions_used": [],
+    "extensions_required": [],
+    "source_meshes": 5,
+    "source_materials": 2,
+    "source_textures": 0,
+    "source_images": 0,
+    "external_resources": []
+  },
+  "model": {
+    "bounds": {
+      "minimum": [
+        -0.052000001072883606,
+        -1.0,
+        -1.0
+      ],
+      "maximum": [
+        0.09120000153779984,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        0.14320001006126404,
+        2.0,
+        2.0
+      ],
+      "center": [
+        0.019600000232458115,
+        0.0,
+        0.0
+      ],
+      "radius": 1.4159251958648265
+    },
+    "mesh_objects": [
+      {
+        "object": "AURA gold flattened domed orb",
+        "mesh": "AURA gold flattened domed orb",
+        "vertices": 1921,
+        "faces": 3454,
+        "triangles": 3454,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "AURA fine champagne gold - portable PBR"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "AURA gold upward crescent",
+        "mesh": "AURA smooth upward crescent cubic path",
+        "vertices": 4622,
+        "faces": 8060,
+        "triangles": 8060,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            -2.220446049250313e-16,
+            0.0,
+            1.0,
+            0.06800000369548798
+          ],
+          [
+            1.0,
+            -2.220446049250313e-16,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            -2.220446049250313e-16,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "AURA fine champagne gold - portable PBR"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "AURA solid ivory front plate",
+        "mesh": "AURA solid ivory front plate",
+        "vertices": 768,
+        "faces": 1020,
+        "triangles": 1020,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "AURA warm ivory enamel - portable PBR"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "AURA solid ivory rear inset",
+        "mesh": "AURA solid ivory rear inset",
+        "vertices": 768,
+        "faces": 1020,
+        "triangles": 1020,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "AURA warm ivory enamel - portable PBR"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "AURA solid shallow gold-rim body",
+        "mesh": "AURA solid shallow gold-rim body",
+        "vertices": 1024,
+        "faces": 1532,
+        "triangles": 1532,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "AURA fine champagne gold - portable PBR"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      }
+    ],
+    "totals": {
+      "objects": 5,
+      "unique_meshes": 5,
+      "faces_including_instances": 15086,
+      "triangles_including_instances": 15086,
+      "materials": 2,
+      "images": 0
+    },
+    "materials": [
+      {
+        "name": "AURA fine champagne gold - portable PBR",
+        "use_nodes": true,
+        "diffuse_color": [
+          0.7200000286102295,
+          0.5,
+          0.25,
+          1.0
+        ],
+        "image_nodes": [],
+        "principled": [
+          {
+            "node": "Principled BSDF",
+            "inputs": {
+              "Base Color": {
+                "default": [
+                  0.7200000286102295,
+                  0.5,
+                  0.25,
+                  1.0
+                ],
+                "links": []
+              },
+              "Metallic": {
+                "default": 1.0,
+                "links": []
+              },
+              "Roughness": {
+                "default": 0.25,
+                "links": []
+              },
+              "Alpha": {
+                "default": 1.0,
+                "links": []
+              },
+              "Normal": {
+                "default": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "links": []
+              },
+              "IOR": {
+                "default": 1.5,
+                "links": []
+              },
+              "Transmission Weight": {
+                "default": 0.0,
+                "links": []
+              },
+              "Coat Weight": {
+                "default": 0.0,
+                "links": []
+              },
+              "Emission Color": {
+                "default": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "links": []
+              },
+              "Emission Strength": {
+                "default": 0.0,
+                "links": []
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "AURA warm ivory enamel - portable PBR",
+        "use_nodes": true,
+        "diffuse_color": [
+          0.8700000047683716,
+          0.8349999785423279,
+          0.7599999904632568,
+          1.0
+        ],
+        "image_nodes": [],
+        "principled": [
+          {
+            "node": "Principled BSDF",
+            "inputs": {
+              "Base Color": {
+                "default": [
+                  0.8700000047683716,
+                  0.8349999785423279,
+                  0.7599999904632568,
+                  1.0
+                ],
+                "links": []
+              },
+              "Metallic": {
+                "default": 0.0,
+                "links": []
+              },
+              "Roughness": {
+                "default": 0.30000001192092896,
+                "links": []
+              },
+              "Alpha": {
+                "default": 1.0,
+                "links": []
+              },
+              "Normal": {
+                "default": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "links": []
+              },
+              "IOR": {
+                "default": 1.5,
+                "links": []
+              },
+              "Transmission Weight": {
+                "default": 0.0,
+                "links": []
+              },
+              "Coat Weight": {
+                "default": 0.0,
+                "links": []
+              },
+              "Emission Color": {
+                "default": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "links": []
+              },
+              "Emission Strength": {
+                "default": 0.0,
+                "links": []
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "images": [],
+    "count_note": "Base mesh data; instances counted separately in totals. Modifiers are listed, not applied."
+  },
+  "review": {
+    "engine": "BLENDER_EEVEE",
+    "blender": "5.2.3 LTS",
+    "projection": "orthographic",
+    "size": 640,
+    "front_axis": "+X",
+    "up_axis": "+Z",
+    "transparent": true,
+    "renders": [
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-aura-controlled\\01-front.png",
+        "yaw_degrees": 0,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-aura-controlled\\02-left25.png",
+        "yaw_degrees": -25,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-aura-controlled\\03-right25.png",
+        "yaw_degrees": 25,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-aura-controlled\\04-side.png",
+        "yaw_degrees": 90,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-aura-controlled\\05-back.png",
+        "yaw_degrees": 180,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-aura-controlled\\06-front-second-light.png",
+        "yaw_degrees": 0,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-aura-controlled\\07-front-neutral.png",
+        "yaw_degrees": 0,
+        "neutral_override": true
+      }
+    ]
+  },
+  "sha256_after": "94479fcf6fd5d438fde78fba1c21520cdca3f3395c87c83f3075c5c6403a4103",
+  "source_unchanged": true
+}

@@ -1,0 +1,273 @@
+{
+  "source": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-expenses-v2\\finish-trial\\expenses-graphite-champagne-trial.glb",
+  "source_bytes": 7030320,
+  "sha256_before": "5508c341be8595b509f4fd54c4d0f37aef4640fe7f15f2bde2ac116342eae05d",
+  "status": "complete",
+  "glb": {
+    "version": 2,
+    "declared_bytes": 7030320,
+    "asset": {
+      "generator": "Khronos glTF Blender I/O v5.2.41",
+      "version": "2.0"
+    },
+    "extensions_used": [],
+    "extensions_required": [],
+    "source_meshes": 1,
+    "source_materials": 1,
+    "source_textures": 2,
+    "source_images": 2,
+    "external_resources": []
+  },
+  "model": {
+    "bounds": {
+      "minimum": [
+        -0.06453941017389297,
+        -0.4883115291595459,
+        -0.4903619885444641
+      ],
+      "maximum": [
+        0.06449946761131287,
+        0.48822298645973206,
+        0.49039652943611145
+      ],
+      "dimensions": [
+        0.12903887033462524,
+        0.9765344858169556,
+        0.980758547782898
+      ],
+      "center": [
+        -1.997128129005432e-05,
+        -4.427134990692139e-05,
+        1.7270445823669434e-05
+      ],
+      "radius": 0.6950104189842616
+    },
+    "mesh_objects": [
+      {
+        "object": "tripo_node_4eb02274-2d77-41e6-9373-f56cfb8404a2",
+        "mesh": "tripo_mesh_4eb02274-2d77-41e6-9373-f56cfb8404a2",
+        "vertices": 29836,
+        "faces": 44261,
+        "triangles": 44261,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            0.44999998807907104,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Trial champagne and graphite"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      }
+    ],
+    "totals": {
+      "objects": 1,
+      "unique_meshes": 1,
+      "faces_including_instances": 44261,
+      "triangles_including_instances": 44261,
+      "materials": 1,
+      "images": 2
+    },
+    "materials": [
+      {
+        "name": "Trial champagne and graphite",
+        "use_nodes": true,
+        "diffuse_color": [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929,
+          1.0
+        ],
+        "image_nodes": [
+          {
+            "node": "Image Texture",
+            "image": "base-color"
+          },
+          {
+            "node": "Image Texture.001",
+            "image": "orm"
+          }
+        ],
+        "principled": [
+          {
+            "node": "Principled BSDF",
+            "inputs": {
+              "Base Color": {
+                "default": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "links": [
+                  {
+                    "node": "Image Texture",
+                    "socket": "Color"
+                  }
+                ]
+              },
+              "Metallic": {
+                "default": 0.0,
+                "links": [
+                  {
+                    "node": "Separate Color",
+                    "socket": "Blue"
+                  }
+                ]
+              },
+              "Roughness": {
+                "default": 0.5,
+                "links": [
+                  {
+                    "node": "Separate Color",
+                    "socket": "Green"
+                  }
+                ]
+              },
+              "Alpha": {
+                "default": 1.0,
+                "links": []
+              },
+              "Normal": {
+                "default": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "links": []
+              },
+              "IOR": {
+                "default": 1.5,
+                "links": []
+              },
+              "Transmission Weight": {
+                "default": 0.0,
+                "links": []
+              },
+              "Coat Weight": {
+                "default": 0.0,
+                "links": []
+              },
+              "Emission Color": {
+                "default": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "links": []
+              },
+              "Emission Strength": {
+                "default": 0.0,
+                "links": []
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "name": "base-color",
+        "size": [
+          2048,
+          2048
+        ],
+        "channels": 4,
+        "source": "FILE",
+        "has_data": true,
+        "colorspace": "sRGB",
+        "alpha_mode": "CHANNEL_PACKED",
+        "packed": true,
+        "filepath": ""
+      },
+      {
+        "name": "orm",
+        "size": [
+          2048,
+          2048
+        ],
+        "channels": 4,
+        "source": "FILE",
+        "has_data": true,
+        "colorspace": "Non-Color",
+        "alpha_mode": "CHANNEL_PACKED",
+        "packed": true,
+        "filepath": ""
+      }
+    ],
+    "count_note": "Base mesh data; instances counted separately in totals. Modifiers are listed, not applied."
+  },
+  "review": {
+    "engine": "BLENDER_EEVEE",
+    "blender": "5.2.3 LTS",
+    "projection": "orthographic",
+    "size": 768,
+    "front_axis": "+X",
+    "up_axis": "+Z",
+    "transparent": true,
+    "renders": [
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-expenses-v2\\finish-trial\\reimport-review\\01-front.png",
+        "yaw_degrees": 0,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-expenses-v2\\finish-trial\\reimport-review\\02-left25.png",
+        "yaw_degrees": -25,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-expenses-v2\\finish-trial\\reimport-review\\03-right25.png",
+        "yaw_degrees": 25,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-expenses-v2\\finish-trial\\reimport-review\\04-side.png",
+        "yaw_degrees": 90,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-expenses-v2\\finish-trial\\reimport-review\\05-back.png",
+        "yaw_degrees": 180,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-expenses-v2\\finish-trial\\reimport-review\\06-front-second-light.png",
+        "yaw_degrees": 0,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-expenses-v2\\finish-trial\\reimport-review\\07-front-neutral.png",
+        "yaw_degrees": 0,
+        "neutral_override": true
+      }
+    ]
+  },
+  "sha256_after": "5508c341be8595b509f4fd54c4d0f37aef4640fe7f15f2bde2ac116342eae05d",
+  "source_unchanged": true
+}

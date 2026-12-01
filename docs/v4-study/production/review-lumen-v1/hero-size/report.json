@@ -1,0 +1,296 @@
+{
+  "source": "G:\\Programs\\glitch-labs-prototypes\\v4\\assets\\models\\lumen-tripo-v1.glb",
+  "source_bytes": 9209212,
+  "sha256_before": "5b1963ca9800b978a80494d327cffdae67eddef74d2dab6434efd0834e4fd5c9",
+  "status": "complete",
+  "glb": {
+    "version": 2,
+    "declared_bytes": 9209212,
+    "asset": {
+      "generator": "https://tripo3d.ai",
+      "version": "2.0"
+    },
+    "extensions_used": [],
+    "extensions_required": [],
+    "source_meshes": 1,
+    "source_materials": 1,
+    "source_textures": 3,
+    "source_images": 3,
+    "external_resources": []
+  },
+  "model": {
+    "bounds": {
+      "minimum": [
+        -0.08344775438308716,
+        -0.48964545130729675,
+        -0.4898937940597534
+      ],
+      "maximum": [
+        0.08330841362476349,
+        0.4895995557308197,
+        0.4898417890071869
+      ],
+      "dimensions": [
+        0.16675616800785065,
+        0.9792450070381165,
+        0.9797356128692627
+      ],
+      "center": [
+        -6.967037916183472e-05,
+        -2.294778823852539e-05,
+        -2.600252628326416e-05
+      ],
+      "radius": 0.6976048735500423
+    },
+    "mesh_objects": [
+      {
+        "object": "tripo_node_3fc5d1df-4911-404c-b76b-f7ca5a5e9d0f",
+        "mesh": "tripo_mesh_3fc5d1df-4911-404c-b76b-f7ca5a5e9d0f",
+        "vertices": 28162,
+        "faces": 47991,
+        "triangles": 47991,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "tripo_material_3fc5d1df-4911-404c-b76b-f7ca5a5e9d0f"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      }
+    ],
+    "totals": {
+      "objects": 1,
+      "unique_meshes": 1,
+      "faces_including_instances": 47991,
+      "triangles_including_instances": 47991,
+      "materials": 1,
+      "images": 3
+    },
+    "materials": [
+      {
+        "name": "tripo_material_3fc5d1df-4911-404c-b76b-f7ca5a5e9d0f",
+        "use_nodes": true,
+        "diffuse_color": [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929,
+          1.0
+        ],
+        "image_nodes": [
+          {
+            "node": "Image Texture",
+            "image": "Color_3fc5d1df-4911-404c-b76b-f7ca5a5e9d0f"
+          },
+          {
+            "node": "Image Texture.001",
+            "image": "ORM_3fc5d1df-4911-404c-b76b-f7ca5a5e9d0f"
+          },
+          {
+            "node": "Image Texture.002",
+            "image": "NormalGL_3fc5d1df-4911-404c-b76b-f7ca5a5e9d0f"
+          }
+        ],
+        "principled": [
+          {
+            "node": "Principled BSDF",
+            "inputs": {
+              "Base Color": {
+                "default": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "links": [
+                  {
+                    "node": "Image Texture",
+                    "socket": "Color"
+                  }
+                ]
+              },
+              "Metallic": {
+                "default": 0.0,
+                "links": [
+                  {
+                    "node": "Separate Color",
+                    "socket": "Blue"
+                  }
+                ]
+              },
+              "Roughness": {
+                "default": 0.5,
+                "links": [
+                  {
+                    "node": "Separate Color",
+                    "socket": "Green"
+                  }
+                ]
+              },
+              "Alpha": {
+                "default": 1.0,
+                "links": []
+              },
+              "Normal": {
+                "default": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "links": [
+                  {
+                    "node": "Normal Map",
+                    "socket": "Normal"
+                  }
+                ]
+              },
+              "IOR": {
+                "default": 1.5,
+                "links": []
+              },
+              "Transmission Weight": {
+                "default": 0.0,
+                "links": []
+              },
+              "Coat Weight": {
+                "default": 0.0,
+                "links": []
+              },
+              "Emission Color": {
+                "default": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "links": []
+              },
+              "Emission Strength": {
+                "default": 0.0,
+                "links": []
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "name": "Color_3fc5d1df-4911-404c-b76b-f7ca5a5e9d0f",
+        "size": [
+          4096,
+          4096
+        ],
+        "channels": 4,
+        "source": "FILE",
+        "has_data": true,
+        "colorspace": "sRGB",
+        "alpha_mode": "CHANNEL_PACKED",
+        "packed": true,
+        "filepath": ""
+      },
+      {
+        "name": "NormalGL_3fc5d1df-4911-404c-b76b-f7ca5a5e9d0f",
+        "size": [
+          4096,
+          4096
+        ],
+        "channels": 4,
+        "source": "FILE",
+        "has_data": true,
+        "colorspace": "Non-Color",
+        "alpha_mode": "CHANNEL_PACKED",
+        "packed": true,
+        "filepath": ""
+      },
+      {
+        "name": "ORM_3fc5d1df-4911-404c-b76b-f7ca5a5e9d0f",
+        "size": [
+          4096,
+          4096
+        ],
+        "channels": 4,
+        "source": "FILE",
+        "has_data": true,
+        "colorspace": "Non-Color",
+        "alpha_mode": "CHANNEL_PACKED",
+        "packed": true,
+        "filepath": ""
+      }
+    ],
+    "count_note": "Base mesh data; instances counted separately in totals. Modifiers are listed, not applied."
+  },
+  "review": {
+    "engine": "BLENDER_EEVEE",
+    "blender": "5.2.3 LTS",
+    "projection": "orthographic",
+    "size": 512,
+    "front_axis": "+X",
+    "up_axis": "+Z",
+    "transparent": true,
+    "renders": [
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-lumen-v1\\hero-size\\01-front.png",
+        "yaw_degrees": 0,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-lumen-v1\\hero-size\\02-left25.png",
+        "yaw_degrees": -25,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-lumen-v1\\hero-size\\03-right25.png",
+        "yaw_degrees": 25,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-lumen-v1\\hero-size\\04-side.png",
+        "yaw_degrees": 90,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-lumen-v1\\hero-size\\05-back.png",
+        "yaw_degrees": 180,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-lumen-v1\\hero-size\\06-front-second-light.png",
+        "yaw_degrees": 0,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-lumen-v1\\hero-size\\07-front-neutral.png",
+        "yaw_degrees": 0,
+        "neutral_override": true
+      }
+    ]
+  },
+  "sha256_after": "5b1963ca9800b978a80494d327cffdae67eddef74d2dab6434efd0834e4fd5c9",
+  "source_unchanged": true
+}

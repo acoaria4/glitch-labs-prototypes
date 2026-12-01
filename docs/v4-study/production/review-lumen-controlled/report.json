@@ -1,0 +1,2056 @@
+{
+  "source": "G:\\Programs\\glitch-labs-prototypes\\v4\\assets\\models\\lumen-controlled-v1.glb",
+  "source_bytes": 2255552,
+  "sha256_before": "270564357a2e561ac31d4e19fa0cef60d9813f86a61d088de051447ef4070c21",
+  "status": "complete",
+  "glb": {
+    "version": 2,
+    "declared_bytes": 2255552,
+    "asset": {
+      "generator": "Khronos glTF Blender I/O v5.2.41",
+      "version": "2.0"
+    },
+    "extensions_used": [
+      "KHR_materials_clearcoat"
+    ],
+    "extensions_required": [],
+    "source_meshes": 34,
+    "source_materials": 8,
+    "source_textures": 0,
+    "source_images": 0,
+    "external_resources": []
+  },
+  "model": {
+    "bounds": {
+      "minimum": [
+        -0.05000000074505806,
+        -1.0025584697723389,
+        -1.0025584697723389
+      ],
+      "maximum": [
+        0.23499999940395355,
+        1.0025584697723389,
+        1.0025584697723389
+      ],
+      "dimensions": [
+        0.2849999964237213,
+        2.0051169395446777,
+        2.0051169395446777
+      ],
+      "center": [
+        0.0925000011920929,
+        0.0,
+        0.0
+      ],
+      "radius": 1.4213747746743173
+    },
+    "mesh_objects": [
+      {
+        "object": "Lumen / blue four point star",
+        "mesh": "Lumen / blue four point star",
+        "vertices": 2306,
+        "faces": 4608,
+        "triangles": 4608,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / cyan blue metal"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / blue four point star fine gold setting",
+        "mesh": "Lumen / blue four point star fine gold setting",
+        "vertices": 1067,
+        "faces": 1920,
+        "triangles": 1920,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / central gold four point star",
+        "mesh": "Lumen / central gold four point star",
+        "vertices": 2306,
+        "faces": 4608,
+        "triangles": 4608,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / curved leaf 00",
+        "mesh": "Lumen / curved leaf 00",
+        "vertices": 4002,
+        "faces": 7680,
+        "triangles": 7680,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / curved leaf 00 fine continuous gold edge",
+        "mesh": "Lumen / curved leaf 00 fine continuous gold edge",
+        "vertices": 1771,
+        "faces": 3200,
+        "triangles": 3200,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / curved leaf 01",
+        "mesh": "Lumen / curved leaf 01",
+        "vertices": 4002,
+        "faces": 7680,
+        "triangles": 7680,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / cyan blue metal",
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / curved leaf 01 fine continuous gold edge",
+        "mesh": "Lumen / curved leaf 01 fine continuous gold edge",
+        "vertices": 1771,
+        "faces": 3200,
+        "triangles": 3200,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / curved leaf 02",
+        "mesh": "Lumen / curved leaf 02",
+        "vertices": 4002,
+        "faces": 7680,
+        "triangles": 7680,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / royal blue metal",
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / curved leaf 02 fine continuous gold edge",
+        "mesh": "Lumen / curved leaf 02 fine continuous gold edge",
+        "vertices": 1771,
+        "faces": 3200,
+        "triangles": 3200,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / curved leaf 03",
+        "mesh": "Lumen / curved leaf 03",
+        "vertices": 4002,
+        "faces": 7680,
+        "triangles": 7680,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / rose metal",
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / curved leaf 03 fine continuous gold edge",
+        "mesh": "Lumen / curved leaf 03 fine continuous gold edge",
+        "vertices": 1771,
+        "faces": 3200,
+        "triangles": 3200,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / curved leaf 04",
+        "mesh": "Lumen / curved leaf 04",
+        "vertices": 4002,
+        "faces": 7680,
+        "triangles": 7680,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / warm amber metal",
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / curved leaf 04 fine continuous gold edge",
+        "mesh": "Lumen / curved leaf 04 fine continuous gold edge",
+        "vertices": 1771,
+        "faces": 3200,
+        "triangles": 3200,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / curved leaf 05",
+        "mesh": "Lumen / curved leaf 05",
+        "vertices": 4002,
+        "faces": 7680,
+        "triangles": 7680,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / yellow gold leaf",
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / curved leaf 05 fine continuous gold edge",
+        "mesh": "Lumen / curved leaf 05 fine continuous gold edge",
+        "vertices": 1771,
+        "faces": 3200,
+        "triangles": 3200,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / curved leaf 06",
+        "mesh": "Lumen / curved leaf 06",
+        "vertices": 4002,
+        "faces": 7680,
+        "triangles": 7680,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / pale ivory leaf",
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / curved leaf 06 fine continuous gold edge",
+        "mesh": "Lumen / curved leaf 06 fine continuous gold edge",
+        "vertices": 1771,
+        "faces": 3200,
+        "triangles": 3200,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / curved leaf 07",
+        "mesh": "Lumen / curved leaf 07",
+        "vertices": 4002,
+        "faces": 7680,
+        "triangles": 7680,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / pale ivory leaf",
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / curved leaf 07 fine continuous gold edge",
+        "mesh": "Lumen / curved leaf 07 fine continuous gold edge",
+        "vertices": 1771,
+        "faces": 3200,
+        "triangles": 3200,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / curved leaf 08",
+        "mesh": "Lumen / curved leaf 08",
+        "vertices": 4002,
+        "faces": 7680,
+        "triangles": 7680,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / cyan blue metal",
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / curved leaf 08 fine continuous gold edge",
+        "mesh": "Lumen / curved leaf 08 fine continuous gold edge",
+        "vertices": 1771,
+        "faces": 3200,
+        "triangles": 3200,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / curved leaf 09",
+        "mesh": "Lumen / curved leaf 09",
+        "vertices": 4002,
+        "faces": 7680,
+        "triangles": 7680,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / yellow gold leaf",
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / curved leaf 09 fine continuous gold edge",
+        "mesh": "Lumen / curved leaf 09 fine continuous gold edge",
+        "vertices": 1771,
+        "faces": 3200,
+        "triangles": 3200,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / gold ray 1",
+        "mesh": "Lumen / gold ray 1",
+        "vertices": 320,
+        "faces": 508,
+        "triangles": 508,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / gold ray 2",
+        "mesh": "Lumen / gold ray 2",
+        "vertices": 320,
+        "faces": 508,
+        "triangles": 508,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / gold ray 3",
+        "mesh": "Lumen / gold ray 3",
+        "vertices": 320,
+        "faces": 508,
+        "triangles": 508,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / gold ray 4",
+        "mesh": "Lumen / gold ray 4",
+        "vertices": 320,
+        "faces": 508,
+        "triangles": 508,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / oval blue binding inset",
+        "mesh": "Lumen / oval blue binding inset",
+        "vertices": 2306,
+        "faces": 4608,
+        "triangles": 4608,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / royal blue metal"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / oval blue binding inset fine gold setting",
+        "mesh": "Lumen / oval blue binding inset fine gold setting",
+        "vertices": 1067,
+        "faces": 1920,
+        "triangles": 1920,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / oval gold binding",
+        "mesh": "Lumen / oval gold binding",
+        "vertices": 2306,
+        "faces": 4608,
+        "triangles": 4608,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / rose four point star",
+        "mesh": "Lumen / rose four point star",
+        "vertices": 2306,
+        "faces": 4608,
+        "triangles": 4608,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / rose metal"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / rose four point star fine gold setting",
+        "mesh": "Lumen / rose four point star fine gold setting",
+        "vertices": 1067,
+        "faces": 1920,
+        "triangles": 1920,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / shallow berry tile 2x2",
+        "mesh": "Lumen / shallow berry tile 2x2",
+        "vertices": 1156,
+        "faces": 1532,
+        "triangles": 1532,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / rich berry enamel",
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Lumen / thin gold perimeter",
+        "mesh": "Lumen / thin gold perimeter",
+        "vertices": 1067,
+        "faces": 1920,
+        "triangles": 1920,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Lumen / warm polished gold"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      }
+    ],
+    "totals": {
+      "objects": 34,
+      "unique_meshes": 34,
+      "faces_including_instances": 143084,
+      "triangles_including_instances": 143084,
+      "materials": 8,
+      "images": 0
+    },
+    "materials": [
+      {
+        "name": "Lumen / cyan blue metal",
+        "use_nodes": true,
+        "diffuse_color": [
+          0.0033465358428657055,
+          0.28314873576164246,
+          0.577580451965332,
+          1.0
+        ],
+        "image_nodes": [],
+        "principled": [
+          {
+            "node": "Principled BSDF",
+            "inputs": {
+              "Base Color": {
+                "default": [
+                  0.0033465358428657055,
+                  0.28314873576164246,
+                  0.577580451965332,
+                  1.0
+                ],
+                "links": []
+              },
+              "Metallic": {
+                "default": 0.7200000286102295,
+                "links": []
+              },
+              "Roughness": {
+                "default": 0.27000001072883606,
+                "links": []
+              },
+              "Alpha": {
+                "default": 1.0,
+                "links": []
+              },
+              "Normal": {
+                "default": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "links": []
+              },
+              "IOR": {
+                "default": 1.5,
+                "links": []
+              },
+              "Transmission Weight": {
+                "default": 0.0,
+                "links": []
+              },
+              "Coat Weight": {
+                "default": 0.15000000596046448,
+                "links": []
+              },
+              "Emission Color": {
+                "default": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "links": []
+              },
+              "Emission Strength": {
+                "default": 0.0,
+                "links": []
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "Lumen / pale ivory leaf",
+        "use_nodes": true,
+        "diffuse_color": [
+          0.8879231214523315,
+          0.8227857351303101,
+          0.7083757519721985,
+          1.0
+        ],
+        "image_nodes": [],
+        "principled": [
+          {
+            "node": "Principled BSDF",
+            "inputs": {
+              "Base Color": {
+                "default": [
+                  0.8879231214523315,
+                  0.8227857351303101,
+                  0.7083757519721985,
+                  1.0
+                ],
+                "links": []
+              },
+              "Metallic": {
+                "default": 0.2199999988079071,
+                "links": []
+              },
+              "Roughness": {
+                "default": 0.3199999928474426,
+                "links": []
+              },
+              "Alpha": {
+                "default": 1.0,
+                "links": []
+              },
+              "Normal": {
+                "default": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "links": []
+              },
+              "IOR": {
+                "default": 1.5,
+                "links": []
+              },
+              "Transmission Weight": {
+                "default": 0.0,
+                "links": []
+              },
+              "Coat Weight": {
+                "default": 0.18000000715255737,
+                "links": []
+              },
+              "Emission Color": {
+                "default": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "links": []
+              },
+              "Emission Strength": {
+                "default": 0.0,
+                "links": []
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "Lumen / rich berry enamel",
+        "use_nodes": true,
+        "diffuse_color": [
+          0.19120168685913086,
+          0.0,
+          0.026241222396492958,
+          1.0
+        ],
+        "image_nodes": [],
+        "principled": [
+          {
+            "node": "Principled BSDF",
+            "inputs": {
+              "Base Color": {
+                "default": [
+                  0.19120168685913086,
+                  0.0,
+                  0.026241222396492958,
+                  1.0
+                ],
+                "links": []
+              },
+              "Metallic": {
+                "default": 0.05999999865889549,
+                "links": []
+              },
+              "Roughness": {
+                "default": 0.30000001192092896,
+                "links": []
+              },
+              "Alpha": {
+                "default": 1.0,
+                "links": []
+              },
+              "Normal": {
+                "default": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "links": []
+              },
+              "IOR": {
+                "default": 1.5,
+                "links": []
+              },
+              "Transmission Weight": {
+                "default": 0.0,
+                "links": []
+              },
+              "Coat Weight": {
+                "default": 0.18000000715255737,
+                "links": []
+              },
+              "Emission Color": {
+                "default": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "links": []
+              },
+              "Emission Strength": {
+                "default": 0.0,
+                "links": []
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "Lumen / rose metal",
+        "use_nodes": true,
+        "diffuse_color": [
+          0.6653872728347778,
+          0.011612244881689548,
+          0.14126329123973846,
+          1.0
+        ],
+        "image_nodes": [],
+        "principled": [
+          {
+            "node": "Principled BSDF",
+            "inputs": {
+              "Base Color": {
+                "default": [
+                  0.6653872728347778,
+                  0.011612244881689548,
+                  0.14126329123973846,
+                  1.0
+                ],
+                "links": []
+              },
+              "Metallic": {
+                "default": 0.6399999856948853,
+                "links": []
+              },
+              "Roughness": {
+                "default": 0.2800000011920929,
+                "links": []
+              },
+              "Alpha": {
+                "default": 1.0,
+                "links": []
+              },
+              "Normal": {
+                "default": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "links": []
+              },
+              "IOR": {
+                "default": 1.5,
+                "links": []
+              },
+              "Transmission Weight": {
+                "default": 0.0,
+                "links": []
+              },
+              "Coat Weight": {
+                "default": 0.18000000715255737,
+                "links": []
+              },
+              "Emission Color": {
+                "default": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "links": []
+              },
+              "Emission Strength": {
+                "default": 0.0,
+                "links": []
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "Lumen / royal blue metal",
+        "use_nodes": true,
+        "diffuse_color": [
+          0.0018211619462817907,
+          0.07618538290262222,
+          0.4564110338687897,
+          1.0
+        ],
+        "image_nodes": [],
+        "principled": [
+          {
+            "node": "Principled BSDF",
+            "inputs": {
+              "Base Color": {
+                "default": [
+                  0.0018211619462817907,
+                  0.07618538290262222,
+                  0.4564110338687897,
+                  1.0
+                ],
+                "links": []
+              },
+              "Metallic": {
+                "default": 0.7200000286102295,
+                "links": []
+              },
+              "Roughness": {
+                "default": 0.27000001072883606,
+                "links": []
+              },
+              "Alpha": {
+                "default": 1.0,
+                "links": []
+              },
+              "Normal": {
+                "default": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "links": []
+              },
+              "IOR": {
+                "default": 1.5,
+                "links": []
+              },
+              "Transmission Weight": {
+                "default": 0.0,
+                "links": []
+              },
+              "Coat Weight": {
+                "default": 0.15000000596046448,
+                "links": []
+              },
+              "Emission Color": {
+                "default": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "links": []
+              },
+              "Emission Strength": {
+                "default": 0.0,
+                "links": []
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "Lumen / warm amber metal",
+        "use_nodes": true,
+        "diffuse_color": [
+          0.8468732237815857,
+          0.18116424977779388,
+          0.021219009533524513,
+          1.0
+        ],
+        "image_nodes": [],
+        "principled": [
+          {
+            "node": "Principled BSDF",
+            "inputs": {
+              "Base Color": {
+                "default": [
+                  0.8468732237815857,
+                  0.18116424977779388,
+                  0.021219009533524513,
+                  1.0
+                ],
+                "links": []
+              },
+              "Metallic": {
+                "default": 0.6800000071525574,
+                "links": []
+              },
+              "Roughness": {
+                "default": 0.2800000011920929,
+                "links": []
+              },
+              "Alpha": {
+                "default": 1.0,
+                "links": []
+              },
+              "Normal": {
+                "default": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "links": []
+              },
+              "IOR": {
+                "default": 1.5,
+                "links": []
+              },
+              "Transmission Weight": {
+                "default": 0.0,
+                "links": []
+              },
+              "Coat Weight": {
+                "default": 0.15000000596046448,
+                "links": []
+              },
+              "Emission Color": {
+                "default": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "links": []
+              },
+              "Emission Strength": {
+                "default": 0.0,
+                "links": []
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "Lumen / warm polished gold",
+        "use_nodes": true,
+        "diffuse_color": [
+          0.7379103899002075,
+          0.47353148460388184,
+          0.1119324266910553,
+          1.0
+        ],
+        "image_nodes": [],
+        "principled": [
+          {
+            "node": "Principled BSDF",
+            "inputs": {
+              "Base Color": {
+                "default": [
+                  0.7379103899002075,
+                  0.47353148460388184,
+                  0.1119324266910553,
+                  1.0
+                ],
+                "links": []
+              },
+              "Metallic": {
+                "default": 1.0,
+                "links": []
+              },
+              "Roughness": {
+                "default": 0.25,
+                "links": []
+              },
+              "Alpha": {
+                "default": 1.0,
+                "links": []
+              },
+              "Normal": {
+                "default": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "links": []
+              },
+              "IOR": {
+                "default": 1.5,
+                "links": []
+              },
+              "Transmission Weight": {
+                "default": 0.0,
+                "links": []
+              },
+              "Coat Weight": {
+                "default": 0.0,
+                "links": []
+              },
+              "Emission Color": {
+                "default": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "links": []
+              },
+              "Emission Strength": {
+                "default": 0.0,
+                "links": []
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "Lumen / yellow gold leaf",
+        "use_nodes": true,
+        "diffuse_color": [
+          0.8148465752601624,
+          0.48514994978904724,
+          0.03433980792760849,
+          1.0
+        ],
+        "image_nodes": [],
+        "principled": [
+          {
+            "node": "Principled BSDF",
+            "inputs": {
+              "Base Color": {
+                "default": [
+                  0.8148465752601624,
+                  0.48514994978904724,
+                  0.03433980792760849,
+                  1.0
+                ],
+                "links": []
+              },
+              "Metallic": {
+                "default": 0.7799999713897705,
+                "links": []
+              },
+              "Roughness": {
+                "default": 0.25999999046325684,
+                "links": []
+              },
+              "Alpha": {
+                "default": 1.0,
+                "links": []
+              },
+              "Normal": {
+                "default": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "links": []
+              },
+              "IOR": {
+                "default": 1.5,
+                "links": []
+              },
+              "Transmission Weight": {
+                "default": 0.0,
+                "links": []
+              },
+              "Coat Weight": {
+                "default": 0.10000000149011612,
+                "links": []
+              },
+              "Emission Color": {
+                "default": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "links": []
+              },
+              "Emission Strength": {
+                "default": 0.0,
+                "links": []
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "images": [],
+    "count_note": "Base mesh data; instances counted separately in totals. Modifiers are listed, not applied."
+  },
+  "review": {
+    "engine": "BLENDER_EEVEE",
+    "blender": "5.2.3 LTS",
+    "projection": "orthographic",
+    "size": 768,
+    "front_axis": "+X",
+    "up_axis": "+Z",
+    "transparent": true,
+    "renders": [
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-lumen-controlled\\01-front.png",
+        "yaw_degrees": 0,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-lumen-controlled\\02-left25.png",
+        "yaw_degrees": -25,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-lumen-controlled\\03-right25.png",
+        "yaw_degrees": 25,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-lumen-controlled\\04-side.png",
+        "yaw_degrees": 90,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-lumen-controlled\\05-back.png",
+        "yaw_degrees": 180,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-lumen-controlled\\06-front-second-light.png",
+        "yaw_degrees": 0,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-lumen-controlled\\07-front-neutral.png",
+        "yaw_degrees": 0,
+        "neutral_override": true
+      }
+    ]
+  },
+  "sha256_after": "270564357a2e561ac31d4e19fa0cef60d9813f86a61d088de051447ef4070c21",
+  "source_unchanged": true
+}

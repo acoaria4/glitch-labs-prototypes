@@ -1,0 +1,35 @@
+[
+  {
+    "file": "v4/assets/models/aura-controlled-v1.glb",
+    "bytes": 344044,
+    "sha256": "94479fcf6fd5d438fde78fba1c21520cdca3f3395c87c83f3075c5c6403a4103",
+    "meshes": 5,
+    "materials": 2,
+    "triangles": 15086,
+    "textures": 0,
+    "extensions_required": [],
+    "external_resources": []
+  },
+  {
+    "file": "v4/assets/models/expenses-controlled-v1.glb",
+    "bytes": 1234568,
+    "sha256": "10c9de5f271cbcae6495121ab93152030c5c8960f1570e85c72b2650b37b6327",
+    "meshes": 11,
+    "materials": 2,
+    "triangles": 54986,
+    "textures": 1,
+    "extensions_required": [],
+    "external_resources": []
+  },
+  {
+    "file": "v4/assets/models/lumen-controlled-v1.glb",
+    "bytes": 2255552,
+    "sha256": "270564357a2e561ac31d4e19fa0cef60d9813f86a61d088de051447ef4070c21",
+    "meshes": 34,
+    "materials": 8,
+    "triangles": 143084,
+    "textures": 0,
+    "extensions_required": [],
+    "external_resources": []
+  }
+]

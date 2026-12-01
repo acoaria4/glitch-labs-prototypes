@@ -1,0 +1,157 @@
+[
+  {
+    "file": "v4/assets/atmosphere/mist-density-v1.png",
+    "size": [
+      1774,
+      887
+    ],
+    "mode": "RGBA",
+    "bytes": 1548725,
+    "sha256": "b2073d363638f48eeb9662939269f7ee758384caa4bd042d08599c63e804df58",
+    "alpha_range": [
+      0,
+      251
+    ],
+    "solid_bbox": [
+      170,
+      398,
+      1597,
+      825
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      1774,
+      887
+    ],
+    "nonzero_border": 1765
+  },
+  {
+    "file": "v4/assets/atmosphere/mist-density-v2.png",
+    "size": [
+      1774,
+      887
+    ],
+    "mode": "RGBA",
+    "bytes": 679186,
+    "sha256": "251bcec1f106421436fe0422f04e931d55a5929c312e2ccf973e2e6b0be8bb7c",
+    "alpha_range": [
+      0,
+      228
+    ],
+    "solid_bbox": [
+      380,
+      340,
+      1406,
+      562
+    ],
+    "alpha_bbox": [
+      65,
+      23,
+      1722,
+      847
+    ],
+    "nonzero_border": 0
+  },
+  {
+    "file": "v4/assets/icons/aura-hero-v1.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "bytes": 1395528,
+    "sha256": "5e445446ded37038569a0f5630a28611660050f3581cf92040cd44d0e6877ac8",
+    "alpha_range": [
+      0,
+      255
+    ],
+    "solid_bbox": [
+      158,
+      168,
+      1084,
+      1102
+    ],
+    "alpha_bbox": [
+      0,
+      8,
+      1253,
+      1254
+    ],
+    "nonzero_border": 78
+  },
+  {
+    "file": "v4/assets/icons/expenses-hero-v1.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "bytes": 1954812,
+    "sha256": "434df3990354cd373a488104f7bcd114b0ffc84806e4663313019344db3903d9",
+    "alpha_range": [
+      0,
+      255
+    ],
+    "solid_bbox": [
+      96,
+      117,
+      1153,
+      1171
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      1160,
+      1254
+    ],
+    "nonzero_border": 149
+  },
+  {
+    "file": "v4/assets/icons/lumen-hero-v1.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "bytes": 1811608,
+    "sha256": "add588d41c57ac1baa722111f03ed94db165154aa1cd4c707f40aa9c74f79a18",
+    "alpha_range": [
+      0,
+      255
+    ],
+    "solid_bbox": [
+      107,
+      118,
+      1131,
+      1136
+    ],
+    "alpha_bbox": [
+      0,
+      12,
+      1240,
+      1246
+    ],
+    "nonzero_border": 20
+  },
+  {
+    "file": "v4/assets/lookdev/hero-01-expenses-selected.png",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "bytes": 1965358,
+    "sha256": "3480b3fa291cb1e7457c683fa34f8f00f11329fc88e89b3e9d096a2c55f42e35"
+  },
+  {
+    "file": "v4/assets/lookdev/hero-02-lumen-selected.png",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "bytes": 1796417,
+    "sha256": "2f38ef39db3a9b39a68c85b876a6f143f7886acb0aa23269d16706adc5c23a8c"
+  }
+]

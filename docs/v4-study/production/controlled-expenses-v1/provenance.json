@@ -1,0 +1,65 @@
+{
+  "status": "offline asset review complete; owner visual approval pending",
+  "blender": "5.2.3 LTS",
+  "sources": {
+    "G:\\Programs\\glitch-labs-prototypes\\v3\\assets\\images\\expenses-symbol.svg": "aad2c9d91eb1659ea28d3b9303218d112203facb0331253de54e5bd7b294bfe8",
+    "G:\\Programs\\glitch-labs-prototypes\\v4\\assets\\icons\\expenses-hero-v1.png": "434df3990354cd373a488104f7bcd114b0ffc84806e4663313019344db3903d9"
+  },
+  "source_unchanged": true,
+  "reference_solid_plate_bounds_pixels": [
+    97,
+    118,
+    1152,
+    1169
+  ],
+  "reference_e_bounds_pixels": [
+    278,
+    300,
+    983,
+    985
+  ],
+  "registration": "E outline and nine-circle group fit separately to measured reference positions; SVG is an earlier reconstruction, not supplied production vector.",
+  "lower_arm_tip_registration_pixels": [
+    [
+      800,
+      923.66
+    ],
+    [
+      760,
+      985
+    ]
+  ],
+  "gold_linear": [
+    0.72,
+    0.5,
+    0.25
+  ],
+  "gold_metallic": 1,
+  "gold_roughness": 0.25,
+  "graphite_linear": [
+    0.009,
+    0.01,
+    0.013
+  ],
+  "graphite_roughness": ".65 +/- .007 authored 512px variation",
+  "tile_target": {
+    "width": 2,
+    "height": 2,
+    "depth": 0.1
+  },
+  "e_relief": 0.04,
+  "stud_count": 9,
+  "stud_radius": 0.0512,
+  "stud_height": 0.04,
+  "zero_area_export_triangles_removed": 9,
+  "front": "+X",
+  "up": "+Z",
+  "screen_right": "+Y",
+  "back": "plain graphite; no repeated emblem",
+  "blend": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\controlled-expenses-v1\\expenses-controlled-v1.blend",
+  "glb": "G:\\Programs\\glitch-labs-prototypes\\v4\\assets\\models\\expenses-controlled-v1.glb",
+  "glb_sha256": "10c9de5f271cbcae6495121ab93152030c5c8960f1570e85c72b2650b37b6327",
+  "review_report": "G:/Programs/glitch-labs-prototypes/docs/v4-study/production/controlled-expenses-v1/reimport-review/report.json",
+  "verified_triangles": 54986,
+  "verified_zero_area_faces": 0
+}

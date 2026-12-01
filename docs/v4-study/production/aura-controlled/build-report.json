@@ -1,0 +1,21 @@
+{
+  "source_hashes": {
+    "G:\\Programs\\glitch-labs-prototypes\\v3\\assets\\images\\aura-symbol.svg": "ee0ec1d01e21a8a10b12045a40831466fa3a125374c9ad4eef61e5f44bb8dba0",
+    "G:\\Programs\\glitch-labs-prototypes\\v4\\assets\\icons\\aura-hero-v1.png": "5e445446ded37038569a0f5630a28611660050f3581cf92040cd44d0e6877ac8",
+    "G:\\Programs\\glitch-labs-prototypes\\v4\\assets\\models\\aura-tripo-v1.glb": "614cd0b2266479dcd8ac5f027c6506001865de8cf6854136b30d67c4c9d0ca13"
+  },
+  "sources_unchanged": true,
+  "output": "G:\\Programs\\glitch-labs-prototypes\\v4\\assets\\models\\aura-controlled-v1.glb",
+  "sha256": "94479fcf6fd5d438fde78fba1c21520cdca3f3395c87c83f3075c5c6403a4103",
+  "bytes": 344044,
+  "front_axis": "+X",
+  "up_axis": "+Z",
+  "screen_right": "+Y",
+  "plate_width": 2,
+  "body_depth": 0.1,
+  "materials": 2,
+  "textures": 0,
+  "identity_note": "Approximate native reconstruction informed by old prototype SVG and manually registered source-PNG landmarks; not an original vector master.",
+  "surface_note": "Separate portable constant PBR materials; no procedural or generated normal/ORM/grain maps.",
+  "blender": "5.2.3 LTS"
+}

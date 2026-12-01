@@ -1,0 +1,13 @@
+{
+  "glb": "G:\\Programs\\glitch-labs-prototypes\\v4\\assets\\models\\lumen-controlled-v1.glb",
+  "blend": "G:\\Programs\\glitch-labs-prototypes\\v4\\assets\\models\\lumen-controlled-v1.blend",
+  "svg": "G:\\Programs\\glitch-labs-prototypes\\v3\\assets\\images\\lumen-symbol.svg",
+  "axis": "+X front, +Z up, +Y screen right",
+  "tile": {
+    "width": 2,
+    "height": 2,
+    "base_depth": 0.1
+  },
+  "objects": 34,
+  "note": "No source artwork modified; no paid generation. PBR scalars and native geometry; no image textures."
+}

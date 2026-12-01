@@ -1,0 +1,722 @@
+{
+  "source": "G:\\Programs\\glitch-labs-prototypes\\v4\\assets\\models\\expenses-controlled-v1.glb",
+  "source_bytes": 1234568,
+  "sha256_before": "10c9de5f271cbcae6495121ab93152030c5c8960f1570e85c72b2650b37b6327",
+  "status": "complete",
+  "glb": {
+    "version": 2,
+    "declared_bytes": 1234568,
+    "asset": {
+      "generator": "Khronos glTF Blender I/O v5.2.41",
+      "version": "2.0"
+    },
+    "extensions_used": [],
+    "extensions_required": [],
+    "source_meshes": 11,
+    "source_materials": 2,
+    "source_textures": 1,
+    "source_images": 1,
+    "external_resources": []
+  },
+  "model": {
+    "bounds": {
+      "minimum": [
+        -0.05000000074505806,
+        -1.0,
+        -1.0
+      ],
+      "maximum": [
+        0.09000000357627869,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        0.14000000059604645,
+        2.0,
+        2.0
+      ],
+      "center": [
+        0.020000001415610313,
+        0.0,
+        0.0
+      ],
+      "radius": 1.4159449142032732
+    },
+    "mesh_objects": [
+      {
+        "object": "Expenses filled E",
+        "mesh": "Expenses filled E",
+        "vertices": 9002,
+        "faces": 15892,
+        "triangles": 15892,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            -2.220446049250313e-16,
+            0.0,
+            1.0,
+            0.07000000029802322
+          ],
+          [
+            1.0,
+            -2.220446049250313e-16,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            -2.220446049250313e-16,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Champagne metal"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Expenses solid graphite tile",
+        "mesh": "Expenses solid graphite tile",
+        "vertices": 4538,
+        "faces": 7990,
+        "triangles": 7990,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            -2.220446049250313e-16,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            -2.220446049250313e-16,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            -2.220446049250313e-16,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Matte graphite"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Expenses stud 01",
+        "mesh": "Expenses stud 01",
+        "vertices": 1922,
+        "faces": 3456,
+        "triangles": 3456,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Champagne metal"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Expenses stud 02",
+        "mesh": "Expenses stud 02",
+        "vertices": 1922,
+        "faces": 3456,
+        "triangles": 3456,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Champagne metal"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Expenses stud 03",
+        "mesh": "Expenses stud 03",
+        "vertices": 1922,
+        "faces": 3456,
+        "triangles": 3456,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Champagne metal"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Expenses stud 04",
+        "mesh": "Expenses stud 04",
+        "vertices": 1922,
+        "faces": 3456,
+        "triangles": 3456,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Champagne metal"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Expenses stud 05",
+        "mesh": "Expenses stud 05",
+        "vertices": 1922,
+        "faces": 3456,
+        "triangles": 3456,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Champagne metal"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Expenses stud 06",
+        "mesh": "Expenses stud 06",
+        "vertices": 1922,
+        "faces": 3456,
+        "triangles": 3456,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Champagne metal"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Expenses stud 07",
+        "mesh": "Expenses stud 07",
+        "vertices": 1922,
+        "faces": 3456,
+        "triangles": 3456,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Champagne metal"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Expenses stud 08",
+        "mesh": "Expenses stud 08",
+        "vertices": 1922,
+        "faces": 3456,
+        "triangles": 3456,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Champagne metal"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      },
+      {
+        "object": "Expenses stud 09",
+        "mesh": "Expenses stud 09",
+        "vertices": 1922,
+        "faces": 3456,
+        "triangles": 3456,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "Champagne metal"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      }
+    ],
+    "totals": {
+      "objects": 11,
+      "unique_meshes": 11,
+      "faces_including_instances": 54986,
+      "triangles_including_instances": 54986,
+      "materials": 2,
+      "images": 1
+    },
+    "materials": [
+      {
+        "name": "Champagne metal",
+        "use_nodes": true,
+        "diffuse_color": [
+          0.7200000286102295,
+          0.5,
+          0.25,
+          1.0
+        ],
+        "image_nodes": [],
+        "principled": [
+          {
+            "node": "Principled BSDF",
+            "inputs": {
+              "Base Color": {
+                "default": [
+                  0.7200000286102295,
+                  0.5,
+                  0.25,
+                  1.0
+                ],
+                "links": []
+              },
+              "Metallic": {
+                "default": 1.0,
+                "links": []
+              },
+              "Roughness": {
+                "default": 0.25,
+                "links": []
+              },
+              "Alpha": {
+                "default": 1.0,
+                "links": []
+              },
+              "Normal": {
+                "default": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "links": []
+              },
+              "IOR": {
+                "default": 1.5,
+                "links": []
+              },
+              "Transmission Weight": {
+                "default": 0.0,
+                "links": []
+              },
+              "Coat Weight": {
+                "default": 0.0,
+                "links": []
+              },
+              "Emission Color": {
+                "default": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "links": []
+              },
+              "Emission Strength": {
+                "default": 0.0,
+                "links": []
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "Matte graphite",
+        "use_nodes": true,
+        "diffuse_color": [
+          0.008999999612569809,
+          0.009999999776482582,
+          0.013000000268220901,
+          1.0
+        ],
+        "image_nodes": [
+          {
+            "node": "Image Texture",
+            "image": "Expenses subtle graphite roughness"
+          }
+        ],
+        "principled": [
+          {
+            "node": "Principled BSDF",
+            "inputs": {
+              "Base Color": {
+                "default": [
+                  0.008999999612569809,
+                  0.009999999776482582,
+                  0.013000000268220901,
+                  1.0
+                ],
+                "links": []
+              },
+              "Metallic": {
+                "default": 0.0,
+                "links": [
+                  {
+                    "node": "Math",
+                    "socket": "Value"
+                  }
+                ]
+              },
+              "Roughness": {
+                "default": 0.5,
+                "links": [
+                  {
+                    "node": "Separate Color",
+                    "socket": "Green"
+                  }
+                ]
+              },
+              "Alpha": {
+                "default": 1.0,
+                "links": []
+              },
+              "Normal": {
+                "default": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "links": []
+              },
+              "IOR": {
+                "default": 1.5,
+                "links": []
+              },
+              "Transmission Weight": {
+                "default": 0.0,
+                "links": []
+              },
+              "Coat Weight": {
+                "default": 0.0,
+                "links": []
+              },
+              "Emission Color": {
+                "default": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "links": []
+              },
+              "Emission Strength": {
+                "default": 0.0,
+                "links": []
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "name": "Expenses subtle graphite roughness",
+        "size": [
+          512,
+          512
+        ],
+        "channels": 4,
+        "source": "FILE",
+        "has_data": true,
+        "colorspace": "Non-Color",
+        "alpha_mode": "CHANNEL_PACKED",
+        "packed": true,
+        "filepath": ""
+      }
+    ],
+    "count_note": "Base mesh data; instances counted separately in totals. Modifiers are listed, not applied."
+  },
+  "review": {
+    "engine": "BLENDER_EEVEE",
+    "blender": "5.2.3 LTS",
+    "projection": "orthographic",
+    "size": 768,
+    "front_axis": "+X",
+    "up_axis": "+Z",
+    "transparent": true,
+    "renders": [
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\controlled-expenses-v1\\reimport-review\\01-front.png",
+        "yaw_degrees": 0,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\controlled-expenses-v1\\reimport-review\\02-left25.png",
+        "yaw_degrees": -25,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\controlled-expenses-v1\\reimport-review\\03-right25.png",
+        "yaw_degrees": 25,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\controlled-expenses-v1\\reimport-review\\04-side.png",
+        "yaw_degrees": 90,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\controlled-expenses-v1\\reimport-review\\05-back.png",
+        "yaw_degrees": 180,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\controlled-expenses-v1\\reimport-review\\06-front-second-light.png",
+        "yaw_degrees": 0,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\controlled-expenses-v1\\reimport-review\\07-front-neutral.png",
+        "yaw_degrees": 0,
+        "neutral_override": true
+      }
+    ]
+  },
+  "sha256_after": "10c9de5f271cbcae6495121ab93152030c5c8960f1570e85c72b2650b37b6327",
+  "source_unchanged": true
+}

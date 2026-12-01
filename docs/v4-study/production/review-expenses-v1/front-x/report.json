@@ -1,0 +1,296 @@
+{
+  "source": "G:\\Programs\\glitch-labs-prototypes\\v4\\assets\\models\\expenses-tripo-v1.glb",
+  "source_bytes": 7418692,
+  "sha256_before": "59fe2e3e38ff8768b69ae0dab140d7d5beef8a11b13f51447f05b8b522fa5011",
+  "status": "complete",
+  "glb": {
+    "version": 2,
+    "declared_bytes": 7418692,
+    "asset": {
+      "generator": "https://tripo3d.ai",
+      "version": "2.0"
+    },
+    "extensions_used": [],
+    "extensions_required": [],
+    "source_meshes": 1,
+    "source_materials": 1,
+    "source_textures": 3,
+    "source_images": 3,
+    "external_resources": []
+  },
+  "model": {
+    "bounds": {
+      "minimum": [
+        -0.13251414895057678,
+        -0.4899691343307495,
+        -0.4883713722229004
+      ],
+      "maximum": [
+        0.13227851688861847,
+        0.48997873067855835,
+        0.48833876848220825
+      ],
+      "dimensions": [
+        0.26479268074035645,
+        0.9799478650093079,
+        0.9767101407051086
+      ],
+      "center": [
+        -0.0001178160309791565,
+        4.798173904418945e-06,
+        -1.6301870346069336e-05
+      ],
+      "radius": 0.7043393483528118
+    },
+    "mesh_objects": [
+      {
+        "object": "tripo_node_1d783e5e-3e00-49e8-8569-0327f340085b",
+        "mesh": "tripo_mesh_1d783e5e-3e00-49e8-8569-0327f340085b",
+        "vertices": 26356,
+        "faces": 43006,
+        "triangles": 43006,
+        "nonfinite_vertices": 0,
+        "zero_area_faces": 0,
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "material_slots": [
+          "tripo_material_1d783e5e-3e00-49e8-8569-0327f340085b"
+        ],
+        "modifiers": [],
+        "hidden_for_render": false
+      }
+    ],
+    "totals": {
+      "objects": 1,
+      "unique_meshes": 1,
+      "faces_including_instances": 43006,
+      "triangles_including_instances": 43006,
+      "materials": 1,
+      "images": 3
+    },
+    "materials": [
+      {
+        "name": "tripo_material_1d783e5e-3e00-49e8-8569-0327f340085b",
+        "use_nodes": true,
+        "diffuse_color": [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929,
+          1.0
+        ],
+        "image_nodes": [
+          {
+            "node": "Image Texture",
+            "image": "Color_1d783e5e-3e00-49e8-8569-0327f340085b"
+          },
+          {
+            "node": "Image Texture.001",
+            "image": "ORM_1d783e5e-3e00-49e8-8569-0327f340085b"
+          },
+          {
+            "node": "Image Texture.002",
+            "image": "NormalGL_1d783e5e-3e00-49e8-8569-0327f340085b"
+          }
+        ],
+        "principled": [
+          {
+            "node": "Principled BSDF",
+            "inputs": {
+              "Base Color": {
+                "default": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "links": [
+                  {
+                    "node": "Image Texture",
+                    "socket": "Color"
+                  }
+                ]
+              },
+              "Metallic": {
+                "default": 0.0,
+                "links": [
+                  {
+                    "node": "Separate Color",
+                    "socket": "Blue"
+                  }
+                ]
+              },
+              "Roughness": {
+                "default": 0.5,
+                "links": [
+                  {
+                    "node": "Separate Color",
+                    "socket": "Green"
+                  }
+                ]
+              },
+              "Alpha": {
+                "default": 1.0,
+                "links": []
+              },
+              "Normal": {
+                "default": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "links": [
+                  {
+                    "node": "Normal Map",
+                    "socket": "Normal"
+                  }
+                ]
+              },
+              "IOR": {
+                "default": 1.5,
+                "links": []
+              },
+              "Transmission Weight": {
+                "default": 0.0,
+                "links": []
+              },
+              "Coat Weight": {
+                "default": 0.0,
+                "links": []
+              },
+              "Emission Color": {
+                "default": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "links": []
+              },
+              "Emission Strength": {
+                "default": 0.0,
+                "links": []
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "name": "Color_1d783e5e-3e00-49e8-8569-0327f340085b",
+        "size": [
+          4096,
+          4096
+        ],
+        "channels": 4,
+        "source": "FILE",
+        "has_data": true,
+        "colorspace": "sRGB",
+        "alpha_mode": "CHANNEL_PACKED",
+        "packed": true,
+        "filepath": ""
+      },
+      {
+        "name": "NormalGL_1d783e5e-3e00-49e8-8569-0327f340085b",
+        "size": [
+          4096,
+          4096
+        ],
+        "channels": 4,
+        "source": "FILE",
+        "has_data": true,
+        "colorspace": "Non-Color",
+        "alpha_mode": "CHANNEL_PACKED",
+        "packed": true,
+        "filepath": ""
+      },
+      {
+        "name": "ORM_1d783e5e-3e00-49e8-8569-0327f340085b",
+        "size": [
+          4096,
+          4096
+        ],
+        "channels": 4,
+        "source": "FILE",
+        "has_data": true,
+        "colorspace": "Non-Color",
+        "alpha_mode": "CHANNEL_PACKED",
+        "packed": true,
+        "filepath": ""
+      }
+    ],
+    "count_note": "Base mesh data; instances counted separately in totals. Modifiers are listed, not applied."
+  },
+  "review": {
+    "engine": "BLENDER_EEVEE",
+    "blender": "5.2.3 LTS",
+    "projection": "orthographic",
+    "size": 768,
+    "front_axis": "+X",
+    "up_axis": "+Z",
+    "transparent": true,
+    "renders": [
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-expenses-v1\\front-x\\01-front.png",
+        "yaw_degrees": 0,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-expenses-v1\\front-x\\02-left25.png",
+        "yaw_degrees": -25,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-expenses-v1\\front-x\\03-right25.png",
+        "yaw_degrees": 25,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-expenses-v1\\front-x\\04-side.png",
+        "yaw_degrees": 90,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-expenses-v1\\front-x\\05-back.png",
+        "yaw_degrees": 180,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-expenses-v1\\front-x\\06-front-second-light.png",
+        "yaw_degrees": 0,
+        "neutral_override": false
+      },
+      {
+        "file": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-expenses-v1\\front-x\\07-front-neutral.png",
+        "yaw_degrees": 0,
+        "neutral_override": true
+      }
+    ]
+  },
+  "sha256_after": "59fe2e3e38ff8768b69ae0dab140d7d5beef8a11b13f51447f05b8b522fa5011",
+  "source_unchanged": true
+}

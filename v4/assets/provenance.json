@@ -1,0 +1,376 @@
+{
+  "date": "2026-11-10",
+  "updated": "2026-11-11",
+  "timezone": "Asia/Calcutta",
+  "current_status": {
+    "date": "2026-11-11",
+    "status": "original release artwork restored locally",
+    "direction": "approved charcoal satin material, quiet weave and irregular light pool",
+    "app_artwork": "byte-for-byte WebP copies of the original release artwork",
+    "live_canvas": "charcoal satin cloth and app-colored light"
+  },
+  "authorization": {
+    "built_in_imagegen": {
+      "call_limit": null,
+      "scope": "unlimited as required for this work",
+      "approved": "2026-11-11"
+    },
+    "higgsfield": {
+      "approval": "explicit user approval required before every call",
+      "updated": "2026-11-11"
+    },
+    "historical_limits": {
+      "date": "2026-11-10",
+      "imagegen_calls": 10,
+      "higgsfield_credits": 108
+    },
+    "video": false,
+    "hero_build": true,
+    "hero_build_scope": "local V4 hero and charcoal satin material implementation, approved 2026-11-11",
+    "material_studies": "two comparison stills completed 2026-11-11; charcoal satin selected",
+    "material_study_implementation": "approved and implemented locally 2026-11-11 with quiet weave and irregular light pools",
+    "local_asset_refinement": "approved local V2 geometry refinement and browser-rendered fallback artwork",
+    "publishing": false
+  },
+  "usage": {
+    "imagegen_calls": 13,
+    "imagegen_calls_through_material_comparison": 10,
+    "model_jobs": 4,
+    "quoted_model_credits": 72,
+    "video_jobs": 0,
+    "historical_unused_higgsfield_credits": 36
+  },
+  "original_artwork": {
+    "size": [1254, 1254],
+    "mode": "RGBA",
+    "method": "Byte-for-byte copies of the original release artwork stored in V3. The same images appear over live cloth and the static background fallback.",
+    "assets": [
+      {
+        "app": "Expenses",
+        "source": "../v3/assets/images/expenses.webp",
+        "file": "assets/preview/original/expenses.webp",
+        "bytes": 1184400,
+        "sha256": "218dc64e5888b5b5a1a426f6d4268e58b944a250fced5fa066c58efb318ec686"
+      },
+      {
+        "app": "AURA",
+        "source": "../v3/assets/images/aura.webp",
+        "file": "assets/preview/original/aura.webp",
+        "bytes": 1043800,
+        "sha256": "476e6b0002960b94ae917cac418fa75162d1b2c13d4db055626fd412ad123a7a"
+      },
+      {
+        "app": "Lumen",
+        "source": "../v3/assets/images/lumen.webp",
+        "file": "assets/preview/original/lumen.webp",
+        "bytes": 1433700,
+        "sha256": "19a65105a4ebe2780d57d25edeb2a02faa20906dc0caafeeda741e58125c827e"
+      }
+    ]
+  },
+  "images": [
+    {
+      "call": 1,
+      "file": "assets/lookdev/hero-01-expenses-selected.png",
+      "role": "warm material study; atmosphere too fiery for final use",
+      "prompt": "../docs/v4-study/production/01-hero-study.prompt.txt"
+    },
+    {
+      "call": 2,
+      "file": "assets/lookdev/hero-02-lumen-selected.png",
+      "role": "preferred soft atmosphere direction; not a switch endpoint matching study1",
+      "prompt": "../docs/v4-study/production/02-hero-study.prompt.txt"
+    },
+    {
+      "call": 3,
+      "file": "assets/icons/expenses-hero-v1.png",
+      "role": "selected Expenses reconstruction reference",
+      "prompt": "../docs/v4-study/production/03-expenses-master.prompt.txt"
+    },
+    {
+      "call": 4,
+      "file": "assets/icons/aura-hero-v1.png",
+      "role": "AURA reconstruction reference",
+      "prompt": "../docs/v4-study/production/04-aura-master.prompt.txt"
+    },
+    {
+      "call": 5,
+      "file": "assets/icons/lumen-hero-v1.png",
+      "role": "Lumen reconstruction reference",
+      "prompt": "../docs/v4-study/production/05-lumen-master.prompt.txt"
+    },
+    {
+      "call": 6,
+      "file": "assets/atmosphere/mist-density-v1.png",
+      "role": "superseded; density too heavy and edge clipping",
+      "prompt": "../docs/v4-study/production/06-atmosphere.prompt.txt"
+    },
+    {
+      "call": 7,
+      "file": "assets/atmosphere/mist-density-v2.png",
+      "role": "feathered isolated density-mask candidate; use with live tint/opacity",
+      "prompt": "../docs/v4-study/production/07-atmosphere-refinement.prompt.txt"
+    },
+    {
+      "call": 8,
+      "file": "assets/icons/expenses-reconstruction-solid-v2.png",
+      "role": "technical lighter-plate reference for constrained 3D retry; not final hero color",
+      "prompt": "../docs/v4-study/production/08-expenses-solid-reference.prompt.txt"
+    },
+    {
+      "call": 9,
+      "date": "2026-11-11",
+      "file": "assets/lookdev/hero-03-pearl-silk-aura-selected.png",
+      "role": "pearl-grey silk material study with AURA selected, for direction review",
+      "prompt": "../docs/v4-study/production/09-pearl-silk-study.prompt.txt",
+      "size": [1672, 941],
+      "sha256": "62a111779ad36e23544c7949d32815a15ac26b15cc0a899e133b3821d504ab74"
+    },
+    {
+      "call": 10,
+      "date": "2026-11-11",
+      "file": "assets/lookdev/hero-04-charcoal-satin-aura-selected.png",
+      "role": "matched charcoal satin material edit of study 03 with AURA selected, for direction review",
+      "prompt": "../docs/v4-study/production/10-charcoal-satin-study.prompt.txt",
+      "size": [1672, 941],
+      "sha256": "495ff2a1163894b4cbffbe3664d57968a8c6a90a2d4603acf282784d2a845f55"
+    },
+    {
+      "call": 11,
+      "date": "2026-11-11",
+      "file": "assets/atmosphere/satin-surface-v1.png",
+      "role": "superseded charcoal fallback plate; conspicuous pebbled grain",
+      "superseded_by": "assets/atmosphere/satin-surface-v2.png",
+      "prompt": "../docs/v4-study/production/11-charcoal-surface-plate.prompt.txt",
+      "size": [1672, 941],
+      "mode": "RGB",
+      "bytes": 2220429,
+      "sha256": "7ce1df001b5fa4a6dc855cd690368143aa87948c903dfd84c926a0336c3a01b0",
+      "web_derivative": {
+        "file": "assets/atmosphere/satin-surface-v1.webp",
+        "size": [1672, 941],
+        "mode": "RGB",
+        "bytes": 79124,
+        "sha256": "61491cff50e05cf275d597a0b31c3ccdcbf2becab8e22e6e7c98f533b0429bd3"
+      }
+    },
+    {
+      "call": 12,
+      "date": "2026-11-11",
+      "file": "assets/atmosphere/satin-surface-v2.png",
+      "role": "superseded charcoal fallback plate; over-smoothed finish and overly parallel fold shapes",
+      "superseded_by": "assets/atmosphere/satin-surface-v3.png",
+      "prompt": "../docs/v4-study/production/12-charcoal-surface-finish.prompt.txt",
+      "size": [1672, 941],
+      "mode": "RGB",
+      "bytes": 1626104,
+      "sha256": "af9feb90981e6cb26962e22e0ff0ce5c0958538e214d1642fffaefbf7d5860c9",
+      "web_derivative": {
+        "file": "assets/atmosphere/satin-surface-v2.webp",
+        "size": [1672, 941],
+        "mode": "RGB",
+        "bytes": 19142,
+        "sha256": "5364f7f60a4994f78bd32ffc9bec99965589645ac75a533911f421015e2b4910"
+      }
+    },
+    {
+      "call": 13,
+      "date": "2026-11-11",
+      "file": "assets/atmosphere/satin-surface-v3.png",
+      "role": "current charcoal satin surface with irregular curved folds; supplies fallback, live cloth color and broad fold shape",
+      "prompt": "../docs/v4-study/production/13-charcoal-natural-folds.prompt.txt",
+      "size": [1672, 941],
+      "mode": "RGB",
+      "bytes": 2538700,
+      "sha256": "9400be0803dee0e5a193570e00afc2e77f7cb19b058d97edd66d44925658fcea",
+      "web_derivative": {
+        "file": "assets/atmosphere/satin-surface-v3.webp",
+        "size": [1200, 675],
+        "mode": "RGB",
+        "bytes": 38828,
+        "sha256": "dca812ae2c84b816acf36f9da2302b2c19c284e56e694461285ad9df7f8e475f",
+        "method": "downsampled for delivery and quieter small-scale texture"
+      }
+    }
+  ],
+  "models": [
+    {
+      "app": "Expenses",
+      "id": "2cbd9a5c-c6cb-4830-a01b-1f06790a6962",
+      "quoted_credits": 18,
+      "status": "completed",
+      "media_id": "58cee36c-67fa-4a0c-a253-37677b6cb4c2",
+      "file": "v4/assets/models/expenses-tripo-v1.glb",
+      "review": "rejected: holes through solid plate",
+      "production_selected": false
+    },
+    {
+      "app": "Expenses",
+      "attempt": 2,
+      "id": "5d9883b5-9fc2-446a-abdb-6e253bcebae7",
+      "quoted_credits": 18,
+      "status": "completed",
+      "media_id": "94ba049e-eee5-484d-b652-0bfd8256381c",
+      "role": "solid-reference retry",
+      "file": "v4/assets/models/expenses-tripo-v2-solid.glb",
+      "production_selected": false,
+      "review": "geometry candidate; material/edge finish below target"
+    },
+    {
+      "app": "AURA",
+      "attempt": 1,
+      "id": "080a6b3e-deb5-474f-98e8-bfdf4f7b4eb2",
+      "quoted_credits": 18,
+      "status": "completed",
+      "media_id": "932954db-66e9-4bf9-99de-3aeb74ee7d44",
+      "file": "v4/assets/models/aura-tripo-v1.glb",
+      "production_selected": false,
+      "review": "candidate geometry; finish/edges below target"
+    },
+    {
+      "app": "Lumen",
+      "attempt": 1,
+      "id": "3fe7abd6-f930-4c6b-ac63-961b53051093",
+      "quoted_credits": 18,
+      "status": "completed",
+      "media_id": "74f9750b-c56c-459b-b3d0-fd93220997c0",
+      "file": "v4/assets/models/lumen-tripo-v1.glb",
+      "production_selected": false,
+      "review": "candidate geometry; finish/edges below target"
+    }
+  ],
+  "notes": [
+    "Built-in imagegen for all raster generation; no CLI/API fallback.",
+    "Exact source app icons in ../v3/assets/images were preserved.",
+    "Low-alpha edge fringe in icon renders remains a compositing review item.",
+    "All four Tripo jobs completed and raw GLBs are retained with review evidence; none is claimed to meet the requested final finish.",
+    "Native controlled candidates are authored reconstructions, not untouched Higgsfield output.",
+    "Fine brush texture and exact Lumen page/star shape fidelity remain owner-review items.",
+    "The initial local hero was approved and implemented on 2026-11-11.",
+    "Studies 03 and 04 are generated art-direction stills. The charcoal satin direction with quieter weave and irregular light pools was approved and implemented locally on 2026-11-11.",
+    "Ten built-in imagegen calls were recorded through the matched material studies. Call 11 supplied the initial charcoal fallback plate; call 12 quieted its pebbled grain; call 13 replaces the overly parallel, over-smoothed folds with irregular curved folds. Actual usage is 13 calls. The original 10-call ceiling is historical; the current approval permits built-in imagegen as required for this work.",
+    "Every Higgsfield call requires explicit user approval. The earlier credit envelope is retained only as historical authorization and usage context.",
+    "Publication requires separate approval."
+  ],
+  "controlled_models": [
+    {
+      "app": "Expenses",
+      "file": "assets/models/expenses-controlled-v1.glb",
+      "method": "controlled native reconstruction from existing reconstructed SVG + imagegen target",
+      "review": "../docs/v4-study/production/controlled-expenses-v1/REVIEW.md"
+    },
+    {
+      "app": "AURA",
+      "file": "assets/models/aura-controlled-v1.glb",
+      "method": "controlled native reconstruction registered to imagegen target",
+      "review": "../docs/v4-study/production/review-aura-controlled/REVIEW.md"
+    },
+    {
+      "app": "Lumen",
+      "file": "assets/models/lumen-controlled-v1.glb",
+      "method": "controlled native reconstruction from prior reconstructed symbol curves + imagegen target",
+      "review": "../docs/v4-study/production/review-lumen-controlled/REVIEW.md"
+    }
+  ],
+  "controlled_model_status": "Original local V1 reconstruction and collection proof. V2 refinements have a separate record below.",
+  "local_refinements": {
+    "date": "2026-11-11",
+    "status": "Earlier V2 study retained for review. All three models passed local reimport review and have matching browser-rendered artwork.",
+    "rendered_finish": "The V2 study used feathered reflection cards and narrow strip highlights, warmer champagne gold, stronger clearcoat at tile edges, deeper Expenses graphite and richer Lumen berry and cobalt. Its transparent captures show this finish.",
+    "additional_imagegen_calls": 0,
+    "additional_higgsfield_calls": 0,
+    "models": [
+      {
+        "app": "Expenses",
+        "version": 2,
+        "file": "assets/models/expenses-controlled-v2.glb",
+        "source": "../docs/v4-study/production/controlled-expenses-v2/expenses-controlled-v2.blend",
+        "build_script": "../docs/v4-study/production/make_expenses_controlled.py",
+        "bytes": 690076,
+        "sha256": "0f4877c7f604ebdaf4fa1bbea0411ba88f3a2c49bacab94f2f24740cb8742a68",
+        "dimensions_xyz": [0.181, 2, 2],
+        "mesh_objects": 11,
+        "triangles": 27064,
+        "materials": 2,
+        "embedded_textures": 1,
+        "front_render_px": [264, 264],
+        "zero_area_faces": 0,
+        "nonfinite_vertices": 0,
+        "changes": "Raised E relief of 0.071 with a 0.022 bevel. Graphite edge radius of 0.028. Nine studs and shared champagne material."
+      },
+      {
+        "app": "AURA",
+        "version": 2,
+        "file": "assets/models/aura-controlled-v2.glb",
+        "source": "../docs/v4-study/production/aura-controlled-v2/source.blend",
+        "build_script": "../docs/v4-study/production/build_aura_controlled_v2.py",
+        "review": "../docs/v4-study/production/review-aura-controlled-v2/report.json",
+        "bytes": 394716,
+        "sha256": "230c232024a3595b6c07d29695be2e602aaff7c14067d8e1059f8f0ec6fe94d0",
+        "dimensions_xyz": [0.144, 2, 2],
+        "mesh_objects": 5,
+        "triangles": 20754,
+        "materials": 2,
+        "embedded_textures": 0,
+        "front_render_px": [242, 242],
+        "zero_area_faces": 0,
+        "nonfinite_vertices": 0,
+        "changes": "Crowned crescent with rounded sides, preserved orb and ivory plate, and shared champagne material."
+      },
+      {
+        "app": "Lumen",
+        "version": 2,
+        "file": "assets/models/lumen-controlled-v2.glb",
+        "source": "assets/models/lumen-controlled-v2.blend",
+        "build_script": "assets/models/lumen-controlled-v2.py",
+        "review": "../docs/v4-study/production/review-lumen-controlled-v2/report.json",
+        "bytes": 1087296,
+        "sha256": "7b291ce735e3768df6a6e2d2ac0267c59f57bfc37830e0bef6d218a37f06c074",
+        "dimensions_xyz": [0.273, 2, 2],
+        "mesh_objects": 30,
+        "triangles": 61012,
+        "materials": 8,
+        "embedded_textures": 0,
+        "front_render_px": [242, 242],
+        "zero_area_faces": 0,
+        "nonfinite_vertices": 0,
+        "changes": "Eight individually curled leaves, three rounded stars, four rays, corrected seams and shared champagne trim."
+      }
+    ],
+    "fallback": {
+      "status": "retained captures from the earlier V2 scene, rendered in local Chrome and verified on disk",
+      "renderer": "../docs/v4-study/production/render_v4_previews.py",
+      "method": "Local Chrome captures of the live models with scene lighting and a transparent background. The capture uses the desktop reference grain filter and supersamples the geometry edges before cropping and resampling for delivery.",
+      "size": [640, 640],
+      "mode": "RGBA",
+      "alpha_bounds_192": [29, 30, 611, 612],
+      "assets": [
+        {
+          "app": "Expenses",
+          "file": "assets/preview/expenses-model-v2.webp",
+          "bytes": 23514,
+          "sha256": "7bdeb0886c38bcf6bec7e4f1997ea91ee705b537c32c652616b349b48aa9a5c0"
+        },
+        {
+          "app": "AURA",
+          "file": "assets/preview/aura-model-v2.webp",
+          "bytes": 37038,
+          "sha256": "eda776dccd18525b6ed25d0dbd520600359f3603095af98791e192915b6f7316"
+        },
+        {
+          "app": "Lumen",
+          "file": "assets/preview/lumen-model-v2.webp",
+          "bytes": 48266,
+          "sha256": "ef2b318603bf3cdedd390a979419ba178e6f690f52c30ca6229bffcaa2840d9d"
+        }
+      ]
+    }
+  },
+  "collection_proof": "assets/lookdev/controlled-collection-material-proof.png",
+  "account_snapshot": {
+    "credits": 335.5,
+    "subscription_plan_type": "pro",
+    "unlimited_trial": false,
+    "causal_reconciliation": "not performed; user declined generation-history inspection"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "source": "G:\\Programs\\glitch-labs-prototypes\\v4\\assets\\models\\expenses-tripo-v2-solid.glb",
+  "output": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-expenses-v2\\finish-trial",
+  "source_sha256": "9b4a8b4adf4390ce557a5b45564f6a2bbe1671815be40aa6afb1366570f0954e",
+  "derivative": "G:\\Programs\\glitch-labs-prototypes\\docs\\v4-study\\production\\review-expenses-v2\\finish-trial\\expenses-graphite-champagne-trial.glb",
+  "depth_scale": 0.45,
+  "maps": {
+    "size": 2048,
+    "gold_fraction": 0.31412672996520996,
+    "gold_srgb_bytes": [
+      223.0,
+      187.0,
+      132.0
+    ],
+    "plate_srgb_bytes": [
+      25.0,
+      26.0,
+      29.0
+    ],
+    "gold_roughness": 0.275,
+    "plate_roughness": 0.66,
+    "normal_map": null,
+    "note": "UV warm/neutral seed; reviewed classifier, not a literal source-material mask. Fine authored UV grain; no geometry or brush-direction fidelity claim."
+  },
+  "source_unchanged": true,
+  "derivative_sha256": "5508c341be8595b509f4fd54c4d0f37aef4640fe7f15f2bde2ac116342eae05d"
+}

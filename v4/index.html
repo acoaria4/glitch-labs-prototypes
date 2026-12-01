@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#24252b">
+  <meta name="description" content="Explore Expenses, AURA and Lumen by gLitCh Labs.">
+  <title>Everyday apps · gLitCh Labs</title>
+  <link rel="icon" href="assets/preview/studio-mark.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="atmosphere.css">
+  <script type="module" src="hero.js"></script>
+</head>
+<body>
+  <div class="world" data-scene="image" aria-hidden="true">
+    <div class="atmosphere">
+      <div class="mist" data-app="expenses"><div class="mist-reflection"></div><div class="mist-fold"></div></div>
+      <div class="mist" data-app="aura"><div class="mist-reflection"></div><div class="mist-fold"></div></div>
+      <div class="mist" data-app="lumen"><div class="mist-reflection"></div><div class="mist-fold"></div></div>
+    </div>
+    <canvas class="collection-canvas"></canvas>
+    <div class="selection-light" data-app="expenses"></div>
+    <div class="selection-light" data-app="aura"></div>
+    <div class="selection-light" data-app="lumen"></div>
+  </div>
+  <header class="site-header">
+    <a class="wordmark" href="./" aria-label="gLitCh Labs home">
+      <img src="assets/preview/studio-mark.webp" width="156" height="156" alt="">
+      <span>gLitCh Labs</span>
+    </a>
+    <a class="studio-link" href="https://theglitchlabs.com/">Studio site <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="hero" aria-labelledby="hero-title">
+    <div class="collection">
+      <ul class="app-grid" aria-label="Apps">
+        <li>
+          <button class="app" type="button" data-app="expenses" aria-pressed="false" aria-labelledby="expenses-name" aria-describedby="expenses-description" aria-controls="app-intro">
+            <span class="app-art" data-bounds="100 119 1152 1169" aria-hidden="true"><img src="assets/preview/original/expenses.webp" width="1254" height="1254" alt=""></span>
+            <span class="app-caption">
+              <span class="app-name" id="expenses-name">Expenses</span>
+              <span class="app-kind" aria-hidden="true">Shared spending</span>
+            </span>
+            <span class="visually-hidden" id="expenses-description">Track personal spending and split shared expenses.</span>
+          </button>
+        </li>
+        <li>
+          <button class="app" type="button" data-app="aura" aria-pressed="false" aria-labelledby="aura-name" aria-describedby="aura-description" aria-controls="app-intro">
+            <span class="app-art" data-bounds="62 66 1192 1171" aria-hidden="true"><img src="assets/preview/original/aura.webp" width="1254" height="1254" alt=""></span>
+            <span class="app-caption">
+              <span class="app-name" id="aura-name">AURA</span>
+              <span class="app-kind" aria-hidden="true">Tamil astrology</span>
+            </span>
+            <span class="visually-hidden" id="aura-description">Explore Tamil Vedic astrology charts and calendars.</span>
+          </button>
+        </li>
+        <li>
+          <button class="app" type="button" data-app="lumen" aria-pressed="false" aria-labelledby="lumen-name" aria-describedby="lumen-description" aria-controls="app-intro">
+            <span class="app-art" data-bounds="16 17 1238 1232" aria-hidden="true"><img src="assets/preview/original/lumen.webp" width="1254" height="1254" alt=""></span>
+            <span class="app-caption">
+              <span class="app-name" id="lumen-name">Lumen</span>
+              <span class="app-kind" aria-hidden="true">School revision</span>
+            </span>
+            <span class="visually-hidden" id="lumen-description">Revise school subjects with short quizzes and explanations.</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <h1 id="hero-title" class="visually-hidden">Everyday apps</h1>
+    <div class="collection-caption" id="app-intro">
+      <div class="caption-panel">
+        <p class="caption-title" aria-hidden="true">Everyday apps</p>
+        <p class="caption-copy">Choose an app to explore.</p>
+      </div>
+      <section class="caption-panel" data-app="expenses" aria-labelledby="expenses-intro-title" inert>
+        <h2 class="caption-title" id="expenses-intro-title">Expenses</h2>
+        <div class="caption-copy">
+          <p>Track your own spending, split shared costs, and see who owes what.</p>
+          <a class="intro-link" href="https://theglitchlabs.com/expenses/">Explore Expenses <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section class="caption-panel" data-app="aura" aria-labelledby="aura-intro-title" inert>
+        <h2 class="caption-title" id="aura-intro-title">AURA</h2>
+        <div class="caption-copy">
+          <p>Explore Tamil Vedic astrology through birth charts and the Tamil calendar.</p>
+          <a class="intro-link" href="https://theglitchlabs.com/aura/">Explore AURA <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section class="caption-panel" data-app="lumen" aria-labelledby="lumen-intro-title" inert>
+        <h2 class="caption-title" id="lumen-intro-title">Lumen</h2>
+        <div class="caption-copy">
+          <p>Revise school subjects in short quizzes, with an explanation after each answer.</p>
+          <a class="intro-link" href="https://theglitchlabs.com/lumen/">Explore Lumen <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </div>
+    <p class="visually-hidden" role="status"></p>
+  </main>
+</body>
+</html>

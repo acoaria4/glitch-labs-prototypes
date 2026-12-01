@@ -1,0 +1,21 @@
+{
+  "source_hashes": {
+    "G:\\Programs\\glitch-labs-prototypes\\v3\\assets\\images\\aura-symbol.svg": "ee0ec1d01e21a8a10b12045a40831466fa3a125374c9ad4eef61e5f44bb8dba0",
+    "G:\\Programs\\glitch-labs-prototypes\\v4\\assets\\icons\\aura-hero-v1.png": "5e445446ded37038569a0f5630a28611660050f3581cf92040cd44d0e6877ac8",
+    "G:\\Programs\\glitch-labs-prototypes\\v4\\assets\\models\\aura-controlled-v1.glb": "94479fcf6fd5d438fde78fba1c21520cdca3f3395c87c83f3075c5c6403a4103"
+  },
+  "sources_unchanged": true,
+  "output": "G:\\Programs\\glitch-labs-prototypes\\v4\\assets\\models\\aura-controlled-v2.glb",
+  "sha256": "230c232024a3595b6c07d29695be2e602aaff7c14067d8e1059f8f0ec6fe94d0",
+  "bytes": 394716,
+  "front_axis": "+X",
+  "up_axis": "+Z",
+  "screen_right": "+Y",
+  "plate_width": 2,
+  "body_depth": 0.1,
+  "materials": 2,
+  "textures": 0,
+  "identity_note": "Approximate native reconstruction informed by old prototype SVG and manually registered source-PNG landmarks; not an original vector master.",
+  "surface_note": "The crescent's rounded sides and shallow crown come from the cross-section geometry. Shared champagne and ivory use portable PBR scalars.",
+  "blender": "5.2.3 LTS"
+}

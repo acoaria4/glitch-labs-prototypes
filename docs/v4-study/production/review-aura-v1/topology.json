@@ -1,0 +1,33 @@
+{
+  "method": "Source positions welded only for topology analysis at 1e-6 source units; source file and Blender mesh unchanged",
+  "source_sha256": "614cd0b2266479dcd8ac5f027c6506001865de8cf6854136b30d67c4c9d0ca13",
+  "source_vertices": 28132,
+  "geometric_vertices": 23388,
+  "triangles": 46772,
+  "welded_degenerate_triangles": 0,
+  "edges": 70158,
+  "boundary_edges": 0,
+  "nonmanifold_edges_above_two": 0,
+  "inconsistent_oriented_two_face_edges": 3,
+  "connected_components": [
+    {
+      "vertices": 23388,
+      "minimum": [
+        -0.11859207600355148,
+        -0.4897081255912781,
+        -0.489399254322052
+      ],
+      "maximum": [
+        0.11870699375867844,
+        0.4896414875984192,
+        0.4894207715988159
+      ],
+      "dimensions": [
+        0.23729906976222992,
+        0.9793496131896973,
+        0.9788200259208679
+      ]
+    }
+  ],
+  "limitations": "Does not establish absence of self-intersections, hidden internal surfaces or texture artifacts."
+}

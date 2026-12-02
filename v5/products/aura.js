@@ -7,14 +7,15 @@ export const auraProduct = {
     { title: 'Tamil calendar', text: 'Look up the lunar day and local sunrise and sunset in the same app as your charts.' },
   ],
   availability: 'Free beta on Android and iOS. Detailed prediction reports are optional one-time purchases.',
+  installNote: 'The beta is free. Detailed prediction reports are available as one-time purchases.',
   stores: [
     { platform: 'Android', status: 'Beta', label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.glitchlabs.aura' },
     { platform: 'iOS', status: 'Beta', label: 'TestFlight', href: 'https://testflight.apple.com/join/xzZr5UCK' },
   ],
   resources: [
-    { label: 'Support', href: 'https://theglitchlabs.com/aura/support.html' },
-    { label: 'Privacy', href: 'https://theglitchlabs.com/aura/privacy.html' },
-    { label: 'Data controls', href: 'https://theglitchlabs.com/aura/data-controls.html' },
-    { label: 'Terms of service', href: 'https://theglitchlabs.com/aura/terms.html' },
+    { label: 'Support', href: 'aura/support.html' },
+    { label: 'Privacy', href: 'aura/privacy.html' },
+    { label: 'Data controls', href: 'aura/data-controls.html' },
+    { label: 'Terms of service', href: 'aura/terms.html' },
   ],
 };

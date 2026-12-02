@@ -12,10 +12,10 @@ Expenses pairs graphite leather and champagne hardware with warm receipt stock. 
 
 ## Local preview
 
-Run the following from the repository root and open [The Everyday Collection](http://127.0.0.1:8089/v5/).
+Run the following from the repository root and open [The Everyday Collection](http://127.0.0.1:8095/v5/). The local server also serves the custom 404 at missing addresses.
 
 ```powershell
-python -m http.server 8089 --bind 127.0.0.1 --protocol HTTP/1.1
+python scripts/serve-v5.py
 ```
 
 Each app has a static entry page. [Expenses](expenses/), [AURA](aura/) and [Lumen](lumen/) open directly on their own hero and store links. Older collection bookmarks ending in `#expenses`, `#aura` or `#lumen` resolve to the corresponding page. The first Tab reaches a skip link. Index opens the chapter list, and Close or Escape returns focus to the app in the collection. Sound starts with an explicit tap. The collection has a four-note signature, and each app has a short phrase with its own timbre.
@@ -36,13 +36,28 @@ Lumen’s optics plate combines matching unlit and illuminated views of the same
 
 ## App content
 
-Each hero links directly to the two platforms where the app is available. The labels distinguish public releases, betas and Lumen’s invite-only Android beta. The interactive story leads into a text-only overview of the app’s features. The store links appear again at the foot of the page, alongside support and policies. [Expenses](https://theglitchlabs.com/expenses/) · [AURA](https://theglitchlabs.com/aura/) · [Lumen](https://theglitchlabs.com/lumen/)
+Each product hero and its dedicated download page share the same store destinations and availability labels. Expenses is public, AURA is in beta, and Lumen’s Android beta requires an invitation. The product footer links to the install page, support and policies. [Get Expenses](expenses/get/) · [Get AURA](aura/get/) · [Get Lumen](lumen/get/)
 
-The three product modules contain the headlines, features, platform labels, store destinations and links to the maintained studio documents. [Product content](products/)
+On larger screens, each download page offers a QR code for each store. After changing a store URL, run `node scripts/v5-install-codes.mjs` to regenerate the local codes, then rebuild the pages. [QR generator](../scripts/v5-install-codes.mjs)
 
-The collection and product HTML are generated from the shared content and templates. From the repository root, run `node scripts/build-v5-pages.mjs` after editing them. Run `node scripts/build-v5-pages.mjs --check` to check the four committed documents against their sources. [Page generator](../scripts/build-v5-pages.mjs)
+The About and Contact pages introduce the studio and connect visitors to the right product team. The three product modules supply headlines, features, store destinations and local resource links. The published support and policy text is kept in the build sources. The Expenses invite accepts `?t=` and `?token=` and opens the app when the visitor selects the link. [About](about.html) · [Contact](contact.html) · [Product content](products/) · [Document sources](../scripts/v5-content/)
 
-Each page provides its own canonical URL and social card. The public base URL points to the tester site, and its pages use `noindex,nofollow`. Update the public base and regenerate the pages when moving to the studio domain. [Page metadata](page-meta.js)
+Regenerate and check the 22 public pages and the custom 404 from the repository root.
+
+```powershell
+node scripts/build-v5-pages.mjs
+node scripts/build-v5-pages.mjs --check
+python -X utf8 scripts/check-site.py
+python -X utf8 scripts/check-v5-release.py
+```
+
+The release check accepts `--reference "G:/Programs/gLitCh-Labs-Releases"` to compare the public route inventory, document text, links, anchors, store URLs and hosting files to the release checkout. The build and default checks are self-contained. [Page generator](../scripts/build-v5-pages.mjs) · [Release checks](../scripts/check-v5-release.py)
+
+## Rehearse promotion locally
+
+The versioned pages use the tester URLs and `noindex,nofollow`. Run `node scripts/build-v5-pages.mjs --stage-production` to generate a standalone copy in a fresh, ignored `.cache/v5-rehearsal-*` directory. Its root contains the production canonical and social URLs, browser modules, assets, policies, invitation handler, original Google ownership file, `CNAME` and `.nojekyll`. The invitation and 404 retain `noindex`.
+
+Pass the printed directory to `python scripts/check-v5-release.py --production --root <directory>` or `python scripts/serve-v5.py --directory <directory> --port 8096` to test the root-mounted build. Publishing that directory to the live domain is a separate release step.
 
 ## Reference and verification
 

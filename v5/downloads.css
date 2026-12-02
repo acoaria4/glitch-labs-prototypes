@@ -1,0 +1,180 @@
+/* Each install page pairs the app's cover with its own paper and ink. */
+.studio-shell[data-app] {
+  --desk: #1a1918;
+  --desk-text: #f6eee3;
+  --desk-muted: #c4baae;
+  --desk-line: #49423b;
+  --paper: #f4ebdc;
+  --print: #302821;
+  --secondary: #5d5044;
+  --rule: #cabba5;
+  --key: #322b25;
+  --key-foot: #8d7456;
+  --key-accent: #e6c49b;
+  --edge: clamp(1rem, 4.8vw, 6rem);
+  color: var(--desk-text);
+  background: var(--desk);
+}
+.studio-shell[data-app="aura"] {
+  --desk: #271921; --desk-line: #533845; --desk-muted: #d6c0c6;
+  --paper: #f6eee4; --print: #3b202c; --secondary: #705363; --rule: #d6bdad;
+  --key: #442737; --key-foot: #946e64; --key-accent: #f0c495;
+}
+.studio-shell[data-app="lumen"] {
+  --desk: #301020; --desk-line: #5c3041; --desk-muted: #dbbbc7;
+  --paper: #fff1e3; --print: #3b1529; --secondary: #70485b; --rule: #d6b4b8;
+  --key: #552137; --key-foot: #9b5966; --key-accent: #ffda9f;
+}
+.page-masthead, .page-footer { border-color: var(--desk-line); }
+.page-masthead nav, .page-footer { color: var(--desk-muted); }
+.studio-shell .page-skip { background: var(--paper); color: var(--print); }
+
+.install-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  width: min(calc(100% - 2 * var(--edge)), 86rem);
+  margin: clamp(1.5rem, 4.8svh, 4rem) auto clamp(2.2rem, 6svh, 5rem);
+  box-shadow: 0 1.1rem 2rem -.9rem #0006;
+}
+.install-cover {
+  display: grid;
+  min-height: clamp(33rem, 70svh, 44rem);
+}
+.cover-caption { padding: clamp(1.8rem, 3.5vw, 4rem); }
+.cover-caption h1 {
+  margin: 0;
+  font: 500 clamp(5.25rem, 8.4vw, 9.5rem)/.88 var(--display);
+  letter-spacing: -.058em;
+}
+.install-expenses .cover-caption h1 {
+  font: 600 clamp(3.75rem, 6.75vw, 7.5rem)/.98 Manrope, var(--body);
+  letter-spacing: -.083em;
+}
+.cover-caption p {
+  max-width: 34ch;
+  margin: 1.2rem 0 0;
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  line-height: 1.46;
+  text-wrap: pretty;
+}
+.install-leaf {
+  position: relative;
+  display: grid;
+  align-content: center;
+  padding: clamp(2rem, 4.5vw, 5rem);
+  color: var(--print);
+  background: var(--paper);
+  border-inline-start: 1px solid rgb(70 45 30 / .34);
+}
+.install-leaf-inner { width: min(100%, 31rem); margin-inline: auto; }
+.install-expenses .install-leaf::after {
+  content: '';
+  position: absolute;
+  inset: calc(100% - 1px) 0 auto;
+  height: 8px;
+  background: linear-gradient(135deg, var(--paper) 25%, transparent 25%) 0 0 / 12px 12px repeat-x,
+              linear-gradient(225deg, var(--paper) 25%, transparent 25%) 0 0 / 12px 12px repeat-x;
+}
+.install-aura .install-leaf { box-shadow: inset .35rem 0 .65rem -.55rem #71455a; }
+.install-lumen .install-leaf {
+  background: linear-gradient(90deg, #d2ab9e, var(--paper) 1.3rem);
+  box-shadow: inset 0 -2px #c29578, inset 0 -4px var(--paper), inset 0 -5px #be9c87;
+}
+.install-lumen .install-leaf::before {
+  content: '';
+  position: absolute;
+  right: 10%;
+  top: 0;
+  width: 1.1rem;
+  height: clamp(1.5rem, 4.8svh, 3rem);
+  background: linear-gradient(90deg, #82334c, #a84a63 60%, #783044);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+}
+.install-heading img { display: block; width: clamp(2.8rem, 4vw, 4.1rem); height: auto; margin: 0 0 1.45rem; }
+.install-heading h2 {
+  margin: 0 0 clamp(1.7rem, 3vw, 2.9rem);
+  font: 500 clamp(3.25rem, 5.3vw, 6.2rem)/.98 var(--display);
+  letter-spacing: -.065em;
+}
+.install-heading h2 em { font-weight: inherit; }
+.install-stores {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch; gap: clamp(.45rem, .8vw, .8rem);
+}
+.install-stores .store-option {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
+  gap: 1.25rem; min-height: 7.4rem; padding: clamp(.8rem, 1.25vw, 1.3rem);
+  color: #fff8f0; background: var(--key); text-decoration: none;
+  border: 1px solid rgb(0 0 0 / .16); border-radius: .45rem;
+  box-shadow: 0 3px var(--key-foot);
+}
+.install-stores .store-medallion { display: grid; place-items: center; color: var(--key-accent); }
+.store-medallion svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+.install-stores .store-platform { display: block; color: #f3e4d7; font-size: .78rem; line-height: 1.35; }
+.install-stores .store-name { display: block; font: 500 clamp(1.05rem, 1.55vw, 1.55rem)/1.3 var(--body); letter-spacing: -.034em; }
+.install-stores .store-arrow { position: absolute; top: .65rem; right: .8rem; color: var(--key-accent); }
+.install-stores a:focus-visible { outline-color: var(--print); }
+.install-availability { margin: 1.25rem 0 clamp(1.5rem, 3.2vw, 2.8rem); font-size: .92rem; line-height: 1.55; color: var(--secondary); max-width: 43ch; }
+.install-tools {
+  display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0 1rem;
+  padding-block-start: .45rem; border-top: 1px solid var(--rule);
+  font-size: .88rem; line-height: 1.5;
+}
+.install-tools a, .install-handoff summary {
+  display: inline-flex; gap: .5rem; align-items: center; min-height: 44px;
+  cursor: pointer; text-underline-offset: .25em;
+}
+.install-handoff summary { list-style: none; }
+.install-handoff summary::-webkit-details-marker { display: none; }
+.install-handoff summary::before { content: '+'; font: 400 1.25rem/1 var(--body); }
+.install-handoff[open] { width: 100%; }
+.install-handoff[open] summary::before { content: '−'; }
+.handoff-codes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr)); gap: 1rem; padding: .65rem 0; }
+.handoff-codes figure { margin: 0; }
+.handoff-codes img { display: block; width: min(100%, 164px); height: auto; }
+.handoff-codes figcaption { font-size: .8rem; margin-top: .35rem; }
+.install-story { margin-inline-start: auto; text-decoration: none; }
+.install-tools summary:hover, .install-story:hover { text-decoration: underline; }
+.page-footer > nav { border-color: var(--desk-line); }
+@media (hover: hover) {
+  .install-stores a:hover { background: color-mix(in srgb, var(--key) 92%, white); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .install-stores a { transition: transform 160ms ease-out, background-color 160ms; }
+  .install-stores a:active { transform: translateY(2px); }
+}
+@media (max-width: 960px) and (min-width: 781px) {
+  .install-page { grid-template-columns: 1fr 1fr; }
+  .install-leaf { padding: 2rem 1.5rem; }
+  .cover-caption { padding: 2rem; }
+}
+@media (max-width: 780px) {
+  .install-page { grid-template-columns: minmax(0, 1fr); max-width: 36rem; margin-block: 1rem 2rem; }
+  .install-cover { min-height: clamp(12rem, 48vw, 17rem); }
+  .cover-caption { padding: 1.5rem 1.6rem; }
+  .cover-caption h1 { font-size: clamp(3.75rem, 12vw, 5.5rem); }
+  .install-expenses .cover-caption h1 { font-size: clamp(2.8rem, 10vw, 4.5rem); }
+  .cover-caption p { font-size: .95rem; max-width: 29ch; margin-top: .7rem; }
+  .install-leaf { padding: 1.55rem clamp(1.05rem, 6vw, 2.5rem) 1rem; border: 0; }
+  .install-heading { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.25rem; }
+  .install-heading img { flex: none; width: 2.5rem; margin: 0; }
+  .install-heading h2 { margin: 0; font-size: clamp(2.4rem, 7.5vw, 3.5rem); }
+  .install-stores .store-option { min-height: 5.6rem; gap: .5rem; padding: .65rem .72rem; }
+  .install-stores .store-medallion svg { width: 1.25rem; height: 1.25rem; }
+  .install-availability { margin: 1rem 0; font-size: .85rem; }
+  .install-lumen .install-leaf { background: var(--paper); }
+  .install-lumen .install-leaf::before { height: 1.45rem; width: .84rem; right: 1.25rem; }
+}
+@media (max-width: 600px), (max-height: 550px) and (pointer: coarse) {
+  .install-handoff { display: none; }
+  .install-story { margin-inline-start: 0; }
+}
+@media (max-width: 360px) {
+  .install-page { width: calc(100% - 1rem); margin-top: .5rem; }
+  .install-tools { gap: .6rem; font-size: .82rem; }
+}
+@media (forced-colors: active) {
+  .install-stores .store-option { border: 2px solid LinkText; color: LinkText; }
+  .install-stores .store-medallion svg { fill: LinkText; }
+  .handoff-codes img { forced-color-adjust: none; }
+}

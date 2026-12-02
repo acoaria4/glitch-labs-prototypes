@@ -16,13 +16,14 @@ export const expensesProduct = {
     },
   ],
   availability: 'Available on Android and iOS.',
+  installNote: 'You can start a personal ledger on your device without an account.',
   stores: [
     { platform: 'Android', label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.glitchlabs.expenses' },
     { platform: 'iOS', label: 'App Store', href: 'https://apps.apple.com/us/app/expenses-gl/id6795235758' },
   ],
   resources: [
-    { label: 'Support', href: 'https://theglitchlabs.com/expenses/support.html' },
-    { label: 'Privacy', href: 'https://theglitchlabs.com/expenses/privacy.html' },
-    { label: 'Delete account', href: 'https://theglitchlabs.com/expenses/delete-account.html' },
+    { label: 'Support', href: 'expenses/support.html' },
+    { label: 'Privacy', href: 'expenses/privacy.html' },
+    { label: 'Delete account', href: 'expenses/delete-account.html' },
   ],
 };

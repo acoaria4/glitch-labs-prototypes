@@ -14,11 +14,11 @@ export function appWordmark(name) {
 }
 
 function productOverview({ name, product }) {
-  return `<section class="product-overview" aria-labelledby="product-title">
+  return `<section class="product-overview" id="details" tabindex="-1" aria-labelledby="details-title">
     <div class="product-spread">
       <header class="product-heading">
         <p class="product-label">Inside ${appWordmark(name)}</p>
-        <h2 id="product-title">${product.title.map(line => `<span>${line}</span>`).join(' ')}</h2>
+        <h2 id="details-title">${product.title.map(line => `<span>${line}</span>`).join(' ')}</h2>
       </header>
       <dl class="product-features">${product.features.map(feature => `
         <div><dt>${feature.title}</dt><dd>${feature.text}</dd></div>`).join('')}</dl>
@@ -51,7 +51,8 @@ function productAccess({ name, product, accessVerb }, rootPrefix) {
     </div>
     <div class="product-colophon">
       <nav class="product-resources" aria-label="${name} resources">
-        ${product.resources.map(resource => `<a href="${resource.href}">${resource.label}</a>`).join('')}
+        <a href="${rootPrefix}${name.toLowerCase()}/get/">Get the app</a>
+        ${product.resources.map(resource => `<a href="${rootPrefix}${resource.href}">${resource.label}</a>`).join('')}
       </nav>
       <a class="study-return" href="${rootPrefix}">Back to the collection <span aria-hidden="true">↩</span></a>
     </div>

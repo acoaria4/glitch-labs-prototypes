@@ -1,15 +1,16 @@
 // Run with Node 22+ after changing the collection shell or shared product content.
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readdir, readFile, writeFile } from 'node:fs/promises';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { coverAsset, pageMetadata, PHONE_COVER_MEDIA, products } from '../v5/page-meta.js';
 import { appWordmark, productDetails, storeLinks } from '../v5/stories.js';
+import { html, metadataHead, publicBase, rehearsal, shell } from './v5-shell.mjs';
+import { downloadPages } from './v5-downloads.mjs';
+import { documentPages } from './v5-documents.mjs';
+import { studioPages } from './v5-studio.mjs';
 
-const output = new URL('../v5/', import.meta.url);
+const source = new URL('../v5/', import.meta.url);
 const ids = Object.keys(products);
 const check = process.argv.includes('--check');
-
-function html(value) {
-  return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
-}
 
 function soundSwitch(classes) {
   return `<button class="chrome-control sound-switch ${classes}" type="button" aria-pressed="false">
@@ -24,13 +25,16 @@ function collection(card, rootPrefix) {
   // restores these sources only when someone returns to the collection.
   const src = card ? 'data-src' : 'src';
   const srcset = card ? 'data-srcset' : 'srcset';
-  const links = ids.map((id, index) => `<a id="${id}" href="${rootPrefix}${id}/" class="object" tabindex="0">
+  const links = ids.map(id => `<a id="${id}" href="${rootPrefix}${id}/" class="object" tabindex="0">
           <span class="object-seat"><img ${src}="${rootPrefix}assets/${id}.webp" ${srcset}="${rootPrefix}assets/${id}-480.webp 480w, ${rootPrefix}assets/${id}.webp 1024w" sizes="(max-width: 600px) 145px, 300px" class="object-art" width="1024" height="1024" alt=""></span>
-          <span class="object-caption"><span class="object-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>${appWordmark(products[id].name)} <span class="object-arrow" aria-hidden="true">↗</span></span>
+          <span class="object-caption">
+            <span class="object-name">${appWordmark(products[id].name)} <span class="object-arrow" aria-hidden="true">↗</span></span>
+            <span class="object-purpose">${html(products[id].category)}</span>
+          </span>
         </a>`);
   return `<section class="collection-view" id="collection" aria-labelledby="collection-title"${card ? ' hidden' : ''}>
       <div class="fabric-stage" aria-hidden="true"><canvas class="fabric"></canvas></div>
-      <nav class="objects" aria-label="Select an app">
+      <nav id="home" class="objects" aria-label="Select an app">
         ${links.join('\n        ')}
       </nav>
       <${titleTag} class="collection-title" id="collection-title">
@@ -56,14 +60,14 @@ function indexDialog(active, rootPrefix) {
         ${links.join('\n        ')}
         <a class="index-return" href="${rootPrefix}">View the collection <span aria-hidden="true">→</span></a>
       </nav>
-      ${soundSwitch('index-sound')}
+      <div class="index-foot"><nav aria-label="Studio"><a href="${rootPrefix}about.html">About</a><a href="${rootPrefix}contact.html">Contact</a></nav>${soundSwitch('index-sound')}</div>
     </div>
   </dialog>`;
 }
 
 function documentFor(id) {
   const app = products[id];
-  const meta = pageMetadata(id);
+  const meta = pageMetadata(id, publicBase);
   const heading = app ? 'h1' : 'h2';
   const rootPrefix = app ? '../' : './';
   // Fragments aren't sent to a static host. Resolve the old bookmarks before
@@ -71,6 +75,7 @@ function documentFor(id) {
   const legacy = app ? '' : `
   <script>
     const oldApp = location.hash.slice(1);
+    if (oldApp === 'studio') location.replace(new URL('about.html' + location.search, document.baseURI));
     if (${JSON.stringify(ids)}.includes(oldApp)) location.replace(new URL(oldApp + '/' + location.search, document.baseURI));
   </script>`;
   return `<!doctype html>
@@ -78,31 +83,10 @@ function documentFor(id) {
 <head>
   <meta charset="utf-8">
   <base href="./">${legacy}
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="${meta.theme}">
-  <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="${html(meta.description)}">
-  <title>${html(meta.title)}</title>
-  <link rel="canonical" href="${html(meta.url)}">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="gLitCh Labs">
-  <meta property="og:title" content="${html(meta.title)}">
-  <meta property="og:description" content="${html(meta.description)}">
-  <meta property="og:url" content="${html(meta.url)}">
-  <meta property="og:image" content="${html(meta.image)}">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${html(meta.imageAlt)}">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${html(meta.title)}">
-  <meta name="twitter:description" content="${html(meta.description)}">
-  <meta name="twitter:image" content="${html(meta.image)}">
-  <meta name="twitter:image:alt" content="${html(meta.imageAlt)}">
-  <link rel="icon" type="image/x-icon" sizes="16x16 24x24 32x32 48x48 64x64" href="${rootPrefix}assets/studio-favicon.ico">
+  ${metadataHead(meta, rootPrefix)}
   ${app ? `<link rel="preload" as="image" fetchpriority="high" data-cover-preload media="${PHONE_COVER_MEDIA}" href="${rootPrefix}${coverAsset(id, true)}">
   <link rel="preload" as="image" fetchpriority="high" data-cover-preload media="not all and ${PHONE_COVER_MEDIA}" href="${rootPrefix}${coverAsset(id, false)}">` : `<link rel="preload" as="image" fetchpriority="high" href="${rootPrefix}assets/collection-satin.webp">`}
-  ${['vendor/lenis', 'collection', 'stories', 'expenses', 'aura', 'lumen', 'wordmarks'].map(sheet => `<link rel="stylesheet" href="${rootPrefix}${sheet}.css">`).join('\n  ')}
+  ${['fonts', 'vendor/lenis', 'collection', 'stories', 'expenses', 'aura', 'lumen', 'wordmarks'].map(sheet => `<link rel="stylesheet" href="${rootPrefix}${sheet}.css">`).join('\n  ')}
   <script type="module" src="${rootPrefix}collection.js"></script>
 </head>
 <body${app ? ` data-app="${id}"` : ''}>
@@ -114,7 +98,7 @@ function documentFor(id) {
     <a class="studio-signature" href="${rootPrefix}" aria-label="gLitCh Labs collection">
       <span class="signature-type">gLitCh <small>Labs</small></span>
     </a>
-    <a class="chrome-control studio-site" href="https://theglitchlabs.com/"${app ? ' hidden' : ''}>Studio <span class="diagonal-arrow" aria-hidden="true">↗</span></a>
+    <a id="studio" class="chrome-control studio-site" href="${rootPrefix}about.html"${app ? ' hidden' : ''}>Studio <span class="diagonal-arrow" aria-hidden="true">→</span></a>
     <a class="chrome-control close-story" href="${rootPrefix}" aria-label="Close story and return to collection"${app ? '' : ' hidden'}>Close <span class="cross-glyph" aria-hidden="true"></span></a>
   </header>
   <main id="main-content" tabindex="-1">
@@ -122,10 +106,10 @@ function documentFor(id) {
     <article class="story-view" aria-labelledby="story-title"${app ? '' : ' hidden'}>
       <section class="story-cover" aria-labelledby="story-title">
         <div class="cover-photo" aria-hidden="true"></div>
-        <div class="cover-type">
+        <div class="cover-type" id="product-title">
           <${heading} id="story-title" tabindex="-1">${app ? appWordmark(app.name) : ''}</${heading}>
           <p class="cover-intro">${app ? html(app.product.heroIntro) : ''}</p>
-          <nav class="download-options cover-stores" aria-label="${app ? app.name + ' downloads' : 'Downloads'}">${app ? storeLinks(app.product.stores, rootPrefix) : ''}</nav>
+          <nav id="download" tabindex="-1" class="download-options cover-stores" aria-label="${app ? app.name + ' downloads' : 'Downloads'}">${app ? storeLinks(app.product.stores, rootPrefix) : ''}</nav>
           <button type="button" class="read-story js-control"><span class="down-line" aria-hidden="true">↓</span> Explore the story</button>
         </div>
       </section>
@@ -138,14 +122,41 @@ function documentFor(id) {
 `;
 }
 
-for (const id of [null, ...ids]) {
-  const dir = id ? new URL(id + '/', output) : output;
-  const path = new URL('index.html', dir);
-  const content = documentFor(id);
+const pages = new Map([
+  ...[null, ...ids].map(id => [id ? id + '/index.html' : 'index.html', documentFor(id)]),
+  ...downloadPages(), ...await documentPages(), ...await studioPages(),
+  ['404.html', shell({
+    path: '404.html', title: 'Page not found · gLitCh Labs',
+    description: 'Find your way back to the gLitCh Labs collection.',
+    body: `<main class="page-missing" id="main-content" tabindex="-1">
+      <p>404</p><h1>Page not found.</h1>
+      <p>This address doesn’t lead to a studio page.</p>
+      <a href="${rehearsal ? '/' : './'}">Explore the collection <span aria-hidden="true">→</span></a>
+    </main>`,
+  })],
+]);
+
+let output = source;
+if (rehearsal) {
+  if (check) throw new Error('Use --check for the versioned preview. Use --stage-production to create a fresh rehearsal.');
+  const cache = new URL('../.cache/', import.meta.url);
+  await mkdir(cache, { recursive: true });
+  const dir = await mkdtemp(new URL('v5-rehearsal-', cache));
+  output = new URL(pathToFileURL(dir).href + '/');
+  for (const entry of await readdir(source, { withFileTypes: true })) {
+    if (['assets', 'products', 'vendor', 'CNAME', '.nojekyll', 'googleb368479d645c4aab.html'].includes(entry.name)
+        || /\.(js|css)$/.test(entry.name)) {
+      await cp(new URL(entry.name, source), new URL(entry.name, output), { recursive: entry.isDirectory() });
+    }
+  }
+}
+for (const [relativePath, content] of pages) {
+  const path = new URL(relativePath, output);
   if (check) {
     if (await readFile(path, 'utf8') !== content) throw new Error('Regenerate ' + path.pathname);
   } else {
-    await mkdir(dir, { recursive: true });
+    await mkdir(new URL('./', path), { recursive: true });
     await writeFile(path, content);
   }
 }
+console.log(`${check ? 'Checked' : 'Generated'} ${pages.size} pages at ${fileURLToPath(output)}`);

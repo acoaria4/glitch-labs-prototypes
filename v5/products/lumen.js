@@ -16,15 +16,16 @@ export const lumenProduct = {
     },
   ],
   availability: 'The Android closed beta is for invited testers. Join the iOS beta through TestFlight.',
+  installNote: 'On Android, use the Google account that received your invitation.',
   stores: [
     { platform: 'Android', status: 'Invite only', label: 'Google Play', href: 'https://play.google.com/apps/testing/com.glitchlabs.lumen' },
     { platform: 'iOS', status: 'Beta', label: 'TestFlight', href: 'https://testflight.apple.com/join/hsANVXa9' },
   ],
   resources: [
-    { label: 'Support', href: 'https://theglitchlabs.com/lumen/support.html' },
-    { label: 'Privacy', href: 'https://theglitchlabs.com/lumen/privacy.html' },
-    { label: 'Terms of use', href: 'https://theglitchlabs.com/lumen/terms.html' },
-    { label: 'Data controls', href: 'https://theglitchlabs.com/lumen/data-controls.html' },
-    { label: 'Delete account', href: 'https://theglitchlabs.com/lumen/delete-account.html' },
+    { label: 'Support', href: 'lumen/support.html' },
+    { label: 'Privacy', href: 'lumen/privacy.html' },
+    { label: 'Terms of use', href: 'lumen/terms.html' },
+    { label: 'Data controls', href: 'lumen/data-controls.html' },
+    { label: 'Delete account', href: 'lumen/delete-account.html' },
   ],
 };

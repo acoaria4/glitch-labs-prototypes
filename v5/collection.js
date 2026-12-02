@@ -5,6 +5,7 @@ import { coverAsset, pageMetadata, PHONE_COVER_MEDIA } from './page-meta.js';
 
 // Keep the initial document's relative links and assets stable across pushState.
 const siteRoot = new URL('./', import.meta.url);
+const publishedRoot = new URL(document.body.dataset.app ? '../' : './', document.querySelector('link[rel="canonical"]').href);
 document.querySelector('base').href = new URL('./', location.href).href;
 const routePaths = new Map([[siteRoot.pathname, null],
   ...Object.keys(apps).map(id => [new URL(id + '/', siteRoot).pathname, id]),
@@ -172,7 +173,7 @@ function headingLevel(id, tag) {
 }
 
 function setPageMetadata(app) {
-  const { title, description, url, image, imageAlt } = pageMetadata(app);
+  const { title, description, url, image, imageAlt } = pageMetadata(app, publishedRoot);
   document.title = title;
   document.querySelector('link[rel="canonical"]').href = url;
   for (const [selector, value] of [
@@ -335,6 +336,10 @@ function followLocation() {
   const legacy = url.hash.slice(1);
   let app = appAt(url);
   if (app === undefined) return;
+  if (!app && legacy === 'studio') {
+    location.replace(new URL('about.html' + url.search, siteRoot));
+    return;
+  }
   if (Object.hasOwn(apps, legacy) || legacy === 'collection') {
     app = legacy === 'collection' ? null : legacy;
     const destination = new URL(app ? app + '/' : './', siteRoot);

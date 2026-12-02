@@ -1,0 +1,184 @@
+"""Check the studio's public routes, downloads, documents and hosting identity."""
+import argparse
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+
+
+REPO = Path(__file__).resolve().parents[1]
+PREVIEW = 'https://acoaria4.github.io/glitch-labs-prototypes/v5/'
+PRODUCTION = 'https://theglitchlabs.com/'
+GOOGLE = 'googleb368479d645c4aab.html'
+IDENTITY = {
+    'CNAME': b'theglitchlabs.com',
+    '.nojekyll': b'',
+    GOOGLE: f'google-site-verification: {GOOGLE}'.encode('ascii'),
+}
+RESOURCES = {
+    'expenses': ('support', 'privacy', 'delete-account'),
+    'aura': ('support', 'privacy', 'terms', 'data-controls'),
+    'lumen': ('support', 'privacy', 'terms', 'data-controls', 'delete-account'),
+}
+INVITE = 'expenses/invite.html'
+DOCUMENTS = {f'{app}/{name}.html' for app, names in RESOURCES.items() for name in names} | {INVITE}
+ROUTES = {'index.html', 'about.html', 'contact.html'} | DOCUMENTS | {
+    f'{app}/{page}' for app in RESOURCES for page in ('index.html', 'get/index.html')
+}
+STORE_HOSTS = {'play.google.com', 'apps.apple.com', 'testflight.apple.com'}
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.ids, self.meta, self.links, self.scripts = {}, {}, [], []
+        self.title, self.canonical = '', ''
+        self.article_text, self.article_links = [], []
+        self.in_title = self.in_article = self.in_details = False
+        self.has_noscript = False
+        self.feed(path.read_text(encoding='utf-8'))
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if 'id' in a:
+            self.ids[a['id']] = a
+        if tag == 'title':
+            self.in_title = True
+        elif tag == 'meta':
+            self.meta[a.get('property', a.get('name'))] = a.get('content', '')
+        elif tag == 'link' and a.get('rel') == 'canonical':
+            self.canonical = a['href']
+        elif tag == 'script' and 'src' in a:
+            self.scripts.append(a['src'])
+        elif tag == 'article' and a.get('id') == 'content':
+            self.in_article = True
+        elif tag == 'details' and self.in_article:
+            self.in_details = True
+        elif tag == 'a' and 'href' in a:
+            self.links.append(a['href'])
+            if self.in_article and not self.in_details:
+                self.article_links.append(a['href'])
+        elif tag == 'noscript':
+            self.has_noscript = True
+
+    def handle_endtag(self, tag):
+        if tag == 'title':
+            self.in_title = False
+        elif tag == 'article':
+            self.in_article = False
+        elif tag == 'details':
+            self.in_details = False
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title += data
+        if self.in_article and not self.in_details:
+            self.article_text.extend(data.split())
+
+    def stores(self):
+        return {url for url in self.links if urlsplit(url).hostname in STORE_HOSTS}
+
+
+def check_metadata(page, path, base, production, root):
+    expected = urljoin(base, path.removesuffix('index.html'))
+    require(page.canonical == page.meta.get('og:url') == expected, f'{path}: canonical or share URL')
+    for name in ('title', 'description', 'image'):
+        value = page.meta.get('og:' + name)
+        require(value and value == page.meta.get('twitter:' + name), f'{path}: social {name}')
+    require(page.title == page.meta['og:title'], f'{path}: title differs from share title')
+    image = page.meta['og:image']
+    require(image.startswith(base) and (root / image[len(base):]).is_file(), f'{path}: share image')
+    indexable = production and path not in (INVITE, '404.html')
+    robots = {s.strip() for s in page.meta.get('robots', '').lower().split(',')}
+    require(robots == ({'index', 'follow'} if indexable else {'noindex', 'nofollow'}), f'{path}: robots')
+
+
+def check_product(app, pages, base):
+    landing = pages[f'{app}/index.html']
+    get = pages[f'{app}/get/index.html']
+    targets = landing.stores()
+    hosts = {urlsplit(url).hostname for url in targets}
+    require(len(targets) == 2 and 'play.google.com' in hosts and len(hosts) == 2
+            and all(urlsplit(url).scheme == 'https' for url in targets) and targets == get.stores(),
+            f'{app}: Android and iOS destinations on landing and get pages')
+    require({'download', 'details', 'product-title'} <= landing.ids.keys(), f'{app}: landing bookmarks')
+    require({'download', 'product-title'} <= get.ids.keys(), f'{app}: get bookmarks')
+    for page, path in ((landing, f'{app}/'), (get, f'{app}/get/')):
+        links = {urljoin(base + path, href) for href in page.links}
+        for name in RESOURCES[app]:
+            require(urljoin(base, f'{app}/{name}.html') in links, f'{path}: missing local {name} link')
+    deletion = 'data-controls' if app == 'aura' else 'delete-account'
+    label = 'AURA' if app == 'aura' else app.title()
+    email = f'mailto:glitchlabsio@gmail.com?subject={label}%20account%20deletion%20request'
+    require(email in pages[f'{app}/{deletion}.html'].links, f'{app}: private deletion request link')
+
+
+def check_invite(page, root):
+    require({'open-invite', 'invite-message'} <= page.ids.keys(), f'{INVITE}: invitation controls')
+    require(page.ids['open-invite'].get('aria-disabled') == 'true' and 'href' not in page.ids['open-invite'],
+            f'{INVITE}: invitation must wait for a token')
+    require(page.has_noscript and page.meta.get('referrer') == 'no-referrer', f'{INVITE}: fallback or referrer')
+    require('support.html' in page.links and any(url in ('get/index.html', 'get/') for url in page.links),
+            f'{INVITE}: install and support fallbacks')
+    scripts = [(root / 'expenses' / source).read_text(encoding='utf-8') for source in page.scripts]
+    require(any('com.glitchlabs.expenses://invite/' in script for script in scripts),
+            f'{INVITE}: Expenses deep-link handler')
+
+
+def compare_reference(reference, root, pages):
+    public = set(reference.glob('*.html'))
+    for app in RESOURCES:
+        public.update((reference / app).rglob('*.html'))
+    paths = {p.relative_to(reference).as_posix() for p in public} - {GOOGLE, '404.html'}
+    require(paths == ROUTES, f'Release route inventory changed: {sorted(paths ^ ROUTES)}')
+    for name in IDENTITY:
+        require((root / name).read_bytes() == (reference / name).read_bytes(), f'{name}: differs from release')
+    for path in sorted(ROUTES):
+        old, new = Page(reference / path), pages[path]
+        if path in DOCUMENTS or path in ('about.html', 'contact.html'):
+            require(old.ids.keys() <= new.ids.keys(), f'{path}: missing release IDs {old.ids.keys() - new.ids.keys()}')
+        if path in DOCUMENTS:
+            require(old.article_text and old.article_text == new.article_text, f'{path}: release article wording')
+            require(old.article_links == new.article_links, f'{path}: release article destinations')
+        if path.endswith('/get/index.html'):
+            require(old.stores() == new.stores(), f'{path}: release store destinations')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root', type=Path, default=REPO / 'v5', help='Directory holding the built studio')
+    parser.add_argument('--production', action='store_true', help='Expect production metadata in a staged build')
+    parser.add_argument('--reference', type=Path, help='Also compare published pages to this release checkout')
+    args = parser.parse_args()
+    root = args.root.resolve()
+    base = PRODUCTION if args.production else PREVIEW
+    for name, expected in IDENTITY.items():
+        require((root / name).read_bytes() == expected, f'{name}: incorrect public hosting file')
+    pages = {path: Page(root / path) for path in sorted(ROUTES | {'404.html'})}
+    for path, page in pages.items():
+        check_metadata(page, path, base, args.production, root)
+    for path in DOCUMENTS:
+        require(pages[path].article_text and 'content' in pages[path].ids, f'{path}: public article')
+    require('account-deletion' in pages['expenses/privacy.html'].ids, 'Expenses: privacy deletion bookmark')
+    require({'studio', 'home', *RESOURCES} <= pages['index.html'].ids.keys(), 'Collection: legacy bookmarks')
+    for app in RESOURCES:
+        check_product(app, pages, base)
+    check_invite(pages[INVITE], root)
+    if args.reference:
+        compare_reference(args.reference.resolve(), root, pages)
+    mode = 'production rehearsal' if args.production else 'tester preview'
+    print(f'PASS: {len(ROUTES)} public pages, 404, download and policy links, metadata and ownership ({mode}).')
+    if args.reference:
+        print('PASS: release route inventory, hosting files, document wording, links and anchors, and store URLs.')
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (ValueError, OSError) as error:
+        raise SystemExit(f'FAIL: {error}')

@@ -1,0 +1,73 @@
+import { pageMetadata, products, PUBLIC_BASE } from '../v5/page-meta.js';
+
+// Production metadata is available only in the separate, local rehearsal build.
+export const rehearsal = process.argv.includes('--stage-production');
+export const publicBase = rehearsal ? 'https://theglitchlabs.com/' : PUBLIC_BASE;
+
+export function html(value) {
+  return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
+}
+
+export function metadataHead(meta, root, indexable = rehearsal) {
+  return `<meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="${meta.theme}">
+  <meta name="robots" content="${indexable ? 'index,follow' : 'noindex,nofollow'}">
+  <meta name="description" content="${html(meta.description)}">
+  <title>${html(meta.title)}</title>
+  <link rel="canonical" href="${html(meta.url)}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="gLitCh Labs">
+  <meta property="og:title" content="${html(meta.title)}">
+  <meta property="og:description" content="${html(meta.description)}">
+  <meta property="og:url" content="${html(meta.url)}">
+  <meta property="og:image" content="${html(meta.image)}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${html(meta.imageAlt)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${html(meta.title)}">
+  <meta name="twitter:description" content="${html(meta.description)}">
+  <meta name="twitter:image" content="${html(meta.image)}">
+  <meta name="twitter:image:alt" content="${html(meta.imageAlt)}">
+  <link rel="icon" href="${root}assets/studio-favicon.ico" type="image/x-icon">`;
+}
+
+export function shell({ path, title, description, appId, body, styles = [], scripts = [], footerResources = true }) {
+  const missing = path === '404.html';
+  // A host serves 404.html at the requested (possibly nested) URL.
+  const root = missing && rehearsal ? '/' : '../'.repeat(path.split('/').length - 1) || './';
+  const app = products[appId];
+  const invite = path === 'expenses/invite.html';
+  const installPage = app && path === appId + '/get/index.html';
+  const activeLink = (href, label) =>
+    `<a href="${root}${href}"${href === path.replace(/index\.html$/, '') ? ' aria-current="page"' : ''}>${label}</a>`;
+  const meta = {
+    ...pageMetadata(appId, publicBase), title, description,
+    url: new URL(path.replace(/index\.html$/, ''), publicBase).href,
+  };
+  const footer = app && footerResources
+    ? `<nav aria-label="${app.name} resources">${installPage ? '' : activeLink(appId + '/', app.name + '.') + ' ' + activeLink(appId + '/get/', 'Get the app') + ' '}${app.product.resources.map(r => activeLink(r.href, r.label)).join(' ')}</nav>`
+    : '';
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">${invite ? '\n  <meta name="referrer" content="no-referrer">' : ''}
+  ${metadataHead(meta, root, rehearsal && !missing && !invite)}
+  ${['fonts.css', 'pages.css', ...styles].map(s => `<link rel="stylesheet" href="${root}${s}">`).join('\n  ')}${scripts.map(s => `\n  <script defer src="${root}${s}"></script>`).join('')}
+</head>
+<body class="studio-shell"${app ? ` data-app="${appId}"` : ''}>
+  <a class="page-skip" href="#main-content">Skip to content</a>
+  <header class="page-masthead">
+    <a class="page-signature" href="${root}" aria-label="gLitCh Labs collection"><span>gLitCh <small>Labs</small></span></a>
+    <nav aria-label="Studio navigation">${activeLink('about.html', 'About')} ${activeLink('contact.html', 'Contact')}</nav>
+  </header>
+  ${body}
+  <footer class="page-footer">${footer ? '\n    ' + footer : ''}
+    <div><a href="${root}">Back to the collection <span aria-hidden="true">↩</span></a>
+    <nav aria-label="Studio links">${activeLink('about.html', 'About')} ${activeLink('contact.html', 'Contact')} <a href="https://github.com/acoaria4/gLitCh-Labs-Releases">GitHub <span aria-hidden="true">↗</span></a></nav></div>
+  </footer>
+</body>
+</html>
+`;
+}

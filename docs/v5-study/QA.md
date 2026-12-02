@@ -59,3 +59,11 @@ On the Expenses receipt, Chrome and WebKit matched every readable purchase to th
 Keyboard checks covered the first-tab skip link, the product links, entry into a chapter, switching chapters in the index, and restoring focus to the originating emblem. Chrome's automated accessibility scan reported zero violations across the four main views at desktop and phone sizes. Testing used browser emulation.
 
 Chrome and WebKit also covered opening each product in portrait, landscape and desktop layouts, with JavaScript enabled and disabled. Each of the 36 cold entries requested one hero photograph. Portrait phones used the smaller image, and rotating the viewport selected the larger photograph. Browser Back and Forward restored a linked download footer after the scroll scene finished sizing in both motion settings.
+
+## Collection captions and reflections · 2 December 2026
+
+Each emblem, wordmark and purpose caption opens a single product link. Chrome and WebKit checked the layout at 320 × 568, 390 × 844, 568 × 320, 768 × 1024 and 1440 × 900. The accessible link names include the captions with JavaScript enabled and disabled. In Chrome, the lowest contrast measured beneath the caption letters across nine viewport sizes was 6.39:1. Before-and-after captures at phone and desktop widths confirmed that the reflected light beneath each emblem fades into the fabric.
+
+Windows Playwright WebKit's desktop renderer crashed during a pointer-initiated native View Transition on both the preceding commit and this revision. Its touch, reduced-motion and fallback navigation passed. Desktop Safari on macOS was outside this run.
+
+After the jury review, the site owner manually opened Expenses successfully in Chrome and on an iPhone. The only observed crash was in the automated Windows desktop WebKit run.

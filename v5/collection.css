@@ -1,27 +1,3 @@
-@font-face {
-  font-family: 'Cormorant Garamond';
-  src: url('assets/fonts/cormorant-garamond-medium.woff2') format('woff2');
-  font-weight: 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'DM Sans';
-  src: url('assets/fonts/dm-sans-regular.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'DM Sans';
-  src: url('assets/fonts/dm-sans-medium.woff2') format('woff2');
-  font-weight: 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Manrope';
-  src: url('assets/fonts/manrope-semibold.woff2') format('woff2');
-  font-weight: 600;
-  font-display: swap;
-}
 :root {
   --ink: #f4eee4;
   --champagne: #e7caaa;
@@ -275,7 +251,9 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
   position: absolute;
   inset: 12% -37% -23% -28%;
   z-index: -1;
-  background: radial-gradient(ellipse at 52% 57%, rgb(var(--reflect) / .29), rgb(var(--reflect) / .13) 32%, transparent 68%);
+  background: radial-gradient(ellipse closest-side at 52% 57%,
+    rgb(var(--reflect) / .29), rgb(var(--reflect) / .13) 44%,
+    rgb(var(--reflect) / .035) 75%, transparent 98%);
   transform: rotate(-12deg);
   opacity: .85;
 }
@@ -296,16 +274,23 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
 }
 .object-caption {
   display: inline-flex;
-  align-items: baseline;
-  gap: 9px;
-  margin: 19px 0 0;
-  white-space: nowrap;
-  font: 500 12px/1.3 var(--body);
-  letter-spacing: .055em;
+  flex-direction: column;
+  align-items: center;
+  width: max-content;
+  max-width: min(190px, 24vw);
+  gap: 6px;
+  margin: 14px 0 0;
   text-shadow: 0 1px 8px #100e0d;
 }
-.object-number { color: #e3c5a5; font-size: 8px; letter-spacing: .08em; }
-.object-arrow { display: inline-block; color: var(--champagne); font-size: 13px; }
+.object-name {
+  display: inline-flex;
+  align-items: center;
+  gap: .33em;
+  font: 500 clamp(24px, 2vw, 32px)/1 var(--display);
+  letter-spacing: -.025em;
+}
+.object-arrow { color: var(--champagne); font: 400 13px/1 var(--body); }
+.object-purpose { color: #e5d4c2; font: 400 clamp(12px, .9vw, 14px)/1.35 var(--body); text-wrap: balance; }
 .collection-title {
   position: absolute;
   left: 50%;
@@ -584,7 +569,11 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
 .index-sheet { border: 0; background: #171411; color: var(--ink); width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; }
 .index-sheet::backdrop { background: #171411; }
 .index-inner { display: flex; flex-direction: column; min-height: 100%; padding: 18px var(--edge) 19px; background: linear-gradient(100deg, #15120ff2 32%, #181310b8), url('assets/collection-satin.webp') center / cover; }
-.index-sound { align-self: flex-end; margin-top: auto; }
+.index-foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+.index-foot nav { display: flex; gap: 1.5rem; }
+.index-foot nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .85rem; }
+.index-foot nav a:hover { text-decoration: underline; text-underline-offset: .2em; }
+#details, #details-title, #download, #product-title { scroll-margin-top: clamp(70px, 8vw, 100px); }
 .index-top { display: flex; align-items: center; justify-content: space-between; }
 .index-navigation { width: min(100%, 790px); margin: clamp(48px, 12svh, 140px) auto 0; }
 .index-navigation h2 { font: 500 clamp(52px, 7.5vw, 110px)/.95 var(--display); letter-spacing: -.055em; margin: 0 0 32px; }
@@ -660,8 +649,8 @@ body:has(dialog[open]) { overflow: hidden; }
   .collection-view { min-height: 555px; }
   .objects { top: 41%; width: min(78vw, 380px); flex-direction: column; align-items: center; gap: clamp(8px, 1.5svh, 24px); }
   .object { --size: clamp(85px, min(24vw, 14svh), 164px); margin: 0; }
-  .object-caption { position: absolute; margin: 0; top: 52%; left: calc(100% + 12px); font-size: 11px; gap: 6px; }
-  #aura .object-caption { right: calc(100% + 12px); left: auto; }
+  .object-caption { position: absolute; margin: 0; top: 50%; left: calc(100% + 12px); transform: translateY(-50%); align-items: flex-start; text-align: left; }
+  #aura .object-caption { right: calc(100% + 12px); left: auto; align-items: flex-end; text-align: right; }
   #expenses { margin-left: -17%; --angle: -10deg; }
   #aura { margin-left: 15%; --angle: 7deg; }
   #lumen { margin-left: -8%; --angle: -7deg; }
@@ -711,9 +700,8 @@ body:has(dialog[open]) { overflow: hidden; }
   #expenses, #aura, #lumen { margin: 0; }
   #aura { flex-direction: row-reverse; }
   .object-seat { flex: 0 0 var(--size); width: var(--size); }
-  .object-caption { position: static; gap: 8px; font: 500 clamp(23px, 6.4vw, 30px)/1.1 var(--display); letter-spacing: -.025em; }
-  .object-number { display: none; }
-  .object-arrow { align-self: center; font: 400 13px/1 var(--body); }
+  .object-caption { position: static; transform: none; max-width: 45%; }
+  .object-name { font-size: clamp(25px, 6.7vw, 32px); }
   .collection-title { justify-self: center; max-width: 100%; }
   .story-cover {
     display: grid;
@@ -748,9 +736,10 @@ body:has(dialog[open]) { overflow: hidden; }
   .cover-stores { margin: 12px 0 2px; }
   .collection-view { min-height: 300px; }
   .masthead { padding-block: 4px; }
-  .objects { top: 43%; width: min(60vw, 570px); }
+  .objects { top: 43%; width: min(68vw, 670px); }
   .object { --size: clamp(62px, 17svh, 105px); margin-top: 0; }
-  .object-caption { margin-top: 7px; }
+  .object-caption { margin-top: 5px; gap: 3px; }
+  .object-name { font-size: clamp(20px, 4.6svh, 26px); }
   .collection-title { font-size: clamp(32px, 9.1svh, 53px); bottom: max(7%, 39px); }
   .collection-foot { bottom: 3px; }
 }

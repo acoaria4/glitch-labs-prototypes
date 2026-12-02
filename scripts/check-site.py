@@ -35,7 +35,9 @@ class Page(HTMLParser):
 
 files = [p for p in ROOT.rglob('*') if not SKIP.intersection(p.relative_to(ROOT).parts)]
 assert not any(p.is_symlink() for p in files), 'Keep versions independent: symbolic links are not allowed'
-pages = {p.resolve(): Page(p) for p in files if p.suffix == '.html'}
+proof = ROOT / 'v5' / 'googleb368479d645c4aab.html'
+assert proof.read_text(encoding='ascii').strip() == f'google-site-verification: {proof.name}', proof
+pages = {p.resolve(): Page(p) for p in files if p.suffix == '.html' and p != proof}
 checked = 0
 
 

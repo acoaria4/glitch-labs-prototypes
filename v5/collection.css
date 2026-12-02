@@ -76,7 +76,6 @@ body[data-app='expenses'] {
   --cover-accent: var(--app-accent);
   --store-metal: #d8c4a9;
   --store-edge: #877660;
-  --store-wash: rgb(182 151 114 / .24);
   color-scheme: dark;
 }
 body[data-app='aura'] {
@@ -96,7 +95,6 @@ body[data-app='aura'] {
   --cover-accent: color-mix(in srgb, var(--app-art-light) 46%, var(--app-field));
   --store-metal: #edc27d;
   --store-edge: #a16c34;
-  --store-wash: rgb(116 62 88 / .54);
   color-scheme: light;
 }
 body[data-app='lumen'] {
@@ -115,7 +113,6 @@ body[data-app='lumen'] {
   --cover-accent: color-mix(in srgb, var(--app-hover) 44%, var(--app-field));
   --store-metal: #f0c7a1;
   --store-edge: #a56870;
-  --store-wash: rgb(151 63 99 / .46);
   color-scheme: light;
 }
 body[data-app] { background-color: var(--app-field); }
@@ -362,21 +359,6 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
   width: fit-content;
   max-width: 100%;
 }
-.cover-stores {
-  position: relative;
-  isolation: isolate;
-  margin: clamp(14px, 2.6svh, 24px) 0 8px;
-}
-.cover-stores::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: -3px -16px;
-  pointer-events: none;
-  background: linear-gradient(90deg, transparent, var(--store-wash) 12% 84%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, black 27% 73%, transparent);
-}
-body[data-app='lumen'] .cover-stores { --cover-ink: #fff4e3; }
 .store-option {
   display: inline-flex;
   align-items: center;
@@ -385,7 +367,7 @@ body[data-app='lumen'] .cover-stores { --cover-ink: #fff4e3; }
   border-radius: 30px 4px 4px 30px;
   color: var(--cover-ink);
 }
-.store-medallion {
+.store-links .store-medallion {
   position: relative;
   display: grid;
   place-items: center;
@@ -400,7 +382,7 @@ body[data-app='lumen'] .cover-stores { --cover-ink: #fff4e3; }
   box-shadow: 0 2px 4px #110a0552;
   color: var(--cover-shadow);
 }
-.store-medallion::before {
+.store-links .store-medallion::before {
   content: '';
   position: absolute;
   inset: 2px;
@@ -409,7 +391,8 @@ body[data-app='lumen'] .cover-stores { --cover-ink: #fff4e3; }
   background: linear-gradient(140deg, #fff8e799, transparent 60%);
   opacity: .55;
 }
-.store-medallion svg { position: relative; width: 51%; height: 51%; fill: currentColor; }
+.store-medallion svg { display: block; fill: currentColor; }
+.store-links .store-medallion svg { position: relative; width: 51%; height: 51%; }
 .store-caption { display: grid; gap: 2px; }
 .store-platform { color: var(--cover-accent); font: 500 11px/1.2 var(--body); white-space: nowrap; }
 .store-destination { display: inline-flex; align-items: baseline; gap: 5px; width: fit-content; }
@@ -419,8 +402,8 @@ body[data-app='lumen'] .cover-stores { --cover-ink: #fff4e3; }
   letter-spacing: -.025em;
   white-space: nowrap;
 }
-body[data-app='expenses'] .store-name { font: 600 clamp(16px, 1.2vw, 19px)/1.15 Manrope, var(--body); letter-spacing: -.04em; }
-.store-name::after {
+body[data-app='expenses'] .store-links .store-name { font: 600 clamp(16px, 1.2vw, 19px)/1.15 Manrope, var(--body); letter-spacing: -.04em; }
+.store-links .store-name::after {
   content: '';
   position: absolute;
   inset: auto 0 -3px;
@@ -450,12 +433,118 @@ body[data-app='expenses'] .store-name { font: 600 clamp(16px, 1.2vw, 19px)/1.15 
 @media (max-width: 359px) {
   .download-options { column-gap: 12px; }
   .store-option { gap: 7px; }
-  .store-medallion { inline-size: 30px; }
+  .store-links .store-medallion { inline-size: 30px; }
   .store-name { font-size: 20px; }
 }
+
+/* The two destinations share one object, with a separate hit area for each half. */
+.cover-stores {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 0;
+  width: min(100%, 24rem);
+  margin: clamp(18px, 2.8svh, 28px) 0 8px;
+  color: var(--download-ink);
+}
+.cover-stores .store-option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  gap: 5px 6px;
+  min-height: 72px;
+  padding: 11px clamp(12px, 3.8vw, 22px);
+  color: inherit;
+  border-radius: 0;
+}
+.cover-stores .store-medallion svg { width: 13px; height: 13px; }
+.cover-stores .store-caption { display: contents; }
+.cover-stores .store-platform { color: inherit; font-size: 11px; line-height: 1.3; white-space: normal; }
+.cover-stores .store-destination { grid-column: 1 / -1; align-items: center; justify-content: space-between; width: auto; }
+.cover-stores .store-name { font-size: clamp(21px, 1.9vw, 28px); line-height: 1.05; }
+.cover-stores .store-arrow { color: inherit; font-size: 15px; }
+.cover-stores .store-option:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+.cover-stores .store-option:active .store-name { text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .cover-stores .store-option:hover .store-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+}
+
+/* A perforated counterfoil in the same stock as the Expenses receipt. */
+body[data-app='expenses'] .cover-stores {
+  --download-ink: #35291f;
+  background: linear-gradient(105deg, #f1e1c6, #e3caab);
+  clip-path: polygon(0 0, calc(50% - 4px) 0, 50% 4px, calc(50% + 4px) 0, 100% 0, 100% 100%, 0 100%);
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 4px) no-repeat,
+    conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) bottom / 8px 5px repeat-x;
+  padding-bottom: 4px;
+}
+body[data-app='expenses'] .cover-stores .store-option + .store-option { border-inline-start: 1px dashed #9a8163; }
+body[data-app='expenses'] .cover-stores .store-platform { font-family: ui-monospace, monospace; letter-spacing: .04em; }
+body[data-app='expenses'] .cover-stores .store-name {
+  font: 600 clamp(18px, 1.45vw, 22px)/1.1 Manrope, var(--body);
+  letter-spacing: -.045em;
+}
+
+/* A dark enamel plaque with two fine gold orbits engraved into its ends. */
+body[data-app='aura'] .cover-stores {
+  --download-ink: #f9ead4;
+  border: 1px solid #b59364;
+  border-radius: 30px 6px;
+  background:
+    radial-gradient(ellipse 72px 150% at -56px 100%, transparent 96%, #a380525e 97% 98%, transparent 100%),
+    radial-gradient(ellipse 72px 150% at calc(100% + 56px) 0, transparent 96%, #a380525e 97% 98%, transparent 100%),
+    linear-gradient(110deg, #51303e, #33212e 55%, #432a37);
+  box-shadow: inset 0 0 0 3px #34232d, inset 0 0 0 4px #aa87565c;
+  padding: 2px 6px;
+}
+body[data-app='aura'] .cover-stores::after {
+  content: '';
+  position: absolute;
+  inset: 22% auto 22% 50%;
+  width: 1px;
+  background: linear-gradient(transparent, #bc9a6a 40% 60%, transparent);
+  pointer-events: none;
+}
+body[data-app='aura'] .cover-stores :is(.store-platform, .store-medallion, .store-arrow) { color: #e7c898; }
+body[data-app='aura'] .cover-stores .store-option:first-child { border-start-start-radius: 25px; }
+body[data-app='aura'] .cover-stores .store-option:last-child { border-end-end-radius: 25px; }
+
+/* Facing pages sit inside a cloth cover, with the fold shaded on both sides. */
+body[data-app='lumen'] .cover-stores {
+  --download-ink: #3a2032;
+  padding: 3px 3px 5px;
+  border-radius: 3px 5px 6px 3px;
+  background: #833750;
+}
+body[data-app='lumen'] .cover-stores .store-option:first-child {
+  border-radius: 2px 9% 6% 2px / 2px 5px 4px 2px;
+  background: linear-gradient(90deg, #fff0d9 60%, #f3ddc6 94%, #cfae98);
+  box-shadow: 0 1px #c79e8c, 0 2px #eed8c0;
+}
+body[data-app='lumen'] .cover-stores .store-option:last-child {
+  border-radius: 9% 2px 2px 6% / 5px 2px 2px 4px;
+  background: linear-gradient(90deg, #c8a18f, #f4dfc9 5%, #fff3e0 36%);
+  box-shadow: 0 1px #c79e8c, 0 2px #eed8c0;
+}
+body[data-app='lumen'] .cover-stores::after {
+  content: '';
+  position: absolute;
+  inset: 3px 12px auto auto;
+  width: 7px;
+  height: 15px;
+  background: #9e3754;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%);
+  pointer-events: none;
+}
+body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .store-arrow) { color: #703a50; }
+
 @media (forced-colors: active) {
-  .store-medallion { color: LinkText; border-color: LinkText; }
+  .store-links .store-medallion { color: LinkText; border-color: LinkText; }
   .store-name { text-decoration: underline; }
+  body[data-app] .cover-stores { mask: none; clip-path: none; padding: 0; border: 1px solid ButtonText; border-radius: 0; }
+  body[data-app] .cover-stores::after { display: none; }
+  body[data-app] .cover-stores .store-option + .store-option { border-inline-start: 1px solid ButtonText; }
 }
 .index-sheet { border: 0; background: #171411; color: var(--ink); width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; }
 .index-sheet::backdrop { background: #171411; }

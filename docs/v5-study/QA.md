@@ -49,3 +49,13 @@ Touch routes opened without a full-page snapshot. At 390px and 3× pixel density
 While scrubbing Lumen, a resize notification with identical layout dimensions preserved the pin and current beam position. Instrumentation counted zero idle Lenis callbacks on touch and desktop across half a second. Reversing scroll, rotating the layout, and switching reduced motion preserved the chapter controls.
 
 Chrome recorded all four sound cues from the running page. Their peaks ranged from −13.8 to −12.2 dBFS. The phrases decayed to silence. Sound stayed off until activation, and the two switches stayed synchronized through rapid toggles, chapter changes, and backgrounding. The Windows WebKit test browser did not expose Web Audio.
+
+## Direct product links and story controls · 2 December 2026
+
+The static documents for Expenses, AURA and Lumen each served one product heading, two working store or beta destinations and the feature overview with JavaScript disabled. Each document also supplied its own canonical URL and 1200 × 630 social image. The older collection bookmarks opened the corresponding product and preserved the query string. The crawl used the tester site's repository subdirectory on a local static host.
+
+On the Expenses receipt, Chrome and WebKit matched every readable purchase to the count and total at 804 intermediate positions across desktop and phone viewports. Forward and reverse scrolling, keyboard printing and restarting the receipt all yielded ₹35 for coffee, ₹55 after the bus fare and ₹185 after lunch.
+
+Keyboard checks covered the first-tab skip link, the product links, entry into a chapter, switching chapters in the index, and restoring focus to the originating emblem. Chrome's automated accessibility scan reported zero violations across the four main views at desktop and phone sizes. Testing used browser emulation.
+
+Chrome and WebKit also covered opening each product in portrait, landscape and desktop layouts, with JavaScript enabled and disabled. Each of the 36 cold entries requested one hero photograph. Portrait phones used the smaller image, and rotating the viewport selected the larger photograph. Browser Back and Forward restored a linked download footer after the scroll scene finished sizing in both motion settings.

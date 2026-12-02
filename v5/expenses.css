@@ -61,7 +61,6 @@ body[data-app='expenses'] .masthead.reading {
 .expense-print-count { font: 400 12px/1.5 var(--body); color: var(--app-secondary); font-variant-numeric: tabular-nums; }
 
 .expense-printer {
-  --feed: 0;
   --line-height: clamp(58px, 5.6vw, 83px);
   --receipt-stock: #eee2c9;
   --receipt-ink: #33271e;
@@ -121,7 +120,6 @@ body[data-app='expenses'] .masthead.reading {
   letter-spacing: -.055em;
 }
 .expense-slip-total { display: block; font: inherit; }
-.expense-drum { display: none; }
 .expense-paper-path {
   position: relative;
   isolation: isolate;
@@ -141,8 +139,8 @@ body[data-app='expenses'] .masthead.reading {
 }
 .expense-slip {
   position: relative;
-  padding: 10px 8% 24px;
-  transform: translateY(calc((var(--feed) - 1) * 2 * var(--line-height)));
+  padding: 0 8% 24px;
+  transform: translateY(calc(-1 * var(--rows-retracted) * var(--line-height)));
   transition-property: none;
   font-family: 'Courier New', monospace;
   color: var(--receipt-ink);
@@ -154,17 +152,21 @@ body[data-app='expenses'] .masthead.reading {
 }
 .expense-slip-lines { list-style: none; margin: 0; padding: 0; }
 .expense-slip-line {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  display: grid;
+  grid-template: calc(var(--line-height) / 2) 1fr / 1fr auto;
+  column-gap: 8px;
+  align-items: start;
   height: var(--line-height);
   border-bottom: 1px dashed #82715c;
   font-size: clamp(14px, 1.4vw, 21px);
   line-height: 1.16;
 }
-.expense-slip-line time { display: block; margin-bottom: 4px; font-size: .71em; font-variant-numeric: tabular-nums; }
-.expense-slip-line strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.expense-slip-line > span { display: contents; }
+.expense-slip-line time { grid-area: 1/1; align-self: end; margin-bottom: 3px; font-size: .71em; font-variant-numeric: tabular-nums; }
+.expense-slip-line b { grid-area: 2/1; }
+.expense-slip-line strong { grid-area: 2/2; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.expense-slip-line > *, .expense-slip-line b, .expense-slip-line time { transition-property: none; }
+.expense-slip-line[aria-hidden="true"] > * { visibility: hidden; }
 .expense-slip-foot { padding-top: 16px; display: flex; align-items: baseline; justify-content: space-between; font: 700 clamp(15px, 1.45vw, 23px)/1.2 'Courier New',monospace; letter-spacing: -.065em; }
 .expense-slip-foot span:last-child { font-size: .55em; letter-spacing: .08em; }
 .expense-print-perf {
@@ -192,15 +194,6 @@ body[data-app='expenses'] .masthead.reading {
   .expense-feed:hover { background: var(--app-hover); border-color: var(--app-hover); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .printing-step .expense-slip { transition: transform 240ms var(--ease); }
-  .expense-print:not(:has(.expense-feed:focus-visible)) .expense-slip-total { opacity: 0; }
-  .expense-print:not(:has(.expense-feed:focus-visible)) .expense-drum {
-    display: grid;
-    position: absolute;
-    inset: 0 0 auto;
-    transform: translateY(calc(var(--entry, 0) * -1.1em));
-    transition: transform 190ms var(--ease);
-  }
   .expense-feed-icon { transition: transform 120ms var(--ease); }
   .expense-feed:active:not(:focus-visible) .expense-feed-icon { transform: translateY(2px); }
 }
@@ -221,7 +214,7 @@ body[data-app='expenses'] .study-close {
   .expense-print-head { height: clamp(69px, 10svh, 92px); padding-inline: 6%; }
   .expense-meter { gap: 7px; padding: 5px 8px; }
   .expense-printer-brand img { width: 24px; height: 24px; }
-  .expense-slip { padding: 8px 7% 20px; }
+  .expense-slip { padding: 0 7% 20px; }
   .expense-print-controls { grid-row: 3; margin: 16px 0 0; gap: 8px 12px; }
   .expense-print-foot { max-width: 480px; margin-top: 28px; }
   .expense-print.story-scroll { padding: 14px max(6vw, 18px) 6px; }

@@ -11,8 +11,8 @@ export function recallBook() {
         <figcaption>Dispersion of light</figcaption>
         <div class="lumen-prism" role="img" aria-label="White light enters the left face of a triangular prism and spreads into a spectrum on the right.">
           <div class="lumen-prism-art" aria-hidden="true">
-            <img class="lumen-cold-glass" src="assets/prism-unlit.webp" width="1200" height="960" alt="">
-            <img class="lumen-lit-glass" src="assets/prism-plate.webp" width="1200" height="960" alt="">
+            <img class="lumen-cold-glass" src="${new URL('./assets/prism-unlit.webp', import.meta.url).href}" width="1200" height="960" loading="lazy" decoding="async" fetchpriority="low" alt="">
+            <img class="lumen-lit-glass" src="${new URL('./assets/prism-plate.webp', import.meta.url).href}" width="1200" height="960" loading="lazy" decoding="async" fetchpriority="low" alt="">
             <i class="lumen-wavefront"></i>
             <span class="lumen-red-ray"><span>Red</span></span>
           </div>

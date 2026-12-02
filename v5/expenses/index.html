@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base href="./">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141216">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Keep track of your own spending and the costs you share.">
+  <title>Expenses · The Everyday Collection · gLitCh Labs</title>
+  <link rel="canonical" href="https://acoaria4.github.io/glitch-labs-prototypes/v5/expenses/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="gLitCh Labs">
+  <meta property="og:title" content="Expenses · The Everyday Collection · gLitCh Labs">
+  <meta property="og:description" content="Keep track of your own spending and the costs you share.">
+  <meta property="og:url" content="https://acoaria4.github.io/glitch-labs-prototypes/v5/expenses/">
+  <meta property="og:image" content="https://acoaria4.github.io/glitch-labs-prototypes/v5/assets/share/expenses.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Expenses by gLitCh Labs. A dark ledger carries the brass Expenses emblem.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Expenses · The Everyday Collection · gLitCh Labs">
+  <meta name="twitter:description" content="Keep track of your own spending and the costs you share.">
+  <meta name="twitter:image" content="https://acoaria4.github.io/glitch-labs-prototypes/v5/assets/share/expenses.jpg">
+  <meta name="twitter:image:alt" content="Expenses by gLitCh Labs. A dark ledger carries the brass Expenses emblem.">
+  <link rel="icon" type="image/x-icon" sizes="16x16 24x24 32x32 48x48 64x64" href="../assets/studio-favicon.ico">
+  <link rel="preload" as="image" fetchpriority="high" data-cover-preload media="(max-width: 600px) and (max-aspect-ratio: 1/1)" href="../assets/expenses-world-1050.webp">
+  <link rel="preload" as="image" fetchpriority="high" data-cover-preload media="not all and (max-width: 600px) and (max-aspect-ratio: 1/1)" href="../assets/expenses-world.webp">
+  <link rel="stylesheet" href="../vendor/lenis.css">
+  <link rel="stylesheet" href="../collection.css">
+  <link rel="stylesheet" href="../stories.css">
+  <link rel="stylesheet" href="../expenses.css">
+  <link rel="stylesheet" href="../aura.css">
+  <link rel="stylesheet" href="../lumen.css">
+  <link rel="stylesheet" href="../wordmarks.css">
+  <script type="module" src="../collection.js"></script>
+</head>
+<body data-app="expenses">
+  <a class="skip-link" href="#main-content" tabindex="0">Skip to content</a>
+  <header class="masthead">
+    <button class="chrome-control index-toggle js-control" type="button" aria-haspopup="dialog" aria-controls="collection-index" aria-expanded="false">
+      <span class="menu-glyph" aria-hidden="true"></span>Index
+    </button>
+    <a class="studio-signature" href="../" aria-label="gLitCh Labs collection">
+      <span class="signature-type">gLitCh <small>Labs</small></span>
+    </a>
+    <a class="chrome-control studio-site" href="https://theglitchlabs.com/" hidden>Studio <span class="diagonal-arrow" aria-hidden="true">↗</span></a>
+    <a class="chrome-control close-story" href="../" aria-label="Close story and return to collection">Close <span class="cross-glyph" aria-hidden="true"></span></a>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <section class="collection-view" id="collection" aria-labelledby="collection-title" hidden>
+      <div class="fabric-stage" aria-hidden="true"><canvas class="fabric"></canvas></div>
+      <nav class="objects" aria-label="Select an app">
+        <a id="expenses" href="../expenses/" class="object" tabindex="0">
+          <span class="object-seat"><img data-src="../assets/expenses.webp" data-srcset="../assets/expenses-480.webp 480w, ../assets/expenses.webp 1024w" sizes="(max-width: 600px) 145px, 300px" class="object-art" width="1024" height="1024" alt=""></span>
+          <span class="object-caption"><span class="object-number" aria-hidden="true">01</span><span data-wordmark="expenses">Expenses<span class="name-dot" aria-hidden="true">.</span></span> <span class="object-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a id="aura" href="../aura/" class="object" tabindex="0">
+          <span class="object-seat"><img data-src="../assets/aura.webp" data-srcset="../assets/aura-480.webp 480w, ../assets/aura.webp 1024w" sizes="(max-width: 600px) 145px, 300px" class="object-art" width="1024" height="1024" alt=""></span>
+          <span class="object-caption"><span class="object-number" aria-hidden="true">02</span><span data-wordmark="aura">AURA<span class="name-dot" aria-hidden="true">.</span></span> <span class="object-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a id="lumen" href="../lumen/" class="object" tabindex="0">
+          <span class="object-seat"><img data-src="../assets/lumen.webp" data-srcset="../assets/lumen-480.webp 480w, ../assets/lumen.webp 1024w" sizes="(max-width: 600px) 145px, 300px" class="object-art" width="1024" height="1024" alt=""></span>
+          <span class="object-caption"><span class="object-number" aria-hidden="true">03</span><span data-wordmark="lumen">Lumen<span class="name-dot" aria-hidden="true">.</span></span> <span class="object-arrow" aria-hidden="true">↗</span></span>
+        </a>
+      </nav>
+      <h2 class="collection-title" id="collection-title">
+        <span class="title-line">Small by choice.</span>
+        <span class="title-line"><em>Thoughtful by nature.</em></span>
+      </h2>
+      <div class="collection-foot">
+        <p class="explore-hint"><span class="hint-line" aria-hidden="true"></span>Choose an app to explore</p>
+        <button class="chrome-control sound-switch js-control" type="button" aria-pressed="false">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="sound-state">Sound off</span>
+      </button>
+      </div>
+    </section>
+    <article class="story-view" aria-labelledby="story-title">
+      <section class="story-cover" aria-labelledby="story-title">
+        <div class="cover-photo" aria-hidden="true"></div>
+        <div class="cover-type">
+          <h1 id="story-title" tabindex="-1"><span data-wordmark="expenses">Expenses<span class="name-dot" aria-hidden="true">.</span></span></h1>
+          <p class="cover-intro">Keep track of your own spending and the costs you share.</p>
+          <nav class="download-options cover-stores" aria-label="Expenses downloads">
+    <a class="store-option" href="https://play.google.com/store/apps/details?id=com.glitchlabs.expenses" tabindex="0">
+      <span class="store-medallion" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false"><use href="../assets/store-marks.svg#android"></use></svg>
+      </span>
+      <span class="store-caption">
+        <span class="store-platform">Android</span>
+        <span class="store-destination"><span class="store-name">Google Play</span><span class="store-arrow" aria-hidden="true">↗</span></span>
+      </span>
+    </a>
+    <a class="store-option" href="https://apps.apple.com/us/app/expenses-gl/id6795235758" tabindex="0">
+      <span class="store-medallion" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false"><use href="../assets/store-marks.svg#ios"></use></svg>
+      </span>
+      <span class="store-caption">
+        <span class="store-platform">iOS</span>
+        <span class="store-destination"><span class="store-name">App Store</span><span class="store-arrow" aria-hidden="true">↗</span></span>
+      </span>
+    </a></nav>
+          <button type="button" class="read-story js-control"><span class="down-line" aria-hidden="true">↓</span> Explore the story</button>
+        </div>
+      </section>
+      <div id="story-content" data-product="expenses"><section class="product-overview" aria-labelledby="product-title">
+    <div class="product-spread">
+      <header class="product-heading">
+        <p class="product-label">Inside <span data-wordmark="expenses">Expenses<span class="name-dot" aria-hidden="true">.</span></span></p>
+        <h2 id="product-title"><span>Life adds up.</span> <span>Make sense of it.</span></h2>
+      </header>
+      <dl class="product-features">
+        <div><dt>Your everyday expenses</dt><dd>Log a purchase with an amount and a category. Open Insights to see how food, shopping and other costs add up.</dd></div>
+        <div><dt>The things you share</dt><dd>Split a trip or keep a running tab with housemates. Group balances stay separate from your personal spending.</dd></div>
+        <div><dt>Start on your device</dt><dd>Keep a personal ledger on your phone without an account. Sign in when you want to sync devices or share a group.</dd></div></dl>
+    </div>
+  </section>
+<footer id="story-links" class="study-close" tabindex="-1" aria-labelledby="access-title">
+    <div class="product-release">
+      <div class="release-copy">
+        <h2 id="access-title">Get <span data-wordmark="expenses">Expenses<span class="name-dot" aria-hidden="true">.</span></span></h2>
+        <p>Available on Android and iOS.</p>
+      </div>
+      <nav class="download-options store-links" aria-label="Expenses store links and availability">
+    <a class="store-option" href="https://play.google.com/store/apps/details?id=com.glitchlabs.expenses" tabindex="0">
+      <span class="store-medallion" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false"><use href="../assets/store-marks.svg#android"></use></svg>
+      </span>
+      <span class="store-caption">
+        <span class="store-platform">Android</span>
+        <span class="store-destination"><span class="store-name">Google Play</span><span class="store-arrow" aria-hidden="true">↗</span></span>
+      </span>
+    </a>
+    <a class="store-option" href="https://apps.apple.com/us/app/expenses-gl/id6795235758" tabindex="0">
+      <span class="store-medallion" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false"><use href="../assets/store-marks.svg#ios"></use></svg>
+      </span>
+      <span class="store-caption">
+        <span class="store-platform">iOS</span>
+        <span class="store-destination"><span class="store-name">App Store</span><span class="store-arrow" aria-hidden="true">↗</span></span>
+      </span>
+    </a>
+      </nav>
+    </div>
+    <div class="product-colophon">
+      <nav class="product-resources" aria-label="Expenses resources">
+        <a href="https://theglitchlabs.com/expenses/support.html">Support</a><a href="https://theglitchlabs.com/expenses/privacy.html">Privacy</a><a href="https://theglitchlabs.com/expenses/delete-account.html">Delete account</a>
+      </nav>
+      <a class="study-return" href="../">Back to the collection <span aria-hidden="true">↩</span></a>
+    </div>
+  </footer></div>
+    </article>
+  </main>
+  <dialog id="collection-index" class="index-sheet" aria-labelledby="index-heading">
+    <div class="index-inner">
+      <div class="index-top"><span class="studio-signature"><span class="signature-type">gLitCh <small>Labs</small></span></span>
+        <button class="chrome-control index-close" type="button">Close <span class="cross-glyph" aria-hidden="true"></span></button>
+      </div>
+      <nav class="index-navigation" aria-labelledby="index-heading">
+        <h2 id="index-heading">Collection index</h2>
+        <a class="index-item" href="../expenses/" tabindex="0" aria-current="page"><span class="index-num">01</span><img data-src="../assets/expenses-480.webp" width="60" height="60" alt=""><span><span data-wordmark="expenses">Expenses<span class="name-dot" aria-hidden="true">.</span></span> <small>Personal &amp; shared spending</small></span><i aria-hidden="true">↗</i></a>
+        <a class="index-item" href="../aura/" tabindex="0"><span class="index-num">02</span><img data-src="../assets/aura-480.webp" width="60" height="60" alt=""><span><span data-wordmark="aura">AURA<span class="name-dot" aria-hidden="true">.</span></span> <small>Tamil astrology</small></span><i aria-hidden="true">↗</i></a>
+        <a class="index-item" href="../lumen/" tabindex="0"><span class="index-num">03</span><img data-src="../assets/lumen-480.webp" width="60" height="60" alt=""><span><span data-wordmark="lumen">Lumen<span class="name-dot" aria-hidden="true">.</span></span> <small>School revision</small></span><i aria-hidden="true">↗</i></a>
+        <a class="index-return" href="../">View the collection <span aria-hidden="true">→</span></a>
+      </nav>
+      <button class="chrome-control sound-switch index-sound" type="button" aria-pressed="false">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="sound-state">Sound off</span>
+      </button>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -41,6 +41,17 @@ button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 button { font: inherit; color: inherit; cursor: pointer; }
 a { color: inherit; text-decoration: none; }
 button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.skip-link {
+  position: fixed;
+  z-index: 10;
+  inset: 10px auto auto var(--edge);
+  padding: 12px 18px;
+  background: var(--ink);
+  color: var(--night);
+  transform: translateY(calc(-100% - 20px));
+}
+.skip-link:focus { transform: none; }
+#main-content:focus { outline: none; }
 button { background: none; border: 0; }
 h1, h2, p { margin: 0; }
 button, dialog { padding: 0; }
@@ -61,6 +72,8 @@ button, dialog { padding: 0; }
 .masthead > * { pointer-events: auto; }
 /* Product fields and metallic controls from the studio's product-themes.css. */
 body[data-app='expenses'] {
+  --cover-photo: url('assets/expenses-world.webp');
+  --cover-phone-photo: url('assets/expenses-world-1050.webp');
   --app-field: #0b0b12;
   --app-field-deep: #07070c;
   --app-foreground: #f7f1e8;
@@ -79,6 +92,8 @@ body[data-app='expenses'] {
   color-scheme: dark;
 }
 body[data-app='aura'] {
+  --cover-photo: url('assets/aura-world.webp');
+  --cover-phone-photo: url('assets/aura-world-1050.webp');
   --app-field: #f2ede5;
   --app-field-deep: #eae3d6;
   --app-foreground: #2b1c10;
@@ -98,6 +113,8 @@ body[data-app='aura'] {
   color-scheme: light;
 }
 body[data-app='lumen'] {
+  --cover-photo: url('assets/lumen-world.webp');
+  --cover-phone-photo: url('assets/lumen-world-1050.webp');
   --app-field: #f8e7ed;
   --app-field-deep: #efdae4;
   --app-foreground: #291426;
@@ -157,6 +174,23 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
   min-height: 44px;
   font: 400 clamp(23px, 1.85vw, 30px)/1 var(--body);
   white-space: nowrap;
+}
+.masthead .studio-signature .signature-type { position: relative; }
+.masthead .studio-signature .signature-type::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -5px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.masthead .studio-signature:focus-visible .signature-type::after { transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .masthead .studio-signature:hover .signature-type::after { transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .masthead .studio-signature .signature-type::after { transition: transform 180ms var(--ease); }
 }
 .studio-signature::before {
   content: '';
@@ -312,6 +346,7 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
   color: var(--cover-ink);
 }
 .cover-photo {
+  background-image: var(--cover-photo, none);
   position: absolute;
   z-index: -2;
   inset: -1px 0;
@@ -692,7 +727,7 @@ body:has(dialog[open]) { overflow: hidden; }
     grid-area: 1 / 1 / 2 / 2;
     inset: 0 0 -48px;
   }
-  .cover-photo { background-position: var(--photo-focus) center; transform: none; }
+  .cover-photo { background-image: var(--cover-phone-photo, none); background-position: var(--photo-focus) center; transform: none; }
   .story-cover::after {
     background: linear-gradient(to top, var(--cover-shadow), color-mix(in srgb, var(--cover-shadow) 95%, transparent) 9%, transparent 40%);
   }

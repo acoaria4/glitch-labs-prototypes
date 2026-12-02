@@ -33,19 +33,16 @@ export function expensePrint() {
       </div>
       <div class="expense-printer">
         <div class="expense-print-head">
-          <div class="expense-printer-brand"><img src="assets/expenses.webp" alt="" width="32" height="32"><span data-wordmark="expenses">Expenses<span class="name-dot" aria-hidden="true">.</span></span></div>
+          <div class="expense-printer-brand"><img src="${new URL('./assets/expenses-480.webp', import.meta.url).href}" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span data-wordmark="expenses">Expenses<span class="name-dot" aria-hidden="true">.</span></span></div>
           <div class="expense-meter">
             <span>Day<br>total</span>
             <div class="expense-register">
               <strong class="expense-slip-total">${money(runningTotals[0])}</strong>
-              <span class="expense-drum" aria-hidden="true">
-                ${runningTotals.map(value => `<span>${money(value)}</span>`).join('')}
-              </span>
             </div>
           </div>
         </div>
         <div class="expense-paper-path" id="expense-tape">
-          <div class="expense-slip">
+          <div class="expense-slip" style="--rows-retracted:${purchases.length - 1}">
             <ol class="expense-slip-lines" aria-label="Printed purchases, newest first">${entries}</ol>
             <div class="expense-slip-foot"><span>Spend log</span><span>INR</span></div>
             <div class="expense-print-perf" aria-hidden="true"></div>
@@ -71,34 +68,27 @@ export function mountExpensePrint(section) {
   const scrollNote = section.querySelector('[data-scroll-note]');
   const button = section.querySelector('.expense-feed');
   let count = 1;
-  let printTarget = null;
 
   function draw(progress) {
-    // Wheel and touch scrubbing take over the paper directly between button presses.
-    if (printTarget !== null && Math.abs(printTarget - progress) > .001) {
-      printTarget = null;
-      section.classList.remove('printing-step');
-    }
     // Leave a short rest at each end so the first and last lines can be read.
     const feed = Math.max(0, Math.min(1, (progress - .05) / .86));
-    tape.style.setProperty('--feed', feed.toFixed(4));
-    const printed = 1 + Math.floor(feed * (purchases.length - 1) + .16);
+    const fedRows = feed * (purchases.length - 1);
+    tape.style.setProperty('--rows-retracted', purchases.length - 1 - fedRows);
+    // Both the purchase name and its price start at the midpoint of their row.
+    const printed = 1 + Math.round(fedRows);
     if (printed === count) return;
     count = printed;
     lines.forEach(line => line.setAttribute('aria-hidden', String(Number(line.dataset.purchase) >= count)));
     total.textContent = money(runningTotals[count - 1]);
-    total.parentElement.style.setProperty('--entry', count - 1);
     label.textContent = count === purchases.length ? 'Start a new tape' : 'Print next purchase';
     countLabel.textContent = count + ' of ' + purchases.length + ' printed';
     scrollNote.textContent = count === purchases.length ? 'End of tape' : 'Scroll to feed the tape';
   }
 
   const motion = mountStoryScroll(section, { id: 'expenses-receipt', draw, distance: 1.65 });
-  function printNext(event) {
+  function printNext() {
     const next = count === purchases.length ? 0 : count;
     const progress = next / (purchases.length - 1);
-    printTarget = event.detail > 0 ? progress : null;
-    section.classList.toggle('printing-step', printTarget !== null);
     if (!motion.seek(progress)) draw(progress);
     status.textContent = purchases[next].item + ', ' + money(purchases[next].amount) + '. Day total ' + total.textContent + '.';
   }

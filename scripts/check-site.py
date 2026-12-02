@@ -1,7 +1,8 @@
 """Validate the static catalog and version-local resource closure. Standard library only."""
 from pathlib import Path
 from html.parser import HTMLParser
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
+from urllib.request import url2pathname
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,6 +13,7 @@ class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.path, self.ids, self.links, self.h1 = path, set(), [], 0
+        self.base = None
         self.feed(path.read_text(encoding='utf-8'))
 
     def handle_starttag(self, tag, attrs):
@@ -20,9 +22,15 @@ class Page(HTMLParser):
             assert attrs['id'] not in self.ids, (self.path, 'duplicate ID', attrs['id'])
             self.ids.add(attrs['id'])
         self.h1 += tag == 'h1'
+        if tag == 'base' and 'href' in attrs:
+            assert self.base is None, (self.path, 'duplicate document base')
+            self.base = attrs['href']
+            return
         for key in ('href', 'src'):
             if attrs.get(key):
-                self.links.append((attrs[key], tag == 'a' and key == 'href'))
+                navigation = tag == 'a' and key == 'href'
+                canonical = tag == 'link' and attrs.get('rel', '').lower() == 'canonical'
+                self.links.append((attrs[key], navigation, canonical))
 
 
 files = [p for p in ROOT.rglob('*') if not SKIP.intersection(p.relative_to(ROOT).parts)]
@@ -31,14 +39,18 @@ pages = {p.resolve(): Page(p) for p in files if p.suffix == '.html'}
 checked = 0
 
 
-def check_url(path, url, navigation=False):
+def check_url(path, url, navigation=False, canonical=False, base=None):
     global checked
     parsed = urlsplit(url)
     if parsed.scheme or parsed.netloc:
-        assert navigation or parsed.scheme == 'data', (path, 'external runtime resource', url)
+        if canonical:
+            assert parsed.scheme == 'https' and parsed.netloc, (path, 'invalid canonical URL', url)
+        else:
+            assert navigation or parsed.scheme == 'data', (path, 'external runtime resource', url)
         return
     assert not parsed.path.startswith('/'), (path, 'use portable relative paths', url)
-    target = (path.parent / unquote(parsed.path)).resolve() if parsed.path else path.resolve()
+    absolute = urljoin(urljoin(path.as_uri(), base or ''), url)
+    target = Path(url2pathname(urlsplit(absolute).path)).resolve()
     assert target.is_relative_to(ROOT), (path, 'reference escapes repository', url)
     version = next((ROOT / part for part in path.relative_to(ROOT).parts[:1] if re.fullmatch(r'v\d+', part)), None)
     if version:
@@ -54,8 +66,10 @@ def check_url(path, url, navigation=False):
 
 for path, page in pages.items():
     assert page.h1 == 1, (path, 'expected one h1', page.h1)
-    for url, navigation in page.links:
-        check_url(path, url, navigation)
+    if page.base is not None:
+        check_url(path, page.base)
+    for url, navigation, canonical in page.links:
+        check_url(path, url, navigation, canonical, page.base)
 for path in files:
     if path.suffix == '.css':
         text = path.read_text(encoding='utf-8')

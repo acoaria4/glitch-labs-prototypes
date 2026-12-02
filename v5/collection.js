@@ -1,17 +1,28 @@
 import { mountFabric } from './fabric.js';
 import { appWordmark, chapters as apps, renderStory, storeLinks } from './stories.js';
 import { createSound } from './sound.js';
+import { coverAsset, pageMetadata, PHONE_COVER_MEDIA } from './page-meta.js';
+
+// Keep the initial document's relative links and assets stable across pushState.
+const siteRoot = new URL('./', import.meta.url);
+document.querySelector('base').href = new URL('./', location.href).href;
+const routePaths = new Map([[siteRoot.pathname, null],
+  ...Object.keys(apps).map(id => [new URL(id + '/', siteRoot).pathname, id]),
+]);
+function appAt(url) {
+  if (url.origin !== siteRoot.origin) return undefined;
+  return routePaths.get(url.pathname.replace(/\/index\.html$/, '/').replace(/\/?$/, '/'));
+}
 
 const home = document.querySelector('.collection-view');
 const story = document.querySelector('.story-view');
 const cover = document.querySelector('.story-cover');
 const photo = document.querySelector('.cover-photo');
 const content = document.querySelector('#story-content');
-const heading = document.querySelector('#story-title');
 const coverStores = document.querySelector('.cover-stores');
 const masthead = document.querySelector('.masthead');
 const browserTheme = document.querySelector('meta[name="theme-color"]');
-const collectionTheme = browserTheme.content;
+const collectionTheme = pageMetadata().theme;
 const studioLink = document.querySelector('.studio-site');
 const closeStory = document.querySelector('.close-story');
 const menuButton = document.querySelector('.index-toggle');
@@ -33,28 +44,33 @@ let focused = null;
 let readingBoundary = 0;
 let lastPointerType = '';
 const coarsePointer = matchMedia('(pointer: coarse)');
+const phoneCover = matchMedia(PHONE_COVER_MEDIA);
 const worldImages = new Map();
 
 function warmCover(id) {
-  const cached = worldImages.get(id);
+  const src = new URL(coverAsset(id, phoneCover.matches), siteRoot).href;
+  const cached = worldImages.get(src);
   if (cached) return cached;
   const image = new Image();
   image.decoding = 'async';
-  image.src = 'assets/' + id + '-world.webp';
-  const ready = image.decode().catch(() => worldImages.delete(id));
+  image.src = src;
+  const ready = image.decode().catch(() => worldImages.delete(src));
   const coverImage = { image, ready };
-  worldImages.set(id, coverImage);
+  worldImages.set(src, coverImage);
   return coverImage;
 }
 
 function showCover(id) {
+  const phone = phoneCover.matches;
   const { image, ready } = warmCover(id);
   photo.classList.toggle('awaiting-photo', !image.complete);
-  photo.style.backgroundImage = 'url("' + image.src + '")';
   ready.then(() => {
-    if (active === id) photo.classList.remove('awaiting-photo');
+    if (active === id && phoneCover.matches === phone) photo.classList.remove('awaiting-photo');
   });
 }
+phoneCover.addEventListener('change', () => {
+  if (active && photo.classList.contains('awaiting-photo')) showCover(active);
+});
 
 function preview(plate) {
   if (active || menu.open || home.hidden) plate = null;
@@ -72,7 +88,6 @@ function preview(plate) {
 }
 
 for (const plate of plates) {
-  plate.href = '#' + plate.id;
   plate.addEventListener('pointerenter', event => {
     if (event.pointerType !== 'touch') { hovered = plate; preview(hovered); }
   });
@@ -88,7 +103,7 @@ document.addEventListener('pointerdown', event => {
   lastPointerType = event.pointerType;
   home.classList.add('pointer-input');
   const link = event.target.closest('.object, .index-item');
-  if (link) warmCover(link.hash.slice(1));
+  if (link) warmCover(appAt(new URL(link.href)));
 }, { capture: true, passive: true });
 document.addEventListener('keydown', () => {
   lastPointerType = '';
@@ -134,7 +149,54 @@ reduce.addEventListener('change', () => {
   updateScroll();
 });
 
-function display(app, moveFocus) {
+function showImages(container) {
+  for (const img of container.querySelectorAll('img[data-src]')) {
+    if (img.dataset.srcset) {
+      img.srcset = img.dataset.srcset;
+      delete img.dataset.srcset;
+    }
+    img.src = img.dataset.src;
+    delete img.dataset.src;
+  }
+}
+
+function headingLevel(id, tag) {
+  const current = document.getElementById(id);
+  if (current.localName === tag) return current;
+  const next = document.createElement(tag);
+  for (const { name, value } of current.attributes) next.setAttribute(name, value);
+  next.removeAttribute('aria-level');
+  next.append(...current.childNodes);
+  current.replaceWith(next);
+  return next;
+}
+
+function setPageMetadata(app) {
+  const { title, description, url, image, imageAlt } = pageMetadata(app);
+  document.title = title;
+  document.querySelector('link[rel="canonical"]').href = url;
+  for (const [selector, value] of [
+    ['[name="description"], [property="og:description"], [name="twitter:description"]', description],
+    ['[property="og:title"], [name="twitter:title"]', title],
+    ['[property="og:url"]', url],
+    ['[property="og:image"], [name="twitter:image"]', image],
+    ['[property="og:image:alt"], [name="twitter:image:alt"]', imageAlt],
+  ]) {
+    for (const meta of document.querySelectorAll(selector)) meta.content = value;
+  }
+}
+
+function goToFragment(moveFocus) {
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target || target.closest('[hidden]')) return false;
+  if (moveFocus) target.focus({ preventScroll: true });
+  target.scrollIntoView({ behavior: 'instant' });
+  return true;
+}
+
+function display(app, moveFocus, initial) {
+  // After in-page navigation only the new app should request art on rotation.
+  if (!initial) document.querySelectorAll('[data-cover-preload]').forEach(link => link.remove());
   storyMotion?.destroy();
   storyMotion = null;
   active = app;
@@ -146,30 +208,39 @@ function display(app, moveFocus) {
   story.hidden = !app;
   studioLink.hidden = Boolean(app);
   closeStory.hidden = !app;
+  const pagePath = new URL(app ? app + '/' : './', siteRoot);
+  document.querySelector('.skip-link').href = pagePath.href + '#main-content';
+  headingLevel('collection-title', app ? 'h2' : 'h1');
+  const heading = headingLevel('story-title', app ? 'h1' : 'h2');
   if (app) {
     const item = apps[app];
     last = app;
     document.body.dataset.app = app;
-    document.title = item.name + ' · The Everyday Collection · gLitCh Labs';
-    heading.innerHTML = appWordmark(item.name);
-    cover.querySelector('.cover-intro').textContent = item.product.heroIntro;
-    coverStores.setAttribute('aria-label', item.name + ' downloads');
-    coverStores.innerHTML = storeLinks(item.product.stores);
-    showCover(app);
-    storyMotion = renderStory(app, content);
+    // Leave the server-rendered hero in place on a cold link, including any
+    // download link the visitor has already focused while scripts were loading.
+    if (!initial) {
+      heading.innerHTML = appWordmark(item.name);
+      cover.querySelector('.cover-intro').textContent = item.product.heroIntro;
+      coverStores.setAttribute('aria-label', item.name + ' downloads');
+      coverStores.innerHTML = storeLinks(item.product.stores, siteRoot.href);
+      showCover(app);
+    }
+    storyMotion = renderStory(app, content, siteRoot.href);
+    content.querySelector('[data-story-skip]').href = pagePath.href + '#story-links';
     if (moveFocus) heading.focus({ preventScroll: true });
   } else {
     delete document.body.dataset.app;
-    document.title = 'The Everyday Collection · gLitCh Labs';
+    showImages(home);
     content.replaceChildren();
     if (moveFocus && last) document.getElementById(last).focus({ preventScroll: true });
   }
   for (const link of menu.querySelectorAll('.index-item')) {
-    if (link.hash === '#' + app) link.setAttribute('aria-current', 'page');
+    if (appAt(new URL(link.href)) === app) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
+  if (!initial) setPageMetadata(app);
   setReadingBar(false);
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  if (!goToFragment(moveFocus) && !initial) window.scrollTo({ top: 0, behavior: 'instant' });
   measureCover();
   tune(app);
 }
@@ -196,9 +267,10 @@ function framePlate(id, nearCover) {
   flightPlate.style.viewTransitionName = 'selected-plate';
 }
 
-function route(moveFocus, animate = moveFocus) {
-  const key = location.hash.slice(1);
-  const app = Object.hasOwn(apps, key) ? key : null;
+let requestedApp;
+function route(app, moveFocus, animate = moveFocus) {
+  const initial = requestedApp === undefined;
+  requestedApp = app;
   const from = active;
   const fromIndex = menu.open;
   const nearCover = window.scrollY < window.innerHeight * .5;
@@ -215,7 +287,7 @@ function route(moveFocus, animate = moveFocus) {
       menu.classList.remove('index-motion');
       menu.close();
     }
-    display(app, moveFocus);
+    display(app, moveFocus, initial);
   };
   if (!animate || active === app || reduce.matches) {
     apply();
@@ -248,16 +320,34 @@ function route(moveFocus, animate = moveFocus) {
 }
 
 document.addEventListener('click', event => {
-  const link = event.target.closest('a[href^="#"]');
-  if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  const key = link.hash.slice(1);
-  if (key !== 'collection' && !Object.hasOwn(apps, key)) return;
+  const link = event.target.closest('a[href]');
+  if (!link || event.defaultPrevented || link.target || link.hasAttribute('download') ||
+      event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const url = new URL(link.href);
+  const app = appAt(url);
+  if (app === undefined || url.hash || url.search) return;
   event.preventDefault();
-  if (link.hash !== location.hash) history.pushState(null, '', link.hash);
-  route(true, event.detail > 0);
+  if (url.href !== location.href) history.pushState(null, '', url);
+  route(app, true, event.detail > 0);
 });
-window.addEventListener('hashchange', () => route(true));
+function followLocation() {
+  const url = new URL(location.href);
+  const legacy = url.hash.slice(1);
+  let app = appAt(url);
+  if (app === undefined) return;
+  if (Object.hasOwn(apps, legacy) || legacy === 'collection') {
+    app = legacy === 'collection' ? null : legacy;
+    const destination = new URL(app ? app + '/' : './', siteRoot);
+    destination.search = url.search;
+    history.replaceState(history.state, '', destination);
+  }
+  if (requestedApp !== app) route(app, true);
+  else if (active === app && location.hash) goToFragment(true);
+}
+window.addEventListener('popstate', followLocation);
+window.addEventListener('hashchange', followLocation);
 menuButton.addEventListener('click', event => {
+  showImages(menu);
   menu.classList.toggle('index-motion', event.detail > 0 && !reduce.matches);
   menu.showModal();
   menuButton.setAttribute('aria-expanded', 'true');
@@ -285,7 +375,7 @@ document.querySelector('.read-story').addEventListener('click', event => {
 });
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 document.documentElement.classList.add('interactive');
-route(false);
+route(appAt(new URL(location.href)), false);
 if (!active && !reduce.matches) {
   home.classList.add('arriving');
   document.querySelector('.title-line:last-child').addEventListener('animationend', () => home.classList.remove('arriving'), { once: true });

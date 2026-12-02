@@ -18,13 +18,13 @@ Run the following from the repository root and open [The Everyday Collection](ht
 python -m http.server 8089 --bind 127.0.0.1 --protocol HTTP/1.1
 ```
 
-Direct chapter URLs end in `#expenses`, `#aura` and `#lumen`. Index opens the chapter list from anywhere. Close or Escape restores focus to the app that opened the story. Sound starts with an explicit tap. The collection has a four-note signature, and each app has a short phrase with its own timbre.
+Each app has a static entry page. [Expenses](expenses/), [AURA](aura/) and [Lumen](lumen/) open directly on their own hero and store links. Older collection bookmarks ending in `#expenses`, `#aura` or `#lumen` resolve to the corresponding page. The first Tab reaches a skip link. Index opens the chapter list, and Close or Escape returns focus to the app in the collection. Sound starts with an explicit tap. The collection has a four-note signature, and each app has a short phrase with its own timbre.
 
 ## Materials and behavior
 
 The collection uses the studio’s transparent app artwork and freestanding dot mark. The three wordmarks carry their studio punctuation in champagne for Expenses, copper for AURA and gold for Lumen. The satin and the three chapter still lifes were generated for v5. Cormorant Garamond, DM Sans and Manrope are self-hosted with their licenses.
 
-The fabric shader lights the satin folds on devices with a hover pointer. Touch-only devices use the same photograph and smaller app emblems. Portrait layouts stack the three objects. Product links remain usable with JavaScript disabled.
+The fabric shader lights the satin folds on devices with a hover pointer. Touch-only devices use the same photograph and smaller app emblems. Portrait layouts stack the three objects. The collection, product hero, feature overview, store links and support links work with JavaScript disabled.
 
 The three chapters share local copies of GSAP and ScrollTrigger. Touch scrolling is native. On desktop, Lenis runs while a wheel or programmatic scroll is moving. Each chapter holds its opening beneath the masthead when the whole scene fits. Lumen also traces the ray during ordinary page scrolling when its book is taller than the available space. The manual controls work with reduced motion or unavailable motion scripts.
 
@@ -39,6 +39,10 @@ Lumen’s optics plate combines matching unlit and illuminated views of the same
 Each hero links directly to the two platforms where the app is available. The labels distinguish public releases, betas and Lumen’s invite-only Android beta. The interactive story leads into a text-only overview of the app’s features. The store links appear again at the foot of the page, alongside support and policies. [Expenses](https://theglitchlabs.com/expenses/) · [AURA](https://theglitchlabs.com/aura/) · [Lumen](https://theglitchlabs.com/lumen/)
 
 The three product modules contain the headlines, features, platform labels, store destinations and links to the maintained studio documents. [Product content](products/)
+
+The collection and product HTML are generated from the shared content and templates. From the repository root, run `node scripts/build-v5-pages.mjs` after editing them. Run `node scripts/build-v5-pages.mjs --check` to check the four committed documents against their sources. [Page generator](../scripts/build-v5-pages.mjs)
+
+Each page provides its own canonical URL and social card. The public base URL points to the tester site, and its pages use `noindex,nofollow`. Update the public base and regenerate the pages when moving to the studio domain. [Page metadata](page-meta.js)
 
 ## Reference and verification
 

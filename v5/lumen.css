@@ -211,8 +211,24 @@ body[data-app='lumen'] .lumen-library {
   font: 500 14px/1.4 var(--body);
 }
 .lumen-turn i { font: normal 26px/1 var(--display); }
+.lumen-turn::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 auto;
+  width: clamp(16px, 2.8vw, 36px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  transform-origin: bottom right;
+  transform: scale(0);
+  background: linear-gradient(135deg, #fff8e8, #e4c39c 47%, #bc987d 49%, #ac826e 50%, #ebcdb1 56%, var(--lumen-leaf) 83%);
+  box-shadow: -1px -1px 2px #65472e30;
+}
+.lumen-turn:focus-visible::after { transform: scale(1); }
+.lumen-turn:focus-visible span { text-decoration: underline; text-underline-offset: .2em; }
 @media (hover: hover) and (pointer: fine) {
   .lumen-turn:hover { color: var(--app-foreground); }
+  .lumen-turn:hover::after { transform: scale(1); }
+  .lumen-turn:hover span { text-decoration: underline; text-underline-offset: .2em; }
 }
 .lumen-turn:focus-visible { outline-color: var(--app-accent); }
 body[data-app='lumen'] .study-close {
@@ -222,6 +238,7 @@ body[data-app='lumen'] .study-close {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .lumen-turn::after { transition: transform 180ms var(--ease); }
   .turn-by-pointer .lumen-leaf-question { transition: transform 220ms var(--ease); }
   .turn-by-pointer.is-turned .lumen-leaf-question { transition-duration: 280ms; }
   .turn-by-pointer .lumen-leaf-question::after { transition: opacity 160ms ease; }

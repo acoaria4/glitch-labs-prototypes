@@ -1,0 +1,38 @@
+import { expensesProduct } from './products/expenses.js';
+import { auraProduct } from './products/aura.js';
+import { lumenProduct } from './products/lumen.js';
+
+export const PUBLIC_BASE = 'https://acoaria4.github.io/glitch-labs-prototypes/v5/';
+export const PHONE_COVER_MEDIA = '(max-width: 600px) and (max-aspect-ratio: 1/1)';
+
+export function coverAsset(id, phone) {
+  return 'assets/' + id + '-world' + (phone ? '-1050' : '') + '.webp';
+}
+
+export const products = {
+  expenses: {
+    name: 'Expenses', accessVerb: 'Get', category: 'Personal & shared spending', product: expensesProduct,
+    theme: '#141216', imageAlt: 'Expenses by gLitCh Labs. A dark ledger carries the brass Expenses emblem.',
+  },
+  aura: {
+    name: 'AURA', accessVerb: 'Try', category: 'Tamil astrology', product: auraProduct,
+    theme: '#28151d', imageAlt: 'AURA by gLitCh Labs. Gold rings circle an ivory crescent on plum velvet.',
+  },
+  lumen: {
+    name: 'Lumen', accessVerb: 'Try', category: 'School revision', product: lumenProduct,
+    theme: '#321020', imageAlt: 'Lumen by gLitCh Labs. A ruby-bound book opens onto ivory and blue pages.',
+  },
+};
+
+export function pageMetadata(id = null, base = PUBLIC_BASE) {
+  const app = products[id];
+  const collectionTitle = 'The Everyday Collection · gLitCh Labs';
+  return {
+    title: app ? app.name + ' · ' + collectionTitle : collectionTitle,
+    description: app ? app.product.heroIntro : 'Explore three everyday apps by gLitCh Labs through their objects, materials, and design.',
+    url: new URL(app ? id + '/' : './', base).href,
+    image: new URL('assets/share/' + (app ? id : 'collection') + '.jpg', base).href,
+    imageAlt: app ? app.imageAlt : 'Expenses, AURA and Lumen on dark satin. gLitCh Labs: Small by choice. Thoughtful by nature.',
+    theme: app ? app.theme : '#171411',
+  };
+}

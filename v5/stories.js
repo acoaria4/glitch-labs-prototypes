@@ -1,23 +1,12 @@
 import { expensePrint, mountExpensePrint } from './expense-print.js';
 import { moonPhases, mountMoonPhases } from './moon-phases.js';
 import { recallBook, mountRecallBook } from './recall-book.js';
-import { expensesProduct } from './products/expenses.js';
-import { auraProduct } from './products/aura.js';
-import { lumenProduct } from './products/lumen.js';
+import { products } from './page-meta.js';
 
 export const chapters = {
-  expenses: {
-    name: 'Expenses', accessVerb: 'Get',
-    product: expensesProduct, opening: expensePrint, mount: mountExpensePrint,
-  },
-  aura: {
-    name: 'AURA', accessVerb: 'Try',
-    product: auraProduct, opening: moonPhases, mount: mountMoonPhases,
-  },
-  lumen: {
-    name: 'Lumen', accessVerb: 'Try',
-    product: lumenProduct, opening: recallBook, mount: mountRecallBook,
-  },
+  expenses: { ...products.expenses, opening: expensePrint, mount: mountExpensePrint },
+  aura: { ...products.aura, opening: moonPhases, mount: mountMoonPhases },
+  lumen: { ...products.lumen, opening: recallBook, mount: mountRecallBook },
 };
 
 export function appWordmark(name) {
@@ -25,10 +14,7 @@ export function appWordmark(name) {
 }
 
 function productOverview({ name, product }) {
-  const section = document.createElement('section');
-  section.className = 'product-overview';
-  section.setAttribute('aria-labelledby', 'product-title');
-  section.innerHTML = `
+  return `<section class="product-overview" aria-labelledby="product-title">
     <div class="product-spread">
       <header class="product-heading">
         <p class="product-label">Inside ${appWordmark(name)}</p>
@@ -36,15 +22,15 @@ function productOverview({ name, product }) {
       </header>
       <dl class="product-features">${product.features.map(feature => `
         <div><dt>${feature.title}</dt><dd>${feature.text}</dd></div>`).join('')}</dl>
-    </div>`;
-  return section;
+    </div>
+  </section>`;
 }
 
-export function storeLinks(stores) {
+export function storeLinks(stores, rootPrefix = './') {
   return stores.map(({ platform, status, label, href }) => `
-    <a class="store-option" href="${href}">
+    <a class="store-option" href="${href}" tabindex="0">
       <span class="store-medallion" aria-hidden="true">
-        <svg viewBox="0 0 24 24" focusable="false"><use href="assets/store-marks.svg#${platform.toLowerCase()}"></use></svg>
+        <svg viewBox="0 0 24 24" focusable="false"><use href="${rootPrefix}assets/store-marks.svg#${platform.toLowerCase()}"></use></svg>
       </span>
       <span class="store-caption">
         <span class="store-platform">${status ? platform + ' · ' + status : platform}</span>
@@ -53,28 +39,28 @@ export function storeLinks(stores) {
     </a>`).join('');
 }
 
-function productAccess({ name, product, accessVerb }) {
-  const footer = document.createElement('footer');
-  footer.id = 'story-links';
-  footer.className = 'study-close';
-  footer.setAttribute('aria-labelledby', 'access-title');
-  footer.innerHTML = `
+function productAccess({ name, product, accessVerb }, rootPrefix) {
+  return `<footer id="story-links" class="study-close" tabindex="-1" aria-labelledby="access-title">
     <div class="product-release">
       <div class="release-copy">
         <h2 id="access-title">${accessVerb} ${appWordmark(name)}</h2>
         <p>${product.availability}</p>
       </div>
-      <nav class="download-options store-links" aria-label="${name} downloads">
-        ${storeLinks(product.stores)}
+      <nav class="download-options store-links" aria-label="${name} store links and availability">${storeLinks(product.stores, rootPrefix)}
       </nav>
     </div>
     <div class="product-colophon">
       <nav class="product-resources" aria-label="${name} resources">
         ${product.resources.map(resource => `<a href="${resource.href}">${resource.label}</a>`).join('')}
       </nav>
-      <a class="study-return" href="#collection">Back to the collection <span aria-hidden="true">↩</span></a>
-    </div>`;
-  return footer;
+      <a class="study-return" href="${rootPrefix}">Back to the collection <span aria-hidden="true">↩</span></a>
+    </div>
+  </footer>`;
+}
+
+// These sections are also printed in the static product documents.
+export function productDetails(app, rootPrefix = './') {
+  return productOverview(app) + '\n' + productAccess(app, rootPrefix);
 }
 
 // Each chapter owns its observer, including during rapid index or history changes.
@@ -95,14 +81,20 @@ function watchEditorialEntries(container) {
   return observer;
 }
 
-export function renderStory(appId, container) {
+export function renderStory(appId, container, rootPrefix = './') {
   const chapter = chapters[appId];
   if (!chapter) {
     container.replaceChildren();
+    delete container.dataset.product;
     return;
   }
   const opening = chapter.opening();
-  container.replaceChildren(opening, productOverview(chapter), productAccess(chapter));
+  if (container.dataset.product !== appId || !container.querySelector('.product-overview')) {
+    container.innerHTML = productDetails(chapter, rootPrefix);
+    container.dataset.product = appId;
+  }
+  container.querySelector('.study-material')?.remove();
+  container.prepend(opening);
   const scene = chapter.mount(opening);
   const entries = watchEditorialEntries(container);
   return {

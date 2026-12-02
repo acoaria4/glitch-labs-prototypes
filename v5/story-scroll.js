@@ -125,6 +125,7 @@ function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onP
   let wheelFrame = 0;
   let layoutWidth, layoutHeight, headerHeight;
   let focusBeforeRefresh;
+  let fragmentBeforeRefresh;
   let disposed = false;
 
   const syncMenu = () => { if (menu.open) lenis?.stop(); else lenis?.start(); };
@@ -157,10 +158,27 @@ function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onP
       control.focus({ preventScroll: true });
     }
   }
-  function rememberFocus() { focusBeforeRefresh = document.activeElement; }
+  // A deep link can already be at the footer when a pin spacer is inserted
+  // or refreshed. Only anchor it if the reader can currently see it.
+  function visibleFragment() {
+    // History can restore the hash before the router mounts its new target;
+    // WebKit then leaves :target empty even when the footer has focus.
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target || !(section.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING) ||
+        section.contains(target)) return null;
+    const rect = target.getBoundingClientRect();
+    return rect.top < innerHeight && rect.bottom > masthead.offsetHeight
+      ? { element: target, top: rect.top } : null;
+  }
+  function rememberFocus() {
+    focusBeforeRefresh = document.activeElement;
+    fragmentBeforeRefresh = visibleFragment();
+  }
   function finishRefresh() {
     restoreFocus(focusBeforeRefresh);
     focusBeforeRefresh = null;
+    if (fragmentBeforeRefresh) restoreAnchor(fragmentBeforeRefresh);
+    fragmentBeforeRefresh = null;
   }
 
   function clearPin() {
@@ -203,7 +221,7 @@ function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onP
   }
 
   function finishLayout(previous) {
-    const place = initialPlace;
+    const place = initialPlace ?? (!previous ? visibleFragment() : null);
     initialPlace = null;
     const fits = section.offsetHeight <= window.innerHeight - masthead.offsetHeight + 2;
     if (!fits) {

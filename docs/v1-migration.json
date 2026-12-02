@@ -1,21 +1,155 @@
 {
   "source_repository": "gLitCh-Labs-Releases",
-  "source_head": "96f28c53100b647ec7ada06c194da01f066ade38",
-  "date": "2026-10-18",
-  "note": "Local source site snapshot. HTML adds noindex,nofollow metadata; other copied files are byte-identical. Source Git metadata, deployment configuration, domain binding, verification page, and internal tooling were not copied.",
+  "source_head": "b0e57723d71e81771d4894719053e35730292c97",
+  "source_tree": "ea57cea7769aa03de22f10124c72136be2b2b44e",
+  "date": "2026-12-02",
+  "note": "Complete tracked tree of the studio release served by GitHub Pages. All files retain the original Git blob bytes and paths under v1/.",
   "files": [
+    {
+      "source": ".cursor/user-rule-templates/README.md",
+      "target": "v1/.cursor/user-rule-templates/README.md",
+      "source_sha256": "e265b9eb6b3ee447d9de1e11a3f8b36e653aeb9b9823e6ca28071610a19a935e",
+      "target_sha256": "e265b9eb6b3ee447d9de1e11a3f8b36e653aeb9b9823e6ca28071610a19a935e",
+      "adaptation": null
+    },
+    {
+      "source": ".cursor/user-rule-templates/going-for-release.mdc",
+      "target": "v1/.cursor/user-rule-templates/going-for-release.mdc",
+      "source_sha256": "d901bf975e356b4f2f59557918e93a8e1105311daeba170fad233b64741c6710",
+      "target_sha256": "d901bf975e356b4f2f59557918e93a8e1105311daeba170fad233b64741c6710",
+      "adaptation": null
+    },
+    {
+      "source": ".cursor/user-rule-templates/host-caches-no-redownload.mdc",
+      "target": "v1/.cursor/user-rule-templates/host-caches-no-redownload.mdc",
+      "source_sha256": "acb67fa5d419866dc723786e313891e3013bbb9f6048e39b7a5bb1aa6d15df38",
+      "target_sha256": "acb67fa5d419866dc723786e313891e3013bbb9f6048e39b7a5bb1aa6d15df38",
+      "adaptation": null
+    },
+    {
+      "source": ".cursor/user-rule-templates/move-to-new-branch.mdc",
+      "target": "v1/.cursor/user-rule-templates/move-to-new-branch.mdc",
+      "source_sha256": "72cb8de2331e4f11352ef9a23c6db1644a29b9a77ec2cc994d52cc4bd39194ac",
+      "target_sha256": "72cb8de2331e4f11352ef9a23c6db1644a29b9a77ec2cc994d52cc4bd39194ac",
+      "adaptation": null
+    },
+    {
+      "source": ".cursor/user-rule-templates/root-run-py.mdc",
+      "target": "v1/.cursor/user-rule-templates/root-run-py.mdc",
+      "source_sha256": "c5a291340e0f2e4303c95c399ec9cdd6934881f43e5bca2c3dfa0c68a754d9d8",
+      "target_sha256": "c5a291340e0f2e4303c95c399ec9cdd6934881f43e5bca2c3dfa0c68a754d9d8",
+      "adaptation": null
+    },
+    {
+      "source": ".cursor/user-rule-templates/ship.mdc",
+      "target": "v1/.cursor/user-rule-templates/ship.mdc",
+      "source_sha256": "6a2a3584c33b3116d023f44ca81c7690a71cb55a9c687100e53f5275e2bd339e",
+      "target_sha256": "6a2a3584c33b3116d023f44ca81c7690a71cb55a9c687100e53f5275e2bd339e",
+      "adaptation": null
+    },
+    {
+      "source": ".gitignore",
+      "target": "v1/.gitignore",
+      "source_sha256": "f8a1e9b814c220f91495b68eebc81a2ff85e4b40da38729054a4620c1ca8bf3c",
+      "target_sha256": "f8a1e9b814c220f91495b68eebc81a2ff85e4b40da38729054a4620c1ca8bf3c",
+      "adaptation": null
+    },
+    {
+      "source": ".impeccable/design.json",
+      "target": "v1/.impeccable/design.json",
+      "source_sha256": "0b8827a95657dbbf59de9161097f3ecd7bd7fb3fe607abfb7bab52379f6a1ee7",
+      "target_sha256": "0b8827a95657dbbf59de9161097f3ecd7bd7fb3fe607abfb7bab52379f6a1ee7",
+      "adaptation": null
+    },
+    {
+      "source": ".impeccable/surfaces/aura-get.md",
+      "target": "v1/.impeccable/surfaces/aura-get.md",
+      "source_sha256": "445607c5f668a17afe74cb870ebd5b03f2dac38f89fdaf6b0956269a4d49e9d1",
+      "target_sha256": "445607c5f668a17afe74cb870ebd5b03f2dac38f89fdaf6b0956269a4d49e9d1",
+      "adaptation": null
+    },
+    {
+      "source": ".impeccable/surfaces/expenses-get.md",
+      "target": "v1/.impeccable/surfaces/expenses-get.md",
+      "source_sha256": "6cdb04288e124df587d7fdaa69b61e85a4ce1b2e4db4a8a22bf88e93d6844112",
+      "target_sha256": "6cdb04288e124df587d7fdaa69b61e85a4ce1b2e4db4a8a22bf88e93d6844112",
+      "adaptation": null
+    },
+    {
+      "source": ".impeccable/surfaces/lumen-get.md",
+      "target": "v1/.impeccable/surfaces/lumen-get.md",
+      "source_sha256": "1bd941ea1ceda136bc7a4a14b8c4ef3c74955ececb4e38efe5bc063a580e89cc",
+      "target_sha256": "1bd941ea1ceda136bc7a4a14b8c4ef3c74955ececb4e38efe5bc063a580e89cc",
+      "adaptation": null
+    },
+    {
+      "source": ".nojekyll",
+      "target": "v1/.nojekyll",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "target_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "adaptation": null
+    },
+    {
+      "source": "CNAME",
+      "target": "v1/CNAME",
+      "source_sha256": "d647e7cadee2a23b3a7f80ab2737bd3267aecc849cda09c6e130cd1395e59709",
+      "target_sha256": "d647e7cadee2a23b3a7f80ab2737bd3267aecc849cda09c6e130cd1395e59709",
+      "adaptation": null
+    },
+    {
+      "source": "LUMEN-LEGAL-REVIEW.md",
+      "target": "v1/LUMEN-LEGAL-REVIEW.md",
+      "source_sha256": "08cccb4876086e9403192e767b5209a5a4e07f883a8806e35b4583d4f8005622",
+      "target_sha256": "08cccb4876086e9403192e767b5209a5a4e07f883a8806e35b4583d4f8005622",
+      "adaptation": null
+    },
+    {
+      "source": "PERFORMANCE.md",
+      "target": "v1/PERFORMANCE.md",
+      "source_sha256": "f246f9acd8246f252b8c737bef0ea655e4db46d2c97f18bbda8d0a32ef2341dd",
+      "target_sha256": "f246f9acd8246f252b8c737bef0ea655e4db46d2c97f18bbda8d0a32ef2341dd",
+      "adaptation": null
+    },
+    {
+      "source": "README.md",
+      "target": "v1/README.md",
+      "source_sha256": "f86dd0a70a9ef074289a66f4c7fae4c0dcd411c1f613116e682e09fe04ee77a4",
+      "target_sha256": "f86dd0a70a9ef074289a66f4c7fae4c0dcd411c1f613116e682e09fe04ee77a4",
+      "adaptation": null
+    },
+    {
+      "source": "RUNWAY-PROMPT.md",
+      "target": "v1/RUNWAY-PROMPT.md",
+      "source_sha256": "bb745eec457d5a8a5f7953e9df4c7c04331ace5d9cff36a9f24be732d5d51cf9",
+      "target_sha256": "bb745eec457d5a8a5f7953e9df4c7c04331ace5d9cff36a9f24be732d5d51cf9",
+      "adaptation": null
+    },
     {
       "source": "about.html",
       "target": "v1/about.html",
-      "source_sha256": "8b5850c428770dd5a970c2a4df14381c5fd8f6a7cfcb7ecd4759958b03788429",
-      "target_sha256": "19a3368eaac01bfbaac38545f3986d6bd65303de7f49305b3a6013f5172f1343",
-      "adaptation": "Added noindex,nofollow metadata only."
+      "source_sha256": "4da5c8240306cd50a62b343492e4e9fd09f18b9655d308db1dd4eca1211c0883",
+      "target_sha256": "4da5c8240306cd50a62b343492e4e9fd09f18b9655d308db1dd4eca1211c0883",
+      "adaptation": null
+    },
+    {
+      "source": "assets/aura-glitchlabs.webp",
+      "target": "v1/assets/aura-glitchlabs.webp",
+      "source_sha256": "5d6bccbc3f418826210464f761582901b906951a1862066e3d2fcdd5aca79ac0",
+      "target_sha256": "5d6bccbc3f418826210464f761582901b906951a1862066e3d2fcdd5aca79ac0",
+      "adaptation": null
     },
     {
       "source": "assets/aura.png",
       "target": "v1/assets/aura.png",
       "source_sha256": "383112b9a1ffedf915defe57ba55ca5cbfe5549b1cdf73eaa6f3cd55ecefa39e",
       "target_sha256": "383112b9a1ffedf915defe57ba55ca5cbfe5549b1cdf73eaa6f3cd55ecefa39e",
+      "adaptation": null
+    },
+    {
+      "source": "assets/compressed/README.md",
+      "target": "v1/assets/compressed/README.md",
+      "source_sha256": "53d8c95ee8f3c5d168cef64f754e600fb28fd90f262d8c859e4224221b0694fb",
+      "target_sha256": "53d8c95ee8f3c5d168cef64f754e600fb28fd90f262d8c859e4224221b0694fb",
       "adaptation": null
     },
     {
@@ -56,15 +190,15 @@
     {
       "source": "assets/compressed/manifest.json",
       "target": "v1/assets/compressed/manifest.json",
-      "source_sha256": "db598df8826c73c228a8ade5b1fe9edb290f0745ba7e6bc16c484ca2cd986938",
-      "target_sha256": "db598df8826c73c228a8ade5b1fe9edb290f0745ba7e6bc16c484ca2cd986938",
+      "source_sha256": "36335bf555e7c4afbe2c1c6fa4e1b69e4479594cf0d8838ef0b11ebd19654cd7",
+      "target_sha256": "36335bf555e7c4afbe2c1c6fa4e1b69e4479594cf0d8838ef0b11ebd19654cd7",
       "adaptation": null
     },
     {
-      "source": "assets/compressed/README.md",
-      "target": "v1/assets/compressed/README.md",
-      "source_sha256": "947063d55c4e6fa44970ac452d5e6f9ce3579696274ad84d8f75ee0109b1865f",
-      "target_sha256": "947063d55c4e6fa44970ac452d5e6f9ce3579696274ad84d8f75ee0109b1865f",
+      "source": "assets/expenses-glitchlabs.webp",
+      "target": "v1/assets/expenses-glitchlabs.webp",
+      "source_sha256": "48e9080564efb0bf4288e863e562e822da0431247ff23943f562b294b2481990",
+      "target_sha256": "48e9080564efb0bf4288e863e562e822da0431247ff23943f562b294b2481990",
       "adaptation": null
     },
     {
@@ -75,10 +209,17 @@
       "adaptation": null
     },
     {
+      "source": "assets/fonts/README.md",
+      "target": "v1/assets/fonts/README.md",
+      "source_sha256": "704bf8d9ec18af09d13ce23435f607c309950fb06506cc59f36ceb5528d57cb1",
+      "target_sha256": "704bf8d9ec18af09d13ce23435f607c309950fb06506cc59f36ceb5528d57cb1",
+      "adaptation": null
+    },
+    {
       "source": "assets/fonts/cormorantgaramond-OFL.txt",
       "target": "v1/assets/fonts/cormorantgaramond-OFL.txt",
-      "source_sha256": "b2306305139223cbc000c2b9feffaa741687056066c227ba34de31c98eda0814",
-      "target_sha256": "b2306305139223cbc000c2b9feffaa741687056066c227ba34de31c98eda0814",
+      "source_sha256": "60700d351cac4650c51f3f9db318d2a420f8b45052dba2715eb5fec41f0f6956",
+      "target_sha256": "60700d351cac4650c51f3f9db318d2a420f8b45052dba2715eb5fec41f0f6956",
       "adaptation": null
     },
     {
@@ -196,22 +337,15 @@
     {
       "source": "assets/fonts/manrope-OFL.txt",
       "target": "v1/assets/fonts/manrope-OFL.txt",
-      "source_sha256": "e178bfe7c691e41a2a106ce56f285f079355593dc78e918d30b39cf0714c70d3",
-      "target_sha256": "e178bfe7c691e41a2a106ce56f285f079355593dc78e918d30b39cf0714c70d3",
+      "source_sha256": "e01b637272e0cbdfb240184dd98ea5cc671556d9894dae2668d92ab2c906787c",
+      "target_sha256": "e01b637272e0cbdfb240184dd98ea5cc671556d9894dae2668d92ab2c906787c",
       "adaptation": null
     },
     {
       "source": "assets/fonts/outfit-OFL.txt",
       "target": "v1/assets/fonts/outfit-OFL.txt",
-      "source_sha256": "916fdcb34129e58b62d12a9d27ac746bb8742bc42409521c1438521cfcea7eb5",
-      "target_sha256": "916fdcb34129e58b62d12a9d27ac746bb8742bc42409521c1438521cfcea7eb5",
-      "adaptation": null
-    },
-    {
-      "source": "assets/fonts/README.md",
-      "target": "v1/assets/fonts/README.md",
-      "source_sha256": "26d96b55520b6926a514e429b7032e25190fe0cdc159cda9a92c6faa788acb64",
-      "target_sha256": "26d96b55520b6926a514e429b7032e25190fe0cdc159cda9a92c6faa788acb64",
+      "source_sha256": "c676351bf8576b9aba743cd5eaa8c0e7ee0d51f805d720447b4df4ddb6a2e416",
+      "target_sha256": "c676351bf8576b9aba743cd5eaa8c0e7ee0d51f805d720447b4df4ddb6a2e416",
       "adaptation": null
     },
     {
@@ -219,6 +353,13 @@
       "target": "v1/assets/glitchlabs.png",
       "source_sha256": "38e8cca8175cb95f708e18c7d5585c6e6075154f33b899a0b5472bf260427a1c",
       "target_sha256": "38e8cca8175cb95f708e18c7d5585c6e6075154f33b899a0b5472bf260427a1c",
+      "adaptation": null
+    },
+    {
+      "source": "assets/lumen-glitchlabs.webp",
+      "target": "v1/assets/lumen-glitchlabs.webp",
+      "source_sha256": "1c580e0e7a472f76b4e9b8b5b1d8d7b6beba3a1c0b512156f8b95850f717dc0f",
+      "target_sha256": "1c580e0e7a472f76b4e9b8b5b1d8d7b6beba3a1c0b512156f8b95850f717dc0f",
       "adaptation": null
     },
     {
@@ -243,10 +384,10 @@
       "adaptation": null
     },
     {
-      "source": "assets/optimized/css/get.de431b5a6d15dc26.min.css",
-      "target": "v1/assets/optimized/css/get.de431b5a6d15dc26.min.css",
-      "source_sha256": "de431b5a6d15dc263088b467fb04fd1be5cf266008185b1ba4d45f0216219e12",
-      "target_sha256": "de431b5a6d15dc263088b467fb04fd1be5cf266008185b1ba4d45f0216219e12",
+      "source": "assets/optimized/css/get.9f77f394296272dd.min.css",
+      "target": "v1/assets/optimized/css/get.9f77f394296272dd.min.css",
+      "source_sha256": "9f77f394296272ddca6418bf931da749368d7c938efd2bdb503fab6c3b0cecde",
+      "target_sha256": "9f77f394296272ddca6418bf931da749368d7c938efd2bdb503fab6c3b0cecde",
       "adaptation": null
     },
     {
@@ -294,8 +435,8 @@
     {
       "source": "assets/optimized/fonts/cormorantgaramond-OFL.txt",
       "target": "v1/assets/optimized/fonts/cormorantgaramond-OFL.txt",
-      "source_sha256": "b2306305139223cbc000c2b9feffaa741687056066c227ba34de31c98eda0814",
-      "target_sha256": "b2306305139223cbc000c2b9feffaa741687056066c227ba34de31c98eda0814",
+      "source_sha256": "60700d351cac4650c51f3f9db318d2a420f8b45052dba2715eb5fec41f0f6956",
+      "target_sha256": "60700d351cac4650c51f3f9db318d2a420f8b45052dba2715eb5fec41f0f6956",
       "adaptation": null
     },
     {
@@ -413,15 +554,15 @@
     {
       "source": "assets/optimized/fonts/manrope-OFL.txt",
       "target": "v1/assets/optimized/fonts/manrope-OFL.txt",
-      "source_sha256": "e178bfe7c691e41a2a106ce56f285f079355593dc78e918d30b39cf0714c70d3",
-      "target_sha256": "e178bfe7c691e41a2a106ce56f285f079355593dc78e918d30b39cf0714c70d3",
+      "source_sha256": "e01b637272e0cbdfb240184dd98ea5cc671556d9894dae2668d92ab2c906787c",
+      "target_sha256": "e01b637272e0cbdfb240184dd98ea5cc671556d9894dae2668d92ab2c906787c",
       "adaptation": null
     },
     {
       "source": "assets/optimized/fonts/outfit-OFL.txt",
       "target": "v1/assets/optimized/fonts/outfit-OFL.txt",
-      "source_sha256": "916fdcb34129e58b62d12a9d27ac746bb8742bc42409521c1438521cfcea7eb5",
-      "target_sha256": "916fdcb34129e58b62d12a9d27ac746bb8742bc42409521c1438521cfcea7eb5",
+      "source_sha256": "c676351bf8576b9aba743cd5eaa8c0e7ee0d51f805d720447b4df4ddb6a2e416",
+      "target_sha256": "c676351bf8576b9aba743cd5eaa8c0e7ee0d51f805d720447b4df4ddb6a2e416",
       "adaptation": null
     },
     {
@@ -490,232 +631,449 @@
     {
       "source": "assets/optimized/js/script.97ea315461fc350c.js",
       "target": "v1/assets/optimized/js/script.97ea315461fc350c.js",
-      "source_sha256": "95d1291e90e3c124751617bd21399b016dca50fa3040bf2196a07dfafa58dce2",
-      "target_sha256": "95d1291e90e3c124751617bd21399b016dca50fa3040bf2196a07dfafa58dce2",
+      "source_sha256": "97ea315461fc350c809485a76262363c10effd977d5684c006e904212304f742",
+      "target_sha256": "97ea315461fc350c809485a76262363c10effd977d5684c006e904212304f742",
       "adaptation": null
     },
     {
       "source": "assets/optimized/manifest.json",
       "target": "v1/assets/optimized/manifest.json",
-      "source_sha256": "c5e94ec5055d7ead662937fdc4fc96fc7fd5abfa339aa5881bf50dc2b3e3e889",
-      "target_sha256": "c5e94ec5055d7ead662937fdc4fc96fc7fd5abfa339aa5881bf50dc2b3e3e889",
+      "source_sha256": "34482cabbffe3c42054f4bba6d446c715ec833fa2cdbcec81a03d26f2ac970c2",
+      "target_sha256": "34482cabbffe3c42054f4bba6d446c715ec833fa2cdbcec81a03d26f2ac970c2",
       "adaptation": null
     },
     {
       "source": "aura/data-controls.html",
       "target": "v1/aura/data-controls.html",
-      "source_sha256": "33bbcb2af78be1e0d12817b643222f02d5a6c2a4ebfbade1a46165110b1f824b",
-      "target_sha256": "e8ef41f4e70deaef50ac14aacc6550ef1330ea897fc478f4917818886a5ea613",
-      "adaptation": "Added noindex,nofollow metadata only."
+      "source_sha256": "4e7b728e013b91bc8c674ec1a36586db57f90a72202b70fd0bd55996057f054c",
+      "target_sha256": "4e7b728e013b91bc8c674ec1a36586db57f90a72202b70fd0bd55996057f054c",
+      "adaptation": null
     },
     {
       "source": "aura/get/index.html",
       "target": "v1/aura/get/index.html",
-      "source_sha256": "c7f90fdb212203427e3995ce31b87a2b04365e6aa34ea315e5b56a78d8e0580a",
-      "target_sha256": "b935bd4bbc52dc0dabd344e30e84673f035b53d82d563ba84d4a4c2c0c4dfa3d",
-      "adaptation": "Added noindex,nofollow metadata only."
+      "source_sha256": "e4fd3baeb45ffe4d65ad09e94eecb67234094abb3130526c67f4646b705891c8",
+      "target_sha256": "e4fd3baeb45ffe4d65ad09e94eecb67234094abb3130526c67f4646b705891c8",
+      "adaptation": null
     },
     {
       "source": "aura/index.html",
       "target": "v1/aura/index.html",
-      "source_sha256": "6ae464e7e566a909455be98dcea09475f1c726fa60525d3b917dcdf1d2147c17",
-      "target_sha256": "587b7aa012cd794eed049d6c319a14fff4280d1d62475a1e22a6b798b271daef",
-      "adaptation": "Added noindex,nofollow metadata only."
+      "source_sha256": "3f17add2d9ac96142bce90c4d98d4cf6be2b802d1f23eecdd22810c39eb1e137",
+      "target_sha256": "3f17add2d9ac96142bce90c4d98d4cf6be2b802d1f23eecdd22810c39eb1e137",
+      "adaptation": null
     },
     {
       "source": "aura/privacy.html",
       "target": "v1/aura/privacy.html",
-      "source_sha256": "b48ba5b708588ded837233f6bd1cd074452bfc3997937ddbe8401e33fdede635",
-      "target_sha256": "5ddd2fadecf29bae354a6e74d13839da8b46e0dc43cf20d06677275063565ce8",
-      "adaptation": "Added noindex,nofollow metadata only."
+      "source_sha256": "faeee91be98a53212b68f0f6e919d0c04f898492ce20016c0507608b28c2eb41",
+      "target_sha256": "faeee91be98a53212b68f0f6e919d0c04f898492ce20016c0507608b28c2eb41",
+      "adaptation": null
     },
     {
       "source": "aura/support.html",
       "target": "v1/aura/support.html",
-      "source_sha256": "a8e3fb47f60a84db6a66f3ab4798c4b6b628d4483ce637d2cd51b4d42bf0c1fe",
-      "target_sha256": "1bc38e9034286f57906bba83cc8c6b28d07689030b1fda2529f8d08c6cedac6f",
-      "adaptation": "Added noindex,nofollow metadata only."
+      "source_sha256": "95c2258125a9f151b649c1a64f2ee269e304e4207c9e9eedfcb127a4066c82e0",
+      "target_sha256": "95c2258125a9f151b649c1a64f2ee269e304e4207c9e9eedfcb127a4066c82e0",
+      "adaptation": null
+    },
+    {
+      "source": "aura/terms.html",
+      "target": "v1/aura/terms.html",
+      "source_sha256": "1db6ca8605d06607f32b08d6566792cbf4a1c7840c7ecc18bbe7d65b86e36ba7",
+      "target_sha256": "1db6ca8605d06607f32b08d6566792cbf4a1c7840c7ecc18bbe7d65b86e36ba7",
+      "adaptation": null
     },
     {
       "source": "contact.html",
       "target": "v1/contact.html",
-      "source_sha256": "330eea5bee74e5daa3fa5c4efcaeb1fee066d337a4cd1c6c10172f317db097f2",
-      "target_sha256": "46a8b1d6bdaf43439d068729e2ed9a7f4f38916a98bb65632a069ba4c102d6a2",
-      "adaptation": "Added noindex,nofollow metadata only."
+      "source_sha256": "4438c78e8ba283297c7ca96f8c56c3c5f473bb5f0db2a4bb440104f511eefdf7",
+      "target_sha256": "4438c78e8ba283297c7ca96f8c56c3c5f473bb5f0db2a4bb440104f511eefdf7",
+      "adaptation": null
+    },
+    {
+      "source": "content/aura/data-controls.html",
+      "target": "v1/content/aura/data-controls.html",
+      "source_sha256": "9c50c3744693f447f4b2808d8b71ebab3d02324eaea85bd685ff0d919478085b",
+      "target_sha256": "9c50c3744693f447f4b2808d8b71ebab3d02324eaea85bd685ff0d919478085b",
+      "adaptation": null
+    },
+    {
+      "source": "content/aura/privacy.html",
+      "target": "v1/content/aura/privacy.html",
+      "source_sha256": "990a42feee398383cd9eff6ad48230309f279b52f5f1822f026c6dd6b727b242",
+      "target_sha256": "990a42feee398383cd9eff6ad48230309f279b52f5f1822f026c6dd6b727b242",
+      "adaptation": null
+    },
+    {
+      "source": "content/aura/support.html",
+      "target": "v1/content/aura/support.html",
+      "source_sha256": "b429ee0a5265d3abb04736d0b0e46abb238c9e2026671bc8e40fabc959a22926",
+      "target_sha256": "b429ee0a5265d3abb04736d0b0e46abb238c9e2026671bc8e40fabc959a22926",
+      "adaptation": null
+    },
+    {
+      "source": "content/aura/terms.html",
+      "target": "v1/content/aura/terms.html",
+      "source_sha256": "bf4a2ed9f02e22a0e4ac2cd44be7983f62bc28294c910f663df0981357a940e9",
+      "target_sha256": "bf4a2ed9f02e22a0e4ac2cd44be7983f62bc28294c910f663df0981357a940e9",
+      "adaptation": null
+    },
+    {
+      "source": "content/expenses/delete-account.html",
+      "target": "v1/content/expenses/delete-account.html",
+      "source_sha256": "f3bb0b9bc74b7b548772f97c029de1605f3dd613524b07ec66db1081422b4cfc",
+      "target_sha256": "f3bb0b9bc74b7b548772f97c029de1605f3dd613524b07ec66db1081422b4cfc",
+      "adaptation": null
+    },
+    {
+      "source": "content/expenses/invite.html",
+      "target": "v1/content/expenses/invite.html",
+      "source_sha256": "48a886558dc81a2f4c349192073e4c1b5d10095445ed386384b99a8608ce5304",
+      "target_sha256": "48a886558dc81a2f4c349192073e4c1b5d10095445ed386384b99a8608ce5304",
+      "adaptation": null
+    },
+    {
+      "source": "content/expenses/privacy.html",
+      "target": "v1/content/expenses/privacy.html",
+      "source_sha256": "2a4ce41d0a5ed79ddd5fc06beb9bd773075fcaf817a5339d4386ac7b97caf58e",
+      "target_sha256": "2a4ce41d0a5ed79ddd5fc06beb9bd773075fcaf817a5339d4386ac7b97caf58e",
+      "adaptation": null
+    },
+    {
+      "source": "content/expenses/support.html",
+      "target": "v1/content/expenses/support.html",
+      "source_sha256": "26fddc0d8fd955b26b899eca57f448ebe8e67548d7091c1d3a36f4137fab6af0",
+      "target_sha256": "26fddc0d8fd955b26b899eca57f448ebe8e67548d7091c1d3a36f4137fab6af0",
+      "adaptation": null
+    },
+    {
+      "source": "content/lumen/data-controls.html",
+      "target": "v1/content/lumen/data-controls.html",
+      "source_sha256": "76ca15a786560dba75303d89d859e23d156d4c9462cd8de7eb7f915363864106",
+      "target_sha256": "76ca15a786560dba75303d89d859e23d156d4c9462cd8de7eb7f915363864106",
+      "adaptation": null
+    },
+    {
+      "source": "content/lumen/delete-account.html",
+      "target": "v1/content/lumen/delete-account.html",
+      "source_sha256": "0bdf0cac36a14a59108299fe5c55ec92136ccbed372c231fb80be764ae212d0b",
+      "target_sha256": "0bdf0cac36a14a59108299fe5c55ec92136ccbed372c231fb80be764ae212d0b",
+      "adaptation": null
+    },
+    {
+      "source": "content/lumen/privacy.html",
+      "target": "v1/content/lumen/privacy.html",
+      "source_sha256": "0ba870b1ea191449cd6cbbf6a592699fcce065fcb32b7e81419de5e4884f4d98",
+      "target_sha256": "0ba870b1ea191449cd6cbbf6a592699fcce065fcb32b7e81419de5e4884f4d98",
+      "adaptation": null
+    },
+    {
+      "source": "content/lumen/support.html",
+      "target": "v1/content/lumen/support.html",
+      "source_sha256": "4e2129d81268d4b8e5da2a2bd1a9f8726da2d0f0ad3a032e4194609aada4d701",
+      "target_sha256": "4e2129d81268d4b8e5da2a2bd1a9f8726da2d0f0ad3a032e4194609aada4d701",
+      "adaptation": null
+    },
+    {
+      "source": "content/lumen/terms.html",
+      "target": "v1/content/lumen/terms.html",
+      "source_sha256": "5f3b46fe1b74459c5c6a2039692025d519a27c68cc76de4d65850702480455eb",
+      "target_sha256": "5f3b46fe1b74459c5c6a2039692025d519a27c68cc76de4d65850702480455eb",
+      "adaptation": null
+    },
+    {
+      "source": "content/studio/about.html",
+      "target": "v1/content/studio/about.html",
+      "source_sha256": "46d9d280f257f07382677d66be80ebe42cb39e3b9e372b1dfcc272fea31bf180",
+      "target_sha256": "46d9d280f257f07382677d66be80ebe42cb39e3b9e372b1dfcc272fea31bf180",
+      "adaptation": null
+    },
+    {
+      "source": "content/studio/contact.html",
+      "target": "v1/content/studio/contact.html",
+      "source_sha256": "7d1b6351a8a2de51f747fade307f6987f7a4d56c7d4981f2e44169157dbe0df6",
+      "target_sha256": "7d1b6351a8a2de51f747fade307f6987f7a4d56c7d4981f2e44169157dbe0df6",
+      "adaptation": null
     },
     {
       "source": "documents.css",
       "target": "v1/documents.css",
-      "source_sha256": "34bd6ebe8a37c3552449d542d6270d20b92119786eba7ff528fe927a560f93f1",
-      "target_sha256": "34bd6ebe8a37c3552449d542d6270d20b92119786eba7ff528fe927a560f93f1",
+      "source_sha256": "8e038c89e8c79bbea03ffd4f16524d4b9394b42c7e5c2f2dc2e9fc7e4713efa0",
+      "target_sha256": "8e038c89e8c79bbea03ffd4f16524d4b9394b42c7e5c2f2dc2e9fc7e4713efa0",
       "adaptation": null
     },
     {
       "source": "expenses/delete-account.html",
       "target": "v1/expenses/delete-account.html",
-      "source_sha256": "cf8d75f12412271869bd51afb47b3ee2f36479a54454f15410eb26232b0556c5",
-      "target_sha256": "d2d39d17cc217f550d54840969928f56a7bf6bdf1595d7c71df70b4e4cacb4f0",
-      "adaptation": "Added noindex,nofollow metadata only."
+      "source_sha256": "481eb86e7d38d793d63710ade7b069e1937b0646ee94b63385f97e5b82661c41",
+      "target_sha256": "481eb86e7d38d793d63710ade7b069e1937b0646ee94b63385f97e5b82661c41",
+      "adaptation": null
     },
     {
       "source": "expenses/get/index.html",
       "target": "v1/expenses/get/index.html",
-      "source_sha256": "8ef5072df0a7dada5f343d34843bfb7dcc928bc4ef3d979f290d7ede6662ac83",
-      "target_sha256": "39bb21d3248107477b2fe26ed59aaa58aee7eb1a2f51669fc0ff865e999c8bd9",
-      "adaptation": "Added noindex,nofollow metadata only."
+      "source_sha256": "03fda65070653767a5f76384a6dfa0d74bf6d66bc2b2ca96877d601c2b5adba5",
+      "target_sha256": "03fda65070653767a5f76384a6dfa0d74bf6d66bc2b2ca96877d601c2b5adba5",
+      "adaptation": null
     },
     {
       "source": "expenses/index.html",
       "target": "v1/expenses/index.html",
-      "source_sha256": "1d19fd5a125ac6d0164bd1600103f5229f12d68d24dadcba77a80ad1dfdb75f4",
-      "target_sha256": "e9b34e6ac28a25732863edc57a727adcdf4bfef8d4eca6c287f96f748f5fac54",
-      "adaptation": "Added noindex,nofollow metadata only."
+      "source_sha256": "689fe288b5bdefe9d7b4bed33ab6aedce2a9609fbaf1b053e9603bcc573110b2",
+      "target_sha256": "689fe288b5bdefe9d7b4bed33ab6aedce2a9609fbaf1b053e9603bcc573110b2",
+      "adaptation": null
     },
     {
       "source": "expenses/invite.html",
       "target": "v1/expenses/invite.html",
-      "source_sha256": "6e3466dad9971d1c29e68cf2b2e4a620f946627fff4f6a726df27dd56ec40688",
-      "target_sha256": "cd4cae12ffc3e9a364d029fbf10d995104c597049138e961baecf876add50258",
-      "adaptation": "Added noindex,nofollow metadata only."
+      "source_sha256": "acab1a505b9ac5fe29bfc46f1ccb2493dcdc171add2c931776c7f076c17321b2",
+      "target_sha256": "acab1a505b9ac5fe29bfc46f1ccb2493dcdc171add2c931776c7f076c17321b2",
+      "adaptation": null
     },
     {
       "source": "expenses/privacy.html",
       "target": "v1/expenses/privacy.html",
-      "source_sha256": "209bb2e0bd34c7fe61c845546addb2121adc1132ecfa12f409d24532edac1fbd",
-      "target_sha256": "02b718d706e058941effa1a8b80d580cd22c0c9dafe5a799cb4e8bceaccc70a1",
-      "adaptation": "Added noindex,nofollow metadata only."
+      "source_sha256": "d1fe01a2e29311122a777ac872a7112f51a5abd7f5685a37fb4fa713909089d0",
+      "target_sha256": "d1fe01a2e29311122a777ac872a7112f51a5abd7f5685a37fb4fa713909089d0",
+      "adaptation": null
     },
     {
       "source": "expenses/support.html",
       "target": "v1/expenses/support.html",
-      "source_sha256": "1ef9135b2a63ed7357c607f0f80d206ae40196e6830af25f091d12a5769b5fb3",
-      "target_sha256": "64b38730b5d3d16d05a39d9a979db716992b5156d5f177a1745c65f056ccfb3c",
-      "adaptation": "Added noindex,nofollow metadata only."
+      "source_sha256": "e851648fb49a01a7b692a5d6316a2f8c7b7bec23714a5213bb58c65ded06dbc3",
+      "target_sha256": "e851648fb49a01a7b692a5d6316a2f8c7b7bec23714a5213bb58c65ded06dbc3",
+      "adaptation": null
     },
     {
       "source": "fonts.css",
       "target": "v1/fonts.css",
-      "source_sha256": "0a7fa88296bfa054da60b327f2989df1a14937e74130d33203a82dd2d0f3dba3",
-      "target_sha256": "0a7fa88296bfa054da60b327f2989df1a14937e74130d33203a82dd2d0f3dba3",
+      "source_sha256": "05f410a7dd3f35cf1d9e3112375cbc87e22919cdac9cd160b221c9a66819b70f",
+      "target_sha256": "05f410a7dd3f35cf1d9e3112375cbc87e22919cdac9cd160b221c9a66819b70f",
       "adaptation": null
     },
     {
       "source": "get.css",
       "target": "v1/get.css",
-      "source_sha256": "255fe9b37aaecba67307c2f8a6e0a205b5c472d371d326e2fd94c9b5d567bc23",
-      "target_sha256": "255fe9b37aaecba67307c2f8a6e0a205b5c472d371d326e2fd94c9b5d567bc23",
+      "source_sha256": "c75d6d82a8dfc8d7d73ac1c02a8e55ae14e71b39e877e038a02635dd3b28b0b2",
+      "target_sha256": "c75d6d82a8dfc8d7d73ac1c02a8e55ae14e71b39e877e038a02635dd3b28b0b2",
+      "adaptation": null
+    },
+    {
+      "source": "googleb368479d645c4aab.html",
+      "target": "v1/googleb368479d645c4aab.html",
+      "source_sha256": "b75dc85ca9ff09d42209fecfea4cb98872a9c05889ee612bf555b76843013065",
+      "target_sha256": "b75dc85ca9ff09d42209fecfea4cb98872a9c05889ee612bf555b76843013065",
       "adaptation": null
     },
     {
       "source": "index.html",
       "target": "v1/index.html",
-      "source_sha256": "ecb7ad3438e970acab3fc5e2fdd5f51c2b896ea84d3851c791516ab8edcfee65",
-      "target_sha256": "6b2514959747dd9f8246c9cf5a9c6a03d8af4653ab2d17027e86b3e0a5724185",
-      "adaptation": "Added noindex,nofollow metadata only."
+      "source_sha256": "cdd6afb13052240fce3c7dba2e264e37c8b0b712120eb1a10d78f5afad4b8e5c",
+      "target_sha256": "cdd6afb13052240fce3c7dba2e264e37c8b0b712120eb1a10d78f5afad4b8e5c",
+      "adaptation": null
     },
     {
       "source": "invite.js",
       "target": "v1/invite.js",
-      "source_sha256": "5811ad5467143afa13c339293a2aa6cdbdcc4b6efd15e5c7ec19a1e291fa0f76",
-      "target_sha256": "5811ad5467143afa13c339293a2aa6cdbdcc4b6efd15e5c7ec19a1e291fa0f76",
+      "source_sha256": "3197968cd8bef24a63c3fd4e71d267dc2847d4f583e340afacfcca5aa47be262",
+      "target_sha256": "3197968cd8bef24a63c3fd4e71d267dc2847d4f583e340afacfcca5aa47be262",
       "adaptation": null
     },
     {
       "source": "lumen/data-controls.html",
       "target": "v1/lumen/data-controls.html",
-      "source_sha256": "4100a1219db834f11b88027178c2952304a74829ff34ff909f46f2e3173b9db6",
-      "target_sha256": "d9bcb797110d38d8cc09148c0f77eedf4a3da2f06c1f14bd55010d90ada4e309",
-      "adaptation": "Added noindex,nofollow metadata only."
+      "source_sha256": "e36f9ea44d1930c5e4e5cdd2e4e66c1b91e6ed5879c60777f914e1e9c12bc8c2",
+      "target_sha256": "e36f9ea44d1930c5e4e5cdd2e4e66c1b91e6ed5879c60777f914e1e9c12bc8c2",
+      "adaptation": null
     },
     {
       "source": "lumen/delete-account.html",
       "target": "v1/lumen/delete-account.html",
-      "source_sha256": "be654dbcf1be8d7e6cbcb464fe449d9c0768606567be9568b16a79e7a359070a",
-      "target_sha256": "5dc037d3d5147df5c542f3cc4c49ca95ae6f3746c47b4da088b90fdf094ea33b",
-      "adaptation": "Added noindex,nofollow metadata only."
+      "source_sha256": "5b715eb59511f87ef58e4043de09ed479e18b0c807519d739a4d840e2946eb8a",
+      "target_sha256": "5b715eb59511f87ef58e4043de09ed479e18b0c807519d739a4d840e2946eb8a",
+      "adaptation": null
     },
     {
       "source": "lumen/get/index.html",
       "target": "v1/lumen/get/index.html",
-      "source_sha256": "38936863f49111f939362e61d33f30ba3266bc36c5f0e8f546067c7120ede2e7",
-      "target_sha256": "f40dcfaeda50ec03e43604fabc4baf8b07c126c0b7de9c91decca94f1dea0a7b",
-      "adaptation": "Added noindex,nofollow metadata only."
+      "source_sha256": "3b3369977a7ade504bbb1b5d0c662c3502504bc0bef1521346c7c26e8f26c9d9",
+      "target_sha256": "3b3369977a7ade504bbb1b5d0c662c3502504bc0bef1521346c7c26e8f26c9d9",
+      "adaptation": null
     },
     {
       "source": "lumen/index.html",
       "target": "v1/lumen/index.html",
-      "source_sha256": "654bb4e5fc3c5900c9f6be962fdbf35f3e1d4e73c454ab71f005bee963f4c9c1",
-      "target_sha256": "a7f853c2676c69df63761173acd1c4de9a6338b9113c710d4e217162b8cb34be",
-      "adaptation": "Added noindex,nofollow metadata only."
+      "source_sha256": "a4103e0318e8b7fd6ea144510b7dcc99351ebcc01b1a161044d814ff2d30655f",
+      "target_sha256": "a4103e0318e8b7fd6ea144510b7dcc99351ebcc01b1a161044d814ff2d30655f",
+      "adaptation": null
     },
     {
       "source": "lumen/privacy.html",
       "target": "v1/lumen/privacy.html",
-      "source_sha256": "33e0bc8e614c33f77b52d89b6eb114e63d9a9cc54edf6581cb8883a7cb18259e",
-      "target_sha256": "cff2b8a9a2966a32e8bbabe0f6f4a47c9b6f3fef0ece75df2872e2a3af2f4789",
-      "adaptation": "Added noindex,nofollow metadata only."
+      "source_sha256": "912e3463185cf3c92f41a5b8d3008bdf8b2dd64d10f86d711785d81488e83b31",
+      "target_sha256": "912e3463185cf3c92f41a5b8d3008bdf8b2dd64d10f86d711785d81488e83b31",
+      "adaptation": null
     },
     {
       "source": "lumen/support.html",
       "target": "v1/lumen/support.html",
-      "source_sha256": "0fc547f2a614815a40766e906757c1fd98d7b8dfd781ba979424255915b0f4c0",
-      "target_sha256": "1a6bb3c48abb8c7c06f3cb3369a93a425c77007a7efcf010ffb19de3360e6379",
-      "adaptation": "Added noindex,nofollow metadata only."
+      "source_sha256": "98c8dcaa22e770ca39ba183274a0b4a8b606d2191ee6cef05e692381b5698b8a",
+      "target_sha256": "98c8dcaa22e770ca39ba183274a0b4a8b606d2191ee6cef05e692381b5698b8a",
+      "adaptation": null
     },
     {
       "source": "lumen/terms.html",
       "target": "v1/lumen/terms.html",
-      "source_sha256": "d36ae9b28f3c8512a9dd096e0e572e0630e5decff1ac42657a9b2ef3c021bc71",
-      "target_sha256": "3a597e5856932302ba779a76bb8f40f7bab33c4f3dbe54ae9d30f2a1b23a00f4",
-      "adaptation": "Added noindex,nofollow metadata only."
+      "source_sha256": "136d993fca6807d4819cc3a4ae12d35bb0a97db9c8553e3efe3b54eb8cec3cf5",
+      "target_sha256": "136d993fca6807d4819cc3a4ae12d35bb0a97db9c8553e3efe3b54eb8cec3cf5",
+      "adaptation": null
     },
     {
       "source": "mobile.css",
       "target": "v1/mobile.css",
-      "source_sha256": "0c72d81d9d6f44b14de16e59538e8af718ba3dafba9123bd09db0d4a08a36832",
-      "target_sha256": "0c72d81d9d6f44b14de16e59538e8af718ba3dafba9123bd09db0d4a08a36832",
+      "source_sha256": "b2db4cfc95cbcca5185fe53d9967ce6108e633fd92b853bbfb95dc6bff9d8f1f",
+      "target_sha256": "b2db4cfc95cbcca5185fe53d9967ce6108e633fd92b853bbfb95dc6bff9d8f1f",
       "adaptation": null
     },
     {
       "source": "navigation.css",
       "target": "v1/navigation.css",
-      "source_sha256": "194018c8d3e8c2af166444860d3cfaec3c35ca9a6c301d620c0a5867c1f79c42",
-      "target_sha256": "194018c8d3e8c2af166444860d3cfaec3c35ca9a6c301d620c0a5867c1f79c42",
+      "source_sha256": "e2acff9a5695c16514a743769cb63a2a1cbd3c2e87f2d2e3877040fbf95c62af",
+      "target_sha256": "e2acff9a5695c16514a743769cb63a2a1cbd3c2e87f2d2e3877040fbf95c62af",
+      "adaptation": null
+    },
+    {
+      "source": "performance-report.md",
+      "target": "v1/performance-report.md",
+      "source_sha256": "8a19a6cdcc478b47748a42139e491dac33abd154f4d8bd19b502dc36dd1f6393",
+      "target_sha256": "8a19a6cdcc478b47748a42139e491dac33abd154f4d8bd19b502dc36dd1f6393",
       "adaptation": null
     },
     {
       "source": "product-themes.css",
       "target": "v1/product-themes.css",
-      "source_sha256": "99800d9ab4e154426d0043869fbb0bbe5fb3fb8a74ec42acdefafd7a0c0c3451",
-      "target_sha256": "99800d9ab4e154426d0043869fbb0bbe5fb3fb8a74ec42acdefafd7a0c0c3451",
+      "source_sha256": "755c017880c0f287cf781b1384a63e6d958a887cdb12f20ae5a381f574490169",
+      "target_sha256": "755c017880c0f287cf781b1384a63e6d958a887cdb12f20ae5a381f574490169",
       "adaptation": null
     },
     {
       "source": "script.js",
       "target": "v1/script.js",
-      "source_sha256": "95d1291e90e3c124751617bd21399b016dca50fa3040bf2196a07dfafa58dce2",
-      "target_sha256": "95d1291e90e3c124751617bd21399b016dca50fa3040bf2196a07dfafa58dce2",
+      "source_sha256": "97ea315461fc350c809485a76262363c10effd977d5684c006e904212304f742",
+      "target_sha256": "97ea315461fc350c809485a76262363c10effd977d5684c006e904212304f742",
+      "adaptation": null
+    },
+    {
+      "source": "scripts/build-pages.py",
+      "target": "v1/scripts/build-pages.py",
+      "source_sha256": "7f2dde7426dfe27976b90ff4985700f2d2fa0412878a85d79bff138cff0fa89d",
+      "target_sha256": "7f2dde7426dfe27976b90ff4985700f2d2fa0412878a85d79bff138cff0fa89d",
+      "adaptation": null
+    },
+    {
+      "source": "scripts/capture-performance-visuals.cjs",
+      "target": "v1/scripts/capture-performance-visuals.cjs",
+      "source_sha256": "4e04b13a56ef0768719b9c0568a8875e7904f35c66be00dc46cf539092b5f5d2",
+      "target_sha256": "4e04b13a56ef0768719b9c0568a8875e7904f35c66be00dc46cf539092b5f5d2",
+      "adaptation": null
+    },
+    {
+      "source": "scripts/check-optimized.py",
+      "target": "v1/scripts/check-optimized.py",
+      "source_sha256": "265e2ff389f8b6a50543d567b2ad12f850698b745b3315165d1641382bdcafa7",
+      "target_sha256": "265e2ff389f8b6a50543d567b2ad12f850698b745b3315165d1641382bdcafa7",
+      "adaptation": null
+    },
+    {
+      "source": "scripts/check-pages.py",
+      "target": "v1/scripts/check-pages.py",
+      "source_sha256": "7ba245b33cf36fc646f9a18352740c0a950ad974082cbd6eba89a2b71b588b28",
+      "target_sha256": "7ba245b33cf36fc646f9a18352740c0a950ad974082cbd6eba89a2b71b588b28",
+      "adaptation": null
+    },
+    {
+      "source": "scripts/compress-icons.py",
+      "target": "v1/scripts/compress-icons.py",
+      "source_sha256": "03cb3b9a2b60bbe8b92b1b39927c032f5a2844f001dc32fa0a6aa9dc5532e370",
+      "target_sha256": "03cb3b9a2b60bbe8b92b1b39927c032f5a2844f001dc32fa0a6aa9dc5532e370",
+      "adaptation": null
+    },
+    {
+      "source": "scripts/fetch-fonts.py",
+      "target": "v1/scripts/fetch-fonts.py",
+      "source_sha256": "bb64c3d35b9bc58b167d0fb9a03a61ccdc460671df35570b19222219e7d6b44a",
+      "target_sha256": "bb64c3d35b9bc58b167d0fb9a03a61ccdc460671df35570b19222219e7d6b44a",
+      "adaptation": null
+    },
+    {
+      "source": "scripts/measure-performance.cjs",
+      "target": "v1/scripts/measure-performance.cjs",
+      "source_sha256": "cabbac15a81c4319b42fd483281bd8e0603b6add3645195b6dfccc3decdc7806",
+      "target_sha256": "cabbac15a81c4319b42fd483281bd8e0603b6add3645195b6dfccc3decdc7806",
+      "adaptation": null
+    },
+    {
+      "source": "scripts/optimize-assets.py",
+      "target": "v1/scripts/optimize-assets.py",
+      "source_sha256": "327b5e8d2a17ff06a31ef2fec7bea6b440012fc21bf145401b5029b0643db622",
+      "target_sha256": "327b5e8d2a17ff06a31ef2fec7bea6b440012fc21bf145401b5029b0643db622",
+      "adaptation": null
+    },
+    {
+      "source": "scripts/prepare-pages.py",
+      "target": "v1/scripts/prepare-pages.py",
+      "source_sha256": "94bab0a3246b1d522aad50fd2d726ece833ddd81cf8ffecac711a1317ce54698",
+      "target_sha256": "94bab0a3246b1d522aad50fd2d726ece833ddd81cf8ffecac711a1317ce54698",
+      "adaptation": null
+    },
+    {
+      "source": "scripts/requirements-performance.txt",
+      "target": "v1/scripts/requirements-performance.txt",
+      "source_sha256": "7c9b7618ecf19c7e0d7aa9452fca769726f629881332c13eb013adb46666be2b",
+      "target_sha256": "7c9b7618ecf19c7e0d7aa9452fca769726f629881332c13eb013adb46666be2b",
+      "adaptation": null
+    },
+    {
+      "source": "scripts/test-performance.cjs",
+      "target": "v1/scripts/test-performance.cjs",
+      "source_sha256": "0e97001427cb27953fae9d5e37185d6d30f86a529df17730ace2004510a8c2b6",
+      "target_sha256": "0e97001427cb27953fae9d5e37185d6d30f86a529df17730ace2004510a8c2b6",
+      "adaptation": null
+    },
+    {
+      "source": "scripts/test-snap-scroll.py",
+      "target": "v1/scripts/test-snap-scroll.py",
+      "source_sha256": "b077414c2dbb59624981dc9acded4c99fa9147934fa553220d5b88f15ab8f0d1",
+      "target_sha256": "b077414c2dbb59624981dc9acded4c99fa9147934fa553220d5b88f15ab8f0d1",
+      "adaptation": null
+    },
+    {
+      "source": "scripts/test-snap-touch.py",
+      "target": "v1/scripts/test-snap-touch.py",
+      "source_sha256": "7c79e295649b60ebe473c5c31e0d1df08ffbd9c6d80161c9185a5bf8c03aee27",
+      "target_sha256": "7c79e295649b60ebe473c5c31e0d1df08ffbd9c6d80161c9185a5bf8c03aee27",
       "adaptation": null
     },
     {
       "source": "studio-theme.css",
       "target": "v1/studio-theme.css",
-      "source_sha256": "990447947b0cf3833c151e6000b4b72cc9e0922b40298f632baaffe1a89ffed0",
-      "target_sha256": "990447947b0cf3833c151e6000b4b72cc9e0922b40298f632baaffe1a89ffed0",
+      "source_sha256": "7c33cd01ab56286d51fa0e67f892d47a4a9b7a5dc99ec62400f0859dafc194f7",
+      "target_sha256": "7c33cd01ab56286d51fa0e67f892d47a4a9b7a5dc99ec62400f0859dafc194f7",
       "adaptation": null
     },
     {
       "source": "styles.css",
       "target": "v1/styles.css",
-      "source_sha256": "6c557168968cdfc40d9a6d3e1a4acdcf18539dfb0f9b906d698b7d23d2edf6d0",
-      "target_sha256": "6c557168968cdfc40d9a6d3e1a4acdcf18539dfb0f9b906d698b7d23d2edf6d0",
+      "source_sha256": "8dcc1e51cc3a51229cbe6e1cc5f4b0d8d8dd4915f0252a0a56b1d38d1e360680",
+      "target_sha256": "8dcc1e51cc3a51229cbe6e1cc5f4b0d8d8dd4915f0252a0a56b1d38d1e360680",
       "adaptation": null
     },
     {
       "source": "typography.css",
       "target": "v1/typography.css",
-      "source_sha256": "59832a3a761f0e7e796d1e24cc5e5bf5f72df46b52eb8458e5bcf4be2e87e1b3",
-      "target_sha256": "59832a3a761f0e7e796d1e24cc5e5bf5f72df46b52eb8458e5bcf4be2e87e1b3",
+      "source_sha256": "13a74a3d4d88ecca3b3ab30cda6d57b5b6c8b378a859b1ecc890c910a15ec6a4",
+      "target_sha256": "13a74a3d4d88ecca3b3ab30cda6d57b5b6c8b378a859b1ecc890c910a15ec6a4",
       "adaptation": null
     }
   ]

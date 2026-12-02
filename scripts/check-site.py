@@ -3,6 +3,8 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import unquote, urljoin, urlsplit
 from urllib.request import url2pathname
+import hashlib
+import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,11 +35,27 @@ class Page(HTMLParser):
                 self.links.append((attrs[key], navigation, canonical))
 
 
+def check_v1_backup(files):
+    manifest = json.loads((ROOT / 'docs' / 'v1-migration.json').read_text(encoding='utf-8'))
+    expected = {entry['target']: entry['target_sha256'] for entry in manifest['files']}
+    assert len(expected) == len(manifest['files']), 'Duplicate v1 backup paths in manifest'
+    actual = {p.relative_to(ROOT).as_posix() for p in files if p.is_relative_to(ROOT / 'v1') and p.is_file()}
+    missing, extra = sorted(expected.keys() - actual), sorted(actual - expected.keys())
+    assert not (missing or extra), f'v1 backup file set differs: missing={missing}, extra={extra}'
+    for path, digest in expected.items():
+        assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest, f'v1 backup checksum differs: {path}'
+    return len(expected)
+
+
 files = [p for p in ROOT.rglob('*') if not SKIP.intersection(p.relative_to(ROOT).parts)]
 assert not any(p.is_symlink() for p in files), 'Keep versions independent: symbolic links are not allowed'
-proof = ROOT / 'v5' / 'googleb368479d645c4aab.html'
-assert proof.read_text(encoding='ascii').strip() == f'google-site-verification: {proof.name}', proof
-pages = {p.resolve(): Page(p) for p in files if p.suffix == '.html' and p != proof}
+backup_count = check_v1_backup(files)
+proofs = {ROOT / version / 'googleb368479d645c4aab.html' for version in ('v1', 'v5')}
+for proof in proofs:
+    assert proof.read_bytes() == f'google-site-verification: {proof.name}'.encode('ascii'), proof
+# Studio content fragments are checked in the context of the public pages generated from them.
+fragments = ROOT / 'v1' / 'content'
+pages = {p.resolve(): Page(p) for p in files if p.suffix == '.html' and p not in proofs and not p.is_relative_to(fragments)}
 checked = 0
 
 
@@ -79,4 +97,4 @@ for path in files:
             check_url(path, url.strip(' \t\r\n\'"'))
         for url in re.findall(r'@import\s+[\'"]([^\'"]+)[\'"]', text):
             check_url(path, url)
-print(f'PASS: {len(pages)} pages, {checked} local references, unique IDs, fragments, and version isolation.')
+print(f'PASS: {backup_count} v1 backup checksums, {len(pages)} pages, {checked} local references, unique IDs, fragments, and version isolation.')

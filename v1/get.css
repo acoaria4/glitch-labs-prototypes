@@ -31,3 +31,88 @@
  .product-site.get-site .landing-visual{grid-row:auto}
  .product-site.get-site .product-footer{flex-direction:row;justify-content:space-between}
 }
+
+.get-site .product-footer > a {
+  gap: 8px;
+}
+
+.get-site .store-links a.store-link,
+.get-site .store-links .store-link[aria-disabled="true"] {
+  transform: none;
+  transition: none;
+}
+
+.get-site.aura .store-links .store-link:first-child {
+  --button-metal: #cc9660;
+  --button-ink: #160e08;
+}
+
+.get-site.lumen .store-links .store-link:first-child {
+  --button-metal: #fc6e96;
+  --button-hover: #fb7da2;
+  --button-ink: #1d0a15;
+}
+
+.get-site .store-links a.store-link:first-child {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .get-site .store-links a.store-link:hover {
+    background: var(--store-glass);
+    border-color: var(--store-border);
+    box-shadow: none;
+  }
+
+  .get-site .store-links a.store-link:first-child:hover {
+    background: var(--button-metal);
+    border-color: var(--button-metal);
+  }
+}
+
+.get-site .store-links a.store-link:active {
+  background: color-mix(in srgb, var(--button-metal) 30%, var(--field));
+  border-color: var(--button-metal);
+}
+
+.get-site .store-links a.store-link:first-child:active {
+  background: color-mix(in srgb, var(--button-metal) 60%, var(--button-hover));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .get-site .store-links a.store-link {
+    transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .get-site .store-links a.store-link:hover {
+      transform: translateY(-2px);
+    }
+
+    .get-site .store-links a.store-link:first-child::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(110deg, transparent 34%, #ffffff26 50%, transparent 66%);
+      transform: translateX(-100%);
+    }
+
+    .get-site .store-links a.store-link:first-child:hover::after {
+      animation: get-store-reflection 480ms linear;
+    }
+  }
+
+  .get-site .store-links a.store-link:active {
+    transform: translateY(1px);
+    transition-duration: 55ms;
+  }
+}
+
+@keyframes get-store-reflection {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}

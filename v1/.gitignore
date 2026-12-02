@@ -1,0 +1,46 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Thumbnails / Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editors / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# Logs & temp
+*.log
+*.tmp
+*.temp
+.cache/
+
+# Local website experiments
+new_website*/
+
+# Impeccable local review captures
+.impeccable/review/
+
+# Local icon generation archives (not published)
+assets/generations/
+
+# Local website backups — root is the published site
+/old_main_website/
+/glitch-labs-website/
+
+# Local Play Store listing copy and artwork
+/play-store-listings/
+
+# Local iOS App Store listing copy
+/ios-store-listings/
+
+# Local archive of Social Composer after it moved to its own repo
+/social-composer-old.zip

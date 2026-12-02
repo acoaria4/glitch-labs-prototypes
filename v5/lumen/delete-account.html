@@ -26,20 +26,41 @@
   <link rel="icon" href="../assets/studio-favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../fonts.css">
   <link rel="stylesheet" href="../pages.css">
+  <link rel="stylesheet" href="../wordmarks.css">
   <link rel="stylesheet" href="../documents.css">
 </head>
 <body class="studio-shell" data-app="lumen">
   <a class="page-skip" href="#main-content">Skip to content</a>
   <header class="page-masthead">
     <a class="page-signature" href="../" aria-label="gLitCh Labs collection"><span>gLitCh <small>Labs</small></span></a>
-    <nav aria-label="Studio navigation"><a href="../about.html">About</a> <a href="../contact.html">Contact</a></nav>
+    <nav aria-label="Studio navigation"><a href="../">Apps</a> <a href="../about.html">About</a> <a href="../contact.html">Contact</a></nav>
   </header>
-  <main class="resource-document" id="main-content" tabindex="-1">
-  <div class="resource-reading">
-    <a class="resource-breadcrumb" href="./"><span aria-hidden="true">←</span> Lumen</a>
-    <article class="document-content" id="content"><h1>Delete your Lumen account</h1>
-<p>You can delete your Lumen sign-in account and public leaderboard profile in the app or request help by email. Store subscriptions, local learning progress and platform cloud backups require separate actions.</p>
-<h2 id="topic-1">Delete in the app</h2>
+  <main class="resource-document" data-kind="delete-account" id="main-content" tabindex="-1">
+  <div class="resource-strip"><nav aria-label="Lumen resources">
+    <a class="resource-brand" href="./"><img src="../assets/lumen-480.webp" alt="" width="32" height="32"><span data-wordmark="lumen">Lumen<span class="name-dot" aria-hidden="true">.</span></span></a>
+    <a href="#resources">App resources <span aria-hidden="true">↓</span></a>
+  </nav></div>
+  <article class="document-content" id="content">
+    <header class="document-mast">
+      <div class="mast-inner"><h1>Delete your Lumen account</h1>
+      </div>
+      <div class="mast-plate" aria-hidden="true"></div>
+    </header>
+    <div class="document-spread">
+      <aside class="reader-index">
+    <details class="contents-wide" open><summary>On this page</summary><nav aria-label="Document sections"><ol><li><a href="#topic-1">Delete in the app</a></li>
+<li><a href="#topic-2">Cancel renewal separately</a></li>
+<li><a href="#topic-3">Remove local progress separately</a></li>
+<li><a href="#topic-4">Cannot access the app or sign in?</a></li>
+<li><a href="#topic-5">What may remain</a></li></ol></nav></details>
+    <details class="contents-compact"><summary>On this page</summary><nav aria-label="Document sections"><ol><li><a href="#topic-1">Delete in the app</a></li>
+<li><a href="#topic-2">Cancel renewal separately</a></li>
+<li><a href="#topic-3">Remove local progress separately</a></li>
+<li><a href="#topic-4">Cannot access the app or sign in?</a></li>
+<li><a href="#topic-5">What may remain</a></li></ol></nav></details>
+  </aside>
+      <div class="reading-column"><p>You can delete your Lumen sign-in account and public leaderboard profile in the app or request help by email. Store subscriptions, local learning progress and platform cloud backups require separate actions.</p>
+<h2 id="topic-1" tabindex="-1">Delete in the app</h2>
 <ol>
 <li>Connect to the internet and open <strong>Settings → Data and privacy</strong> in Lumen.</li>
 <li>Choose <strong>Delete account</strong>.</li>
@@ -47,34 +68,36 @@
 <li>Wait for the account-deleted confirmation. If deletion fails, retry or contact support.</li>
 </ol>
 <p>This removes the public leaderboard nickname/profile and deletes the Firebase sign-in account used by Lumen. For Apple sign-in, the app also requests revocation of the Apple authorization. Your Google or Apple account itself is not deleted.</p>
-<h2 id="topic-2">Cancel renewal separately</h2>
+<h2 id="topic-2" tabindex="-1">Cancel renewal separately</h2>
 <p><strong>Deleting your Lumen account does not cancel your subscription.</strong> If you want to stop renewal, use <strong>Manage subscription</strong> before deleting, or visit <a href="https://apps.apple.com/account/subscriptions">Apple subscriptions</a> or <a href="https://play.google.com/store/account/subscriptions">Google Play subscriptions</a>. Account deletion is not conditional on cancellation, but billing continues unless you cancel through the store.</p>
-<h2 id="topic-3">Remove local progress separately</h2>
+<h2 id="topic-3" tabindex="-1">Remove local progress separately</h2>
 <p>Account deletion leaves your local learning profile and practice history on this device. To clear them, open <strong>Settings → Data and privacy → Reset app → Reset and start again</strong>. This also clears the local recovery copy. Repeat on other devices where you have used Lumen. Resetting alone does not delete Firebase sign-in or server-side daily-attempt records.</p>
 <p>Existing Google Play Games or Game Center/iCloud saved-game backups are separate from Firebase sign-in and are not automatically removed by account deletion or local reset. Use the relevant platform's data controls or contact us for help identifying the available removal route. Restoring an existing backup can bring its saved learning progress back to a device.</p>
-<h2 id="topic-4">Cannot access the app or sign in?</h2>
+<h2 id="topic-4" tabindex="-1">Cannot access the app or sign in?</h2>
 <p><a class="doc-action" href="mailto:glitchlabsio@gmail.com?subject=Lumen%20account%20deletion%20request">Request account deletion by email ↗</a></p>
 <p>Email <strong>glitchlabsio@gmail.com</strong> with the subject “Lumen account deletion request”. Include the Google or Apple sign-in email associated with Lumen, if known; Apple may use a private relay address. Tell us that you want your Lumen account deleted and whether you are also requesting deletion of associated support or billing-service data.</p>
 <p>We may ask for information needed to verify ownership and clarify the request. Never send passwords, one-time sign-in codes or full payment-card details. Sending an email does not immediately delete data or cancel store billing.</p>
-<h2 id="topic-5">What may remain</h2>
+<h2 id="topic-5" tabindex="-1">What may remain</h2>
 <p>The deleted leaderboard profile is hidden from rankings immediately. Minimal pseudonymous records remain temporarily to enforce daily-attempt limits and prevent repeat scoring. The ranking service's cleanup process removes deleted-profile and associated attempt records after a 42-day retention period, subject to cleanup completion. Your nickname is not publicly visible during that period.</p>
 <p>Firebase applies its deletion and backup-retention process. The app does not automatically delete RevenueCat customer records or Apple/Google transaction records when deleting Firebase sign-in. Provider records may remain for subscription servicing or accounting, security and legal requirements. Support correspondence is handled separately, with no fixed deletion deadline stated here.</p>
-<p>Contact us about associated data; we can explain the available deletion steps and any retention limits. Read the <a href="privacy.html">Privacy Policy</a>, <a href="data-controls.html">Data controls</a> and <a href="terms.html">Terms of Service</a> for details.</p>
-</article>
-  </div>
-  <aside class="resource-index"><nav aria-label="Lumen pages">
-    <a href="./">Overview</a>
-    <a href="get/">Get the app</a>
-    <a href="support.html">Support</a>
-<a href="privacy.html">Privacy</a>
-<a href="terms.html">Terms of service</a>
-<a href="data-controls.html">Data controls</a>
-<a href="delete-account.html" aria-current="page">Delete account</a>
-  </nav></aside>
+<p>Contact us about associated data; we can explain the available deletion steps and any retention limits. Read the <a href="privacy.html">Privacy Policy</a>, <a href="data-controls.html">Data controls</a> and <a href="terms.html">Terms of Service</a> for details.</p></div>
+    </div>
+  </article>
+  <section class="resource-directory" id="resources" tabindex="-1" aria-labelledby="resources-title">
+    <h2 id="resources-title"><span data-wordmark="lumen">Lumen<span class="name-dot" aria-hidden="true">.</span></span> resources</h2>
+    <nav aria-label="All Lumen resources">
+      <a href="../lumen/support.html">Support</a>
+<a href="../lumen/privacy.html">Privacy</a>
+<a href="../lumen/terms.html">Terms of use</a>
+<a href="../lumen/data-controls.html">Data controls</a>
+<a href="../lumen/delete-account.html" aria-current="page">Delete account</a>
+      <a href="get/">Get the app <span aria-hidden="true">→</span></a>
+    </nav>
+  </section>
 </main>
   <footer class="page-footer">
     <div><a href="../">Back to the collection <span aria-hidden="true">↩</span></a>
-    <nav aria-label="Studio links"><a href="../about.html">About</a> <a href="../contact.html">Contact</a> <a href="https://github.com/acoaria4/gLitCh-Labs-Releases">GitHub <span aria-hidden="true">↗</span></a></nav></div>
+    <nav aria-label="Studio links"><a href="../about.html">About</a> <a href="../contact.html">Contact</a> <a href="https://github.com/acoaria4/gLitCh-Labs-Releases">GitHub <span aria-hidden="true">↗</span></a> <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a></nav></div>
   </footer>
 </body>
 </html>

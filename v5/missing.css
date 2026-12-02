@@ -1,0 +1,56 @@
+.studio-shell {
+  --page-bg: #211b17;
+  --page-ink: #f6ebdc;
+  --page-muted: #d2c2b0;
+  --page-line: #58493c;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+.page-missing {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2.5rem, 8vw, 8rem);
+  align-content: center;
+  align-items: center;
+  width: min(calc(100% - 2 * var(--edge)), 76rem);
+  margin-inline: auto;
+  padding-block: clamp(3.5rem, 9vh, 8rem);
+}
+.missing-message p { max-width: 33ch; margin: 0; color: var(--page-muted); line-height: 1.55; }
+.missing-message .missing-code { font-size: .8rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+.missing-message h1 {
+  max-width: 8ch;
+  margin: .22em 0;
+  font: 500 clamp(3.7rem, 8.2vw, 8rem)/.91 var(--display);
+  letter-spacing: -.055em;
+}
+.missing-message h1 em { color: #e6c39b; white-space: nowrap; }
+.missing-home {
+  display: inline-flex; align-items: center; gap: .65rem; min-height: 44px;
+  margin-top: 1.15rem; font-weight: 500; text-decoration-thickness: 1px;
+}
+.missing-apps { border-top: 1px solid var(--page-line); }
+.missing-app {
+  display: grid;
+  grid-template-columns: clamp(3rem, 5.8vw, 5.65rem) 1fr auto;
+  align-items: center;
+  gap: clamp(.8rem, 1.7vw, 1.6rem);
+  border-bottom: 1px solid var(--page-line);
+  padding: clamp(.85rem, 1.5vw, 1.4rem) .3rem;
+  text-decoration: none;
+}
+.missing-art { aspect-ratio: 1; background: center / contain no-repeat; }
+.missing-expenses .missing-art { background-image: url('assets/expenses-480.webp'); }
+.missing-aura .missing-art { background-image: url('assets/aura-480.webp'); }
+.missing-lumen .missing-art { background-image: url('assets/lumen-480.webp'); }
+.missing-name { font: 500 clamp(2rem, 3.5vw, 3.5rem)/1 var(--display); letter-spacing: -.04em; }
+.missing-name small { display: block; margin-top: .4rem; color: var(--page-muted); font: 400 .88rem/1.4 var(--body); letter-spacing: normal; }
+.missing-app:hover .missing-name > span, .missing-app:focus-visible .missing-name > span { text-decoration: underline; text-decoration-thickness: 1px; }
+.missing-arrow { color: #e6c39b; }
+@media (max-width: 45rem) {
+  .page-missing { grid-template-columns: minmax(0, 1fr); max-width: 34rem; gap: 1.7rem; padding-block: clamp(1.6rem, 6vw, 2.6rem); }
+  .missing-message h1 { max-width: none; font-size: clamp(2.85rem, 9.5vw, 4.5rem); }
+  .missing-home { margin-top: .7rem; }
+}

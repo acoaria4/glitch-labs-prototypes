@@ -27,6 +27,7 @@
   <link rel="icon" href="../assets/studio-favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../fonts.css">
   <link rel="stylesheet" href="../pages.css">
+  <link rel="stylesheet" href="../wordmarks.css">
   <link rel="stylesheet" href="../documents.css">
   <script defer src="../invite.js"></script>
 </head>
@@ -34,29 +35,38 @@
   <a class="page-skip" href="#main-content">Skip to content</a>
   <header class="page-masthead">
     <a class="page-signature" href="../" aria-label="gLitCh Labs collection"><span>gLitCh <small>Labs</small></span></a>
-    <nav aria-label="Studio navigation"><a href="../about.html">About</a> <a href="../contact.html">Contact</a></nav>
+    <nav aria-label="Studio navigation"><a href="../">Apps</a> <a href="../about.html">About</a> <a href="../contact.html">Contact</a></nav>
   </header>
-  <main class="resource-document" id="main-content" tabindex="-1">
-  <div class="resource-reading">
-    <a class="resource-breadcrumb" href="./"><span aria-hidden="true">←</span> Expenses</a>
-    <article class="document-content" id="content"><h1>Join a shared group</h1>
-<p id="invite-message">Open this invite in Expenses, then sign in if asked to join the group.</p>
+  <main class="resource-document" data-kind="invite" id="main-content" tabindex="-1">
+  <div class="resource-strip"><nav aria-label="Expenses resources">
+    <a class="resource-brand" href="./"><img src="../assets/expenses-480.webp" alt="" width="32" height="32"><span data-wordmark="expenses">Expenses<span class="name-dot" aria-hidden="true">.</span></span></a>
+    <a href="#resources">App resources <span aria-hidden="true">↓</span></a>
+  </nav></div>
+  <article class="document-content" id="content">
+    <header class="document-mast">
+      <div class="mast-inner"><h1>Join a shared group</h1>
+      </div>
+      <div class="mast-plate" aria-hidden="true"></div>
+    </header>
+    <div class="document-spread short-document">
+      <div class="reading-column"><p id="invite-message">Open this invite in Expenses, then sign in if asked to join the group.</p>
 <p><a class="doc-action" id="open-invite" aria-disabled="true">Open in Expenses ↗</a></p>
 <noscript><p>Enable JavaScript to open this group invite in the Expenses app.</p></noscript>
-<h2 id="topic-1">Don’t have Expenses yet?</h2>
+<h2 id="topic-1" tabindex="-1">Don’t have Expenses yet?</h2>
 <p><a href="get/index.html">Install Expenses</a> on your phone, then return to this invite and choose Open in Expenses.</p>
-<h2 id="topic-2">Need a hand?</h2>
-<p>If your invite is missing or no longer works, ask the group owner for a new link. For other issues, visit <a href="support.html">Expenses support</a>.</p>
-</article>
-  </div>
-  <aside class="resource-index"><nav aria-label="Expenses pages">
-    <a href="./">Overview</a>
-    <a href="get/">Get the app</a>
-    <a href="support.html">Support</a>
-<a href="privacy.html">Privacy</a>
-<a href="delete-account.html">Delete account</a>
-<a href="invite.html" aria-current="page">Group invite</a>
-  </nav></aside>
+<h2 id="topic-2" tabindex="-1">Need a hand?</h2>
+<p>If your invite is missing or no longer works, ask the group owner for a new link. For other issues, visit <a href="support.html">Expenses support</a>.</p></div>
+    </div>
+  </article>
+  <section class="resource-directory" id="resources" tabindex="-1" aria-labelledby="resources-title">
+    <h2 id="resources-title"><span data-wordmark="expenses">Expenses<span class="name-dot" aria-hidden="true">.</span></span> resources</h2>
+    <nav aria-label="All Expenses resources">
+      <a href="../expenses/support.html">Support</a>
+<a href="../expenses/privacy.html">Privacy</a>
+<a href="../expenses/delete-account.html">Delete account</a>
+      <a href="get/">Get the app <span aria-hidden="true">→</span></a>
+    </nav>
+  </section>
 </main>
   <footer class="page-footer">
     <div><a href="../">Back to the collection <span aria-hidden="true">↩</span></a>

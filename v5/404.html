@@ -26,17 +26,37 @@
   <link rel="icon" href="./assets/studio-favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="./fonts.css">
   <link rel="stylesheet" href="./pages.css">
+  <link rel="stylesheet" href="./wordmarks.css">
+  <link rel="stylesheet" href="./missing.css">
 </head>
 <body class="studio-shell">
   <a class="page-skip" href="#main-content">Skip to content</a>
   <header class="page-masthead">
     <a class="page-signature" href="./" aria-label="gLitCh Labs collection"><span>gLitCh <small>Labs</small></span></a>
-    <nav aria-label="Studio navigation"><a href="./about.html">About</a> <a href="./contact.html">Contact</a></nav>
+    <nav aria-label="Studio navigation"><a href="./">Apps</a> <a href="./about.html">About</a> <a href="./contact.html">Contact</a></nav>
   </header>
   <main class="page-missing" id="main-content" tabindex="-1">
-      <p>404</p><h1>Page not found.</h1>
-      <p>This address doesn’t lead to a studio page.</p>
-      <a href="./">Explore the collection <span aria-hidden="true">→</span></a>
+      <header class="missing-message">
+        <p class="missing-code">Error 404</p>
+        <h1>Page <em>not found.</em></h1>
+        <p>If you followed a broken link, <a href="./contact.html">let the studio know</a>.</p>
+        <a class="missing-home" href="./">Explore the collection <span aria-hidden="true">→</span></a>
+      </header>
+      <nav class="missing-apps" aria-label="Find an app"><a class="missing-app missing-expenses" href="./expenses/">
+          <span class="missing-art" aria-hidden="true"></span>
+          <span class="missing-name"><span data-wordmark="expenses">Expenses<span class="name-dot" aria-hidden="true">.</span></span><small>Spending &amp; bill splits</small></span>
+          <span class="missing-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="missing-app missing-aura" href="./aura/">
+          <span class="missing-art" aria-hidden="true"></span>
+          <span class="missing-name"><span data-wordmark="aura">AURA<span class="name-dot" aria-hidden="true">.</span></span><small>Birth charts &amp; Tamil calendar</small></span>
+          <span class="missing-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="missing-app missing-lumen" href="./lumen/">
+          <span class="missing-art" aria-hidden="true"></span>
+          <span class="missing-name"><span data-wordmark="lumen">Lumen<span class="name-dot" aria-hidden="true">.</span></span><small>Quizzes for Grades 9–12</small></span>
+          <span class="missing-arrow" aria-hidden="true">→</span>
+        </a></nav>
     </main>
   <footer class="page-footer">
     <div><a href="./">Back to the collection <span aria-hidden="true">↩</span></a>

@@ -40,6 +40,7 @@ export function shell({ path, title, description, appId, body, styles = [], scri
   const app = products[appId];
   const invite = path === 'expenses/invite.html';
   const installPage = app && path === appId + '/get/index.html';
+  const backToTop = path === 'about.html' || (app && !installPage && !invite);
   const activeLink = (href, label) =>
     `<a href="${root}${href}"${href === path.replace(/index\.html$/, '') ? ' aria-current="page"' : ''}>${label}</a>`;
   const meta = {
@@ -60,12 +61,12 @@ export function shell({ path, title, description, appId, body, styles = [], scri
   <a class="page-skip" href="#main-content">Skip to content</a>
   <header class="page-masthead">
     <a class="page-signature" href="${root}" aria-label="gLitCh Labs collection"><span>gLitCh <small>Labs</small></span></a>
-    <nav aria-label="Studio navigation">${activeLink('about.html', 'About')} ${activeLink('contact.html', 'Contact')}</nav>
+    <nav aria-label="Studio navigation">${installPage ? '' : activeLink('', 'Apps') + ' '}${activeLink('about.html', 'About')} ${activeLink('contact.html', 'Contact')}</nav>
   </header>
   ${body}
   <footer class="page-footer">${footer ? '\n    ' + footer : ''}
     <div><a href="${root}">Back to the collection <span aria-hidden="true">↩</span></a>
-    <nav aria-label="Studio links">${activeLink('about.html', 'About')} ${activeLink('contact.html', 'Contact')} <a href="https://github.com/acoaria4/gLitCh-Labs-Releases">GitHub <span aria-hidden="true">↗</span></a></nav></div>
+    <nav aria-label="Studio links">${activeLink('about.html', 'About')} ${activeLink('contact.html', 'Contact')} <a href="https://github.com/acoaria4/gLitCh-Labs-Releases">GitHub <span aria-hidden="true">↗</span></a>${backToTop ? ' <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>' : ''}</nav></div>
   </footer>
 </body>
 </html>

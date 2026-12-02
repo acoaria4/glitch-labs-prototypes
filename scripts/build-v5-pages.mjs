@@ -12,6 +12,33 @@ const source = new URL('../v5/', import.meta.url);
 const ids = Object.keys(products);
 const check = process.argv.includes('--check');
 
+function missingPage() {
+  // A hosted 404 can be requested from any depth below the site root.
+  const root = rehearsal ? '/' : './';
+  const appLinks = ids.map(id => {
+    const app = products[id];
+    return `<a class="missing-app missing-${id}" href="${root}${id}/">
+          <span class="missing-art" aria-hidden="true"></span>
+          <span class="missing-name">${appWordmark(app.name)}<small>${html(app.category)}</small></span>
+          <span class="missing-arrow" aria-hidden="true">→</span>
+        </a>`;
+  });
+  return shell({
+    path: '404.html', title: 'Page not found · gLitCh Labs',
+    description: 'Find your way back to the gLitCh Labs collection.',
+    styles: ['wordmarks.css', 'missing.css'],
+    body: `<main class="page-missing" id="main-content" tabindex="-1">
+      <header class="missing-message">
+        <p class="missing-code">Error 404</p>
+        <h1>Page <em>not found.</em></h1>
+        <p>If you followed a broken link, <a href="${root}contact.html">let the studio know</a>.</p>
+        <a class="missing-home" href="${root}">Explore the collection <span aria-hidden="true">→</span></a>
+      </header>
+      <nav class="missing-apps" aria-label="Find an app">${appLinks.join('\n        ')}</nav>
+    </main>`,
+  });
+}
+
 function soundSwitch(classes) {
   return `<button class="chrome-control sound-switch ${classes}" type="button" aria-pressed="false">
         <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
@@ -125,15 +152,7 @@ function documentFor(id) {
 const pages = new Map([
   ...[null, ...ids].map(id => [id ? id + '/index.html' : 'index.html', documentFor(id)]),
   ...downloadPages(), ...await documentPages(), ...await studioPages(),
-  ['404.html', shell({
-    path: '404.html', title: 'Page not found · gLitCh Labs',
-    description: 'Find your way back to the gLitCh Labs collection.',
-    body: `<main class="page-missing" id="main-content" tabindex="-1">
-      <p>404</p><h1>Page not found.</h1>
-      <p>This address doesn’t lead to a studio page.</p>
-      <a href="${rehearsal ? '/' : './'}">Explore the collection <span aria-hidden="true">→</span></a>
-    </main>`,
-  })],
+  ['404.html', missingPage()],
 ]);
 
 let output = source;

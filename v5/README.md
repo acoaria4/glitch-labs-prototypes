@@ -18,19 +18,19 @@ Run the following from the repository root and open [The Everyday Collection](ht
 python -m http.server 8089 --bind 127.0.0.1 --protocol HTTP/1.1
 ```
 
-Direct chapter URLs end in `#expenses`, `#aura` and `#lumen`. Index opens the chapter list from anywhere. Close or Escape returns from a story and restores focus to its app. The sound control enables a locally synthesized chord that changes with the selection.
+Direct chapter URLs end in `#expenses`, `#aura` and `#lumen`. Index opens the chapter list from anywhere. Close or Escape restores focus to the app that opened the story. Sound starts with an explicit tap. The collection has a four-note signature, and each app has a short phrase with its own timbre.
 
 ## Materials and behavior
 
 The collection uses the studio’s transparent app artwork and freestanding dot mark. The three wordmarks carry their studio punctuation in champagne for Expenses, copper for AURA and gold for Lumen. The satin and the three chapter still lifes were generated for v5. Cormorant Garamond, DM Sans and Manrope are self-hosted with their licenses.
 
-The fabric shader uses the satin image for both its color and its fold lighting. It renders on input while the light settles. The same photograph supports reduced motion and browsers without WebGL. Portrait layouts stack the three objects. Product links remain usable with JavaScript disabled.
+The fabric shader lights the satin folds on devices with a hover pointer. Touch-only devices use the same photograph and smaller app emblems. Portrait layouts stack the three objects. Product links remain usable with JavaScript disabled.
 
-The three chapters share local copies of GSAP, ScrollTrigger and Lenis. Each holds its opening beneath the masthead when the whole scene fits. Lumen also traces the ray during ordinary page scrolling when its book is taller than the available space. Buttons and keyboard controls work with reduced motion or unavailable motion scripts.
+The three chapters share local copies of GSAP and ScrollTrigger. Touch scrolling is native. On desktop, Lenis runs while a wheel or programmatic scroll is moving. Each chapter holds its opening beneath the masthead when the whole scene fits. Lumen also traces the ray during ordinary page scrolling when its book is taller than the available space. The manual controls work with reduced motion or unavailable motion scripts.
 
-Selecting a collection emblem by pointer brings it forward. Closing the chapter returns it to its place. The index sheet opens with a short stagger, and keyboard navigation immediately focuses the destination. Below the stories, each two-part headline and its feature rules settle once as they enter the viewport. Reduced motion presents the final composition directly.
+On desktop, the selected emblem travels into the chapter and returns on close. On touch, the chapter opens immediately and its title settles into place. Returning gives the selected emblem a small settling movement. Keyboard navigation places a visible outline around the app name. Reduced motion presents the final composition immediately. Scroll input maps to the current state of each study and can reverse at any point. [Oil Motion runtime guidance](https://github.com/oil-oil/oil-motion/blob/main/references/runtime.md)
 
-AURA’s Moon uses NASA’s surface and elevation maps. The readout gives the illuminated fraction of the visible disc. Browsers without WebGL use eight pre-rendered phases. [NASA’s CGI Moon Kit](https://svs.gsfc.nasa.gov/4720/)
+AURA loads NASA’s surface and elevation maps as the Moon approaches the viewport. WebGL and the lightweight Canvas renderer both calculate continuous illumination. An eight-phase image supplies the initial poster, phase controls and fallback if the surface cannot load. [NASA’s CGI Moon Kit](https://svs.gsfc.nasa.gov/4720/)
 
 Lumen’s optics plate combines matching unlit and illuminated views of the same piece of glass. The reader controls the beam’s progress independently of the page turn that reveals the answer. The optics question is adapted from Lumen item `lumen-g10-science-10-014`.
 

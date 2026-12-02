@@ -37,7 +37,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 [hidden] { display: none !important; }
-button, a { -webkit-tap-highlight-color: transparent; }
+button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 button { font: inherit; color: inherit; cursor: pointer; }
 a { color: inherit; text-decoration: none; }
 button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
@@ -76,6 +76,7 @@ body[data-app='expenses'] {
   --cover-accent: var(--app-accent);
   --store-metal: #d8c4a9;
   --store-edge: #877660;
+  --store-wash: rgb(182 151 114 / .24);
   color-scheme: dark;
 }
 body[data-app='aura'] {
@@ -95,6 +96,7 @@ body[data-app='aura'] {
   --cover-accent: color-mix(in srgb, var(--app-art-light) 46%, var(--app-field));
   --store-metal: #edc27d;
   --store-edge: #a16c34;
+  --store-wash: rgb(116 62 88 / .54);
   color-scheme: light;
 }
 body[data-app='lumen'] {
@@ -113,6 +115,7 @@ body[data-app='lumen'] {
   --cover-accent: color-mix(in srgb, var(--app-hover) 44%, var(--app-field));
   --store-metal: #f0c7a1;
   --store-edge: #a56870;
+  --store-wash: rgb(151 63 99 / .46);
   color-scheme: light;
 }
 body[data-app] { background-color: var(--app-field); }
@@ -254,7 +257,12 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
   transform: perspective(800px) rotateX(18deg) rotateZ(var(--angle)) scale(var(--fit));
   filter: drop-shadow(2px 3px 1px #100c09) drop-shadow(8px 13px 6px rgb(10 7 6 / .82));
 }
-.object:focus-visible .object-seat::before { opacity: 1; }
+.object:focus { outline: none; }
+.collection-view:not(.pointer-input) .object:focus .object-caption [data-wordmark] {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+  border-radius: 2px;
+}
 .object-caption {
   display: inline-flex;
   align-items: baseline;
@@ -312,7 +320,26 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
   inset: -1px 0;
   background-position: center;
   background-size: cover;
-  transform: translateY(var(--recede, 0px)) scale(1.02);
+  transform: scale(1.02);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cover-photo { transition: opacity 200ms ease-out; }
+  .cover-photo.awaiting-photo { opacity: 0; transition: none; }
+}
+/* Let the compositor follow scroll. Touch uses the photograph's fixed crop. */
+@media (hover: hover) and (pointer: fine) and (min-width: 601px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: exit 0% exit 100%) {
+    .story-cover { view-timeline-name: --cover-exit; }
+    .cover-photo {
+      animation: cover-recede linear both;
+      animation-timeline: --cover-exit;
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes cover-recede {
+      from { transform: translateY(0) scale(1.02); }
+      to { transform: translateY(19svh) scale(1.02); }
+    }
+  }
 }
 .story-cover::after {
   content: '';
@@ -335,7 +362,21 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
   width: fit-content;
   max-width: 100%;
 }
-.cover-stores { margin: clamp(14px, 2.6svh, 24px) 0 8px; }
+.cover-stores {
+  position: relative;
+  isolation: isolate;
+  margin: clamp(14px, 2.6svh, 24px) 0 8px;
+}
+.cover-stores::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -3px -16px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--store-wash) 12% 84%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, black 27% 73%, transparent);
+}
+body[data-app='lumen'] .cover-stores { --cover-ink: #fff4e3; }
 .store-option {
   display: inline-flex;
   align-items: center;
@@ -573,11 +614,7 @@ body:has(dialog[open]) { overflow: hidden; }
   }
   #story-title { font-size: clamp(68px, 20.5vw, 98px); margin-bottom: 10px; }
   .cover-intro { max-width: 33ch; }
-  .cover-stores {
-    justify-content: space-between;
-    width: min(100%, 22rem);
-    margin: 16px 0 6px;
-  }
+  .cover-stores { margin: 16px 0 6px; }
   .collection-title { font-size: clamp(35px, 10.9vw, 60px); line-height: .96; }
   .collection-title em { display: block; }
 }

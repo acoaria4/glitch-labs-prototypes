@@ -45,7 +45,7 @@ export function moonPhases() {
       </figure>
       <fieldset class="lunar-picker">
         <legend>Choose a phase</legend>
-        <div class="lunar-keys">${choices}</div>
+        <div class="lunar-keys"><i class="lunar-progress" aria-hidden="true"></i>${choices}</div>
       </fieldset>
       <div class="lunar-foot">
         <a class="lunar-credit" href="https://svs.gsfc.nasa.gov/4720/" aria-label="Lunar surface maps by NASA’s Scientific Visualization Studio">Lunar maps · NASA SVS</a>
@@ -61,6 +61,7 @@ export function mountMoonPhases(section) {
   const name = section.querySelector('.lunar-readout strong');
   const reading = section.querySelector('.lunar-readout > span');
   const picker = section.querySelector('.lunar-picker');
+  const progressLine = picker.querySelector('.lunar-progress');
   const choices = [...picker.querySelectorAll('input')];
   const phaseMenu = section.querySelector('.lunar-phase-menu select');
   const legend = picker.querySelector('legend');
@@ -70,7 +71,7 @@ export function mountMoonPhases(section) {
   function draw(progress) {
     disc.draw(progress);
     hand.style.transform = 'rotate(' + progress + 'turn)';
-    section.style.setProperty('--lunar-progress', progress);
+    progressLine.style.transform = 'scaleX(' + progress + ')';
     const lit = Math.round(50 * (1 - Math.cos(progress * 2 * Math.PI)));
     const waxing = progress < .5;
     let phase;

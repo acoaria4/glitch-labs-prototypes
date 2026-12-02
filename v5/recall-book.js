@@ -50,8 +50,11 @@ export function mountRecallBook(section) {
   const question = section.querySelector('.lumen-leaf-question');
   const answer = section.querySelector('.lumen-leaf-answer');
   const plate = section.querySelector('.lumen-prism-art');
+  const litGlass = plate.querySelector('.lumen-lit-glass');
+  const front = plate.querySelector('.lumen-wavefront');
   const slider = section.querySelector('#lumen-light-trace');
   const state = section.querySelector('.lumen-ray-state');
+  let lastReadout;
   // Coordinates are those of the 1200 × 960 optics plate. The ray refracts
   // at (413, 449) and leaves the glass along its sloping right-hand face.
   function draw(progress) {
@@ -61,15 +64,20 @@ export function mountRecallBook(section) {
       : x < 742 ? 449 + (x - 413) * 21 / 329 : 470 + (x - 742) * .21;
     const violetY = x < 413 ? redY
       : x < 751 ? 449 + (x - 413) * 38 / 338 : 487 + (x - 751) * .57;
-    plate.style.setProperty('--light-front', x / 12 + '%');
-    plate.style.setProperty('--front-top', redY / 9.6 + '%');
-    plate.style.setProperty('--front-size', (violetY - redY) / 9.6 + '%');
+    litGlass.style.clipPath = 'inset(0 ' + (100 - x / 12) + '% 0 0)';
+    const length = Math.max(.008, (violetY - redY) / 960);
+    front.style.transform = 'translate(' + x / 12 + '%, ' + redY / 9.6 + '%) scaleY(' + length + ')';
     plate.classList.toggle('has-spectrum', x >= 1038);
     plate.classList.toggle('has-arrived', x === 1200);
     const label = x < 413 ? 'Incident ray' : x < 747 ? 'Inside the prism' : 'Visible spectrum';
     if (state.textContent !== label) state.textContent = label;
-    slider.value = Math.round(progress * 100);
-    slider.setAttribute('aria-valuetext', label + ', ' + slider.value + '% traced');
+    const percent = Math.round(progress * 100);
+    const readout = label + ', ' + percent + '% traced';
+    if (lastReadout !== readout) {
+      slider.value = percent;
+      slider.setAttribute('aria-valuetext', readout);
+      lastReadout = readout;
+    }
   }
   draw(0);
   const motion = mountStoryScroll(section, { id: 'lumen-prism', draw, distance: 1.85, scrollWhenOversized: true });

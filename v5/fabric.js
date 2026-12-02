@@ -80,6 +80,7 @@ function createProgram(gl) {
 export function mountFabric(canvas, stage) {
   canvas.style.opacity = '0';
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const hasHover = matchMedia('(any-hover: hover) and (any-pointer: fine)');
   const photo = new Image();
   let gl, locations, imageReady = false, unavailable = false;
   let visible = false, frame = 0, previousTime = 0;
@@ -162,10 +163,10 @@ export function mountFabric(canvas, stage) {
   }
 
   function requestRender() {
-    if (unavailable || motion.matches || document.hidden || !visible) {
+    if (unavailable || motion.matches || !hasHover.matches || document.hidden || !visible) {
       cancelAnimationFrame(frame);
       frame = previousTime = 0;
-      if (motion.matches || unavailable) canvas.style.opacity = '0';
+      if (motion.matches || !hasHover.matches || unavailable) canvas.style.opacity = '0';
       return;
     }
     if (!gl) initialize();
@@ -177,6 +178,7 @@ export function mountFabric(canvas, stage) {
     requestRender();
   });
   motion.addEventListener('change', requestRender);
+  hasHover.addEventListener('change', requestRender);
   document.addEventListener('visibilitychange', requestRender);
   new ResizeObserver(requestRender).observe(stage);
   new IntersectionObserver(([entry]) => {

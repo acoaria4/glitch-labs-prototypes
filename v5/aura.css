@@ -139,15 +139,16 @@ body[data-app='aura'] .lunar-study {
   grid-template-columns: repeat(8, minmax(0, 1fr));
   border-top: 1px solid var(--aura-gold-line);
 }
-.lunar-scroll .lunar-keys::before {
-  content: '';
+.lunar-progress { display: none; }
+.lunar-scroll .lunar-progress {
+  display: block;
   position: absolute;
   top: -1px;
   inset-inline: 0;
   height: 1px;
   background: var(--aura-gold);
   transform-origin: left;
-  transform: scaleX(var(--lunar-progress, 0));
+  transform: scaleX(0);
 }
 .lunar-choice { position: relative; }
 .lunar-choice input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

@@ -1,26 +1,32 @@
-let libraries;
+const scripts = new Map();
 
 function loadScript(file) {
-  return new Promise((resolve, reject) => {
+  if (scripts.has(file)) return scripts.get(file);
+  const loading = new Promise((resolve, reject) => {
     const script = document.createElement('script');
     script.src = new URL('./vendor/' + file, import.meta.url);
     script.onload = resolve;
-    script.onerror = () => { script.remove(); reject(new Error('Could not load ' + file)); };
+    script.onerror = () => {
+      scripts.delete(file);
+      script.remove();
+      reject(new Error('Could not load ' + file));
+    };
     document.head.append(script);
   });
+  scripts.set(file, loading);
+  return loading;
 }
 
-function loadMotion() {
-  if (!libraries) {
-    libraries = Promise.all([
-      loadScript('gsap.min.js').then(() => loadScript('ScrollTrigger.min.js')),
-      loadScript('lenis.min.js'),
-    ]).catch(error => { libraries = null; throw error; });
-  }
-  return libraries;
+async function loadMotion() {
+  const nativeTouch = matchMedia('(pointer: coarse)').matches;
+  await Promise.all([
+    loadScript('gsap.min.js').then(() => loadScript('ScrollTrigger.min.js')),
+    !nativeTouch && loadScript('lenis.min.js'),
+  ]);
+  return nativeTouch ? null : window.Lenis;
 }
 
-// Only the active chapter owns a smooth scroller, ticker callback and pin.
+// Only the active chapter owns a scroll controller and pin.
 export function mountStoryScroll(section, options) {
   const preference = matchMedia('(prefers-reduced-motion: no-preference)');
   const skip = section.querySelector('[data-story-skip]');
@@ -30,6 +36,7 @@ export function mountStoryScroll(section, options) {
   let progress = 0;
 
   function draw(value) {
+    if (value === progress) return;
     progress = value;
     options.draw(value);
   }
@@ -59,14 +66,15 @@ export function mountStoryScroll(section, options) {
       }
       return;
     }
+    let WheelScroller;
     try {
-      await loadMotion();
+      WheelScroller = await loadMotion();
     } catch {
       // The chapter's buttons work independently of the scroll libraries.
       return;
     }
     if (current === generation) {
-      navigation = createPin(section, { ...options, draw }, event && readingPosition());
+      navigation = createPin(section, { ...options, draw, WheelScroller }, event && readingPosition());
     }
   }
 
@@ -103,21 +111,45 @@ function restoreAnchor(place) {
   if (Math.abs(delta) > .5) window.scrollBy({ top: delta, behavior: 'instant' });
 }
 
-function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onPinChange, scrollWhenOversized = false }, initialPlace) {
-  const { gsap, ScrollTrigger, Lenis } = window;
+function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onPinChange, scrollWhenOversized = false, WheelScroller }, initialPlace) {
+  const { gsap, ScrollTrigger } = window;
   gsap.registerPlugin(ScrollTrigger);
   const masthead = document.querySelector('.masthead');
+  const cover = document.querySelector('.story-cover');
   const menu = document.querySelector('.index-sheet');
   let pin;
   let lenis;
   let resizeTimer;
   let resizePosition;
   let layoutFrame;
+  let wheelFrame = 0;
+  let layoutWidth, layoutHeight, headerHeight;
   let focusBeforeRefresh;
   let disposed = false;
 
-  const tick = seconds => lenis.raf(seconds * 1000);
   const syncMenu = () => { if (menu.open) lenis?.stop(); else lenis?.start(); };
+
+  // Native touch scrolling drives ScrollTrigger directly. A wheel tween only
+  // needs animation frames from its first input through its last moving frame.
+  function tick(now) {
+    lenis.raf(now);
+    wheelFrame = lenis.isScrolling === 'smooth' ? requestAnimationFrame(tick) : 0;
+  }
+  function startWheelFrames() {
+    if (wheelFrame) return;
+    lenis.raf(performance.now());
+    wheelFrame = requestAnimationFrame(tick);
+  }
+  function scrollToPosition(top, duration = 0, onComplete) {
+    if (!lenis) {
+      window.scrollTo({ top, behavior: duration ? 'smooth' : 'instant' });
+    } else if (duration) {
+      startWheelFrames();
+      lenis.scrollTo(top, { duration, onComplete });
+    } else {
+      lenis.scrollTo(top, { immediate: true });
+    }
+  }
 
   // ScrollTrigger reparents the scene when it adds or removes the spacer.
   function restoreFocus(control) {
@@ -136,7 +168,8 @@ function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onP
     pin?.kill();
     restoreFocus(control);
     pin = null;
-    gsap.ticker.remove(tick);
+    cancelAnimationFrame(wheelFrame);
+    wheelFrame = 0;
     lenis?.destroy();
     lenis = null;
     section.classList.remove(pinClass, 'story-flow');
@@ -157,8 +190,10 @@ function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onP
     const previous = resizePosition ?? position();
     resizePosition = null;
     clearPin();
-    const header = masthead.offsetHeight;
-    section.style.setProperty('--story-header', header + 'px');
+    layoutWidth = document.documentElement.clientWidth;
+    layoutHeight = cover.offsetHeight;
+    headerHeight = masthead.offsetHeight;
+    section.style.setProperty('--story-header', headerHeight + 'px');
     section.classList.add(pinClass);
     onPinChange?.(true);
     // Allow size-container units to settle before checking whether the scene fits.
@@ -180,9 +215,13 @@ function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onP
       section.classList.add('story-flow');
     }
 
-    lenis = new Lenis({ lerp: .14, prevent: () => menu.open });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(tick);
+    if (WheelScroller) {
+      lenis = new WheelScroller({ lerp: .14, prevent: () => menu.open });
+      lenis.on('scroll', ScrollTrigger.update);
+      lenis.on('virtual-scroll', ({ event }) => {
+        if (event.type === 'wheel' && !event.ctrlKey && !menu.open) startWheelFrames();
+      });
+    }
     const control = document.activeElement;
     pin = ScrollTrigger.create({
       id,
@@ -194,14 +233,14 @@ function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onP
     });
     pin.refresh();
     restoreFocus(control);
-    lenis.resize();
+    lenis?.resize();
     if (place?.element === section && fits) seek(place.progress);
     else if (place) {
       restoreAnchor(place);
       ScrollTrigger.update();
     } else if (previous?.active) seek(previous.progress);
     else if (previous && previous.after !== null) {
-      lenis.scrollTo(pin.end + previous.after, { immediate: true });
+      scrollToPosition(pin.end + previous.after);
     }
     // A flowing scene can show a manually chosen step at any scroll position.
     draw(!fits && place?.element === section ? place.progress : pin.progress);
@@ -212,20 +251,24 @@ function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onP
     if (!pin) return false;
     const destination = Math.round(pin.start + progress * (pin.end - pin.start));
     // Lenis treats a seek to the current pixel as a no-op, even mid-flight.
-    if (lenis.isScrolling === 'smooth' && destination === lenis.targetScroll) {
+    if (lenis?.isScrolling === 'smooth' && destination === lenis.targetScroll) {
       lenis.stop();
       lenis.start();
     }
     if (duration) {
-      lenis.scrollTo(destination, { duration, onComplete: () => draw(progress) });
+      scrollToPosition(destination, duration, () => draw(progress));
       return true;
     }
-    lenis.scrollTo(destination, { immediate: true });
+    scrollToPosition(destination);
     ScrollTrigger.update();
     draw(progress);
     return true;
   }
   function resize() {
+    // The cover uses 100svh. Browser chrome and pinch zoom can resize the
+    // visible viewport without changing the space used to lay out the story.
+    if (document.documentElement.clientWidth === layoutWidth && cover.offsetHeight === layoutHeight &&
+        masthead.offsetHeight === headerHeight) return;
     // Scroll anchoring can change scrollY on resize before the pin is measured.
     resizePosition ??= position();
     clearTimeout(resizeTimer);
@@ -241,14 +284,14 @@ function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onP
     seek: (progress, duration) => Boolean(pin?.pin) && seek(progress, duration),
     enter(immediate = false) {
       if (!pin) return false;
-      lenis.scrollTo(pin.start, immediate ? { immediate: true } : { duration: .5 });
+      scrollToPosition(pin.start, immediate ? 0 : .5);
       return true;
     },
     skipToLinks(target) {
       if (!pin) return false;
-      lenis.resize();
+      lenis?.resize();
       const top = window.scrollY + target.getBoundingClientRect().top - masthead.offsetHeight;
-      lenis.scrollTo(top, { immediate: true });
+      scrollToPosition(top);
       return true;
     },
     destroy() {

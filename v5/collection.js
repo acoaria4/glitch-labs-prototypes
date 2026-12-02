@@ -25,18 +25,35 @@ let storyMotion;
 let last = null;
 let ticket = 0;
 let transition;
+let arrival;
 let flightPlate;
 let previewed = null;
 let hovered = null;
 let focused = null;
-let scrollFrame = 0;
+let readingBoundary = 0;
+let lastPointerType = '';
+const coarsePointer = matchMedia('(pointer: coarse)');
 const worldImages = new Map();
 
 function warmCover(id) {
-  if (worldImages.has(id)) return;
+  const cached = worldImages.get(id);
+  if (cached) return cached;
   const image = new Image();
+  image.decoding = 'async';
   image.src = 'assets/' + id + '-world.webp';
-  worldImages.set(id, image);
+  const ready = image.decode().catch(() => worldImages.delete(id));
+  const coverImage = { image, ready };
+  worldImages.set(id, coverImage);
+  return coverImage;
+}
+
+function showCover(id) {
+  const { image, ready } = warmCover(id);
+  photo.classList.toggle('awaiting-photo', !image.complete);
+  photo.style.backgroundImage = 'url("' + image.src + '")';
+  ready.then(() => {
+    if (active === id) photo.classList.remove('awaiting-photo');
+  });
 }
 
 function preview(plate) {
@@ -60,9 +77,23 @@ for (const plate of plates) {
     if (event.pointerType !== 'touch') { hovered = plate; preview(hovered); }
   });
   plate.addEventListener('pointerleave', () => { hovered = null; preview(focused); });
-  plate.addEventListener('focus', () => { focused = plate; preview(focused); });
+  plate.addEventListener('focus', () => {
+    if (!home.classList.contains('pointer-input')) { focused = plate; preview(plate); }
+  });
   plate.addEventListener('blur', () => { focused = null; preview(hovered); });
 }
+// WebKit can mark a programmatically restored link as focus-visible after a tap.
+// Keep the focus destination for navigation, and track how the reader got there.
+document.addEventListener('pointerdown', event => {
+  lastPointerType = event.pointerType;
+  home.classList.add('pointer-input');
+  const link = event.target.closest('.object, .index-item');
+  if (link) warmCover(link.hash.slice(1));
+}, { capture: true, passive: true });
+document.addEventListener('keydown', () => {
+  lastPointerType = '';
+  home.classList.remove('pointer-input');
+}, { capture: true });
 home.addEventListener('pointermove', event => {
   if (event.pointerType !== 'touch' && !reduce.matches) {
     const bounds = home.getBoundingClientRect();
@@ -77,26 +108,26 @@ function setReadingBar(reading) {
 }
 
 function updateScroll() {
-  scrollFrame = 0;
   if (!active) return;
-  const height = cover.offsetHeight;
-  const y = Math.max(0, window.scrollY);
-  const reading = y >= height - masthead.offsetHeight - .5;
+  const reading = window.scrollY >= readingBoundary;
   if (reading !== masthead.classList.contains('reading')) setReadingBar(reading);
-  if (!reduce.matches && y < height + 100) {
-    photo.style.setProperty('--recede', Math.min(height, y) * .19 + 'px');
-  }
 }
-window.addEventListener('scroll', () => {
-  if (active && !scrollFrame) scrollFrame = requestAnimationFrame(updateScroll);
-}, { passive: true });
-window.addEventListener('resize', () => {
+function measureCover() {
+  if (!active) return;
+  readingBoundary = cover.offsetHeight - masthead.offsetHeight - .5;
   updateScroll();
+}
+const coverSize = new ResizeObserver(measureCover);
+coverSize.observe(cover);
+coverSize.observe(masthead);
+window.addEventListener('scroll', updateScroll, { passive: true });
+window.addEventListener('resize', () => {
   if (previewed) { const previous = previewed; previewed = null; preview(previous); }
 }, { passive: true });
 reduce.addEventListener('change', () => {
   if (reduce.matches) {
     transition?.skipTransition();
+    arrival?.cancel();
     home.classList.remove('arriving');
     menu.classList.remove('index-motion');
   }
@@ -124,8 +155,7 @@ function display(app, moveFocus) {
     cover.querySelector('.cover-intro').textContent = item.product.heroIntro;
     coverStores.setAttribute('aria-label', item.name + ' downloads');
     coverStores.innerHTML = storeLinks(item.product.stores);
-    photo.style.backgroundImage = 'url("assets/' + app + '-world.webp")';
-    photo.style.removeProperty('--recede');
+    showCover(app);
     storyMotion = renderStory(app, content);
     if (moveFocus) heading.focus({ preventScroll: true });
   } else {
@@ -140,7 +170,7 @@ function display(app, moveFocus) {
   }
   setReadingBar(false);
   window.scrollTo({ top: 0, behavior: 'instant' });
-  updateScroll();
+  measureCover();
   tune(app);
 }
 
@@ -175,6 +205,8 @@ function route(moveFocus, animate = moveFocus) {
   const serial = ++ticket;
   transition?.skipTransition();
   transition = null;
+  arrival?.cancel();
+  arrival = null;
   clearFlight();
   home.classList.remove('arriving');
   const apply = () => {
@@ -185,8 +217,19 @@ function route(moveFocus, animate = moveFocus) {
     }
     display(app, moveFocus);
   };
-  if (!animate || active === app || reduce.matches || !document.startViewTransition) {
+  if (!animate || active === app || reduce.matches) {
     apply();
+    return;
+  }
+  if (coarsePointer.matches || lastPointerType === 'touch' || !document.startViewTransition) {
+    // A phone only needs to composite the incoming title or emblem. The long
+    // chapter can change immediately without taking snapshots of both pages.
+    apply();
+    const element = app ? cover.querySelector('.cover-type') : last && document.querySelector('#' + last + ' .object-seat');
+    arrival = element?.animate([
+      { opacity: .78, transform: app ? 'translateY(8px)' : 'translateY(-3px) scale(1.035)' },
+      { opacity: 1, transform: 'none' },
+    ], { duration: 240, easing: 'cubic-bezier(.2,.7,.25,1)' });
     return;
   }
   if (!fromIndex && !from && app) framePlate(app, true);

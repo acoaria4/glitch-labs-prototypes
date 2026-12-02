@@ -63,7 +63,7 @@ export function expensePrint() {
 
 export function mountExpensePrint(section) {
   const total = section.querySelector('.expense-slip-total');
-  const tape = section.querySelector('.expense-printer');
+  const tape = section.querySelector('.expense-slip');
   const lines = [...section.querySelectorAll('[data-purchase]')];
   const status = section.querySelector('[role="status"]');
   const label = section.querySelector('[data-feed-label]');

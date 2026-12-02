@@ -28,11 +28,11 @@ export function recallBook() {
         <div class="lumen-leaves">
           <div id="lumen-recall-answer" class="lumen-leaf lumen-leaf-answer" aria-hidden="true">
             <h2 id="lumen-answer-title">Red bends <i>the least.</i></h2>
-            <p>Red travels faster through glass than violet and bends less. Find it along the upper edge of the spectrum.</p>
+            <p>Red travels faster through glass than violet and bends less. Trace the light to see red along the upper edge of the spectrum.</p>
           </div>
           <div class="lumen-leaf lumen-leaf-question">
             <h2 id="study-material-title">Which colour bends <i>the least?</i></h2>
-            <p>Trace white light through the prism. When the colours separate, turn the page to check your answer.</p>
+            <p>Trace white light through the prism. Turn the page when you’re ready to check your answer.</p>
           </div>
         </div>
         <button type="button" class="lumen-turn" aria-expanded="false" aria-controls="lumen-recall-answer">
@@ -89,7 +89,6 @@ export function mountRecallBook(section) {
   turn.addEventListener('click', event => {
     section.classList.toggle('turn-by-pointer', event.detail > 0);
     const revealed = section.classList.toggle('is-turned');
-    if (revealed && !plate.classList.contains('has-arrived')) trace(1);
     turn.setAttribute('aria-expanded', String(revealed));
     question.setAttribute('aria-hidden', String(revealed));
     answer.setAttribute('aria-hidden', String(!revealed));

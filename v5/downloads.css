@@ -38,6 +38,7 @@
 }
 .install-cover {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-height: clamp(33rem, 70svh, 44rem);
 }
 .cover-caption { padding: clamp(1.8rem, 3.5vw, 4rem); }
@@ -98,7 +99,7 @@
 }
 .install-heading h2 em { font-weight: inherit; }
 .install-stores {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
   align-items: stretch; gap: clamp(.45rem, .8vw, .8rem);
 }
 .install-stores .store-option {
@@ -143,6 +144,11 @@
   .install-stores a { transition: transform 160ms ease-out, background-color 160ms; }
   .install-stores a:active { transform: translateY(2px); }
 }
+.install-stores a:active {
+  background-color: color-mix(in srgb, var(--key) 85%, white);
+  transition-duration: 0s;
+}
+.install-stores a:active .store-name { text-decoration: underline; text-underline-offset: .2em; }
 @media (max-width: 960px) and (min-width: 781px) {
   .install-page { grid-template-columns: 1fr 1fr; }
   .install-leaf { padding: 2rem 1.5rem; }
@@ -172,6 +178,15 @@
 @media (max-width: 360px) {
   .install-page { width: calc(100% - 1rem); margin-top: .5rem; }
   .install-tools { gap: .6rem; font-size: .82rem; }
+}
+@container studio-viewport (max-width: 18rem) {
+  .install-page { width: calc(100% - 1rem); }
+  .cover-caption { padding: 1rem min(1.6rem, 6vw); }
+  .cover-caption h1 { font-size: min(3.75rem, 20vw); }
+  .install-expenses .cover-caption h1 { font-size: min(2.8rem, 15vw); }
+  .install-leaf { padding-inline: min(1.05rem, 5vw); }
+  .install-heading { flex-wrap: wrap; }
+  .install-heading h2 { font-size: clamp(1.6rem, 12vw, 2.4rem); }
 }
 @media (forced-colors: active) {
   .install-stores .store-option { border: 2px solid LinkText; color: LinkText; }

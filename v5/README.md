@@ -22,7 +22,7 @@ Each app has a static entry page. [Expenses](expenses/), [AURA](aura/) and [Lume
 
 ## Materials and behavior
 
-The collection uses the studio’s transparent app artwork and freestanding dot mark. The three wordmarks carry their studio punctuation in champagne for Expenses, copper for AURA and gold for Lumen. The satin and the three chapter still lifes were generated for v5. Cormorant Garamond, DM Sans and Manrope are self-hosted with their licenses.
+The collection uses the studio’s transparent app artwork and freestanding dot mark. Expenses uses Manrope Semibold with a champagne dot, AURA uses Cormorant Garamond Medium with a copper dot, and Lumen uses Outfit Medium with a gold dot. The studio and the editorial stories use Cormorant Garamond’s drawn italic. DM Sans carries the shared interface text. All four families are self-hosted with their licenses. The satin and the three chapter still lifes were generated for v5.
 
 The fabric shader lights the satin folds on devices with a hover pointer. Touch-only devices use the same photograph and smaller app emblems. Portrait layouts stack the three objects. The collection, product hero, feature overview, store links and support links work with JavaScript disabled.
 

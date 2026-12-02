@@ -40,7 +40,7 @@ export function moonPhases() {
           <label class="lunar-phase-menu"><small>Choose a phase</small>
             <select>${phases.map((phase, index) => `<option value="${index}">${phase}</option>`).join('')}</select>
           </label>
-          <span>0% illuminated</span>
+          <span><b class="lunar-percentage">0</b>% illuminated</span>
         </figcaption>
       </figure>
       <fieldset class="lunar-picker">
@@ -59,7 +59,7 @@ export function mountMoonPhases(section) {
   const disc = mountLunarDisc(section.querySelector('.lunar-disc'));
   const hand = section.querySelector('.lunar-hand');
   const name = section.querySelector('.lunar-readout strong');
-  const reading = section.querySelector('.lunar-readout > span');
+  const reading = section.querySelector('.lunar-percentage');
   const picker = section.querySelector('.lunar-picker');
   const progressLine = picker.querySelector('.lunar-progress');
   const choices = [...picker.querySelectorAll('input')];
@@ -87,7 +87,7 @@ export function mountMoonPhases(section) {
       lastPhase = phase;
     }
     if (lit !== lastLight) {
-      reading.textContent = lit + '% illuminated';
+      reading.textContent = String(lit);
       lastLight = lit;
     }
   }

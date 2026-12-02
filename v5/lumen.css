@@ -231,6 +231,10 @@ body[data-app='lumen'] .lumen-library {
   .lumen-turn:hover span { text-decoration: underline; text-underline-offset: .2em; }
 }
 .lumen-turn:focus-visible { outline-color: var(--app-accent); }
+.lumen-turn:active {
+  background-color: color-mix(in srgb, var(--app-accent) 12%, transparent);
+}
+.lumen-turn:active span { text-decoration: underline; text-underline-offset: .2em; }
 body[data-app='lumen'] .study-close {
   color: var(--lumen-leaf);
   background: linear-gradient(116deg, var(--lumen-lacquer), #350c21 74%);

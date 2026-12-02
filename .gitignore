@@ -1,6 +1,9 @@
 .cache/
 /.jury/
 /output/playwright/
+# Project-local Codex skill installations
+/.agents/skills/
+/skills-lock.json
 __pycache__/
 *.pyc
 *.log

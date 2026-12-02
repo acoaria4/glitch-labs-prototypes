@@ -58,7 +58,8 @@ body[data-app='expenses'] .masthead.reading {
 }
 .expense-feed:focus-visible { outline: 2px solid var(--app-foreground); outline-offset: 4px; }
 .expense-feed-icon { border-bottom: 1px solid; width: 16px; font: 400 20px/17px var(--body); text-align: center; }
-.expense-print-count { font: 400 12px/1.5 var(--body); color: var(--app-secondary); font-variant-numeric: tabular-nums; }
+.expense-print-count { font: 400 .8125rem/1.5 var(--body); color: var(--app-secondary); }
+.expense-print-count span { font-family: 'Manrope', var(--body); font-weight: 600; font-variant-numeric: tabular-nums; }
 
 .expense-printer {
   --line-height: clamp(58px, 5.6vw, 83px);

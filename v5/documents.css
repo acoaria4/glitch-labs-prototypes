@@ -54,7 +54,7 @@
   margin-inline: auto;
 }
 .resource-strip nav {
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .15rem 1rem;
   padding-block: .65rem; border-bottom: 1px solid color-mix(in srgb, var(--foil) 27%, transparent);
 }
 .resource-strip a { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; text-decoration: none; }
@@ -186,6 +186,14 @@
   .resource-directory { display: block; }
   .resource-directory h2 { margin-bottom: .6rem; }
   .resource-directory nav { column-gap: 1rem; }
+}
+@container studio-viewport (max-width: 18rem) {
+  .resource-document { --margin: min(1.2rem, 5vw); }
+  .document-mast h1 { max-width: 100%; font-size: clamp(1.65rem, 12vw, 2.5rem); overflow-wrap: anywhere; }
+  .document-mast .meta { max-width: 100%; overflow-wrap: anywhere; }
+  .mast-plate { display: none; }
+  .resource-directory, .reader-index { overflow-wrap: anywhere; }
+  .reader-index li a { column-gap: .3em; }
 }
 @media (forced-colors: active) {
   .mast-plate { display: none; }

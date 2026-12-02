@@ -165,6 +165,20 @@
   .principles-list li { display: block; }
   .principles-list p { margin-top: .55rem; }
 }
+@container studio-viewport (max-width: 18rem) {
+  .studio-editorial { --gutter: min(1.25rem, 6vw); overflow-wrap: anywhere; }
+  .about-cover, .studio-principles, .studio-help { grid-template-columns: minmax(0, 1fr); }
+  .about-intro h1, .letter-message h1 { font-size: min(3.2rem, 17vw); }
+  .studio-editorial h2 { font-size: min(2.4rem, 14vw); }
+  .studio-product-link { grid-template-columns: minmax(0, 1fr) auto; }
+  .studio-product-art { display: none; }
+  .studio-product-intro { grid-column: 1; }
+  .studio-product-link .studio-arrow { grid-column: 2; }
+  .studio-support-links a { grid-template-columns: minmax(0, 1fr) auto; }
+  .studio-support-links img { display: none; }
+  .letter-address, .studio-email { min-width: 0; }
+  .studio-email { flex-wrap: wrap; }
+}
 @media (forced-colors: active) {
   .studio-notebook, .studio-letter { border: 1px solid CanvasText; }
   .studio-product-link, .studio-email, .studio-support-links a { color: LinkText; }

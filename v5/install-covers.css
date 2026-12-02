@@ -129,7 +129,14 @@
 }
 
 @media (max-width: 360px) {
-  .install-aura .cover-caption h1 { font-size: 3.2rem; }
+  .install-aura .cover-caption h1 { font-size: min(3.2rem, 17vw); }
+}
+@container studio-viewport (max-width: 18rem) {
+  .install-aura .install-cover {
+    grid-template-columns: minmax(0, 1fr) 23%;
+    padding-inline: min(1.6rem, 6vw);
+  }
+  .install-aura .cover-caption h1 { font-size: min(3.75rem, 16vw); }
 }
 
 @media (forced-colors: active) {

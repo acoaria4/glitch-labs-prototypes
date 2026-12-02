@@ -28,7 +28,7 @@ export function expensePrint() {
           <button type="button" class="expense-feed" aria-controls="expense-tape">
             <span class="expense-feed-icon" aria-hidden="true">↓</span><span data-feed-label>Print next purchase</span>
           </button>
-          <span class="expense-print-count" data-print-count>1 of ${purchases.length} printed</span>
+          <span class="expense-print-count" data-print-count><span>1</span> of <span>${purchases.length}</span> printed</span>
         </div>
       </div>
       <div class="expense-printer">
@@ -64,7 +64,7 @@ export function mountExpensePrint(section) {
   const lines = [...section.querySelectorAll('[data-purchase]')];
   const status = section.querySelector('[role="status"]');
   const label = section.querySelector('[data-feed-label]');
-  const countLabel = section.querySelector('[data-print-count]');
+  const countLabel = section.querySelector('[data-print-count] > span');
   const scrollNote = section.querySelector('[data-scroll-note]');
   const button = section.querySelector('.expense-feed');
   let count = 1;
@@ -81,7 +81,7 @@ export function mountExpensePrint(section) {
     lines.forEach(line => line.setAttribute('aria-hidden', String(Number(line.dataset.purchase) >= count)));
     total.textContent = money(runningTotals[count - 1]);
     label.textContent = count === purchases.length ? 'Start a new tape' : 'Print next purchase';
-    countLabel.textContent = count + ' of ' + purchases.length + ' printed';
+    countLabel.textContent = String(count);
     scrollNote.textContent = count === purchases.length ? 'End of tape' : 'Scroll to feed the tape';
   }
 

@@ -12,9 +12,9 @@ const principles = [
 ];
 
 const productIntroductions = {
-  expenses: 'brings clarity to spending.',
-  aura: 'presents Vedic astrology thoughtfully.',
-  lumen: 'makes room for regular school revision.',
+  expenses: 'Track your spending and split bills with friends.',
+  aura: 'Explore your Vedic birth chart and the Tamil calendar.',
+  lumen: 'Test what you remember with a short daily quiz.',
 };
 
 function aboutPage() {

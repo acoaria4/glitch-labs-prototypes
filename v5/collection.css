@@ -291,6 +291,18 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
 }
 .object-arrow { color: var(--champagne); font: 400 13px/1 var(--body); }
 .object-purpose { color: #e5d4c2; font: 400 clamp(.8125rem, .9vw, .875rem)/1.4 var(--body); text-wrap: balance; }
+/* Keep captions visible when a touchscreen is available, including on hybrid devices. */
+@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+  .object-purpose { opacity: 0; }
+  .object:hover .object-purpose { opacity: 1; }
+  .collection-view:not(.pointer-input) .object:focus .object-purpose {
+    opacity: 1;
+    transition: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .object-purpose { transition: opacity 150ms var(--ease); }
+  }
+}
 .collection-title {
   position: absolute;
   left: 50%;

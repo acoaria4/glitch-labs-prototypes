@@ -29,7 +29,7 @@ export function pageMetadata(id = null, base = PUBLIC_BASE) {
   const collectionTitle = 'The Everyday Collection · gLitCh Labs';
   return {
     title: app ? app.name + ' · ' + collectionTitle : collectionTitle,
-    description: app ? app.product.heroIntro : 'Explore three everyday apps by gLitCh Labs through their objects, materials, and design.',
+    description: app ? app.product.heroIntro : 'Explore Expenses, AURA and Lumen from gLitCh Labs, or create an invitation website or a personal wish with Velvett.',
     url: new URL(app ? id + '/' : './', base).href,
     image: new URL('assets/share/' + (app ? id : 'collection') + '.jpg', base).href,
     imageAlt: app ? app.imageAlt : 'Expenses, AURA and Lumen on dark satin. gLitCh Labs: Small by choice. Thoughtful by nature.',

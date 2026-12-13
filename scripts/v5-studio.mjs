@@ -1,6 +1,6 @@
 import { products } from '../v5/page-meta.js';
 import { appWordmark } from '../v5/stories.js';
-import { shell } from './v5-shell.mjs';
+import { shell, velvettLink } from './v5-shell.mjs';
 
 const principles = [
   ['Silence', 'Not emptiness — the deliberate removal of distraction so people can focus on what matters.'],
@@ -49,6 +49,8 @@ function aboutPage() {
       <div class="studio-index-head"><h2 id="topic-7">Meet the <em>products</em></h2>
         <a class="studio-text-link" href="contact.html">Get in touch with the studio <span aria-hidden="true">→</span></a></div>
       <ul class="studio-product-list">${apps}</ul>
+      ${velvettLink('studio-velvett', `
+          <span>Create an invitation website, collect RSVPs, or send someone a personal wish with a letter and photos.</span>`)}
     </section>
   </main>`;
 }
@@ -57,7 +59,7 @@ function contactPage() {
   const links = Object.entries(products).map(([id, {name, product}]) => {
     const resource = product.resources.find(item => item.label === 'Support');
     return `<li><a href="${resource.href}">
-        <img src="assets/${id}-480.webp" width="48" height="48" alt="">
+        <img src="assets/${id}-288.webp" width="48" height="48" alt="">
         <span>${appWordmark(name)} support</span><span class="studio-arrow" aria-hidden="true">→</span>
       </a></li>`;
   }).join('');
@@ -89,7 +91,7 @@ function contactPage() {
 
 export function studioPages() {
   const pages = [
-    { path: 'about.html', title: 'About the studio · gLitCh Labs', description: 'Six principles guide the way gLitCh Labs builds focused, privacy-minded software.', body: aboutPage() },
+    { path: 'about.html', title: 'About the studio · gLitCh Labs', description: 'Meet the studio behind Expenses, AURA, Lumen and Velvett, and the six principles that guide our work.', body: aboutPage() },
     { path: 'contact.html', title: 'Contact the studio · gLitCh Labs', description: 'Contact gLitCh Labs about a collaboration, share feedback, or find support for Expenses, AURA and Lumen.', body: contactPage() },
   ];
   return pages.map(page => [page.path, shell({ ...page, styles: ['wordmarks.css', 'studio.css'] })]);

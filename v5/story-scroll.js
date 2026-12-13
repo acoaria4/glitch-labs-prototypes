@@ -34,6 +34,18 @@ export function mountStoryScroll(section, options) {
   let navigation;
   let generation = 0;
   let progress = 0;
+  let manual = false;
+
+  // A tall book can require another swipe to reach its answer. Keep the
+  // reader's slider choice until the whole scene has left the viewport.
+  const visibility = options.scrollWhenOversized && 'IntersectionObserver' in window
+    ? new IntersectionObserver(([entry]) => {
+      if (!manual || entry.isIntersecting || !section.classList.contains('story-flow')) return;
+      manual = false;
+      draw(entry.boundingClientRect.top < 0 ? 1 : 0);
+    })
+    : null;
+  visibility?.observe(section);
 
   function draw(value) {
     if (value === progress) return;
@@ -41,20 +53,28 @@ export function mountStoryScroll(section, options) {
     options.draw(value);
   }
 
+  function scrub(value) {
+    if (manual && section.classList.contains('story-flow')) return;
+    manual = false;
+    draw(value);
+  }
+
   // Removing the pin collapses its scroll distance. Anchor the visible content
   // before changing layout so a system preference change keeps the reader's place.
   function readingPosition() {
     const top = section.getBoundingClientRect().top;
     const header = document.querySelector('.masthead').offsetHeight;
-    if (top > header + 2) return null;
     const nextTop = following?.getBoundingClientRect().top;
-    if (nextTop < (innerHeight + header) / 2) {
+    // Once the timeline has ended, even a sliver of the overview marks an
+    // offset past the pin. Seeking to 100% alone would lose that distance.
+    if (nextTop < innerHeight - 2 && (top < header - 2 || progress === 1)) {
       return { element: following, top: nextTop };
     }
+    if (top > header + 2) return null;
     return { element: section, top, progress };
   }
 
-  async function configureMotion(event) {
+  async function configureMotion() {
     const current = ++generation;
     if (!preference.matches) {
       const place = navigation && readingPosition();
@@ -74,7 +94,7 @@ export function mountStoryScroll(section, options) {
       return;
     }
     if (current === generation) {
-      navigation = createPin(section, { ...options, draw, WheelScroller }, event && readingPosition());
+      navigation = createPin(section, { ...options, draw: scrub, WheelScroller, readingPosition });
     }
   }
 
@@ -92,13 +112,28 @@ export function mountStoryScroll(section, options) {
   configureMotion();
   return {
     enter: immediate => Boolean(navigation?.enter(immediate)),
+    capture() {
+      const place = readingPosition();
+      return {
+        scrollY: window.scrollY, progress, manual,
+        top: place?.top, after: place?.element === following,
+      };
+    },
+    restore(saved) {
+      manual = saved.manual;
+      draw(saved.progress);
+      if (saved.top == null) window.scrollTo({ top: saved.scrollY, behavior: 'instant' });
+      else restoreAnchor({ element: saved.after ? following : section, top: saved.top });
+    },
     seek(value, duration) {
       if (navigation?.seek(value, duration)) return true;
       progress = value;
+      manual = Boolean(options.scrollWhenOversized);
       return false;
     },
     destroy() {
       ++generation;
+      visibility?.disconnect();
       preference.removeEventListener('change', configureMotion);
       skip?.removeEventListener('click', skipAhead);
       navigation?.destroy();
@@ -111,7 +146,7 @@ function restoreAnchor(place) {
   if (Math.abs(delta) > .5) window.scrollBy({ top: delta, behavior: 'instant' });
 }
 
-function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onPinChange, scrollWhenOversized = false, WheelScroller }, initialPlace) {
+function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onPinChange, scrollWhenOversized = false, WheelScroller, readingPosition }) {
   const { gsap, ScrollTrigger } = window;
   gsap.registerPlugin(ScrollTrigger);
   const masthead = document.querySelector('.masthead');
@@ -207,6 +242,9 @@ function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onP
     cancelAnimationFrame(layoutFrame);
     const previous = resizePosition ?? position();
     resizePosition = null;
+    // A visitor can already be reading the footer when the libraries and
+    // fonts finish loading. Measure before the pin's CSS changes its position.
+    const place = previous ? null : visibleFragment() ?? readingPosition();
     clearPin();
     layoutWidth = document.documentElement.clientWidth;
     layoutHeight = cover.offsetHeight;
@@ -216,13 +254,11 @@ function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onP
     onPinChange?.(true);
     // Allow size-container units to settle before checking whether the scene fits.
     layoutFrame = requestAnimationFrame(() => {
-      layoutFrame = requestAnimationFrame(() => finishLayout(previous));
+      layoutFrame = requestAnimationFrame(() => finishLayout(previous, place));
     });
   }
 
-  function finishLayout(previous) {
-    const place = initialPlace ?? (!previous ? visibleFragment() : null);
-    initialPlace = null;
+  function finishLayout(previous, place) {
     const fits = section.offsetHeight <= window.innerHeight - masthead.offsetHeight + 2;
     if (!fits) {
       clearPin();

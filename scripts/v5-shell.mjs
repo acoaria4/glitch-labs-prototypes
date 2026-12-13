@@ -8,6 +8,12 @@ export function html(value) {
   return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 }
 
+export function velvettLink(className, description = '') {
+  return `<a class="${className}" href="https://velvett.studio/">
+          <span class="velvett-signature"><span class="velvett-mark">Velvett</span> <span aria-hidden="true">↗</span></span>${description}
+        </a>`;
+}
+
 export function metadataHead(meta, root, indexable = rehearsal) {
   return `<meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="${meta.theme}">

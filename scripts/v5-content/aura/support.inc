@@ -3,7 +3,6 @@
 <p><a class="doc-action" href="mailto:glitchlabsio@gmail.com?subject=AURA%20support">Email AURA support ↗</a></p>
 <h2>Report a problem</h2>
 <p>Include your device model, operating system, app version, and the steps that led to the issue. If a screenshot helps, remove names and birth details before sharing it.</p>
-<p>You can also <a href="https://github.com/acoaria4/aura/issues">report an issue on GitHub</a>. Keep personal information out of public reports.</p>
 <h2>Check a chart or location</h2>
 <p>Review the date, time, and place of birth you entered. If a place is not in the offline database, the app’s Privacy settings let you control optional online geocoding.</p>
 <h2>Manage profiles and privacy</h2>

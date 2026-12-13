@@ -131,7 +131,7 @@ body[data-app] .masthead.reading {
   box-shadow: 0 1px 0 var(--app-rule);
 }
 body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); }
-.chrome-control, .explore-hint, .read-story, .index-return {
+.chrome-control, .read-story, .index-return {
   font: 500 .75rem/1.4 var(--body);
   letter-spacing: .15em;
   text-transform: uppercase;
@@ -317,10 +317,35 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
   text-shadow: 0 2px 18px #100e0c35;
 }
 .title-line { display: block; }
-.collection-title em { color: var(--champagne); font-weight: inherit; }
+/* Match the italic's width while it loads so the motto stays on two lines. */
+@font-face {
+  font-family: 'Collection Italic Fallback';
+  src: local('Georgia Italic'), local('Georgia-Italic'), local('Times New Roman Italic'), local('Noto Serif Italic');
+  font-style: italic;
+  font-weight: 500;
+  size-adjust: 80%;
+}
+.collection-title em {
+  color: var(--champagne);
+  font-family: 'Cormorant Garamond', 'Collection Italic Fallback', serif;
+  font-weight: inherit;
+}
 .collection-foot { position: absolute; inset: auto var(--edge) 19px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-.explore-hint { display: inline-flex; align-items: center; gap: 13px; letter-spacing: .09em; }
-.hint-line { width: 28px; height: 1px; background: var(--champagne); }
+.collection-velvett { display: flex; gap: 17px; align-items: center; min-height: 44px; color: #e5d4c2; }
+.velvett-caption { font-size: .875rem; line-height: 1.35; border-inline-start: 1px solid #e7caaa66; padding-inline-start: 16px; }
+.velvett-short { display: none; }
+.sound-switch { white-space: nowrap; }
+@container studio-viewport (max-width: 69rem) {
+  .collection-velvett {
+    --velvett-width: 75px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+  }
+  .velvett-caption { display: none; }
+  .velvett-short { display: block; font-size: .8125rem; line-height: 1.35; }
+}
 .sound-bars { display: flex; gap: 2px; height: 14px; align-items: center; }
 .sound-bars i { height: 4px; width: 1px; background: currentColor; }
 .sound-bars i:nth-child(2) { height: 8px; }
@@ -585,6 +610,7 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
 .index-foot nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
 .index-foot nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .85rem; }
 .index-foot nav a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.index-velvett { --velvett-width: 67px; }
 #details, #details-title, #download, #product-title { scroll-margin-top: clamp(70px, 8vw, 100px); }
 .index-top { display: flex; align-items: center; justify-content: space-between; }
 .index-navigation { width: min(100%, 790px); margin: clamp(48px, 12svh, 140px) auto 0; }
@@ -691,12 +717,18 @@ body:has(dialog[open]) { overflow: hidden; }
   .index-inner { padding-top: 8px; }
   .chrome-control { gap: 8px; }
   .studio-signature { font-size: clamp(19px, 5.7vw, 21px); }
-  .hint-line { width: 15px; }
   .collection-foot { gap: 8px; }
-  .explore-hint { gap: 7px; }
+  .index-foot nav { column-gap: 1rem; }
   .index-navigation { margin-top: clamp(40px, 10svh, 80px); }
   .index-navigation h2 { font-size: clamp(42px, 11vw, 64px); }
   .index-item { padding: 18px 0; }
+}
+@media (max-width: 600px) and (max-height: 660px) and (max-aspect-ratio: 1/1) {
+  .index-inner { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  .index-navigation { margin-top: 20px; }
+  .index-navigation h2 { margin-bottom: 16px; }
+  .index-item { padding: 10px 0; }
+  .index-return { margin-top: 10px; }
 }
 @media (max-width: 600px) and (max-aspect-ratio: 1/1) {
   .collection-view {
@@ -721,6 +753,8 @@ body:has(dialog[open]) { overflow: hidden; }
   #aura { flex-direction: row-reverse; }
   .object-seat { flex: 0 0 var(--size); width: var(--size); }
   .object-caption { position: static; transform: none; max-width: 45%; }
+  /* Keep the longer caption on two lines through the web font swap. */
+  #aura .object-purpose { max-width: 12em; }
   .object-name { font-size: clamp(25px, 6.7vw, 32px); }
   .collection-title { justify-self: center; max-width: 100%; }
   .story-cover {
@@ -787,6 +821,8 @@ body:has(dialog[open]) { overflow: hidden; }
   .collection-foot { bottom: 3px; }
 }
 @media (min-aspect-ratio: 1/1) and (max-height: 500px) and (max-width: 1000px) {
+  .collection-velvett { --velvett-width: 63px; flex-direction: row; align-items: center; gap: 12px; }
+  .velvett-short { font-size: .75rem; }
   .index-inner { padding-block: 4px; }
   .index-navigation {
     display: grid;

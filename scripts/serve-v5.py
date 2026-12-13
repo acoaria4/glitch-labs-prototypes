@@ -10,7 +10,13 @@ from urllib.parse import unquote, urlsplit
 V5 = Path(__file__).resolve().parents[1] / 'v5'
 
 
+class PreviewServer(ThreadingHTTPServer):
+    # Accept parallel requests for the initial styles, images and modules.
+    request_queue_size = 64
+
+
 class PreviewHandler(SimpleHTTPRequestHandler):
+    protocol_version = 'HTTP/1.1'
     extensions_map = {**SimpleHTTPRequestHandler.extensions_map,
                       '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2'}
 
@@ -73,7 +79,7 @@ if __name__ == '__main__':
     if not all((root / name).is_file() for name in ('index.html', '404.html')):
         parser.error(f'Build the site first: {root} needs index.html and 404.html.')
     handler = partial(PreviewHandler, directory=root, mount=mount)
-    with ThreadingHTTPServer(('127.0.0.1', args.port), handler) as server:
+    with PreviewServer(('127.0.0.1', args.port), handler) as server:
         print(f'Serving {root} at http://127.0.0.1:{server.server_port}{mount}', flush=True)
         try:
             server.serve_forever()

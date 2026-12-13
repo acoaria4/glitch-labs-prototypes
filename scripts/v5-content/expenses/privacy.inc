@@ -122,7 +122,5 @@
           Privacy questions:
           <a href="mailto:glitchlabsio@gmail.com">glitchlabsio@gmail.com</a>. Account deletion:
           <a href="delete-account.html">Delete account</a>. Product issues:
-          <a href="https://github.com/acoaria4/expenses-by-glitchlabs/issues"
-            >github.com/acoaria4/expenses-by-glitchlabs/issues</a
-          >.
+          <a href="mailto:glitchlabsio@gmail.com?subject=Expenses%20support">Email Expenses support</a>.
         </p>

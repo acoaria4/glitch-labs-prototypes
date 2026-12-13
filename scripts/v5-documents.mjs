@@ -53,7 +53,7 @@ export async function documentPages() {
       ).join('\n');
       const body = `<main class="resource-document" data-kind="${key}" id="main-content" tabindex="-1">
   <div class="resource-strip"><nav aria-label="${name} resources">
-    <a class="resource-brand" href="./"><img src="../assets/${appId}-480.webp" alt="" width="32" height="32">${appWordmark(name)}</a>
+    <a class="resource-brand" href="./"><img src="../assets/${appId}-288.webp" alt="" width="32" height="32">${appWordmark(name)}</a>
     <a href="#resources">App resources <span aria-hidden="true">↓</span></a>
   </nav></div>
   <article class="document-content" id="content">

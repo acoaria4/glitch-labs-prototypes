@@ -67,3 +67,24 @@ Each emblem, wordmark and purpose caption opens a single product link. Chrome an
 Windows Playwright WebKit's desktop renderer crashed during a pointer-initiated native View Transition on both the preceding commit and this revision. Its touch, reduced-motion and fallback navigation passed. Desktop Safari on macOS was outside this run.
 
 After the jury review, the site owner manually opened Expenses successfully in Chrome and on an iPhone. The only observed crash was in the automated Windows desktop WebKit run.
+
+## Velvett and story navigation · 13 December 2026
+
+Velvett has one link below the collection, one in the Index footer and one after the app rows on About. The three numbered app entries remain unchanged. At 320 × 568 the compact Index fits both the Velvett link and Sound. Enlarged text can scroll vertically. Check the following paths when changing the router or scroll effects.
+
+1. Delay GSAP, open each story with the keyboard, then skip to the app links. Release the request. The focused footer should remain in view. Repeat with the request blocked and try the manual controls.
+2. At 375 × 667, drag Lumen’s beam to 100% and scroll to the page turn. The full spectrum should stay visible until the book leaves the viewport. Revealing the answer should update the status text once.
+3. Open `lumen/?utm_source=studio`, activate Skip to content, reveal the answer and open Expenses via the Index. Back should restore the query, answer, position and focused control. Repeat with reduced motion and with focus on the app links.
+
+The local release rehearsal passed the archive checks and listed 21 indexable URLs in the sitemap. Automated axe scans found no violations across the 22 public pages, the 404 and the open Index at 390 and 1366 pixels. The tests used browser emulation. Screen reader speech on a physical device remains unverified.
+
+### Mobile homepage
+
+Median of three cold runs per version in Lighthouse 13.6 with simulated mobile throttling at 412 × 823. Both builds ran on a local server with gzip and persistent HTTP connections. These measurements compare the two builds under the same conditions. They do not measure live traffic.
+
+| Metric | Previous build | Revised build |
+| --- | ---: | ---: |
+| Performance | 80 | 94 |
+| Transfer | 632 KiB | 434 KiB |
+| Largest contentful paint | 5.12 s | 3.04 s |
+| Cumulative layout shift | 0.073 | 0.002 |

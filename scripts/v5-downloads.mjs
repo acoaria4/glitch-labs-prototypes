@@ -18,7 +18,7 @@ export function downloadPages() {
       <section class="install-leaf" aria-labelledby="install-title">
         <div class="install-leaf-inner">
           <header class="install-heading">
-            <img src="../../assets/${id}-480.webp" width="64" height="64" alt="">
+            <img src="../../assets/${id}-288.webp" width="64" height="64" alt="">
             <h2 id="install-title">${beta ? 'Join the <em>beta.</em>' : 'Get the <em>app.</em>'}</h2>
           </header>
           <nav id="download" class="install-stores" aria-label="${name} downloads">${storeLinks(product.stores, '../../')}

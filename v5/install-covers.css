@@ -122,7 +122,7 @@
     width: 74%;
     height: 90%;
     object-position: 75% 30%;
-    mask-image: linear-gradient(90deg, transparent, #000 43%), linear-gradient(#000 33%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 4%, #0004 38%, #000 76%), linear-gradient(#000 33%, transparent 100%);
     mask-composite: intersect;
   }
   .install-lumen .install-cover::before { width: 7px; }

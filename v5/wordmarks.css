@@ -27,3 +27,30 @@
   text-shadow: 0 0 .045em var(--cover-shadow), 0 0 .023em var(--cover-shadow), 0 0 .01em var(--cover-shadow);
 }
 .product-label [data-wordmark="lumen"] .name-dot { text-shadow: 0 0 1px var(--app-accent); }
+
+.velvett-signature {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  color: #fbf1df;
+}
+.velvett-mark {
+  width: var(--velvett-width, 93px);
+  aspect-ratio: 2700 / 784;
+  font-size: 0;
+  background: currentColor;
+  mask: url('assets/velvett.svg') center / contain no-repeat;
+}
+.velvett-signature [aria-hidden] { color: #e7caaa; font: 400 .95rem/1 var(--body); }
+a:focus-visible .velvett-signature { color: #e7caaa; }
+@media (hover: hover) and (pointer: fine) {
+  a:hover .velvett-signature { color: #e7caaa; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .velvett-signature { transition: color 150ms ease; }
+  .velvett-signature [aria-hidden] { transition: transform 180ms var(--ease, ease-out); }
+  a:hover .velvett-signature [aria-hidden] { transform: translate(2px, -2px); }
+}
+@media (forced-colors: active) {
+  .velvett-mark { mask: none; background: none; width: auto; aspect-ratio: auto; font: italic 1.35rem var(--display); }
+}

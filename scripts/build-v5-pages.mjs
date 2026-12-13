@@ -3,7 +3,7 @@ import { cp, mkdir, mkdtemp, readdir, readFile, writeFile } from 'node:fs/promis
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { coverAsset, pageMetadata, PHONE_COVER_MEDIA, products } from '../v5/page-meta.js';
 import { appWordmark, productDetails, storeLinks } from '../v5/stories.js';
-import { html, metadataHead, publicBase, rehearsal, shell } from './v5-shell.mjs';
+import { html, metadataHead, publicBase, rehearsal, shell, velvettLink } from './v5-shell.mjs';
 import { downloadPages } from './v5-downloads.mjs';
 import { documentPages } from './v5-documents.mjs';
 import { studioPages } from './v5-studio.mjs';
@@ -53,7 +53,7 @@ function collection(card, rootPrefix) {
   const src = card ? 'data-src' : 'src';
   const srcset = card ? 'data-srcset' : 'srcset';
   const links = ids.map(id => `<a id="${id}" href="${rootPrefix}${id}/" class="object" tabindex="0">
-          <span class="object-seat"><img ${src}="${rootPrefix}assets/${id}.webp" ${srcset}="${rootPrefix}assets/${id}-480.webp 480w, ${rootPrefix}assets/${id}.webp 1024w" sizes="(max-width: 600px) 145px, 300px" class="object-art" width="1024" height="1024" alt=""></span>
+          <span class="object-seat"><img ${src}="${rootPrefix}assets/${id}.webp" ${srcset}="${rootPrefix}assets/${id}-288.webp 288w, ${rootPrefix}assets/${id}-480.webp 480w, ${rootPrefix}assets/${id}.webp 1024w" sizes="(max-width: 600px) 140px, (max-aspect-ratio: 1/1) 184px, 240px"${!card && id === ids[0] ? ' fetchpriority="high"' : ''} class="object-art" width="1024" height="1024" alt=""></span>
           <span class="object-caption">
             <span class="object-name">${appWordmark(products[id].name)} <span class="object-arrow" aria-hidden="true">↗</span></span>
             <span class="object-purpose">${html(products[id].category)}</span>
@@ -69,14 +69,16 @@ function collection(card, rootPrefix) {
         <span class="title-line"><em>Thoughtful by nature.</em></span>
       </${titleTag}>
       <div class="collection-foot">
-        <p class="explore-hint"><span class="hint-line" aria-hidden="true"></span>Choose an app to explore</p>
+        ${velvettLink('collection-velvett', `
+          <span class="velvett-caption">Invitation websites &amp; personal wishes</span>
+          <span class="velvett-short">Invitations &amp; wishes</span>`)}
         ${soundSwitch('js-control')}
       </div>
     </section>`;
 }
 
 function indexDialog(active, rootPrefix) {
-  const links = ids.map((id, index) => `<a class="index-item" href="${rootPrefix}${id}/" tabindex="0"${active === id ? ' aria-current="page"' : ''}><span class="index-num">${String(index + 1).padStart(2, '0')}</span><img data-src="${rootPrefix}assets/${id}-480.webp" width="60" height="60" alt=""><span>${appWordmark(products[id].name)} <small>${html(products[id].category)}</small></span><i aria-hidden="true">↗</i></a>`);
+  const links = ids.map((id, index) => `<a class="index-item" href="${rootPrefix}${id}/" tabindex="0"${active === id ? ' aria-current="page"' : ''}><span class="index-num">${String(index + 1).padStart(2, '0')}</span><img data-src="${rootPrefix}assets/${id}-288.webp" width="60" height="60" alt=""><span>${appWordmark(products[id].name)} <small>${html(products[id].category)}</small></span><i aria-hidden="true">↗</i></a>`);
   return `<dialog id="collection-index" class="index-sheet" aria-labelledby="index-heading">
     <div class="index-inner">
       <div class="index-top"><span class="studio-signature"><span class="signature-type">gLitCh <small>Labs</small></span></span>
@@ -87,7 +89,14 @@ function indexDialog(active, rootPrefix) {
         ${links.join('\n        ')}
         <a class="index-return" href="${rootPrefix}">View the collection <span aria-hidden="true">→</span></a>
       </nav>
-      <div class="index-foot"><nav aria-label="Studio"><a href="${rootPrefix}about.html">About</a><a href="${rootPrefix}contact.html">Contact</a></nav>${soundSwitch('index-sound')}</div>
+      <div class="index-foot">
+        <nav aria-label="Studio">
+          <a href="${rootPrefix}about.html">About</a>
+          <a href="${rootPrefix}contact.html">Contact</a>
+          ${velvettLink('index-velvett')}
+        </nav>
+        ${soundSwitch('index-sound')}
+      </div>
     </div>
   </dialog>`;
 }
@@ -112,7 +121,7 @@ function documentFor(id) {
   <base href="./">${legacy}
   ${metadataHead(meta, rootPrefix)}
   ${app ? `<link rel="preload" as="image" fetchpriority="high" data-cover-preload media="${PHONE_COVER_MEDIA}" href="${rootPrefix}${coverAsset(id, true)}">
-  <link rel="preload" as="image" fetchpriority="high" data-cover-preload media="not all and ${PHONE_COVER_MEDIA}" href="${rootPrefix}${coverAsset(id, false)}">` : `<link rel="preload" as="image" fetchpriority="high" href="${rootPrefix}assets/collection-satin.webp">`}
+  <link rel="preload" as="image" fetchpriority="high" data-cover-preload media="not all and ${PHONE_COVER_MEDIA}" href="${rootPrefix}${coverAsset(id, false)}">` : `<link rel="preload" as="image" fetchpriority="low" href="${rootPrefix}assets/collection-satin.webp">`}
   ${['fonts', 'vendor/lenis', 'collection', 'stories', 'expenses', 'aura', 'lumen', 'wordmarks'].map(sheet => `<link rel="stylesheet" href="${rootPrefix}${sheet}.css">`).join('\n  ')}
   <script type="module" src="${rootPrefix}collection.js"></script>
 </head>
@@ -162,6 +171,16 @@ if (rehearsal) {
   await mkdir(cache, { recursive: true });
   const dir = await mkdtemp(new URL('v5-rehearsal-', cache));
   output = new URL(pathToFileURL(dir).href + '/');
+  const locations = [...pages]
+    .filter(([, content]) => content.includes('<meta name="robots" content="index,follow">'))
+    .map(([path]) => new URL(path.replace(/index\.html$/, ''), publicBase).href);
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${locations.map(url => `  <url><loc>${html(url)}</loc></url>`).join('\n')}
+</urlset>
+`;
+  await writeFile(new URL('sitemap.xml', output), sitemap);
+  await writeFile(new URL('robots.txt', output), `User-agent: *\nAllow: /\nSitemap: ${publicBase}sitemap.xml\n`);
   for (const entry of await readdir(source, { withFileTypes: true })) {
     if (['assets', 'products', 'vendor', 'CNAME', '.nojekyll', 'googleb368479d645c4aab.html'].includes(entry.name)
         || /\.(js|css)$/.test(entry.name)) {

@@ -34,6 +34,11 @@ const tune = createSound(document.querySelectorAll('.sound-switch'));
 const fabric = mountFabric(document.querySelector('.fabric'), document.querySelector('.fabric-stage'));
 let active = null;
 let storyMotion;
+let visit;
+let visitNumber = Date.now();
+const storyVisits = new Map();
+const storyControls = 'button, input, select, a[href], #story-links, #details, #study-material-title, #lumen-answer-title';
+let lastControl;
 let last = null;
 let ticket = 0;
 let transition;
@@ -195,11 +200,37 @@ function goToFragment(moveFocus) {
   return true;
 }
 
+// The Index takes focus before the visitor chooses a different story. Keep
+// the last control in the chapter so Back can return to the same interaction.
+story.addEventListener('focusin', event => {
+  lastControl = event.target.closest(storyControls);
+});
+
+function captureVisit() {
+  return {
+    app: active,
+    control: [...story.querySelectorAll(storyControls)].indexOf(lastControl),
+    scene: storyMotion.capture(),
+  };
+}
+
+// popstate fires after the browser has moved to another entry. Keep each
+// visit's place in memory, and persist it when leaving the document entirely.
+window.addEventListener('pagehide', () => {
+  if (storyMotion && visit === history.state?.studioVisit) {
+    history.replaceState({ ...history.state, story: captureVisit() }, '');
+  }
+});
+
 function display(app, moveFocus, initial) {
   // After in-page navigation only the new app should request art on rotation.
   if (!initial) document.querySelectorAll('[data-cover-preload]').forEach(link => link.remove());
-  storyMotion?.destroy();
+  if (storyMotion) {
+    storyVisits.set(visit, captureVisit());
+    storyMotion.destroy();
+  }
   storyMotion = null;
+  lastControl = null;
   active = app;
   hovered = null;
   focused = null;
@@ -209,10 +240,11 @@ function display(app, moveFocus, initial) {
   story.hidden = !app;
   studioLink.hidden = Boolean(app);
   closeStory.hidden = !app;
-  const pagePath = new URL(app ? app + '/' : './', siteRoot);
-  document.querySelector('.skip-link').href = pagePath.href + '#main-content';
+  const pagePath = location.pathname + location.search;
+  document.querySelector('.skip-link').href = pagePath + '#main-content';
   headingLevel('collection-title', app ? 'h2' : 'h1');
   const heading = headingLevel('story-title', app ? 'h1' : 'h2');
+  let restored = false;
   if (app) {
     const item = apps[app];
     last = app;
@@ -227,8 +259,20 @@ function display(app, moveFocus, initial) {
       showCover(app);
     }
     storyMotion = renderStory(app, content, siteRoot.href);
-    content.querySelector('[data-story-skip]').href = pagePath.href + '#story-links';
-    if (moveFocus) heading.focus({ preventScroll: true });
+    content.querySelector('[data-story-skip]').href = pagePath + '#story-links';
+    visit = history.state?.studioVisit;
+    if (!visit) {
+      visit = ++visitNumber;
+      history.replaceState({ ...history.state, studioVisit: visit }, '');
+    }
+    const saved = storyVisits.get(visit) ?? history.state.story;
+    if (saved?.app === app) {
+      storyMotion.restore(saved.scene);
+      const control = story.querySelectorAll(storyControls)[saved.control] ?? heading;
+      if (control.matches('h2')) control.tabIndex = -1;
+      control.focus({ preventScroll: true });
+      restored = true;
+    } else if (moveFocus) heading.focus({ preventScroll: true });
   } else {
     delete document.body.dataset.app;
     showImages(home);
@@ -241,7 +285,7 @@ function display(app, moveFocus, initial) {
   }
   if (!initial) setPageMetadata(app);
   setReadingBar(false);
-  if (!goToFragment(moveFocus) && !initial) window.scrollTo({ top: 0, behavior: 'instant' });
+  if (!restored && !goToFragment(moveFocus) && !initial) window.scrollTo({ top: 0, behavior: 'instant' });
   measureCover();
   tune(app);
 }
@@ -347,10 +391,21 @@ function followLocation() {
     history.replaceState(history.state, '', destination);
   }
   if (requestedApp !== app) route(app, true);
-  else if (active === app && location.hash) goToFragment(true);
+  else if (active === app && location.hash) {
+    // Native fragment links create a fresh history entry with no state.
+    // Keep the same chapter visit when someone uses Skip to content.
+    if (app && !history.state?.studioVisit) {
+      history.replaceState({ ...history.state, studioVisit: visit }, '');
+    }
+    goToFragment(true);
+  }
 }
 window.addEventListener('popstate', followLocation);
-window.addEventListener('hashchange', followLocation);
+window.addEventListener('hashchange', () => {
+  // Traversing history can fire both events. Reapplying the fragment would
+  // override the scroll position and control just restored by popstate.
+  if (!history.state?.studioVisit) followLocation();
+});
 menuButton.addEventListener('click', event => {
   showImages(menu);
   menu.classList.toggle('index-motion', event.detail > 0 && !reduce.matches);

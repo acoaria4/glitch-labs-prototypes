@@ -3,7 +3,7 @@
 <p><a class="doc-action" href="mailto:glitchlabsio@gmail.com?subject=Lumen%20support">Email Lumen support ↗</a></p>
 <h2>Report a problem or question error</h2>
 <p>Include your device model, operating system and app version. For a quiz issue, include the grade, chapter, question text and what seemed incorrect.</p>
-<p>You can also <a href="https://github.com/acoaria4/lumen/issues">open a GitHub issue</a> for a non-sensitive bug report. Keep account details, names, photos and other personal information out of public posts. Never send passwords, sign-in codes or full payment-card details.</p>
+<p>Remove names, photos and account details from screenshots. Never send passwords, sign-in codes or full payment-card details.</p>
 <h2>Daily Spark and Pro access</h2>
 <p>Unranked Daily Spark offers a free ten-question quiz without sign-in. Pro unlocks available subjects and chapters across Grades 9–12 with a monthly or yearly subscription offered in the app. Practice questions are bundled with the app; additions arrive through app updates. Ranked Spark, where available, requires sign-in and an initial connection to download an eligible attempt.</p>
 <p>If sign-in or subscriptions are unavailable, check the message shown in your installed build. Visit the <a href="get/index.html">download page</a> for current store availability.</p>

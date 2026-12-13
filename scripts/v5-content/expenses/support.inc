@@ -2,7 +2,7 @@
         <p class="meta">
           <strong>Expenses</strong> by gLitCh Labs<br />
           App ID: <code>com.glitchlabs.expenses</code><br />
-          Last updated: 8 August 2026
+          Last updated: 13 December 2026
         </p>
 
         <p>
@@ -11,12 +11,7 @@
         </p>
 
         <h2>1. Report a bug or ask a question</h2>
-        <p>
-          Open an issue on GitHub (preferred):
-          <a href="https://github.com/acoaria4/expenses-by-glitchlabs/issues"
-            >github.com/acoaria4/expenses-by-glitchlabs/issues</a
-          >
-        </p>
+        <p><a class="doc-action" href="mailto:glitchlabsio@gmail.com?subject=Expenses%20support">Email Expenses support ↗</a></p>
         <p>
           Include your device model, OS version, and app version (Settings → About) when possible.
         </p>

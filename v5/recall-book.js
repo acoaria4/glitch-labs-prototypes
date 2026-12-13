@@ -41,6 +41,7 @@ export function recallBook() {
       </div>
     </div>
     <div class="lumen-next"><a data-story-skip href="#story-links">Skip to app links <span aria-hidden="true">↓</span></a></div>
+    <p class="study-assist" role="status" aria-atomic="true"></p>
   `;
   return section;
 }
@@ -54,6 +55,7 @@ export function mountRecallBook(section) {
   const front = plate.querySelector('.lumen-wavefront');
   const slider = section.querySelector('#lumen-light-trace');
   const state = section.querySelector('.lumen-ray-state');
+  const status = section.querySelector('[role="status"]');
   let lastReadout;
   // Coordinates are those of the 1200 × 960 optics plate. The ray refracts
   // at (413, 449) and leaves the glass along its sloping right-hand face.
@@ -86,15 +88,29 @@ export function mountRecallBook(section) {
   }
   slider.addEventListener('input', () => trace(Number(slider.value) / 100));
 
-  turn.addEventListener('click', event => {
-    section.classList.toggle('turn-by-pointer', event.detail > 0);
-    const revealed = section.classList.toggle('is-turned');
+  function showAnswer(revealed) {
+    section.classList.toggle('is-turned', revealed);
     turn.setAttribute('aria-expanded', String(revealed));
     question.setAttribute('aria-hidden', String(revealed));
     answer.setAttribute('aria-hidden', String(!revealed));
     section.setAttribute('aria-labelledby', revealed ? 'lumen-answer-title' : 'study-material-title');
     turn.querySelector('span').textContent = revealed ? 'Back to the question' : 'Turn for the answer';
     turn.querySelector('i').textContent = revealed ? '↶' : '↗';
+  }
+  turn.addEventListener('click', event => {
+    section.classList.toggle('turn-by-pointer', event.detail > 0);
+    const revealed = !section.classList.contains('is-turned');
+    showAnswer(revealed);
+    status.textContent = revealed ? answer.textContent.trim().replace(/\s+/g, ' ') : '';
   });
-  return motion;
+  return {
+    ...motion,
+    capture() {
+      return { ...motion.capture(), revealed: section.classList.contains('is-turned') };
+    },
+    restore(saved) {
+      showAnswer(saved.revealed);
+      motion.restore(saved);
+    },
+  };
 }

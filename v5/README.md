@@ -2,6 +2,8 @@
 
 “Small by choice. Thoughtful by nature.” The studio’s line sits beneath three app emblems on dark satin. Each emblem opens a photographic introduction and a story about the app.
 
+[Velvett](https://velvett.studio/) is the studio’s website for invitations and personal wishes. Its own wordmark links out from the lower left of the collection, the Index footer and the About page. The three numbered entries are reserved for the apps.
+
 | App | Scroll story | Product page |
 | --- | --- | --- |
 | Expenses | Feed three purchases onto a single receipt and watch the total reach ₹185 | Personal spending, shared balances and optional sync. Available on Google Play and the App Store. |
@@ -24,11 +26,17 @@ Each app has a static entry page. [Expenses](expenses/), [AURA](aura/) and [Lume
 
 The collection uses the studio’s transparent app artwork and freestanding dot mark. Expenses uses Manrope Semibold with a champagne dot, AURA uses Cormorant Garamond Medium with a copper dot, and Lumen uses Outfit Medium with a gold dot. The studio and the editorial stories use Cormorant Garamond’s drawn italic. DM Sans carries the shared interface text. All four families are self-hosted with their licenses. The satin and the three chapter still lifes were generated for v5.
 
+The smaller Latin versions of Cormorant Garamond and Manrope cover the studio copy. The full files remain available for other characters. To regenerate a Latin file with FontTools, use the original WOFF2 as input and append `-latin` to the output name.
+
+```powershell
+python -m fontTools.subset v5/assets/fonts/manrope-semibold.woff2 --unicodes=U+0000-017F,U+2000-22FF --flavor=woff2 --output-file=v5/assets/fonts/manrope-semibold-latin.woff2
+```
+
 The fabric shader lights the satin folds on devices with a hover pointer. Touch-only devices use the same photograph and smaller app emblems. Portrait layouts stack the three objects. The collection, product hero, feature overview, store links and support links work with JavaScript disabled.
 
 The three chapters share local copies of GSAP and ScrollTrigger. Touch scrolling is native. On desktop, Lenis runs while a wheel or programmatic scroll is moving. Each chapter holds its opening beneath the masthead when the whole scene fits. Lumen also traces the ray during ordinary page scrolling when its book is taller than the available space. The manual controls work with reduced motion or unavailable motion scripts.
 
-On desktop, the selected emblem travels into the chapter and returns on close. On touch, the chapter opens immediately and its title settles into place. Returning gives the selected emblem a small settling movement. Keyboard navigation places a visible outline around the app name. Reduced motion presents the final composition immediately. Scroll input maps to the current state of each study and can reverse at any point. [Oil Motion runtime guidance](https://github.com/oil-oil/oil-motion/blob/main/references/runtime.md)
+On desktop, the selected emblem travels into the chapter and returns on close. On touch, the chapter opens immediately and its title settles into place. Returning gives the selected emblem a small settling movement. Keyboard navigation places a visible outline around the app name. Reduced motion presents the final composition immediately. Back and Forward restore a chapter’s reading position and controls. When Lumen’s book is taller than the screen, moving the slider overrides scrolling until the book leaves the viewport. [Oil Motion runtime guidance](https://github.com/oil-oil/oil-motion/blob/main/references/runtime.md)
 
 AURA loads NASA’s surface and elevation maps as the Moon approaches the viewport. WebGL and the lightweight Canvas renderer both calculate continuous illumination. An eight-phase image supplies the initial poster, phase controls and fallback if the surface cannot load. [NASA’s CGI Moon Kit](https://svs.gsfc.nasa.gov/4720/)
 
@@ -51,13 +59,15 @@ python -X utf8 scripts/check-site.py
 python -X utf8 scripts/check-v5-release.py
 ```
 
-The release check accepts `--reference "G:/Programs/gLitCh-Labs-Releases"` to compare the public route inventory, document text, links, anchors, store URLs and hosting files to the release checkout. The build and default checks are self-contained. [Page generator](../scripts/build-v5-pages.mjs) · [Release checks](../scripts/check-v5-release.py)
+Add `--reference v1` to compare routes, document text, links, anchors, store URLs and hosting files with the archived studio. The checker allows the reviewed changes from private issue trackers to support email. The build and default checks are self-contained. [Page generator](../scripts/build-v5-pages.mjs) · [Release checks](../scripts/check-v5-release.py)
 
 ## Rehearse promotion locally
 
 The versioned pages use the tester URLs and `noindex,nofollow`. Run `node scripts/build-v5-pages.mjs --stage-production` to generate a standalone copy in a fresh, ignored `.cache/v5-rehearsal-*` directory. Its root contains the production canonical and social URLs, browser modules, assets, policies, invitation handler, original Google ownership file, `CNAME` and `.nojekyll`. The invitation and 404 retain `noindex`.
 
 Pass the printed directory to `python scripts/check-v5-release.py --production --root <directory>` or `python scripts/serve-v5.py --directory <directory> --port 8096` to test the root-mounted build. Publishing that directory to the live domain is a separate release step.
+
+Only the production build includes `robots.txt` and a sitemap of indexable pages. The promotion job reports both the approved source commit and the current prototype `main` revision in its GitHub Actions summary. When they differ, check the candidate locally or update the tester site before using the public preview for sign-off.
 
 ## Reference and verification
 

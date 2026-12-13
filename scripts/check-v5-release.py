@@ -1,8 +1,11 @@
 """Check the studio's public routes, downloads, documents and hosting identity."""
 import argparse
+import os
+import subprocess
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
+from xml.etree import ElementTree
 
 
 REPO = Path(__file__).resolve().parents[1]
@@ -26,6 +29,32 @@ ROUTES = {'index.html', 'about.html', 'contact.html'} | DOCUMENTS | {
 }
 STORE_HOSTS = {'play.google.com', 'apps.apple.com', 'testflight.apple.com'}
 
+# The archived studio used private issue trackers. Keep the reference comparison
+# exact everywhere except these approved contact changes.
+SUPPORT_EDITS = {
+    'expenses/support.html': [
+        ('Last updated: 8 August 2026', 'Last updated: 13 December 2026'),
+        ('Open an issue on GitHub (preferred): github.com/acoaria4/expenses-by-glitchlabs/issues',
+         'Email Expenses support ↗'),
+    ],
+    'expenses/privacy.html': [
+        ('Product issues: github.com/acoaria4/expenses-by-glitchlabs/issues', 'Product issues: Email Expenses support'),
+    ],
+    'aura/support.html': [
+        ('You can also report an issue on GitHub . Keep personal information out of public reports.', ''),
+    ],
+    'lumen/support.html': [
+        ('You can also open a GitHub issue for a non-sensitive bug report. '
+         'Keep account details, names, photos and other personal information out of public posts.',
+         'Remove names, photos and account details from screenshots.'),
+    ],
+}
+RETIRED_TRACKERS = {
+    'https://github.com/acoaria4/expenses-by-glitchlabs/issues': 'mailto:glitchlabsio@gmail.com?subject=Expenses%20support',
+    'https://github.com/acoaria4/aura/issues': None,
+    'https://github.com/acoaria4/lumen/issues': None,
+}
+
 
 def require(condition, message):
     if not condition:
@@ -36,6 +65,7 @@ class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.ids, self.meta, self.links, self.scripts = {}, {}, [], []
+        self.velvett_links = []
         self.title, self.canonical = '', ''
         self.article_text, self.article_links = [], []
         self.in_title = self.in_article = self.in_details = False
@@ -61,6 +91,8 @@ class Page(HTMLParser):
             self.in_details = True
         elif tag == 'a' and 'href' in a:
             self.links.append(a['href'])
+            if a['href'] == 'https://velvett.studio/':
+                self.velvett_links.append(a.get('class'))
             if self.in_article and not self.in_details:
                 self.article_links.append(a['href'])
         elif tag == 'noscript':
@@ -114,6 +146,8 @@ def check_product(app, pages, base):
             require(urljoin(base, f'{app}/{name}.html') in links, f'{path}: missing local {name} link')
     deletion = 'data-controls' if app == 'aura' else 'delete-account'
     label = 'AURA' if app == 'aura' else app.title()
+    support = f'mailto:glitchlabsio@gmail.com?subject={label}%20support'
+    require(support in pages[f'{app}/support.html'].article_links, f'{app}: support email')
     email = f'mailto:glitchlabsio@gmail.com?subject={label}%20account%20deletion%20request'
     require(email in pages[f'{app}/{deletion}.html'].links, f'{app}: private deletion request link')
 
@@ -143,10 +177,51 @@ def compare_reference(reference, root, pages):
         if path in DOCUMENTS or path in ('about.html', 'contact.html'):
             require(old.ids.keys() <= new.ids.keys(), f'{path}: missing release IDs {old.ids.keys() - new.ids.keys()}')
         if path in DOCUMENTS:
-            require(old.article_text and old.article_text == new.article_text, f'{path}: release article wording')
-            require(old.article_links == new.article_links, f'{path}: release article destinations')
+            wording = ' '.join(old.article_text)
+            links = old.article_links
+            if path in SUPPORT_EDITS:
+                for original, replacement in SUPPORT_EDITS[path]:
+                    wording = wording.replace(original, replacement, 1)
+                links = [RETIRED_TRACKERS.get(link, link) for link in links]
+                links = [link for link in links if link is not None]
+            require(wording and wording.split() == new.article_text, f'{path}: release article wording')
+            require(links == new.article_links, f'{path}: release article destinations')
         if path.endswith('/get/index.html'):
             require(old.stores() == new.stores(), f'{path}: release store destinations')
+
+
+def check_sitemap(root, pages):
+    sitemap = ElementTree.parse(root / 'sitemap.xml')
+    urls = [node.text for node in sitemap.findall('s:url/s:loc', {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'})]
+    expected = {pages[path].canonical for path in ROUTES if path != INVITE}
+    require(len(urls) == len(expected) and set(urls) == expected, 'Sitemap must list each public canonical URL once')
+    robots = (root / 'robots.txt').read_text(encoding='utf-8').splitlines()
+    require(f'Sitemap: {PRODUCTION}sitemap.xml' in robots, 'Missing production sitemap in robots.txt')
+
+
+def report_source_revisions():
+    # The promotion job runs in Releases but checks out this repository at the
+    # approved commit. Report the tester branch separately from that checkout.
+    summary = os.environ.get('GITHUB_STEP_SUMMARY')
+    if not summary:
+        return
+
+    def revision(*args):
+        try:
+            result = subprocess.run(['git', *args], cwd=REPO, capture_output=True,
+                                    text=True, check=True, timeout=10)
+        except (OSError, subprocess.SubprocessError):
+            return 'unavailable'
+        return result.stdout.partition('\t')[0].strip() or 'unavailable'
+
+    source = revision('rev-parse', 'HEAD')
+    tester = revision('ls-remote', '--refs', 'origin', 'refs/heads/main')
+    with Path(summary).open('a', encoding='utf-8') as output:
+        print('### Studio revisions\n', file=output)
+        print(f'- Production build source `{source}`', file=output)
+        print(f'- [Tester branch]({PREVIEW}) (`main`) `{tester}`', file=output)
+        if source != tester:
+            print('\nVerify the preview revision before comparing the two sites.', file=output)
 
 
 def main():
@@ -162,8 +237,14 @@ def main():
     pages = {path: Page(root / path) for path in sorted(ROUTES | {'404.html'})}
     for path, page in pages.items():
         check_metadata(page, path, base, args.production, root)
+    if args.production:
+        check_sitemap(root, pages)
+    for path in ['index.html', 'about.html', *(f'{app}/index.html' for app in RESOURCES)]:
+        expected = ['studio-velvett'] if path == 'about.html' else ['collection-velvett', 'index-velvett']
+        require(pages[path].velvett_links == expected, f'{path}: Velvett links')
     for path in DOCUMENTS:
         require(pages[path].article_text and 'content' in pages[path].ids, f'{path}: public article')
+        require(RETIRED_TRACKERS.keys().isdisjoint(pages[path].links), f'{path}: retired issue tracker')
     require('account-deletion' in pages['expenses/privacy.html'].ids, 'Expenses: privacy deletion bookmark')
     require({'studio', 'home', *RESOURCES} <= pages['index.html'].ids.keys(), 'Collection: legacy bookmarks')
     for app in RESOURCES:
@@ -171,6 +252,8 @@ def main():
     check_invite(pages[INVITE], root)
     if args.reference:
         compare_reference(args.reference.resolve(), root, pages)
+    if args.production:
+        report_source_revisions()
     mode = 'production rehearsal' if args.production else 'tester preview'
     print(f'PASS: {len(ROUTES)} public pages, 404, download and policy links, metadata and ownership ({mode}).')
     if args.reference:
@@ -180,5 +263,5 @@ def main():
 if __name__ == '__main__':
     try:
         main()
-    except (ValueError, OSError) as error:
+    except (ValueError, OSError, ElementTree.ParseError) as error:
         raise SystemExit(f'FAIL: {error}')

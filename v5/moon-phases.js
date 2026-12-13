@@ -111,7 +111,7 @@ export function mountMoonPhases(section) {
     if (!navigation.seek(progress)) draw(progress);
   });
   return {
-    enter: navigation.enter,
+    ...navigation,
     destroy() {
       navigation.destroy();
       disc.destroy();

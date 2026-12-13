@@ -33,7 +33,7 @@ export function expensePrint() {
       </div>
       <div class="expense-printer">
         <div class="expense-print-head">
-          <div class="expense-printer-brand"><img src="${new URL('./assets/expenses-480.webp', import.meta.url).href}" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span data-wordmark="expenses">Expenses<span class="name-dot" aria-hidden="true">.</span></span></div>
+          <div class="expense-printer-brand"><img src="${new URL('./assets/expenses-288.webp', import.meta.url).href}" alt="" width="32" height="32" loading="lazy" decoding="async" fetchpriority="low"><span data-wordmark="expenses">Expenses<span class="name-dot" aria-hidden="true">.</span></span></div>
           <div class="expense-meter">
             <span>Day<br>total</span>
             <div class="expense-register">
@@ -94,7 +94,7 @@ export function mountExpensePrint(section) {
   }
   button.addEventListener('click', printNext);
   return {
-    enter: motion.enter,
+    ...motion,
     destroy() {
       button.removeEventListener('click', printNext);
       motion.destroy();

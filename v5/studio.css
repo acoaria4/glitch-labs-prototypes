@@ -82,6 +82,23 @@
 .studio-product-intro { color: #e2d5c7; }
 .studio-product-link .studio-arrow, .studio-support-links .studio-arrow { justify-self: end; }
 .studio-product-link:hover .studio-product-name, .studio-support-links a:hover > span:first-of-type { text-decoration: underline; text-decoration-thickness: 1px; }
+.studio-velvett {
+  --velvett-width: clamp(7rem, 12vw, 11rem);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem clamp(2rem, 5vw, 6rem);
+  margin-top: clamp(2rem, 4vw, 4rem);
+  text-decoration: none;
+}
+.studio-velvett > span:last-child {
+  flex: 1 1 23rem;
+  max-width: 49ch;
+  color: #e2d5c7;
+  font: 500 clamp(1.5rem, 2.3vw, 2.2rem)/1.14 var(--display);
+  letter-spacing: -.025em;
+  text-wrap: pretty;
+}
 
 .contact-desk { background: #36232b; padding: clamp(2rem, 4.5vw, 5.5rem) var(--outer); }
 .studio-letter {

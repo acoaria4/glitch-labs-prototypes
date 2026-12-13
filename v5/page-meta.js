@@ -11,14 +11,17 @@ export function coverAsset(id, phone) {
 
 export const products = {
   expenses: {
+    storyAction: 'Print a receipt',
     name: 'Expenses', accessVerb: 'Get', category: 'Spending & bill splits', product: expensesProduct,
     theme: '#141216', imageAlt: 'Expenses by gLitCh Labs. A dark ledger carries the brass Expenses emblem.',
   },
   aura: {
+    storyAction: 'Explore the lunar month',
     name: 'AURA', accessVerb: 'Try', category: 'Birth charts & Tamil calendar', product: auraProduct,
     theme: '#28151d', imageAlt: 'AURA by gLitCh Labs. Gold rings circle an ivory crescent on plum velvet.',
   },
   lumen: {
+    storyAction: 'Try an optics question',
     name: 'Lumen', accessVerb: 'Try', category: 'Quizzes for Grades 9–12', product: lumenProduct,
     theme: '#321020', imageAlt: 'Lumen by gLitCh Labs. A ruby-bound book opens onto ivory and blue pages.',
   },

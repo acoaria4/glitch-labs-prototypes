@@ -143,3 +143,23 @@ The nine cold scrolls recorded 17 frames above 50 ms before the changes and none
 - **Book.** Trace the beam forward and back, turn the page, check the spectrum and return to the question. Touch, keyboard, history and reduced motion passed in Chrome. The manual controls worked with the animation libraries blocked.
 - **Sound.** No audio context is created until the first opt-in. Test a brief pointer pass, a hover followed by opening the same tile, tab hiding and restoration, and toggling sound in the Index. Muted Chrome and offline audio tests confirmed cue suppression and idle suspension.
 - **Navigation.** Both Chrome and Windows Playwright WebKit 26.4 passed nine paths covering interrupted entry, menu switching, history, keyboard, reduced motion and emulated touch. Keeping the vertical scrollbar stable during native transitions fixed the previous Expenses entry crash. Direct app switches and the Index animate the arriving title. Legacy redirects resolve immediately. On WebKit the harness checks `:active-view-transition` because inspecting completed animations with `document.getAnimations()` could close the test tab. Each browser also completed two full rounds of opening and closing every app. Physical Safari was not tested.
+
+### Sprint 5
+
+13 December 2026 · Interactive product stories
+
+With the local v5 server running, use `python -X utf8 scripts/check-v5-stories.py` for Chrome. Add `--webkit` for Playwright WebKit or pass a root-mounted preview URL as the first argument. The checks use Python Playwright, the selected browser and the existing preview. They cover emulated touch with motion at 390 × 844 and keyboard with reduced motion at 1440 × 900.
+
+- **Expenses.** Use Print a receipt. The tape starts at ₹35, reaches ₹55 with the bus fare and ends at ₹185 after lunch. Split lunch divides the ₹130 meal equally. Confirm that the printer still shows ₹185 paid, the tape shows ₹65 owed and ₹120 spent, and the choice survives Close and browser Back. Undo split should restore ₹185 spent. Start over should clear the split. The shared scroll controller now restores a completed pin at its end, preserving subsequent reading offsets only once the reader passes the header.
+- **AURA.** Use Explore the lunar month. Step through the 31 dates and check the first and last controls. Both comparison buttons should select Shukla Navami while changing the date and illumination. The [18 November](https://tamil.panchangam.org/dailypanchangam.php?date=2026-11-18) and [19 November](https://tamil.panchangam.org/dailypanchangam.php?date=2026-11-19) Chennai almanac entries corroborate the tithi. Sunrise and sunset use AURA’s own calculations, which differ by a few minutes from that publisher.
+- **Lumen.** Use Try an optics question. Turn once without a guess, then try all three colours. Only red should be marked correct. Check the highlighted ray and return to the original trace and prediction. The inactive question face must disappear fully after the turn, including in WebKit.
+
+#### Calendar source
+
+The table in [moon-phases.js](../../v5/moon-phases.js) was generated from AURA’s `app.core.day_calendar.compose_day_calendar` for Chennai (13.0827° N, 80.2707° E, Asia/Kolkata). For each civil date from 9 November through 9 December 2026, use the sunrise tithi, sunrise and sunset. Use the same backend’s `calculate_planets` to subtract the Sun’s longitude from the Moon’s at local midnight, modulo 360°. The initial row starts at conjunction. Daily boundaries are rounded to 0.001°. Keep repeated tithis and skipped numbers as returned.
+
+The four principal phases and next new moon match [Chennai lunation 1285](https://www.timeanddate.com/moon/phases/india/chennai) on 9, 17 and 24 November and 1 and 9 December. A date selection seeks an exact dial stop on dates containing one, or halfway between the two boundary angles otherwise. The disc illustrates illumination through the day. The tithi is a sunrise snapshot, so it need not match the tithi later that day.
+
+#### Verification
+
+The product tests and nine navigation scenarios passed in both Chrome and Windows Playwright WebKit. At 568 × 320 the receipt uses manual controls, the book scrolls in the normal page and the Moon keeps its compact picker. The date shortcuts and product actions were checked both after opening a collection item and on direct product visits. The release rehearsal retained all 110 files. No physical phone or screen reader was tested.

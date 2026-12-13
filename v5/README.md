@@ -6,9 +6,9 @@
 
 | App | Scroll story | Product page |
 | --- | --- | --- |
-| Expenses | Feed three purchases onto a single receipt and watch the total reach ₹185 | Personal spending, shared balances and optional sync. Available on Google Play and the App Store. |
-| AURA | Scroll through a complete lunar cycle or choose one of eight phases | Vedic birth charts, Porutham compatibility and the Tamil calendar. Available in beta on Google Play and TestFlight. |
-| Lumen | Trace a beam through a prism, then turn the page to reveal which colour bends least | Daily Spark and chapter practice for Grades 9–12. Android beta access is by invitation. The iOS beta is on TestFlight. |
+| Expenses | Print a ₹185 receipt, then split lunch to see what a friend owes | Personal spending, shared balances and optional sync. Available on Google Play and the App Store. |
+| AURA | Explore each day of a lunar cycle in Chennai by date or Moon phase | Vedic birth charts, Porutham compatibility and the Tamil calendar. Available in beta on Google Play and TestFlight. |
+| Lumen | Trace light through a prism, predict which colour bends least and turn the page to check | Daily Spark and chapter practice for Grades 9–12. Android beta access is by invitation. The iOS beta is on TestFlight. |
 
 Expenses pairs graphite leather and champagne hardware with warm receipt stock. AURA carries plum velvet and gold into its lunar instrument. Lumen’s berry lacquer and gold frame an ivory optics book. [Studio product stylesheet](../v1/product-themes.css)
 
@@ -40,9 +40,13 @@ The three chapters share local copies of GSAP and ScrollTrigger. Touch scrolling
 
 On desktop, the selected emblem and name travel from the collection into the chapter and return on close. Touch, the Index and direct switches between apps use a shorter arrival animation. Returning gives the selected emblem a small settling movement. Keyboard navigation places a visible outline around the app name. Reduced motion presents the final composition immediately. Back and Forward restore a chapter’s reading position and controls. Returning to a saved place below the hero skips the entrance animation. When Lumen’s book is taller than the screen, moving the slider overrides scrolling until the book leaves the viewport. [Oil Motion runtime guidance](https://github.com/oil-oil/oil-motion/blob/main/references/runtime.md)
 
+The Expenses printer adds coffee, a bus fare and lunch. Split lunch divides only the ₹130 lunch. The receipt keeps ₹185 as the amount paid and now shows ₹120 as personal spending and ₹65 as owed. Undo split reverses the choice. Start over clears it and returns to coffee.
+
 AURA waits for page load before preparing NASA’s packed surface and elevation maps near the viewport. When the browser signals data saving, the texture request waits until the Moon is visible. WebGL and the lightweight Canvas renderer both calculate continuous illumination. An eight-phase image supplies the initial poster, phase controls and fallback if the surface cannot load. [NASA’s CGI Moon Kit](https://svs.gsfc.nasa.gov/4720/)
 
-Lumen’s optics plate combines matching unlit and illuminated views of the same piece of glass. The reader controls the beam’s progress independently of the page turn that reveals the answer. The optics question is adapted from Lumen item `lumen-g10-science-10-014`.
+The calendar uses a fixed Chennai example from 9 November through 9 December 2026. The arrows move one civil day at a time. Selecting a Moon phase seeks its date on the same dial. The continuous illumination is illustrative. The tithi and solar times are local readings from AURA at sunrise. The dates stay in India Standard Time regardless of the browser’s time zone. No location permission or external service is needed. [Calendar verification](../docs/v5-study/QA.md#sprint-5)
+
+Lumen’s optics plate combines matching unlit and illuminated views of the same piece of glass. The reader controls the beam’s progress independently of the page turn that reveals the answer. Choosing a colour first is optional. The answer explains the prediction and traces the red ray. Turning back keeps the choice and the original beam position. The optics question is adapted from Lumen item `lumen-g10-science-10-014`.
 
 ## App content
 

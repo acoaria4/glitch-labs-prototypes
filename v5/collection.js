@@ -267,6 +267,7 @@ function display(app, moveFocus, initial) {
     if (!initial) {
       heading.innerHTML = appWordmark(item.name);
       cover.querySelector('.cover-intro').textContent = item.product.heroIntro;
+      cover.querySelector('.story-action').textContent = item.storyAction;
       coverStores.setAttribute('aria-label', item.name + ' downloads');
       coverStores.innerHTML = storeLinks(item.product.stores, siteRoot.href);
       showCover(app);

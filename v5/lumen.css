@@ -82,6 +82,14 @@ body[data-app='lumen'] .lumen-library {
   transform: translateX(-50%);
 }
 .has-arrived .lumen-wavefront { visibility: hidden; }
+.lumen-red-path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.is-turned .lumen-red-path { stroke-dashoffset: 0; }
 .lumen-red-ray {
   position: absolute;
   top: 55.6%;
@@ -91,6 +99,7 @@ body[data-app='lumen'] .lumen-library {
   transform: translate(-50%, -50%);
   border: 1px solid var(--lumen-leaf);
   border-radius: 50%;
+  background: #c0313a;
   opacity: 0;
 }
 .lumen-red-ray::before {
@@ -203,7 +212,42 @@ body[data-app='lumen'] .lumen-library {
   text-wrap: balance;
 }
 .lumen-leaf h2 i { color: var(--app-accent); }
-.lumen-leaf p { max-width: 34ch; color: var(--app-secondary); font: 400 clamp(15px, 1.18vw, 19px)/1.55 var(--body); }
+.lumen-leaf h2:focus-visible { outline: 2px solid var(--app-accent); outline-offset: 4px; }
+.lumen-leaf p, .lumen-prediction { max-width: 34ch; color: var(--app-secondary); font: 400 clamp(15px, 1.18vw, 19px)/1.55 var(--body); }
+.lumen-leaf-answer strong { color: var(--app-accent); font-weight: 600; }
+.lumen-prediction { border: none; padding: 0; margin: 0; min-width: 0; }
+.lumen-prediction legend { padding: 0; }
+.lumen-prediction div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 6px; margin-top: .35em; }
+.lumen-prediction label {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  min-height: 44px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  color: var(--app-foreground);
+  font-weight: 500;
+}
+.lumen-prediction input {
+  appearance: none;
+  margin: 0;
+  width: 1.05em;
+  height: 1.05em;
+  font: inherit;
+  background: var(--ray);
+  border-radius: 50%;
+  border: 1px solid #30122450;
+  cursor: pointer;
+}
+.lumen-prediction [value='green'] { --ray: #267557; }
+.lumen-prediction [value='red'] { --ray: #c0313a; }
+.lumen-prediction [value='violet'] { --ray: #7351ad; }
+.lumen-prediction input:checked { outline: 1.5px solid var(--ray); outline-offset: 2px; }
+.lumen-prediction label:has(:checked) { text-decoration: underline; text-underline-offset: .25em; }
+.lumen-prediction label:has(:focus-visible) { outline: 2px solid var(--app-accent); outline-offset: 4px; }
+@media (forced-colors: active) {
+  .lumen-prediction input { appearance: auto; }
+}
 .lumen-leaf-question {
   background: var(--lumen-leaf);
   transform-origin: left center;
@@ -219,7 +263,8 @@ body[data-app='lumen'] .lumen-library {
 }
 .lumen-leaf-answer { visibility: hidden; }
 .is-turned .lumen-leaf-answer { visibility: visible; }
-.is-turned .lumen-leaf-question { transform: rotateY(-100deg); pointer-events: none; }
+/* WebKit can still paint a mirrored sliver past 90° when the book is pinned. */
+.is-turned .lumen-leaf-question { transform: rotateY(-100deg); visibility: hidden; pointer-events: none; }
 .is-turned .lumen-leaf-question::after { opacity: 1; }
 .lumen-turn {
   display: flex;
@@ -249,6 +294,7 @@ body[data-app='lumen'] .lumen-library {
 .lumen-turn:focus-visible::after { transform: scale(1); }
 .lumen-turn:focus-visible span { text-decoration: underline; text-underline-offset: .2em; }
 @media (hover: hover) and (pointer: fine) {
+  .lumen-prediction label:hover input { transform: scale(1.13); }
   .lumen-turn:hover { color: var(--app-foreground); }
   .lumen-turn:hover::after { transform: scale(1); }
   .lumen-turn:hover span { text-decoration: underline; text-underline-offset: .2em; }
@@ -265,13 +311,15 @@ body[data-app='lumen'] .study-close {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .lumen-prediction input { transition: transform 160ms var(--ease); }
   .lumen-turn::after { transition: transform 180ms var(--ease); }
   .turn-by-pointer .lumen-leaf-question { transition: transform 220ms var(--ease); }
-  .turn-by-pointer.is-turned .lumen-leaf-question { transition-duration: 280ms; }
+  .turn-by-pointer.is-turned .lumen-leaf-question { transition: transform 280ms var(--ease), visibility 0s 280ms; }
   .turn-by-pointer .lumen-leaf-question::after { transition: opacity 160ms ease; }
   /* Keep the answer underneath the returning leaf until the paper covers it. */
   .turn-by-pointer .lumen-leaf-answer { transition: visibility 0s 220ms; }
   .turn-by-pointer.is-turned .lumen-leaf-answer { transition-delay: 0s; }
+  .turn-by-pointer.is-turned .lumen-red-path { transition: stroke-dashoffset 270ms var(--ease); }
   .turn-by-pointer .lumen-red-ray { transition: opacity 120ms ease; }
   .turn-by-pointer .lumen-red-ray::before { transform: scaleY(.15); transition: transform 180ms var(--ease); }
   .turn-by-pointer .lumen-red-ray span { opacity: 0; transition: opacity 120ms ease; }
@@ -291,7 +339,7 @@ body[data-app='lumen'] .study-close {
   .lumen-recall::after { height: 26px; top: 0; }
   .lumen-leaf { gap: 13px; padding-block: 23px; min-height: 220px; }
   .lumen-leaf h2 { max-width: 12ch; font-size: clamp(43px, 9.8vw, 65px); }
-  .lumen-leaf p { font-size: 15px; }
+  .lumen-leaf p, .lumen-prediction { font-size: 15px; }
 }
 @media (max-width: 900px) and (pointer: coarse) {
   .lumen-plate-key { font-size: 12px; }
@@ -330,7 +378,7 @@ body[data-app='lumen'] .lumen-library.story-scroll {
   .story-scroll .lumen-subject { padding-block: 0 clamp(4px, 1.2svh, 13px); }
   .story-scroll .lumen-leaf { min-height: 0; padding-block: clamp(8px, 2.8svh, 38px); gap: clamp(7px, 1.8svh, 22px); }
   .story-scroll .lumen-leaf h2 { font-size: clamp(30px, min(5.7vw, calc(var(--reading-room) * .101)), 91px); }
-  .story-scroll .lumen-leaf p { font-size: clamp(13px, min(1.23vw, 2.17svh), 19px); line-height: 1.48; }
+  .story-scroll :is(.lumen-leaf p, .lumen-prediction) { font-size: clamp(13px, min(1.23vw, 2.17svh), 19px); line-height: 1.48; }
 }
 @media (max-width: 760px) and (orientation: portrait) {
   body[data-app='lumen'] .lumen-library.story-scroll {
@@ -340,26 +388,35 @@ body[data-app='lumen'] .lumen-library.story-scroll {
   .story-scroll .lumen-next { margin-top: 4px; }
   .story-scroll .lumen-subject { padding-bottom: 4px; }
   .story-scroll .lumen-plate { padding-block: clamp(8px, 1.55svh, 15px) 5px; }
-  .story-scroll .lumen-prism { height: clamp(174px, min(62vw, calc(var(--reading-room) * .55 - 145px)), 300px); aspect-ratio: auto; }
+  .story-scroll .lumen-prism { height: clamp(120px, min(62vw, calc(var(--reading-room) * .5 - 130px)), 300px); aspect-ratio: auto; container: optics / size; }
   .story-scroll .lumen-recall { padding-block: clamp(8px, 1.7svh, 18px) 5px; }
   .story-scroll .lumen-leaf { min-height: 0; gap: clamp(7px, 1.4svh, 13px); padding-block: clamp(7px, calc(var(--reading-room) * .06 - 22px), 23px); }
   .story-scroll .lumen-leaf h2 { font-size: clamp(32px, min(10.8vw, calc(var(--reading-room) * .073)), 62px); }
-  .story-scroll .lumen-leaf p { font-size: 15px; line-height: 1.45; }
+  .story-scroll :is(.lumen-leaf p, .lumen-prediction) { font-size: 15px; line-height: 1.45; }
+}
+/* On short phones keep the glass, prediction and page turn in reach together. */
+@media (max-width: 760px) and (orientation: portrait) and (max-height: 800px) {
+  .story-scroll .lumen-plate { padding-block: 5px 1px; }
+  .story-scroll .lumen-plate figcaption { position: absolute; clip-path: inset(50%); }
+  .story-scroll .lumen-plate-key { padding-top: 4px; }
+  .story-scroll .lumen-prediction div { margin-top: 0; }
 }
 @media (max-width: 900px) and (max-height: 460px) and (orientation: landscape) {
   body[data-app='lumen'] .lumen-library { padding: 24px max(4vw, 14px); }
   body[data-app='lumen'] .lumen-library.story-scroll { --book-width: min(100%, 800px); padding-block: 6px; }
   .lumen-library .lumen-book { grid-template-columns: 1.04fr 1fr; max-width: 800px; }
   .lumen-library .lumen-plate { padding-block: 9px 4px; }
-  .lumen-library .lumen-prism { height: clamp(118px, calc(100svh - 255px), 175px); aspect-ratio: auto; container-type: size; }
+  .lumen-library .lumen-prism { height: clamp(118px, calc(100svh - 255px), 175px); aspect-ratio: auto; container: optics / size; }
+  .lumen-library .lumen-recall { padding: 12px clamp(16px, 3vw, 26px); }
+  .lumen-library .lumen-leaf { min-height: 0; padding-block: 7px; gap: 8px; }
+  .lumen-library .lumen-leaf h2 { font-size: clamp(32px, 4vw, 40px); }
+  .lumen-library :is(.lumen-leaf p, .lumen-prediction) { font-size: 15px; line-height: 1.48; }
+}
+@container optics (aspect-ratio > 1.56) {
   .lumen-library .lumen-prism-art {
-    width: min(100%, 156cqh);
+    width: 156cqh;
     left: 50%;
     transform: translate(-50%, -44%);
     mask-image: linear-gradient(90deg, transparent, black 7% 93%, transparent);
   }
-  .lumen-library .lumen-recall { padding: 12px clamp(16px, 3vw, 26px); }
-  .lumen-library .lumen-leaf { min-height: 0; padding-block: 10px; gap: 8px; }
-  .lumen-library .lumen-leaf h2 { font-size: clamp(32px, 4vw, 40px); }
-  .lumen-library .lumen-leaf p { font-size: 15px; line-height: 1.48; }
 }

@@ -68,9 +68,9 @@ export function mountStoryScroll(section, options) {
     const top = section.getBoundingClientRect().top;
     const header = document.querySelector('.masthead').offsetHeight;
     const nextTop = following?.getBoundingClientRect().top;
-    // Once the timeline has ended, even a sliver of the overview marks an
-    // offset past the pin. Seeking to 100% alone would lose that distance.
-    if (nextTop < innerHeight - 2 && (top < header - 2 || progress === 1)) {
+    // Only anchor the overview after the scene has moved past the header.
+    // At 100% a restored scene may still be waiting for its pin to expand.
+    if (nextTop < innerHeight - 2 && top < header - 2) {
       return { element: following, top: nextTop };
     }
     if (top > header + 2) return null;

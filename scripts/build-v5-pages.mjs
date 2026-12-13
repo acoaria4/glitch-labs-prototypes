@@ -154,7 +154,7 @@ function documentFor(id) {
           <${heading} id="story-title" tabindex="-1">${app ? appWordmark(app.name) : ''}</${heading}>
           <p class="cover-intro">${app ? html(app.product.heroIntro) : ''}</p>
           <nav id="download" tabindex="-1" class="download-options cover-stores" aria-label="${app ? app.name + ' downloads' : 'Downloads'}">${app ? storeLinks(app.product.stores, rootPrefix) : ''}</nav>
-          <button type="button" class="read-story js-control"><span class="down-line" aria-hidden="true">↓</span> Explore the story</button>
+          <button type="button" class="read-story js-control"><span class="down-line" aria-hidden="true">↓</span> <span class="story-action">${app ? html(app.storyAction) : ''}</span></button>
         </div>
       </section>
       <div id="story-content"${app ? ` data-product="${id}"` : ''}>${app ? productDetails(app, rootPrefix) : ''}</div>

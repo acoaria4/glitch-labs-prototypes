@@ -86,13 +86,30 @@
 .studio-product-link .studio-arrow, .studio-support-links .studio-arrow { justify-self: end; }
 .studio-velvett {
   --velvett-width: clamp(7rem, 12vw, 11rem);
+  --velvett-gap: clamp(2rem, 4vw, 4rem);
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem clamp(2rem, 5vw, 6rem);
-  margin-top: clamp(2rem, 4vw, 4rem);
+  margin-top: var(--velvett-gap);
   text-decoration: none;
 }
+.studio-velvett::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--velvett-gap)) calc(-1 * var(--gutter));
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent, var(--velvett-plum)),
+    url('assets/collection-satin.webp') center 84% / cover var(--velvett-rose);
+  background-blend-mode: normal, luminosity;
+  mask-image: radial-gradient(ellipse 50% 50%, black 42%, transparent);
+  opacity: 0;
+}
+.studio-velvett:is(:focus-visible, :active, [data-pressed])::before { opacity: .75; }
 .studio-velvett > span:last-child {
   flex: 1 1 23rem;
   max-width: 49ch;
@@ -151,12 +168,15 @@
 .studio-product-link:is(:focus-visible, :active) .studio-product-name,
 .studio-support-links a:is(:focus-visible, :active) > span:first-of-type { text-decoration: underline 1px; }
 @media (hover: hover) and (pointer: fine) {
+  .studio-velvett:hover::before { opacity: .75; }
   .studio-text-link:hover { text-decoration-thickness: 2px; }
   .studio-email:hover { box-shadow: inset 0 -1px #8a6b54; }
   .studio-product-link:hover .studio-product-name,
   .studio-support-links a:hover > span:first-of-type { text-decoration: underline 1px; }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .studio-velvett::before { transition: opacity 140ms ease; }
+  .studio-velvett:hover::before { transition-duration: 220ms; }
   .studio-product-art { transition: transform 240ms var(--ease); }
   .studio-product-link:hover .studio-product-art { transform: translateY(-4px) rotate(-1deg); }
 }

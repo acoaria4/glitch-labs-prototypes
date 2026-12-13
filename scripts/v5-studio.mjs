@@ -94,7 +94,7 @@ function contactPage() {
 
 export function studioPages() {
   const pages = [
-    { path: 'about.html', title: 'About the studio · gLitCh Labs', description: 'Meet gLitCh Labs and see how everyday questions shape Expenses, AURA, Lumen and Velvett.', body: aboutPage() },
+    { path: 'about.html', title: 'About the studio · gLitCh Labs', description: 'Meet gLitCh Labs and see how everyday questions shape Expenses, AURA, Lumen and Velvett.', body: aboutPage(), scripts: ['velvett.js'] },
     { path: 'contact.html', title: 'Contact the studio · gLitCh Labs', description: 'Contact gLitCh Labs about a collaboration, share feedback, or find support for Expenses, AURA and Lumen.', body: contactPage() },
   ];
   return pages.map(page => [page.path, shell({ ...page, styles: ['wordmarks.css', 'studio.css'] })]);

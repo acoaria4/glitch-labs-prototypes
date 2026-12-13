@@ -63,17 +63,16 @@ function collection(card, rootPrefix) {
         </a>`);
   return `<section class="collection-view" id="collection" aria-labelledby="collection-title"${card ? ' hidden' : ''}>
       <div class="fabric-stage" aria-hidden="true"><canvas class="fabric"></canvas></div>
-      <nav id="home" class="objects" aria-label="Select an app">
-        ${links.join('\n        ')}
-      </nav>
       <${titleTag} class="collection-title" id="collection-title">
         <span class="title-line">Small by choice.</span>
         <span class="title-line"><em>Thoughtful by nature.</em></span>
       </${titleTag}>
+      <nav id="home" class="objects" aria-label="Select an app">
+        ${links.join('\n        ')}
+      </nav>
       <div class="collection-foot">
         ${velvettLink('collection-velvett', `
-          <span class="velvett-caption">Invitation websites &amp; personal wishes</span>
-          <span class="velvett-short">Invitations &amp; wishes</span>`)}
+          <span class="velvett-caption">Create an invitation or send a wish</span>`)}
         ${soundSwitch('js-control')}
       </div>
     </section>`;
@@ -136,6 +135,7 @@ function documentFor(id) {
   <link rel="preload" as="image" fetchpriority="high" data-cover-preload media="not all and ${PHONE_COVER_MEDIA}" href="${rootPrefix}${coverAsset(id, false)}">` : `<link rel="preload" as="image" fetchpriority="low" href="${rootPrefix}assets/collection-satin.webp">`}
   ${['fonts', 'vendor/lenis', 'collection', 'stories', 'expenses', 'aura', 'lumen', 'wordmarks'].map(sheet => `<link rel="stylesheet" href="${rootPrefix}${sheet}.css">`).join('\n  ')}
   <script type="module" src="${rootPrefix}collection.js"></script>
+  <script defer src="${rootPrefix}velvett.js"></script>
 </head>
 <body${app ? ` data-app="${id}"` : ''}>
   <a class="skip-link" href="#main-content" tabindex="0">Skip to content</a>

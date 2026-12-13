@@ -2,7 +2,7 @@
 
 “Small by choice. Thoughtful by nature.” The studio’s line sits beneath three app emblems on dark satin. Each emblem opens a photographic introduction and a story about the app.
 
-[Velvett](https://velvett.studio/) is the studio’s website for invitations and personal wishes. Its own wordmark links out from the lower left of the collection, the Index footer and the About page. The three numbered entries are reserved for the apps.
+[Velvett](https://velvett.studio/) is the studio’s website for invitations and personal wishes. Its wordmark sits below the three apps on the collection and also links out from the Index and About. Hovering or focusing the link turns the signature petal pink. The collection and About add a local plum tint to the satin. On touchscreens the colour appears only during a press.
 
 | App | Scroll story | Product page |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ python scripts/serve-v5.py
 
 Each app has a static entry page. [Expenses](expenses/), [AURA](aura/) and [Lumen](lumen/) open directly on their own hero and store links. Older collection bookmarks ending in `#expenses`, `#aura` or `#lumen` resolve to the corresponding page. The first Tab reaches a skip link. Index opens the chapter list, and Close or Escape returns focus to the app in the collection.
 
-Sound starts with an explicit tap. The studio and each app share a three-note motif that opens on D and A. Each has its own final note and timbre. Opening an app directly from its hover preview plays the cue only once. The audio context suspends between cues.
+Sound starts with an explicit tap. On phones the sound control lives in the Index. The studio and each app share a three-note motif that opens on D and A. Each has its own final note and timbre. Opening an app directly from its hover preview plays the cue only once. The audio context suspends between cues.
 
 ## Materials and behavior
 

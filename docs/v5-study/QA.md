@@ -198,3 +198,10 @@ These checks replace the Chennai date comparisons above. The dial represents ang
 - Use the arrows to step through all 30 tithis. Check Shukla Ashtami at first quarter, Purnima at full moon, Krishna Ashtami at last quarter and Amavasya at the new moon. The first and last positions should disable the corresponding arrow. Check for horizontal overflow at the end.
 - Try the eight named phases by keyboard and touch. On short screens use the compact picker. Leave at waning crescent and use browser Back to confirm the selected phase, tithi and illumination return. In reduced motion, the arrows and picker remain usable without scrolling.
 - Run `python -X utf8 scripts/check-v5-stories.py` against the local preview, then repeat with `--webkit`. Check that the generated AURA overview describes the same cycle even with scripts disabled.
+
+### Collection and Velvett
+
+- The studio motto sits below the wordmark, followed by the three app links. Velvett has its own centred link and caption below the apps. Check the same layout after closing each product.
+- Hover over the Velvett wordmark and caption. The satin folds should stay in place while their colour changes. Check that the Index signature turns pink and the About link gains a soft plum background.
+- On a phone, check for neutral satin before pressing. Hold the link, then drag to scroll and release. The tint should clear. Follow the link and return with Back to check it clears after navigation too. Look for Sound in the Index on browsers with audio support.
+- Tab to Velvett with reduced motion enabled. Check for a visible focus outline and a colour change with no arrow movement.

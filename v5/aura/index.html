@@ -36,6 +36,7 @@
   <link rel="stylesheet" href="../lumen.css">
   <link rel="stylesheet" href="../wordmarks.css">
   <script type="module" src="../collection.js"></script>
+  <script defer src="../velvett.js"></script>
 </head>
 <body data-app="aura">
   <a class="skip-link" href="#main-content" tabindex="0">Skip to content</a>
@@ -59,6 +60,10 @@
   <main id="main-content" tabindex="-1">
     <section class="collection-view" id="collection" aria-labelledby="collection-title" hidden>
       <div class="fabric-stage" aria-hidden="true"><canvas class="fabric"></canvas></div>
+      <h2 class="collection-title" id="collection-title">
+        <span class="title-line">Small by choice.</span>
+        <span class="title-line"><em>Thoughtful by nature.</em></span>
+      </h2>
       <nav id="home" class="objects" aria-label="Select an app">
         <a id="expenses" href="../expenses/" class="object" tabindex="0">
           <span class="object-seat"><img data-src="../assets/expenses.webp" data-srcset="../assets/expenses-288.webp 288w, ../assets/expenses-480.webp 480w, ../assets/expenses.webp 1024w" sizes="(max-width: 600px) 140px, (max-aspect-ratio: 1/1) 184px, 240px" class="object-art" width="1024" height="1024" alt=""></span>
@@ -82,15 +87,10 @@
           </span>
         </a>
       </nav>
-      <h2 class="collection-title" id="collection-title">
-        <span class="title-line">Small by choice.</span>
-        <span class="title-line"><em>Thoughtful by nature.</em></span>
-      </h2>
       <div class="collection-foot">
-        <a class="collection-velvett" href="https://velvett.studio/">
+        <a class="collection-velvett" href="https://velvett.studio/" tabindex="0">
           <span class="velvett-signature"><span class="velvett-mark">Velvett</span> <span aria-hidden="true">↗</span></span>
-          <span class="velvett-caption">Invitation websites &amp; personal wishes</span>
-          <span class="velvett-short">Invitations &amp; wishes</span>
+          <span class="velvett-caption">Create an invitation or send a wish</span>
         </a>
         <button class="chrome-control sound-switch js-control" type="button" aria-pressed="false">
         <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
@@ -203,7 +203,7 @@
         <nav aria-label="Studio">
           <a href="../about.html">About</a>
           <a href="../contact.html">Contact</a>
-          <a class="index-velvett" href="https://velvett.studio/">
+          <a class="index-velvett" href="https://velvett.studio/" tabindex="0">
           <span class="velvett-signature"><span class="velvett-mark">Velvett</span> <span aria-hidden="true">↗</span></span>
         </a>
         </nav>

@@ -152,11 +152,17 @@
   a:hover .signature-name { color: var(--signature-metal); }
 }
 
+:root {
+  --velvett-paper: #fff3e2;
+  --velvett-petal: #f9bbcb;
+  --velvett-plum: #260c26;
+  --velvett-rose: #9d315c;
+}
 .velvett-signature {
   display: inline-flex;
   align-items: center;
   gap: .55rem;
-  color: #fbf1df;
+  color: var(--velvett-paper);
 }
 .velvett-mark {
   width: var(--velvett-width, 93px);
@@ -165,15 +171,16 @@
   background: currentColor;
   mask: url('assets/velvett.svg') center / contain no-repeat;
 }
-.velvett-signature [aria-hidden] { color: #e7caaa; font: 400 .95rem/1 var(--body); }
-a:focus-visible .velvett-signature { color: #e7caaa; }
+.velvett-signature [aria-hidden] { color: var(--velvett-petal); font: 400 .95rem/1 var(--body); }
+a:is(:focus-visible, :active, [data-pressed]) .velvett-signature { color: var(--velvett-petal); }
 @media (hover: hover) and (pointer: fine) {
-  a:hover .velvett-signature { color: #e7caaa; }
+  a:hover .velvett-signature { color: var(--velvett-petal); }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .velvett-signature { transition: color 150ms ease; }
-  .velvett-signature [aria-hidden] { transition: transform 180ms var(--ease, ease-out); }
-  a:hover .velvett-signature [aria-hidden] { transform: translate(4px, -4px); }
+  .velvett-signature { transition: color 140ms ease; }
+  .velvett-signature [aria-hidden] { transition: transform 140ms var(--ease); }
+  a:hover .velvett-signature { transition-duration: 220ms; }
+  a:hover .velvett-signature [aria-hidden] { transition-duration: 220ms; transform: translate(3px, -3px); }
 }
 @media (forced-colors: active) {
   .velvett-mark { mask: none; background: none; width: auto; aspect-ratio: auto; font: italic 1.35rem var(--display); }

@@ -32,7 +32,7 @@ export function studioSignature(root, className = 'studio-signature') {
 }
 
 export function velvettLink(className, description = '') {
-  return `<a class="${className}" href="https://velvett.studio/">
+  return `<a class="${className}" href="https://velvett.studio/" tabindex="0">
           <span class="velvett-signature"><span class="velvett-mark">Velvett</span> <span aria-hidden="true">↗</span></span>${description}
         </a>`;
 }

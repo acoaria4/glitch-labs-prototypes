@@ -52,7 +52,8 @@ body:not([data-app]) .masthead::before {
   content: '';
   position: absolute;
   z-index: -1;
-  inset: 0 0 -7rem;
+  inset: 0;
+  mask-image: linear-gradient(black 85%, transparent);
   background:
     radial-gradient(ellipse 11rem 6rem at 50% 30px, rgb(10 7 6 / .56) 48%, transparent),
     radial-gradient(ellipse 14rem 7rem at var(--edge) 0, rgb(10 7 6 / .57) 56%, transparent);
@@ -185,26 +186,40 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
 .collection-view {
   position: relative;
   isolation: isolate;
-  height: 100svh;
-  min-height: max(540px, 23rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  row-gap: clamp(16px, 3svh, 32px);
+  min-height: 100svh;
+  padding-block: max(88px, 11.5svh) calc(22px + 8.6svh);
   overflow: hidden;
   background: var(--night);
 }
-.fabric-stage, .fabric, .fabric-stage::after { position: absolute; inset: 0; height: 100%; width: 100%; pointer-events: none; }
+.fabric-stage, .fabric, .fabric-stage::before, .fabric-stage::after { position: absolute; inset: 0; height: 100%; width: 100%; pointer-events: none; }
 .fabric-stage { background: #251e1a url('assets/collection-satin.webp') center / cover; z-index: -1; }
-.fabric { display: block; opacity: 0; }
-.fabric-stage::after {
+.fabric { display: block; opacity: 0; z-index: -1; }
+.fabric-stage::before {
   content: '';
   background:
+    radial-gradient(ellipse 34% 15% at 50% 12%, #0d070594, transparent),
+    radial-gradient(ellipse 24% 12% at 50% 87%, #0d07058a, transparent),
     linear-gradient(to bottom, rgb(12 11 11 / .38), transparent 24% 56%, rgb(16 12 13 / .44) 74%, rgb(16 12 13 / .52) 91%, rgb(16 12 13 / .32)),
     linear-gradient(95deg, rgb(6 9 12 / .13), transparent 55%);
 }
+/* Tint the existing folds, including the moving WebGL surface, in place. */
+.fabric-stage::after {
+  content: '';
+  --pool: min(38vw, 590px) min(23svh, 220px) at 50% 85%;
+  --dye: color-mix(in srgb, var(--velvett-rose) 64%, var(--velvett-plum));
+  background: radial-gradient(ellipse var(--pool), var(--dye) 12%, transparent);
+  mix-blend-mode: color;
+  opacity: 0;
+}
+.collection-view:has(.collection-velvett:is(:active, :focus-visible, [data-pressed])) .fabric-stage::after { opacity: 1; }
 .objects {
-  position: absolute;
-  top: 42%;
-  left: 50%;
-  width: min(clamp(63vw, 700px, 78vw), 900px);
-  transform: translate(-50%, -50%);
+  align-self: center;
+  width: min(clamp(65vw, 700px, 78vw), 964px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -284,20 +299,15 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
 .object-arrow { color: var(--champagne); font: 400 13px/1 var(--body); }
 .object-purpose { color: #e5d4c2; font: 400 clamp(.8125rem, 1vw, .875rem)/1.4 var(--body); text-wrap: balance; }
 .collection-title {
-  position: absolute;
-  left: 50%;
-  bottom: max(11%, 88px, 3.15rem);
-  width: max-content;
   max-width: 92%;
-  transform: translateX(-50%);
   pointer-events: none;
-  font: 500 clamp(52px, min(6.8vw,10.2svh), 128px)/.91 var(--display);
+  font: 500 clamp(29px, min(2.4vw, 4svh), 36px)/1.12 var(--display);
   text-align: center;
-  letter-spacing: -.047em;
-  text-shadow: 0 2px 18px #100e0c35;
+  letter-spacing: -.035em;
+  text-shadow: 0 1px 8px #100806a8;
 }
-.title-line { display: block; }
-/* Match the italic's width while it loads so the motto stays on two lines. */
+.title-line { display: inline-block; }
+/* Match the italic's width while the display face loads. */
 @font-face {
   font-family: 'Collection Italic Fallback';
   src: local('Georgia Italic'), local('Georgia-Italic'), local('Times New Roman Italic'), local('Noto Serif Italic');
@@ -310,30 +320,23 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
   font-family: 'Cormorant Garamond', 'Collection Italic Fallback', serif;
   font-weight: inherit;
 }
-.collection-foot { position: absolute; inset: auto var(--edge) 22px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-.collection-velvett { display: flex; gap: 14px; align-items: center; min-height: 44px; color: #e5d4c2; }
-.velvett-caption { display: inline-flex; align-items: center; gap: 14px; font-size: .875rem; line-height: 1.35; }
-.velvett-caption::before {
-  content: '';
-  width: 42px;
-  height: 1px;
-  background: var(--champagne);
-  opacity: .7;
-  transform: scaleX(.68);
+.collection-foot { max-width: 100%; }
+.collection-velvett {
+  --velvett-width: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding-inline: 12px;
+  text-align: center;
+  color: #ead7cd;
 }
-.velvett-short { display: none; }
+.collection-velvett .velvett-signature { position: relative; }
+.collection-velvett .velvett-signature [aria-hidden] { position: absolute; left: calc(100% + 11px); top: 14%; }
+.velvett-caption { font: 400 .9375rem/1.4 var(--body); text-wrap: balance; }
 .sound-switch { white-space: nowrap; }
-@container studio-viewport (max-width: 69rem) {
-  .collection-velvett {
-    --velvett-width: 75px;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 4px;
-  }
-  .velvett-caption { display: none; }
-  .velvett-short { display: block; font-size: .8125rem; line-height: 1.35; }
-}
+.collection-foot .sound-switch { position: absolute; right: var(--edge); bottom: 22px; }
 .sound-bars { display: flex; gap: 2px; height: 14px; align-items: center; }
 .sound-bars i { height: 4px; width: 1px; background: currentColor; }
 .sound-bars i:nth-child(2) { height: 8px; }
@@ -752,7 +755,7 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
 .index-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; margin-top: auto; }
 .index-foot nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
 .index-foot nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .85rem; }
-.index-foot nav a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.index-foot nav a:not(.index-velvett):hover { text-decoration: underline; text-underline-offset: .2em; }
 .index-velvett { --velvett-width: 67px; }
 #details, #details-title { scroll-margin-top: clamp(70px, 8vw, 100px); }
 .index-top { display: flex; align-items: center; justify-content: space-between; }
@@ -777,6 +780,7 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
 :root:has(#scan-sheet[open], #collection-index[open]) { overflow: hidden; }
 @media (hover: hover) and (pointer: fine) {
   .index-toggle:hover .menu-glyph::after, .index-item:hover::before { transform: none; }
+  .collection-view:has(.collection-velvett:hover) .fabric-stage::after { opacity: .8; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .arriving .object-seat { animation: settle-object .52s var(--ease) both; }
@@ -810,8 +814,8 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .object-seat::before, .object-seat::after { transition: opacity 200ms ease, transform 240ms var(--ease); }
-  .velvett-caption::before { transition: transform 220ms var(--ease), opacity 180ms ease; }
-  .collection-velvett:hover .velvett-caption::before { opacity: 1; transform: none; }
+  .fabric-stage::after { transition: opacity 140ms ease; }
+  .collection-view:has(.collection-velvett:hover) .fabric-stage::after { transition-duration: 220ms; }
   .menu-glyph::after, .index-item::before, .index-item i, .object-arrow,
   .diagonal-arrow, .sound-bars, .cross-glyph { transition: transform 180ms var(--ease); }
   .studio-site:hover .diagonal-arrow { transform: translateX(4px); }
@@ -886,16 +890,17 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
 @keyframes enter-view { from { opacity: 0; transform: translateY(6px); } }
 
 @media (max-aspect-ratio: 1/1) {
-  .collection-view { min-height: 555px; }
-  .objects { top: 41%; width: min(78vw, 380px); flex-direction: column; align-items: center; gap: clamp(8px, 1.5svh, 24px); }
+  .collection-view { padding-block: max(95px, 10svh) max(32px, 6svh); }
+  .objects { width: min(78vw, 380px); flex-direction: column; gap: clamp(8px, 1.5svh, 24px); }
   .object { --size: clamp(85px, min(24vw, 14svh), 164px); margin: 0; }
   .object-caption { position: absolute; margin: 0; top: 50%; left: calc(100% + 12px); transform: translateY(-50%); align-items: flex-start; text-align: left; }
   #aura .object-caption { right: calc(100% + 12px); left: auto; align-items: flex-end; text-align: right; }
   #expenses { margin-left: -17%; --angle: -10deg; }
   #aura { margin-left: 15%; --angle: 7deg; }
   #lumen { margin-left: -8%; --angle: -7deg; }
-  .collection-title { font-size: clamp(35px, 8.3vw, 84px); bottom: max(11%, 80px, 3.15rem); }
-  .collection-foot { bottom: 14px; }
+  .collection-title { font-size: clamp(26px, 4.2vw, 34px); }
+  .fabric-stage::after { --pool: 64vw 19svh at 50% 91%; }
+  .collection-foot .sound-switch { display: none; }
   .story-cover::before { background-position: center 30%; }
   .cover-photo { background-position: 67% center; }
   .story-cover::after {
@@ -914,7 +919,6 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
   .masthead { min-height: 60px; }
   .index-inner { padding-top: 8px; }
   .chrome-control { gap: 8px; }
-  .collection-foot { gap: 8px; }
   .index-foot nav { column-gap: 1rem; }
   .index-navigation { margin-top: clamp(40px, 10svh, 80px); }
   .index-navigation h2 { font-size: clamp(42px, 11vw, 64px); }
@@ -935,16 +939,11 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
    captions leave too little room for the three objects side by side. */
 @container studio-viewport (width <= 26rem) or (width <= min(600px, 100svh)) {
   .collection-view {
-    display: grid;
-    height: auto;
-    min-height: max(555px, 100svh);
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 1fr auto auto;
-    gap: clamp(14px, 3.2svh, 32px);
-    padding: 64px var(--edge) max(12px, env(safe-area-inset-bottom));
+    gap: clamp(18px, 3svh, 34px);
+    padding: max(72px, 9.5svh) var(--edge) max(22px, 5.5svh, env(safe-area-inset-bottom));
   }
-  .objects, .collection-title, .collection-foot { position: static; transform: none; }
-  .objects { place-self: center; width: min(100%, 24.375rem); flex-direction: column; gap: clamp(8px, 2svh, 20px); }
+  .fabric-stage::after { --pool: 82vw 20svh at 50% 91%; }
+  .objects { width: min(100%, 24.375rem); flex-direction: column; gap: clamp(10px, 3svh, 24px); }
   .object {
     --size: clamp(74px, min(31vw, 16svh), 132px);
     flex-direction: row;
@@ -960,8 +959,12 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
   /* Keep the longer caption on two lines through the web font swap. */
   #aura .object-purpose { max-width: 12em; }
   .object-name { font-size: clamp(25px, 6.7vw, 32px); }
-  .collection-title { justify-self: center; max-width: 100%; font-size: clamp(35px, 10.9vw, 60px); line-height: .96; }
-  .collection-title em { display: block; }
+  .collection-title { max-width: 100%; font-size: clamp(23px, 6.55vw, 32px); }
+  .title-line { display: block; }
+  .collection-velvett { --velvett-width: 88px; gap: 8px; }
+  .collection-velvett .velvett-signature [aria-hidden] { font-size: 13px; }
+  .velvett-caption { font-size: .875rem; }
+  .collection-foot .sound-switch { display: none; }
 }
 @media (max-width: 600px) and (max-aspect-ratio: 1/1) {
   .story-cover {
@@ -999,7 +1002,6 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
   .masthead .chrome-control { letter-spacing: normal; gap: 4px; }
   .masthead :focus-visible { outline-offset: 2px; }
   .masthead .menu-glyph, .masthead .cross-glyph, .masthead .diagonal-arrow { display: none; }
-  .collection-foot { flex-wrap: wrap; }
   .objects { gap: 16px; }
   .object-caption { max-width: 60%; }
   .object { --size: min(22vw, 92px); gap: 12px; }
@@ -1022,19 +1024,23 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
 }
 @media (max-height: 620px) and (aspect-ratio > 1/1) {
   @container studio-viewport (width > 26rem) {
-    .collection-view { min-height: max(300px, 17rem); }
-    .objects { top: 40%; width: min(70vw, 670px); }
+    .collection-view {
+      padding-block: max(60px, 10svh) max(10px, 5svh, env(safe-area-inset-bottom));
+      row-gap: clamp(10px, 3svh, 18px);
+    }
+    .objects { width: min(70vw, 670px); }
     .object { --size: clamp(62px, 17svh, 105px); }
     #expenses, #aura, #lumen { --offset: 0px; }
     .object-caption { margin-top: 5px; gap: 3px; }
     .object-name { font-size: clamp(20px, 4.6svh, 26px); }
-    .collection-title { font-size: clamp(28px, 9.1svh, 53px); bottom: max(11%, 54px, 2.65rem); }
-    .collection-foot { bottom: 3px; }
+    .collection-title { font-size: clamp(21px, 5svh, 29px); }
+    .collection-velvett { --velvett-width: 84px; gap: 5px; }
+    .velvett-caption { font-size: .8125rem; }
+    .collection-foot .sound-switch { bottom: 3px; }
   }
 }
 @media (min-aspect-ratio: 1/1) and (max-height: 500px) and (max-width: 1000px) {
-  .collection-velvett { --velvett-width: 63px; flex-direction: row; align-items: center; gap: 12px; }
-  .velvett-short { font-size: .75rem; }
+  .collection-foot .sound-switch { display: none; }
   .index-inner { padding-block: 4px; }
   .index-navigation {
     display: grid;

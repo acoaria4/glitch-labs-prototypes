@@ -163,3 +163,13 @@ The four principal phases and next new moon match [Chennai lunation 1285](https:
 #### Verification
 
 The product tests and nine navigation scenarios passed in both Chrome and Windows Playwright WebKit. At 568 × 320 the receipt uses manual controls, the book scrolls in the normal page and the Moon keeps its compact picker. The date shortcuts and product actions were checked both after opening a collection item and on direct product visits. The release rehearsal retained all 110 files. No physical phone or screen reader was tested.
+
+### 13 December 2026 · Downloads and studio copy
+
+Run `python -X utf8 scripts/check-v5-downloads.py` with the local preview running. Add `--webkit` for Playwright WebKit or pass a different preview URL as the first argument. The tests compare links and labels locally without visiting the stores.
+
+- Open each app from the collection with the keyboard. The scan dialog should load only the current app’s two codes, return focus to the trigger on Escape, and close on a backdrop click or browser Back. Narrow the window while scanning to move focus to the first store link.
+- Compare the desktop codes with the disclosure on each dedicated download page with scripts off. Keep both stores directly reachable on phones. Check Android invitation status for Lumen and the TestFlight label for both iOS betas.
+- Read the product details after using each story. Compare the ₹185 receipt with ₹120 in personal spending, the two Chennai sunrises with the calendar and the optics prediction with the explanation. On About, check the three decisions in the opening spread, the notebook on narrow screens and the four product destinations.
+
+The browser checks passed in Chrome and Windows Playwright WebKit. Closing the dialog during a native page transition originally caused an intermittent WebKit crash on Back. Returns from either dialog now use the simpler arrival animation. All 36 rapid keyboard openings and returns passed across both engines with normal and reduced motion. An independent decoder read the six codes from both locations in both browsers. All 24 rendered samples matched the intended URLs. Physical camera scanning and store eligibility were outside the local tests.

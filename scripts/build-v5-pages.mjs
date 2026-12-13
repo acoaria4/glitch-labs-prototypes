@@ -153,7 +153,16 @@ function documentFor(id) {
         <div class="cover-type" id="product-title">
           <${heading} id="story-title" tabindex="-1">${app ? appWordmark(app.name) : ''}</${heading}>
           <p class="cover-intro">${app ? html(app.product.heroIntro) : ''}</p>
-          <nav id="download" tabindex="-1" class="download-options cover-stores" aria-label="${app ? app.name + ' downloads' : 'Downloads'}">${app ? storeLinks(app.product.stores, rootPrefix) : ''}</nav>
+          <div class="cover-downloads">
+            <nav id="download" tabindex="-1" class="download-options cover-stores" aria-label="${app ? app.name + ' downloads' : 'Downloads'}">${app ? storeLinks(app.product.stores, rootPrefix) : ''}</nav>
+            <button type="button" class="scan-toggle" aria-haspopup="dialog" aria-controls="scan-sheet" hidden>
+              <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M1 7V1h6m10 0h6v6m0 10v6h-6M7 23H1v-6"/>
+                <path d="M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 17v-3h3m2-1v3m-3 3h4"/>
+              </svg>
+              <span>Scan with<br>your phone</span>
+            </button>
+          </div>
           <button type="button" class="read-story js-control"><span class="down-line" aria-hidden="true">↓</span> <span class="story-action">${app ? html(app.storyAction) : ''}</span></button>
         </div>
       </section>
@@ -161,6 +170,14 @@ function documentFor(id) {
     </article>
   </main>
   ${indexDialog(id, rootPrefix)}
+  <dialog id="scan-sheet" aria-labelledby="scan-title" aria-describedby="scan-note" data-lenis-prevent>
+    <div class="scan-content">
+      <button type="button" class="scan-close" aria-label="Close QR codes" autofocus><span class="cross-glyph" aria-hidden="true"></span></button>
+      <h2 id="scan-title"></h2>
+      <div class="scan-codes"></div>
+      <p id="scan-note"></p>
+    </div>
+  </dialog>
 </body>
 </html>
 `;

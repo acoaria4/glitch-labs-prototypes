@@ -104,7 +104,8 @@
         <div class="cover-type" id="product-title">
           <h1 id="story-title" tabindex="-1"><span data-wordmark="lumen">Lumen<span class="name-dot" aria-hidden="true">.</span></span></h1>
           <p class="cover-intro">Short NCERT-aligned quizzes for CBSE students in Grades 9–12.</p>
-          <nav id="download" tabindex="-1" class="download-options cover-stores" aria-label="Lumen downloads">
+          <div class="cover-downloads">
+            <nav id="download" tabindex="-1" class="download-options cover-stores" aria-label="Lumen downloads">
     <a class="store-option" href="https://play.google.com/apps/testing/com.glitchlabs.lumen" tabindex="0">
       <span class="store-medallion" aria-hidden="true">
         <svg viewBox="0 0 24 24" focusable="false"><use href="../assets/store-marks.svg#android"></use></svg>
@@ -123,6 +124,14 @@
         <span class="store-destination"><span class="store-name">TestFlight</span><span class="store-arrow" aria-hidden="true">↗</span></span>
       </span>
     </a></nav>
+            <button type="button" class="scan-toggle" aria-haspopup="dialog" aria-controls="scan-sheet" hidden>
+              <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M1 7V1h6m10 0h6v6m0 10v6h-6M7 23H1v-6"/>
+                <path d="M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 17v-3h3m2-1v3m-3 3h4"/>
+              </svg>
+              <span>Scan with<br>your phone</span>
+            </button>
+          </div>
           <button type="button" class="read-story js-control"><span class="down-line" aria-hidden="true">↓</span> <span class="story-action">Try an optics question</span></button>
         </div>
       </section>
@@ -130,12 +139,12 @@
     <div class="product-spread">
       <header class="product-heading">
         <p class="product-label">Inside <span data-wordmark="lumen">Lumen<span class="name-dot" aria-hidden="true">.</span></span></p>
-        <h2 id="details-title"><span>Find your spark.</span> <span>Keep it growing.</span></h2>
+        <h2 id="details-title"><span>Ten questions.</span> <span>No timer.</span></h2>
       </header>
       <dl class="product-features">
-        <div><dt>Start with Daily Spark</dt><dd>Try ten free questions each day, drawn from subjects across your grade. The unranked quiz is untimed and open without sign-in.</dd></div>
-        <div><dt>Understand each answer</dt><dd>Check the explanation after each question. At the end of the quiz, review your answers and revisit the ideas you want to practise.</dd></div>
-        <div><dt>Choose a chapter</dt><dd>Lumen Pro unlocks subject and chapter practice across the available material for Grades 9–12. Follow your progress through quiz history, XP and streaks.</dd></div></dl>
+        <div><dt>Try Daily Spark</dt><dd>Try ten free questions a day, drawn from different subjects in your grade. Take as long as you need. There’s no ranking or sign-in.</dd></div>
+        <div><dt>Look again at the prism</dt><dd>Did the light bend the way you expected? Read the explanation after each answer, then review the whole quiz to see what’s worth another try.</dd></div>
+        <div><dt>Return to a chapter</dt><dd>With Lumen Pro, pick a subject and chapter from the available material for Grades 9–12. Track your practice through quiz history, XP and streaks.</dd></div></dl>
     </div>
   </section>
 <footer id="story-links" class="study-close" tabindex="-1" aria-labelledby="access-title">
@@ -203,6 +212,14 @@
         <span class="sound-state">Sound off</span>
       </button>
       </div>
+    </div>
+  </dialog>
+  <dialog id="scan-sheet" aria-labelledby="scan-title" aria-describedby="scan-note" data-lenis-prevent>
+    <div class="scan-content">
+      <button type="button" class="scan-close" aria-label="Close QR codes" autofocus><span class="cross-glyph" aria-hidden="true"></span></button>
+      <h2 id="scan-title"></h2>
+      <div class="scan-codes"></div>
+      <p id="scan-note"></p>
     </div>
   </dialog>
 </body>

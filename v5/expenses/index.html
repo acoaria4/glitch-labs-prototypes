@@ -104,7 +104,8 @@
         <div class="cover-type" id="product-title">
           <h1 id="story-title" tabindex="-1"><span data-wordmark="expenses">Expenses<span class="name-dot" aria-hidden="true">.</span></span></h1>
           <p class="cover-intro">Keep track of your own spending and the costs you share.</p>
-          <nav id="download" tabindex="-1" class="download-options cover-stores" aria-label="Expenses downloads">
+          <div class="cover-downloads">
+            <nav id="download" tabindex="-1" class="download-options cover-stores" aria-label="Expenses downloads">
     <a class="store-option" href="https://play.google.com/store/apps/details?id=com.glitchlabs.expenses" tabindex="0">
       <span class="store-medallion" aria-hidden="true">
         <svg viewBox="0 0 24 24" focusable="false"><use href="../assets/store-marks.svg#android"></use></svg>
@@ -123,6 +124,14 @@
         <span class="store-destination"><span class="store-name">App Store</span><span class="store-arrow" aria-hidden="true">↗</span></span>
       </span>
     </a></nav>
+            <button type="button" class="scan-toggle" aria-haspopup="dialog" aria-controls="scan-sheet" hidden>
+              <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M1 7V1h6m10 0h6v6m0 10v6h-6M7 23H1v-6"/>
+                <path d="M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 17v-3h3m2-1v3m-3 3h4"/>
+              </svg>
+              <span>Scan with<br>your phone</span>
+            </button>
+          </div>
           <button type="button" class="read-story js-control"><span class="down-line" aria-hidden="true">↓</span> <span class="story-action">Print a receipt</span></button>
         </div>
       </section>
@@ -130,12 +139,12 @@
     <div class="product-spread">
       <header class="product-heading">
         <p class="product-label">Inside <span data-wordmark="expenses">Expenses<span class="name-dot" aria-hidden="true">.</span></span></p>
-        <h2 id="details-title"><span>Life adds up.</span> <span>Make sense of it.</span></h2>
+        <h2 id="details-title"><span>What you paid.</span> <span>What you spent.</span></h2>
       </header>
       <dl class="product-features">
-        <div><dt>Your everyday expenses</dt><dd>Log a purchase with an amount and a category. Open Insights to see how food, shopping and other costs add up.</dd></div>
-        <div><dt>The things you share</dt><dd>Split a trip or keep a running tab with housemates. Group balances stay separate from your personal spending.</dd></div>
-        <div><dt>Start on your device</dt><dd>Keep a personal ledger on your phone without an account. Sign in when you want to sync devices or share a group.</dd></div></dl>
+        <div><dt>Split the ₹130 lunch</dt><dd>Coffee, a bus ride and lunch came to ₹185. If you split lunch equally with a friend, ₹120 is yours. The ₹65 they owe you stays in the group balance.</dd></div>
+        <div><dt>See a month of lunches</dt><dd>Give each purchase an amount and a category. Open Insights to see how much went on food, travel and everything else.</dd></div>
+        <div><dt>Keep a private ledger</dt><dd>Your personal ledger works on your phone without an account. Sign in to sync across devices or share a group with friends.</dd></div></dl>
     </div>
   </section>
 <footer id="story-links" class="study-close" tabindex="-1" aria-labelledby="access-title">
@@ -203,6 +212,14 @@
         <span class="sound-state">Sound off</span>
       </button>
       </div>
+    </div>
+  </dialog>
+  <dialog id="scan-sheet" aria-labelledby="scan-title" aria-describedby="scan-note" data-lenis-prevent>
+    <div class="scan-content">
+      <button type="button" class="scan-close" aria-label="Close QR codes" autofocus><span class="cross-glyph" aria-hidden="true"></span></button>
+      <h2 id="scan-title"></h2>
+      <div class="scan-codes"></div>
+      <p id="scan-note"></p>
     </div>
   </dialog>
 </body>

@@ -104,7 +104,8 @@
         <div class="cover-type" id="product-title">
           <h1 id="story-title" tabindex="-1"><span data-wordmark="aura">AURA<span class="name-dot" aria-hidden="true">.</span></span></h1>
           <p class="cover-intro">Vedic birth charts, traditional compatibility, and the Tamil calendar in one app.</p>
-          <nav id="download" tabindex="-1" class="download-options cover-stores" aria-label="AURA downloads">
+          <div class="cover-downloads">
+            <nav id="download" tabindex="-1" class="download-options cover-stores" aria-label="AURA downloads">
     <a class="store-option" href="https://play.google.com/store/apps/details?id=com.glitchlabs.aura" tabindex="0">
       <span class="store-medallion" aria-hidden="true">
         <svg viewBox="0 0 24 24" focusable="false"><use href="../assets/store-marks.svg#android"></use></svg>
@@ -123,6 +124,14 @@
         <span class="store-destination"><span class="store-name">TestFlight</span><span class="store-arrow" aria-hidden="true">↗</span></span>
       </span>
     </a></nav>
+            <button type="button" class="scan-toggle" aria-haspopup="dialog" aria-controls="scan-sheet" hidden>
+              <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M1 7V1h6m10 0h6v6m0 10v6h-6M7 23H1v-6"/>
+                <path d="M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 17v-3h3m2-1v3m-3 3h4"/>
+              </svg>
+              <span>Scan with<br>your phone</span>
+            </button>
+          </div>
           <button type="button" class="read-story js-control"><span class="down-line" aria-hidden="true">↓</span> <span class="story-action">Explore the lunar month</span></button>
         </div>
       </section>
@@ -130,12 +139,12 @@
     <div class="product-spread">
       <header class="product-heading">
         <p class="product-label">Inside <span data-wordmark="aura">AURA<span class="name-dot" aria-hidden="true">.</span></span></p>
-        <h2 id="details-title"><span>Ancient wisdom.</span> <span>A clearer view.</span></h2>
+        <h2 id="details-title"><span>One lunar day.</span> <span>Two sunrises.</span></h2>
       </header>
       <dl class="product-features">
-        <div><dt>Birth charts</dt><dd>Enter a date, time, and place of birth to explore a Vedic chart and its interpretations. Save profiles to return to a reading.</dd></div>
-        <div><dt>Porutham</dt><dd>Bring two birth charts together for a traditional Tamil compatibility reading.</dd></div>
-        <div><dt>Tamil calendar</dt><dd>Look up the lunar day and local sunrise and sunset in the same app as your charts.</dd></div></dl>
+        <div><dt>Tamil calendar</dt><dd>In Chennai, the sun rises twice during Shukla Navami, on 18 and 19 November 2026. Look up the lunar day, sunrise and sunset where you live.</dd></div>
+        <div><dt>Saved birth charts</dt><dd>Enter a birth date, time and place to read a Vedic chart. Save the profile and you can revisit the interpretation without entering those details again.</dd></div>
+        <div><dt>Porutham</dt><dd>Choose two birth charts to explore Porutham, the Tamil tradition of reading compatibility between partners.</dd></div></dl>
     </div>
   </section>
 <footer id="story-links" class="study-close" tabindex="-1" aria-labelledby="access-title">
@@ -203,6 +212,14 @@
         <span class="sound-state">Sound off</span>
       </button>
       </div>
+    </div>
+  </dialog>
+  <dialog id="scan-sheet" aria-labelledby="scan-title" aria-describedby="scan-note" data-lenis-prevent>
+    <div class="scan-content">
+      <button type="button" class="scan-close" aria-label="Close QR codes" autofocus><span class="cross-glyph" aria-hidden="true"></span></button>
+      <h2 id="scan-title"></h2>
+      <div class="scan-codes"></div>
+      <p id="scan-note"></p>
     </div>
   </dialog>
 </body>

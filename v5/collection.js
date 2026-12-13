@@ -1,7 +1,7 @@
 import { mountFabric } from './fabric.js';
 import { appWordmark, chapters as apps, renderStory, storeLinks } from './stories.js';
 import { createSound } from './sound.js';
-import { coverAsset, pageMetadata, PHONE_COVER_MEDIA } from './page-meta.js';
+import { coverAsset, installCodeAsset, pageMetadata, PHONE_COVER_MEDIA } from './page-meta.js';
 
 // Keep the initial document's relative links and assets stable across pushState.
 const siteRoot = new URL('./', import.meta.url);
@@ -29,6 +29,9 @@ const studioLink = document.querySelector('.studio-site');
 const closeStory = document.querySelector('.close-story');
 const menuButton = document.querySelector('.index-toggle');
 const menu = document.querySelector('.index-sheet');
+const scanToggle = document.querySelector('.scan-toggle');
+const scanSheet = document.querySelector('#scan-sheet');
+const desktopScan = matchMedia('(min-width: 960px) and (pointer: fine)');
 const plates = [...document.querySelectorAll('.object')];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const tune = createSound(document.querySelectorAll('.sound-switch'));
@@ -340,7 +343,7 @@ function route(app, moveFocus, animate = moveFocus) {
   const initial = requestedApp === undefined;
   requestedApp = app;
   const from = active;
-  const fromIndex = menu.open;
+  const fromDialog = menu.open || scanSheet.open;
   // Back can reopen a saved receipt, moon phase or book below the hero.
   // The full stop should never fly to a title above the viewport.
   const saved = app && savedVisit();
@@ -355,6 +358,7 @@ function route(app, moveFocus, animate = moveFocus) {
   home.classList.remove('arriving');
   const apply = () => {
     if (ticket !== serial) return;
+    if (scanSheet.open) scanSheet.close();
     if (menu.open) {
       menu.classList.remove('index-motion');
       menu.close();
@@ -365,9 +369,9 @@ function route(app, moveFocus, animate = moveFocus) {
     apply();
     return;
   }
-  if (fromIndex || (from && app) || coarsePointer.matches || lastPointerType === 'touch' || !document.startViewTransition) {
-    // Touch and direct chapter switches only animate the arriving title or
-    // emblem. Neither needs a snapshot of both full pages or the open Index.
+  if (fromDialog || (from && app) || coarsePointer.matches || lastPointerType === 'touch' || !document.startViewTransition) {
+    // Keep dialog dismissal out of the page snapshots. Switching the scrollbar
+    // during Back from a modal can interrupt the native transition in WebKit.
     apply();
     const element = app ? coverType : last && document.querySelector('#' + last + ' .object-seat');
     arrival = element?.animate([
@@ -438,6 +442,33 @@ window.addEventListener('hashchange', () => {
   if (history.state?.studioVisit || location.hash === '#main-content') return;
   followLocation();
 });
+// Keep the hero light. Only request the two codes for the current app on demand.
+function syncScanner() {
+  if (!desktopScan.matches && scanSheet.open) {
+    scanSheet.close();
+    coverStores.querySelector('a')?.focus({ preventScroll: true });
+  }
+  scanToggle.hidden = !desktopScan.matches;
+}
+desktopScan.addEventListener('change', syncScanner);
+syncScanner();
+scanToggle.addEventListener('click', () => {
+  const { name, product, accessVerb } = apps[active];
+  scanSheet.querySelector('#scan-title').innerHTML = accessVerb + ' ' + appWordmark(name);
+  scanSheet.querySelector('#scan-note').textContent = product.installNote;
+  scanSheet.querySelector('.scan-codes').innerHTML = product.stores.map(store => `
+    <a href="${store.href}" tabindex="0">
+      <img src="${new URL(installCodeAsset(active, store), siteRoot)}" alt="QR code" width="180" height="180">
+      <span class="store-platform">${[store.platform, store.status].filter(Boolean).join(' · ')}</span>
+      <span class="store-name">${store.label} <span class="store-arrow" aria-hidden="true">↗</span></span>
+    </a>`).join('');
+  scanSheet.showModal();
+});
+scanSheet.querySelector('.scan-close').addEventListener('click', () => scanSheet.close());
+scanSheet.addEventListener('click', event => {
+  if (event.target === scanSheet) scanSheet.close();
+});
+
 menuButton.addEventListener('click', event => {
   showImages(menu);
   menu.classList.toggle('index-motion', event.detail > 0 && !reduce.matches);
@@ -453,7 +484,7 @@ menu.querySelector('.index-close').addEventListener('click', event => {
 menu.addEventListener('cancel', () => menu.classList.remove('index-motion'));
 menu.addEventListener('close', () => menuButton.setAttribute('aria-expanded', String(menu.open)));
 window.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && active && !menu.open && !event.defaultPrevented) closeStory.click();
+  if (event.key === 'Escape' && active && !menu.open && !scanSheet.open && !event.defaultPrevented) closeStory.click();
 });
 document.querySelector('.read-story').addEventListener('click', event => {
   const immediate = event.detail === 0 || reduce.matches;

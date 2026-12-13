@@ -173,7 +173,7 @@ a:focus-visible .velvett-signature { color: #e7caaa; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .velvett-signature { transition: color 150ms ease; }
   .velvett-signature [aria-hidden] { transition: transform 180ms var(--ease, ease-out); }
-  a:hover .velvett-signature [aria-hidden] { transform: translate(2px, -2px); }
+  a:hover .velvett-signature [aria-hidden] { transform: translate(4px, -4px); }
 }
 @media (forced-colors: active) {
   .velvett-mark { mask: none; background: none; width: auto; aspect-ratio: auto; font: italic 1.35rem var(--display); }

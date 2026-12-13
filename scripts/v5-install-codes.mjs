@@ -2,21 +2,20 @@ import { createRequire } from 'node:module';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { products } from '../v5/page-meta.js';
+import { installCodeAsset, products } from '../v5/page-meta.js';
 import { html } from './v5-shell.mjs';
 
-const directory = new URL('../v5/assets/install-codes/', import.meta.url);
-const filename = (id, store) => id + '-' + store.platform.toLowerCase() + '.svg';
+const site = new URL('../v5/', import.meta.url);
 
 export function installCodes(id, stores) {
   const figures = stores.map(store => {
-    const name = filename(id, store);
-    const asset = readFileSync(new URL(name, directory), 'utf8');
+    const path = installCodeAsset(id, store);
+    const asset = readFileSync(new URL(path, site), 'utf8');
     if (!asset.includes(`data-destination="${html(store.href)}"`)) {
       throw new Error(`Stale QR code for ${id} on ${store.platform}. Run node scripts/v5-install-codes.mjs.`);
     }
     return `<figure>
-        <img src="../../assets/install-codes/${name}" alt="" width="164" height="164" loading="lazy">
+        <img src="../../${path}" alt="" width="164" height="164" loading="lazy">
         <figcaption>${[store.platform, store.label, store.status].filter(Boolean).map(html).join(' · ')}</figcaption>
       </figure>`;
   });
@@ -35,7 +34,7 @@ function writeCodes() {
   });
   const QRCode = require(encoder);
   const { M } = require(join(dirname(encoder), 'QRErrorCorrectLevel'));
-  mkdirSync(directory, { recursive: true });
+  mkdirSync(new URL('assets/install-codes/', site), { recursive: true });
   for (const [id, { product }] of Object.entries(products)) {
     for (const store of product.stores) {
       const qr = new QRCode(-1, M);
@@ -52,7 +51,7 @@ function writeCodes() {
 <rect width="${size}" height="${size}" fill="#fff"/>
 <path fill="none" stroke="#000" d="${lines.join('')}"/>
 </svg>\n`;
-      writeFileSync(new URL(filename(id, store), directory), svg);
+      writeFileSync(new URL(installCodeAsset(id, store), site), svg);
     }
   }
 }

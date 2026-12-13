@@ -132,6 +132,8 @@
   .install-aura .cover-caption h1 { font-size: min(3.2rem, 17vw); }
 }
 @container studio-viewport (max-width: 18rem) {
+  /* Large text can reach into the brightest part of these two photographs. */
+  :is(.install-expenses, .install-lumen) .cover-illustration { opacity: .35; }
   .install-aura .install-cover {
     grid-template-columns: minmax(0, 1fr) 23%;
     padding-inline: min(1.6rem, 6vw);

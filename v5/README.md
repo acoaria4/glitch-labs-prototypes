@@ -52,7 +52,9 @@ Lumen’s optics plate combines matching unlit and illuminated views of the same
 
 Each product hero and its dedicated download page share the same store destinations and availability labels. Expenses is public, AURA is in beta, and Lumen’s Android beta requires an invitation. The product footer links to the install page, support and policies. [Get Expenses](expenses/get/) · [Get AURA](aura/get/) · [Get Lumen](lumen/get/)
 
-On larger screens, each download page offers a QR code for each store. After changing a store URL, run `node scripts/v5-install-codes.mjs` to regenerate the local codes, then rebuild the pages. [QR generator](../scripts/v5-install-codes.mjs)
+On desktops with a fine pointer and at least 960 CSS pixels of width, **Scan with your phone** appears beside the product’s store links. The dialog loads both QR codes on demand. Phones keep the direct links. The dedicated download pages also offer the same QR codes on larger screens through a native disclosure that works without JavaScript.
+
+After changing a store URL, run `node scripts/v5-install-codes.mjs` to regenerate the local codes, then rebuild the pages. The build checks each code’s recorded destination. With the preview running, use `python -X utf8 scripts/check-v5-downloads.py` to verify the store links, modal navigation and no-script fallback. Add `--webkit` to test in Playwright WebKit. [QR generator](../scripts/v5-install-codes.mjs)
 
 The About and Contact pages introduce the studio and connect visitors to the right product team. The three product modules supply headlines, features, store destinations and local resource links. The published support and policy text is kept in the build sources. The Expenses invite accepts `?t=` and `?token=` and opens the app when the visitor selects the link. [About](about.html) · [Contact](contact.html) · [Product content](products/) · [Document sources](../scripts/v5-content/)
 

@@ -9,6 +9,10 @@ export function coverAsset(id, phone) {
   return 'assets/' + id + '-world' + (phone ? '-1050' : '') + '.webp';
 }
 
+export function installCodeAsset(id, store) {
+  return 'assets/install-codes/' + id + '-' + store.platform.toLowerCase() + '.svg';
+}
+
 export const products = {
   expenses: {
     storyAction: 'Print a receipt',

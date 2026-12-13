@@ -154,7 +154,8 @@ function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onP
   gsap.registerPlugin(ScrollTrigger);
   const masthead = document.querySelector('.masthead');
   const cover = document.querySelector('.story-cover');
-  const menu = document.querySelector('.index-sheet');
+  const dialogs = Array.from(document.querySelectorAll('dialog'));
+  const dialogOpen = () => dialogs.some(dialog => dialog.open);
   let pin;
   let lenis;
   let resizeTimer;
@@ -166,7 +167,7 @@ function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onP
   let fragmentBeforeRefresh;
   let disposed = false;
 
-  const syncMenu = () => { if (menu.open) lenis?.stop(); else lenis?.start(); };
+  const syncDialogs = () => { if (dialogOpen()) lenis?.stop(); else lenis?.start(); };
 
   // Native touch scrolling drives ScrollTrigger directly. A wheel tween only
   // needs animation frames from its first input through its last moving frame.
@@ -273,10 +274,10 @@ function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onP
     }
 
     if (WheelScroller) {
-      lenis = new WheelScroller({ lerp: .14, prevent: () => menu.open });
+      lenis = new WheelScroller({ lerp: .14, prevent: dialogOpen });
       lenis.on('scroll', ScrollTrigger.update);
       lenis.on('virtual-scroll', ({ event }) => {
-        if (event.type === 'wheel' && !event.ctrlKey && !menu.open) startWheelFrames();
+        if (event.type === 'wheel' && !event.ctrlKey && !dialogOpen()) startWheelFrames();
       });
     }
     const control = document.activeElement;
@@ -301,7 +302,7 @@ function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onP
     }
     // A flowing scene can show a manually chosen step at any scroll position.
     draw(!fits && place?.element === section ? place.progress : pin.progress);
-    syncMenu();
+    syncDialogs();
   }
 
   function seek(progress, duration = 0) {
@@ -344,7 +345,7 @@ function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onP
   ScrollTrigger.addEventListener('refresh', finishRefresh);
   section.addEventListener('focusin', alignKeyboardEntry);
   window.addEventListener('resize', resize);
-  menu.addEventListener('toggle', syncMenu);
+  for (const dialog of dialogs) dialog.addEventListener('toggle', syncDialogs);
   return {
     // In a flowing scene, keep a reader's hand on the slider as they drag it.
     seek: (progress, duration) => Boolean(pin?.pin) && seek(progress, duration),
@@ -368,7 +369,7 @@ function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onP
       ScrollTrigger.removeEventListener('refresh', finishRefresh);
       section.removeEventListener('focusin', alignKeyboardEntry);
       window.removeEventListener('resize', resize);
-      menu.removeEventListener('toggle', syncMenu);
+      for (const dialog of dialogs) dialog.removeEventListener('toggle', syncDialogs);
       clearPin();
       section.style.removeProperty('--story-header');
     },

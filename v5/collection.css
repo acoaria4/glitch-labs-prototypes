@@ -496,6 +496,58 @@ body[data-app='expenses'] .store-links .store-name { font: 600 clamp(16px, 1.2vw
   .store-name { font-size: 20px; }
 }
 
+.cover-downloads {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px clamp(18px, 2vw, 32px);
+  margin: clamp(18px, 2.8svh, 28px) 0 8px;
+}
+.scan-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  font: 500 .875rem/1.3 var(--body);
+  text-align: left;
+  text-shadow: 0 1px 4px var(--cover-shadow);
+}
+.scan-toggle svg { color: var(--cover-accent); filter: drop-shadow(0 1px 3px var(--cover-shadow)); }
+@media (max-width: 1100px) {
+  .cover-downloads .cover-stores:has(+ .scan-toggle:not([hidden])) { width: min(100%, 22rem); }
+}
+.scan-toggle:hover span, .scan-codes a:hover .store-name { text-decoration: underline; text-underline-offset: .2em; }
+#scan-sheet {
+  width: min(32rem, 90vw);
+  max-height: 90svh;
+  padding: 0;
+  color: var(--cover-ink);
+  background: radial-gradient(ellipse at top, var(--cover-glow), transparent 80%), var(--cover-shadow);
+  border: 1px solid var(--store-edge);
+  overscroll-behavior: contain;
+}
+#scan-sheet::backdrop { background: rgb(11 7 6 / .78); }
+.scan-content { padding: 2rem clamp(24px, 4vw, 48px); text-align: center; }
+.scan-close { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; display: grid; place-items: center; }
+.scan-close:hover { color: var(--cover-accent); }
+#scan-title { margin: 0 1rem; font: 500 2.5rem/1.15 var(--display); letter-spacing: -.04em; }
+.scan-codes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 1.5rem auto;
+}
+.scan-codes a { display: grid; justify-items: center; align-content: start; gap: .25rem; }
+.scan-codes img { width: min(100%, 180px); height: auto; margin-bottom: .65rem; }
+.scan-codes .store-name { white-space: normal; }
+#scan-note { border-top: 1px solid var(--app-rule); margin: 0; padding-top: 1.25rem; font: 400 .9375rem/1.5 var(--body); text-wrap: balance; }
+@media (prefers-reduced-motion: no-preference) {
+  .scan-toggle svg { transition: transform 180ms var(--ease); }
+  .scan-toggle:hover svg { transform: scale(1.1); }
+  #scan-sheet[open] { transition: opacity 180ms ease, transform 240ms var(--ease); }
+  @starting-style { #scan-sheet[open] { opacity: 0; transform: translateY(8px); } }
+}
+
 /* The two destinations share one object, with a separate hit area for each half. */
 .cover-stores {
   position: relative;
@@ -504,7 +556,6 @@ body[data-app='expenses'] .store-links .store-name { font: 600 clamp(16px, 1.2vw
   align-items: stretch;
   gap: 0;
   width: min(100%, 24rem);
-  margin: clamp(18px, 2.8svh, 28px) 0 8px;
   color: var(--download-ink);
 }
 .cover-stores .store-option {
@@ -848,7 +899,7 @@ body:has(dialog[open]) { overflow: hidden; }
   #story-title { font-size: clamp(68px, 20.5vw, 98px); margin-bottom: 10px; }
   body[data-app='expenses'] #story-title { font-size: min(16.9vw, 5.25rem); }
   .cover-intro { max-width: 33ch; }
-  .cover-stores { margin: 16px 0 6px; }
+  .cover-downloads { margin: 16px 0 6px; }
 }
 /* Resizing text can leave less space than the two store panels need, even on
    a wide phone. Keep each destination and its availability label together. */
@@ -875,7 +926,7 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (max-height: 620px) and (min-aspect-ratio: 1/1) {
   .story-cover { padding-block: 62px 8px; }
   #story-title { font-size: clamp(53px, 16svh, 85px); margin-bottom: 5px; }
-  .cover-stores { margin: 12px 0 2px; }
+  .cover-downloads { margin: 12px 0 2px; }
   .masthead { min-height: 52px; }
 }
 @media (max-height: 620px) and (aspect-ratio > 1/1) {

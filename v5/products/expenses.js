@@ -1,18 +1,18 @@
 export const expensesProduct = {
   heroIntro: 'Keep track of your own spending and the costs you share.',
-  title: ['Life adds up.', 'Make sense of it.'],
+  title: ['What you paid.', 'What you spent.'],
   features: [
     {
-      title: 'Your everyday expenses',
-      text: 'Log a purchase with an amount and a category. Open Insights to see how food, shopping and other costs add up.',
+      title: 'Split the ₹130 lunch',
+      text: 'Coffee, a bus ride and lunch came to ₹185. If you split lunch equally with a friend, ₹120 is yours. The ₹65 they owe you stays in the group balance.',
     },
     {
-      title: 'The things you share',
-      text: 'Split a trip or keep a running tab with housemates. Group balances stay separate from your personal spending.',
+      title: 'See a month of lunches',
+      text: 'Give each purchase an amount and a category. Open Insights to see how much went on food, travel and everything else.',
     },
     {
-      title: 'Start on your device',
-      text: 'Keep a personal ledger on your phone without an account. Sign in when you want to sync devices or share a group.',
+      title: 'Keep a private ledger',
+      text: 'Your personal ledger works on your phone without an account. Sign in to sync across devices or share a group with friends.',
     },
   ],
   availability: 'Available on Android and iOS.',

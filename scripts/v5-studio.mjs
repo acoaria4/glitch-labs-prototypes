@@ -2,15 +2,6 @@ import { products } from '../v5/page-meta.js';
 import { appWordmark } from '../v5/stories.js';
 import { shell, velvettLink } from './v5-shell.mjs';
 
-const principles = [
-  ['Silence', 'We left the timer out of Lumen’s unranked Daily Spark. Take as long as you need on a difficult question.'],
-  ['Clarity', 'Expenses keeps the balance for a trip with friends separate from your personal spending. You can see who owes what at a glance.'],
-  ['Balance', 'Lumen keeps Daily Spark to ten questions and explains each answer. Even a short quiz leaves room to learn from a mistake.'],
-  ['Restraint', 'You can keep a personal ledger in Expenses without an account. Sign in when you want to sync devices or share a group.'],
-  ['Calm', 'Save a birth chart in AURA and come back to it another day. You won’t need to enter the birth details again.'],
-  ['Belonging', 'A letter in your own words and a few favourite photos make a Velvett wish personal.'],
-];
-
 const productIntroductions = {
   expenses: 'Track your spending and split bills with friends.',
   aura: 'Explore your Vedic birth chart and the Tamil calendar.',
@@ -18,8 +9,6 @@ const productIntroductions = {
 };
 
 function aboutPage() {
-  const entries = principles.map(([name, description], index) => `
-      <li><h3 id="topic-${index + 1}">${name}</h3><p>${description}</p></li>`).join('');
   const apps = Object.entries(products).map(([id, {name}]) => `
       <li><a class="studio-product-link" href="${id}/">
         <picture class="studio-product-art" aria-hidden="true">
@@ -34,8 +23,12 @@ function aboutPage() {
     <header class="about-cover" id="content">
       <div class="about-intro">
         <p class="studio-kicker">About the studio</p>
-        <h1>Small by choice.<br><em>Thoughtful by nature.</em></h1>
-        <p class="studio-lead">gLitCh Labs builds focused, privacy-minded software.</p>
+        <h1>What we<br><em>leave out.</em></h1>
+        <div class="about-choices">
+          <p id="topic-1"><strong>The timer.</strong> Lumen’s unranked Daily Spark gives you time to think through a tricky question.</p>
+          <p id="topic-4"><strong>The sign-in screen.</strong> You can start a personal ledger in Expenses without an account.</p>
+          <p id="topic-5"><strong>The same form twice.</strong> Save a birth chart in AURA and come back to it without entering your details again.</p>
+        </div>
       </div>
       <div class="notebook-still" aria-hidden="true">
         <div class="studio-notebook"></div>
@@ -43,10 +36,17 @@ function aboutPage() {
     </header>
     <section class="studio-principles" aria-labelledby="principles-title">
       <div class="principles-intro">
-        <h2 id="principles-title">Our <em>principles.</em></h2>
-        <p>Six choices that show how we work, from the length of a quiz to the way we split a bill.</p>
+        <h2 id="principles-title">From the <em>notebook.</em></h2>
+        <p>At gLitCh Labs, we start with an everyday question. A good answer gives us a reason to build.</p>
       </div>
-      <ol class="principles-list">${entries}</ol>
+      <ul class="principles-list">
+        <li><h3 id="topic-2">What did lunch cost me?</h3>
+          <p>You picked up the bill for the whole table. In Expenses, we keep your share separate from what your friends owe you.</p></li>
+        <li><h3 id="topic-3">Was that a lucky guess?</h3>
+          <p>In Lumen, we explain every answer, even the ones you got right. You can check your reasoning while the question is fresh.</p></li>
+        <li><h3 id="topic-6">What would I write by hand?</h3>
+          <p>We made room for a letter in a Velvett wish. Pair your words with a photo of a moment only the two of you remember.</p></li>
+      </ul>
     </section>
     <section class="studio-index" aria-labelledby="topic-7">
       <div class="studio-index-head"><h2 id="topic-7">Meet the <em>products</em></h2>
@@ -94,7 +94,7 @@ function contactPage() {
 
 export function studioPages() {
   const pages = [
-    { path: 'about.html', title: 'About the studio · gLitCh Labs', description: 'Meet the studio behind Expenses, AURA, Lumen and Velvett, and the six principles that guide our work.', preloadImage: 'assets/collection-satin.webp', body: aboutPage() },
+    { path: 'about.html', title: 'About the studio · gLitCh Labs', description: 'Meet gLitCh Labs and see how everyday questions shape Expenses, AURA, Lumen and Velvett.', body: aboutPage() },
     { path: 'contact.html', title: 'Contact the studio · gLitCh Labs', description: 'Contact gLitCh Labs about a collaboration, share feedback, or find support for Expenses, AURA and Lumen.', body: contactPage() },
   ];
   return pages.map(page => [page.path, shell({ ...page, styles: ['wordmarks.css', 'studio.css'] })]);

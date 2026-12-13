@@ -18,6 +18,7 @@ function appAt(url) {
 const home = document.querySelector('.collection-view');
 const story = document.querySelector('.story-view');
 const cover = document.querySelector('.story-cover');
+const coverType = cover.querySelector('.cover-type');
 const photo = document.querySelector('.cover-photo');
 const content = document.querySelector('#story-content');
 const coverStores = document.querySelector('.cover-stores');
@@ -135,11 +136,14 @@ function updateScroll() {
 }
 function measureCover() {
   if (!active) return;
-  readingBoundary = cover.offsetHeight - masthead.offsetHeight - .5;
+  // The title reaches the fixed header before the store links and the end of
+  // the cover. Use layout offsets so the entrance animation can't shift it.
+  readingBoundary = coverType.offsetTop - masthead.offsetHeight - 1;
   updateScroll();
 }
 const coverSize = new ResizeObserver(measureCover);
 coverSize.observe(cover);
+coverSize.observe(coverType);
 coverSize.observe(masthead);
 window.addEventListener('scroll', updateScroll, { passive: true });
 window.addEventListener('resize', () => {
@@ -343,7 +347,7 @@ function route(app, moveFocus, animate = moveFocus) {
     // A phone only needs to composite the incoming title or emblem. The long
     // chapter can change immediately without taking snapshots of both pages.
     apply();
-    const element = app ? cover.querySelector('.cover-type') : last && document.querySelector('#' + last + ' .object-seat');
+    const element = app ? coverType : last && document.querySelector('#' + last + ' .object-seat');
     arrival = element?.animate([
       { opacity: .78, transform: app ? 'translateY(8px)' : 'translateY(-3px) scale(1.035)' },
       { opacity: 1, transform: 'none' },
@@ -406,9 +410,10 @@ function followLocation() {
 }
 window.addEventListener('popstate', followLocation);
 window.addEventListener('hashchange', () => {
-  // Traversing history can fire both events. Reapplying the fragment would
-  // override the scroll position and control just restored by popstate.
-  if (!history.state?.studioVisit) followLocation();
+  // Don't replay a restored visit or the native skip link. WebKit can fire
+  // hashchange after the next Tab has already focused the first app.
+  if (history.state?.studioVisit || location.hash === '#main-content') return;
+  followLocation();
 });
 menuButton.addEventListener('click', event => {
   showImages(menu);

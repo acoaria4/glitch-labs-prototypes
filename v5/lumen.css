@@ -109,12 +109,31 @@ body[data-app='lumen'] .lumen-library {
   color: var(--lumen-leaf);
   font: 500 clamp(16px, 1.5vw, 21px)/1 var(--display);
 }
-.is-turned .has-spectrum .lumen-red-ray { opacity: 1; }
+.is-turned .lumen-red-ray { opacity: 1; }
 .lumen-plate-key, .lumen-subject {
   font: 500 11px/1.5 var(--body);
 }
 .lumen-plate-key { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 8px; padding-top: 10px; border-top: 1px solid #e8bf854f; color: #f2dfd4; }
 .lumen-ray-state { color: var(--lumen-gilt); text-align: right; }
+/* Keep the controls' space so turning the page never resizes the pinned book. */
+.lumen-spectrum-key { display: none; }
+.is-turned .lumen-plate-key { position: relative; }
+.is-turned .lumen-plate-key > :not(.lumen-spectrum-key) { visibility: hidden; }
+.is-turned .lumen-spectrum-key {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-content: center;
+  gap: 10px 4px;
+}
+.lumen-spectrum-key span:last-child { text-align: right; }
+.lumen-spectrum-key::after {
+  content: '';
+  grid-column: 1 / -1;
+  height: 3px;
+  background: linear-gradient(90deg, #ff6863, #ffad62, #ffe684, #60dc92, #55bbff, #7c86ff, #d29bff);
+}
 .lumen-scroll-hint, :is(.story-scroll, .story-flow) .lumen-manual-hint { display: none; }
 :is(.story-scroll, .story-flow) .lumen-scroll-hint { display: inline; }
 .lumen-plate-key input {
@@ -252,8 +271,8 @@ body[data-app='lumen'] .study-close {
   .turn-by-pointer .lumen-red-ray { transition: opacity 120ms ease; }
   .turn-by-pointer .lumen-red-ray::before { transform: scaleY(.15); transition: transform 180ms var(--ease); }
   .turn-by-pointer .lumen-red-ray span { opacity: 0; transition: opacity 120ms ease; }
-  .turn-by-pointer.is-turned .has-spectrum .lumen-red-ray::before { transform: none; }
-  .turn-by-pointer.is-turned .has-spectrum .lumen-red-ray span { opacity: 1; transition-delay: 90ms; }
+  .turn-by-pointer.is-turned .lumen-red-ray::before { transform: none; }
+  .turn-by-pointer.is-turned .lumen-red-ray span { opacity: 1; transition-delay: 90ms; }
 }
 @media (max-width: 760px) {
   body[data-app='lumen'] .lumen-library { padding: 32px max(4vw, 14px) 24px; }

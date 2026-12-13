@@ -21,6 +21,7 @@ export function recallBook() {
           <label for="lumen-light-trace"><span class="lumen-scroll-hint">Scroll or drag</span><span class="lumen-manual-hint">Drag</span> to trace the light</label>
           <span class="lumen-ray-state">Incident ray</span>
           <input id="lumen-light-trace" type="range" min="0" max="100" step="1" value="0" aria-label="Trace the light through the prism">
+          <div class="lumen-spectrum-key"><span>Red bends least</span><span>Violet bends most</span></div>
         </div>
       </figure>
       <div class="lumen-recall">
@@ -28,7 +29,7 @@ export function recallBook() {
         <div class="lumen-leaves">
           <div id="lumen-recall-answer" class="lumen-leaf lumen-leaf-answer" aria-hidden="true">
             <h2 id="lumen-answer-title">Red bends <i>the least.</i></h2>
-            <p>Red travels faster through glass than violet and bends less. Trace the light to see red along the upper edge of the spectrum.</p>
+            <p>Red travels faster through glass than violet and bends less. Look for the red ray along the upper edge of the spectrum.</p>
           </div>
           <div class="lumen-leaf lumen-leaf-question">
             <h2 id="study-material-title">Which colour bends <i>the least?</i></h2>
@@ -57,9 +58,11 @@ export function mountRecallBook(section) {
   const state = section.querySelector('.lumen-ray-state');
   const status = section.querySelector('[role="status"]');
   let lastReadout;
+  let questionProgress = 0;
+
   // Coordinates are those of the 1200 × 960 optics plate. The ray refracts
   // at (413, 449) and leaves the glass along its sloping right-hand face.
-  function draw(progress) {
+  function renderPlate(progress) {
     // Leave a short incident ray visible at rest, then trace to the far edge.
     const x = 66 + progress * (1200 - 66);
     const redY = x < 413 ? 449 + (413 - x) * .112
@@ -69,8 +72,15 @@ export function mountRecallBook(section) {
     litGlass.style.clipPath = 'inset(0 ' + (100 - x / 12) + '% 0 0)';
     const length = Math.max(.008, (violetY - redY) / 960);
     front.style.transform = 'translate(' + x / 12 + '%, ' + redY / 9.6 + '%) scaleY(' + length + ')';
-    plate.classList.toggle('has-spectrum', x >= 1038);
     plate.classList.toggle('has-arrived', x === 1200);
+    return x;
+  }
+
+  // Preserve the trace and its controls while the answer shows a static plate.
+  function draw(progress) {
+    if (section.classList.contains('is-turned')) return;
+    questionProgress = progress;
+    const x = renderPlate(progress);
     const label = x < 413 ? 'Incident ray' : x < 747 ? 'Inside the prism' : 'Visible spectrum';
     if (state.textContent !== label) state.textContent = label;
     const percent = Math.round(progress * 100);
@@ -90,6 +100,8 @@ export function mountRecallBook(section) {
 
   function showAnswer(revealed) {
     section.classList.toggle('is-turned', revealed);
+    if (revealed) renderPlate(1);
+    else draw(questionProgress);
     turn.setAttribute('aria-expanded', String(revealed));
     question.setAttribute('aria-hidden', String(revealed));
     answer.setAttribute('aria-hidden', String(!revealed));
@@ -106,11 +118,12 @@ export function mountRecallBook(section) {
   return {
     ...motion,
     capture() {
-      return { ...motion.capture(), revealed: section.classList.contains('is-turned') };
+      return { ...motion.capture(), questionProgress, revealed: section.classList.contains('is-turned') };
     },
     restore(saved) {
-      showAnswer(saved.revealed);
       motion.restore(saved);
+      questionProgress = saved.questionProgress ?? saved.progress;
+      showAnswer(saved.revealed);
     },
   };
 }

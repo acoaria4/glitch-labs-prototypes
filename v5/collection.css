@@ -46,6 +46,14 @@ button, dialog { padding: 0; }
   pointer-events: none;
 }
 .masthead > * { pointer-events: auto; }
+/* Keep Index legible where the satin fold catches the light. */
+body:not([data-app]) .masthead::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -7rem;
+  background: radial-gradient(ellipse 14rem 7rem at var(--edge) 0, rgb(10 7 6 / .57) 56%, transparent);
+}
 /* Product fields and metallic controls from the studio's product-themes.css. */
 body[data-app='expenses'] {
   --cover-photo: url('assets/expenses-world.webp');
@@ -116,6 +124,8 @@ body[data-app] .masthead {
   color: var(--cover-ink);
   transition: none;
 }
+/* Without the scroll handler, let the header leave with the cover. */
+html:not(.interactive) body[data-app] .masthead { position: absolute; }
 body[data-app] .masthead:not(.reading)::before {
   content: '';
   position: absolute;
@@ -128,6 +138,7 @@ body[data-app] .masthead.reading {
   --masthead-accent: var(--app-accent);
   color: var(--app-foreground);
   background: var(--bar-color);
+  pointer-events: auto;
   box-shadow: 0 1px 0 var(--app-rule);
 }
 body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); }
@@ -411,6 +422,8 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
     linear-gradient(0deg, color-mix(in srgb, var(--cover-shadow) 52%, transparent), transparent 39%);
 }
 .cover-type { position: relative; width: min(100%, 36em); }
+/* Keep deep links and reverse Tab stops clear of the solid header. */
+#product-title, #download, .cover-type :is(a, button) { scroll-margin-top: 90px; }
 #story-title { font: 500 clamp(90px, 11vw, 205px)/.97 var(--display); letter-spacing: -.07em; margin: 0 0 13px; outline: 0; }
 .cover-intro { max-width: 27em; font: 400 clamp(1rem, 1.3vw, 1.3125rem)/1.5 var(--body); text-wrap: pretty; }
 .download-options {
@@ -616,7 +629,7 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
 .index-foot nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .85rem; }
 .index-foot nav a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .index-velvett { --velvett-width: 67px; }
-#details, #details-title, #download, #product-title { scroll-margin-top: clamp(70px, 8vw, 100px); }
+#details, #details-title { scroll-margin-top: clamp(70px, 8vw, 100px); }
 .index-top { display: flex; align-items: center; justify-content: space-between; }
 .index-navigation { width: min(100%, 790px); margin: clamp(48px, 12svh, 140px) auto 0; }
 .index-navigation h2 { font: 500 clamp(52px, 7.5vw, 110px)/.95 var(--display); letter-spacing: -.055em; margin: 0 0 32px; }

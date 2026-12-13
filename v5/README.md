@@ -20,7 +20,9 @@ Run the following from the repository root and open [The Everyday Collection](ht
 python scripts/serve-v5.py
 ```
 
-Each app has a static entry page. [Expenses](expenses/), [AURA](aura/) and [Lumen](lumen/) open directly on their own hero and store links. Older collection bookmarks ending in `#expenses`, `#aura` or `#lumen` resolve to the corresponding page. The first Tab reaches a skip link. Index opens the chapter list, and Close or Escape returns focus to the app in the collection. Sound starts with an explicit tap. The collection has a four-note signature, and each app has a short phrase with its own timbre.
+Each app has a static entry page. [Expenses](expenses/), [AURA](aura/) and [Lumen](lumen/) open directly on their own hero and store links. Older collection bookmarks ending in `#expenses`, `#aura` or `#lumen` resolve to the corresponding page. The first Tab reaches a skip link. Index opens the chapter list, and Close or Escape returns focus to the app in the collection.
+
+Sound starts with an explicit tap. The studio and each app share a three-note motif that opens on D and A. Each has its own final note and timbre. Opening an app directly from its hover preview plays the cue only once. The audio context suspends between cues.
 
 ## Materials and behavior
 
@@ -36,9 +38,9 @@ The fabric shader lights the satin folds on devices with a hover pointer. Touch-
 
 The three chapters share local copies of GSAP and ScrollTrigger. Touch scrolling is native. On desktop, Lenis runs while a wheel or programmatic scroll is moving. Each chapter holds its opening beneath the masthead when the whole scene fits. Lumen also traces the ray during ordinary page scrolling when its book is taller than the available space. The manual controls work with reduced motion or unavailable motion scripts.
 
-On desktop, the selected emblem travels into the chapter and returns on close. On touch, the chapter opens immediately and its title settles into place. Returning gives the selected emblem a small settling movement. Keyboard navigation places a visible outline around the app name. Reduced motion presents the final composition immediately. Back and Forward restore a chapter’s reading position and controls. When Lumen’s book is taller than the screen, moving the slider overrides scrolling until the book leaves the viewport. [Oil Motion runtime guidance](https://github.com/oil-oil/oil-motion/blob/main/references/runtime.md)
+On desktop, the selected emblem and name travel from the collection into the chapter and return on close. Touch, the Index and direct switches between apps use a shorter arrival animation. Returning gives the selected emblem a small settling movement. Keyboard navigation places a visible outline around the app name. Reduced motion presents the final composition immediately. Back and Forward restore a chapter’s reading position and controls. Returning to a saved place below the hero skips the entrance animation. When Lumen’s book is taller than the screen, moving the slider overrides scrolling until the book leaves the viewport. [Oil Motion runtime guidance](https://github.com/oil-oil/oil-motion/blob/main/references/runtime.md)
 
-AURA loads NASA’s surface and elevation maps as the Moon approaches the viewport. WebGL and the lightweight Canvas renderer both calculate continuous illumination. An eight-phase image supplies the initial poster, phase controls and fallback if the surface cannot load. [NASA’s CGI Moon Kit](https://svs.gsfc.nasa.gov/4720/)
+AURA waits for page load before preparing NASA’s packed surface and elevation maps near the viewport. When the browser signals data saving, the texture request waits until the Moon is visible. WebGL and the lightweight Canvas renderer both calculate continuous illumination. An eight-phase image supplies the initial poster, phase controls and fallback if the surface cannot load. [NASA’s CGI Moon Kit](https://svs.gsfc.nasa.gov/4720/)
 
 Lumen’s optics plate combines matching unlit and illuminated views of the same piece of glass. The reader controls the beam’s progress independently of the page turn that reveals the answer. The optics question is adapted from Lumen item `lumen-g10-science-10-014`.
 

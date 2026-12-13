@@ -688,6 +688,9 @@ body:has(dialog[open]) { overflow: hidden; }
 /* Keep the masthead steady. Crossfade the emblem with the still life,
    then bring in the title separately so the two headlines never overlap. */
 ::view-transition { pointer-events: none; background: var(--night); }
+/* Keep one vertical scroll container throughout the native snapshot swap.
+   WebKit can close the page if a scrollbar appears partway through entry. */
+:root:active-view-transition { overflow-y: scroll; }
 .collection-flight::view-transition {
   background: linear-gradient(#100c0966, #100c0980), url('assets/collection-satin.webp') center / cover;
 }

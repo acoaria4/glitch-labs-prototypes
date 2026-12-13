@@ -80,21 +80,26 @@ body[data-app='aura'] .lunar-study {
 .lunar-sky::after { width: 117%; height: 106%; border-style: dashed; opacity: .65; }
 .lunar-sight {
   position: relative;
+  container-type: inline-size;
   display: grid;
   place-items: center;
   width: min(65cqw, 86cqh);
   aspect-ratio: 1;
   border-radius: 50%;
   border: 1px solid var(--moon-keyline);
+  background: radial-gradient(circle closest-side at 50% calc(50% + 3px), #130e1380 65%, transparent);
 }
+/* The sight marks are short, solid strokes. Avoid compiling a multi-stop
+   gradient and blurred circular shadows as the Moon first scrolls in. */
 .lunar-sight::before, .lunar-sight::after {
   content: '';
   position: absolute;
+  box-sizing: border-box;
   left: 50%;
   top: -3%;
   width: 1px;
   height: 106%;
-  background: linear-gradient(var(--moon-keyline) 0 4%, transparent 4% 96%, var(--moon-keyline) 96%);
+  border-block: 4.24cqw solid var(--moon-keyline);
 }
 .lunar-sight::after { transform: rotate(90deg); }
 .lunar-hand { position: absolute; inset: 1px; pointer-events: none; }
@@ -109,7 +114,7 @@ body[data-app='aura'] .lunar-study {
   border-radius: 50%;
   transform: translate(-50%, -25%);
   background: #f5d49b;
-  box-shadow: 0 0 0 1px #563d26, 0 0 5px #edbe6a70;
+  outline: 1px solid #563d26;
 }
 .lunar-north { position: absolute; bottom: 101%; font: 500 9px/1 var(--body); color: var(--aura-gold); }
 .lunar-disc, .lunar-mini {
@@ -120,7 +125,7 @@ body[data-app='aura'] .lunar-study {
   background-size: 400% 200%;
   background-repeat: no-repeat;
 }
-.lunar-disc { width: 94%; box-shadow: 0 0 0 1px #ccb89924, 0 3px 18px #130e1380; }
+.lunar-disc { width: 94%; outline: 1px solid #ccb89924; }
 .lunar-readout {
   display: flex;
   justify-content: space-between;
@@ -176,7 +181,7 @@ body[data-app='aura'] .lunar-study {
   text-align: center;
   cursor: pointer;
 }
-.lunar-mini { width: clamp(23px, 2.1vw, 34px); background-color: #1d131a; box-shadow: 0 0 0 1px #d5b78e38; }
+.lunar-mini { width: clamp(23px, 2.1vw, 34px); background-color: #1d131a; outline: 1px solid #d5b78e38; }
 @media (hover: hover) and (pointer: fine) {
   .lunar-choice:hover .lunar-key { color: var(--aura-ivory); background: #dfb68112; }
 }

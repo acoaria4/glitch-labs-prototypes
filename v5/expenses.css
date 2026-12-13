@@ -132,8 +132,9 @@ body[data-app='expenses'] .masthead.reading {
   z-index: 1;
   width: 79%;
   margin: -13px auto 0;
-  overflow: clip;
-  filter: drop-shadow(7px 15px 12px #06050566);
+  /* Only the slot clips the sheet. Leave room for its shadow on three
+     sides so the paper and shadow slide together without a filter pass. */
+  clip-path: inset(0 -40px -50px);
 }
 .expense-paper-path::after {
   content: '';
@@ -154,6 +155,7 @@ body[data-app='expenses'] .masthead.reading {
   padding: 0 8% 18px;
   border-bottom: 6px solid transparent;
   transform: translateY(calc(-1 * var(--rows-retracted) * var(--line-height)));
+  box-shadow: 7px 14px 24px #06050566;
   transition-property: none;
   font-family: 'Courier New', monospace;
   color: var(--receipt-ink);
@@ -195,7 +197,9 @@ body[data-app='expenses'] .masthead.reading {
   width: 40%;
   height: 11px;
   margin-top: 8px;
-  background: repeating-linear-gradient(90deg, #423528 0 1px, transparent 1px 3px, #423528 3px 6px, transparent 6px 8px, #423528 8px 10px, transparent 10px 13px);
+  /* Tile the three bars directly. The multi-stop repeating gradient was
+     expensive to rasterise when the printer first entered the viewport. */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='11'%3E%3Cpath fill='%23423528' d='M0 0h1v11H0zM3 0h3v11H3zM8 0h2v11H8z'/%3E%3C/svg%3E") repeat-x;
 }
 .expense-print-foot {
   display: flex;

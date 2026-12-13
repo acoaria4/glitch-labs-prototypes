@@ -4,6 +4,8 @@ function loadScript(file) {
   if (scripts.has(file)) return scripts.get(file);
   const loading = new Promise((resolve, reject) => {
     const script = document.createElement('script');
+    // Fetch the motion scripts together, but execute GSAP before its plugin.
+    script.async = false;
     script.src = new URL('./vendor/' + file, import.meta.url);
     script.onload = resolve;
     script.onerror = () => {
@@ -20,7 +22,8 @@ function loadScript(file) {
 async function loadMotion() {
   const nativeTouch = matchMedia('(pointer: coarse)').matches;
   await Promise.all([
-    loadScript('gsap.min.js').then(() => loadScript('ScrollTrigger.min.js')),
+    loadScript('gsap.min.js'),
+    loadScript('ScrollTrigger.min.js'),
     !nativeTouch && loadScript('lenis.min.js'),
   ]);
   return nativeTouch ? null : window.Lenis;

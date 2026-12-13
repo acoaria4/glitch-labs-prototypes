@@ -125,3 +125,21 @@ Checked the local v5 preview and a root-mounted production rehearsal. The phone 
 - **Other entry points.** Opening from the Index, leaving a scrolled story and restoring a saved receipt skipped the shared name animation. The keyboard, touch, reduced-motion and unsupported-browser paths skipped the shared transition. Browser tests used emulated touch.
 - **Downloads.** Hover each store link after scrolling stops. Across the three covers and lower download sections, all 12 links stayed under the pointer at both 330 and 750 ms.
 - **Follow-up on mobile.** In a separate Chrome run at 390 × 844 with 4× CPU throttling and slow 4G, scroll 6 px per animation frame for 2.5 s, starting 1.9 s after load. The longest frames on the first and second passes were 92 and 9 ms for Expenses, 175 and 9 ms for Lumen, and 75 and 50 ms for AURA. Check the first scroll on a physical phone before drawing conclusions about the cause.
+
+### Sprint 4 · Performance and motion · 13 December 2026
+
+Run `python scripts/profile-v5-motion.py` with the local v5 server running, or pass the URL of a root-mounted rehearsal as its first argument. The optional check uses Python Playwright and installed Chrome. Each run opens a new browser process at 390 × 844, DPR 2, 4× CPU slowdown, 150 ms latency and slow 4G. It scrolls 6 px per animation frame for 2.5 seconds after a 1.9 second pause following load. Compare runs on the same machine.
+
+| Page | Longest frame per run on 3310408 | Longest frame per run on Sprint 4 |
+| --- | --- | --- |
+| Expenses | 150, 125, 133 ms | 17, 9, 9 ms |
+| AURA | 133, 133, 142 ms | 42, 42, 25 ms |
+| Lumen | 225, 167, 183 ms | 17, 17, 17 ms |
+
+The nine cold scrolls recorded 17 frames above 50 ms before the changes and none after. The separate concurrent Jury capture recorded individual frames of 93, 120 and 109 ms on the three pages respectively. These are lab samples. Check first scrolls on physical phones before generalising.
+
+- **Receipt.** The barcode and drop shadow were expensive to draw for the first time. Compare all three paper positions and totals after replacing the gradient and filter. The printer stayed aligned at ₹35, ₹55 and ₹185.
+- **Moon.** After each tap, check that the lit half matches the percentage, including when no further frame is requested. Windows WebKit showed the previous phase until the next tap. Keeping the latest frame available fixed all four cardinal phases in both normal and reduced motion. Also check loss of WebGL, a missing texture, data saving and history restoration.
+- **Book.** Trace the beam forward and back, turn the page, check the spectrum and return to the question. Touch, keyboard, history and reduced motion passed in Chrome. The manual controls worked with the animation libraries blocked.
+- **Sound.** No audio context is created until the first opt-in. Test a brief pointer pass, a hover followed by opening the same tile, tab hiding and restoration, and toggling sound in the Index. Muted Chrome and offline audio tests confirmed cue suppression and idle suspension.
+- **Navigation.** Both Chrome and Windows Playwright WebKit 26.4 passed nine paths covering interrupted entry, menu switching, history, keyboard, reduced motion and emulated touch. Keeping the vertical scrollbar stable during native transitions fixed the previous Expenses entry crash. Direct app switches and the Index animate the arriving title. Legacy redirects resolve immediately. On WebKit the harness checks `:active-view-transition` because inspecting completed animations with `document.getAnimations()` could close the test tab. Each browser also completed two full rounds of opening and closing every app. Physical Safari was not tested.

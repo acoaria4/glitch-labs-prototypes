@@ -1,25 +1,25 @@
-// Notes are [onset in seconds, MIDI pitch, touch]. Partials are
-// [frequency ratio, relative level, decay in seconds].
+// D–A opens every phrase. The studio resolves to the octave, while each
+// product has its own ending and timbre. Partials are [ratio, level, decay].
 const scores = {
   collection: {
+    ending: 74,
     attack: .016,
-    partials: [[1, 1, 1.05], [2, .24, .42], [3, .13, .19]],
-    notes: [[0, 62, .75], [.26, 69, .62], [.65, 76, .56], [1.06, 74, .78]],
+    partials: [[1, 1, .95], [2, .24, .42], [3, .13, .19]],
   },
   expenses: {
+    ending: 66,
     attack: .006,
-    partials: [[1, 1, .57], [3.94, .24, .16], [8.9, .09, .075]],
-    notes: [[0, 62, .78], [.17, 69, .5], [.49, 66, .84]],
+    partials: [[1, 1, .65], [3.94, .24, .16], [8.9, .09, .075]],
   },
   aura: {
-    attack: .023,
-    partials: [[1, 1, 1.52], [2.71, .22, .87], [4.14, .085, .48]],
-    notes: [[0, 69, .7], [.51, 76, .54], [1.17, 71, .76]],
+    ending: 76,
+    attack: .021,
+    partials: [[1, 1, 1.18], [2.71, .16, .63], [4.14, .075, .35]],
   },
   lumen: {
+    ending: 71,
     attack: .008,
-    partials: [[1, 1, .74], [2, .4, .44], [3, .21, .20], [5, .1, .12]],
-    notes: [[0, 66, .73], [.15, 69, .52], [.37, 74, .65], [.71, 76, .72]],
+    partials: [[1, 1, .78], [2, .35, .37], [3, .18, .20], [5, .09, .12]],
   },
 };
 
@@ -35,11 +35,11 @@ export function createSound(controls) {
   function build() {
     context = new Audio();
     output = context.createGain();
-    output.gain.value = .25;
+    output.gain.value = .16;
     output.connect(context.destination);
     // A single quiet early reflection keeps the small instruments in the same room.
     reflection = context.createDelay(.2);
-    reflection.delayTime.value = .085;
+    reflection.delayTime.value = .048;
     const wet = context.createGain();
     wet.gain.value = .11;
     reflection.connect(wet).connect(output);
@@ -53,11 +53,17 @@ export function createSound(controls) {
     phrase = null;
   }
 
+  function suspendAfterTail() {
+    clearTimeout(suspendTimer);
+    suspendTimer = setTimeout(() => context.suspend().catch(() => {}), 165);
+  }
+
   function play() {
-    if (!enabled || document.hidden || context.state !== 'running' || lastHeard === current) return;
     release();
     lastHeard = current;
-    const { attack, partials, notes } = scores[current];
+    const { attack, partials, ending } = scores[current];
+    // After the hover delay, the last note lands near the title's arrival.
+    const notes = [[0, 62, .76], [.085, 69, .5], [.195, ending, .68]];
     const start = context.currentTime + .015;
     const bus = context.createGain();
     bus.connect(output);
@@ -83,7 +89,10 @@ export function createSound(controls) {
           voices.delete(voice);
           if (voices.size) return;
           bus.disconnect();
-          if (phrase?.bus === bus) phrase = null;
+          if (phrase?.bus === bus) {
+            phrase = null;
+            suspendAfterTail();
+          }
         };
         voice.start(onset);
         voice.stop(onset + attack + decay + .01);
@@ -91,29 +100,35 @@ export function createSound(controls) {
     }
   }
 
-  function synchronize() {
+  function cue() {
+    if (!enabled || document.hidden) return;
+    clearTimeout(suspendTimer);
     const request = ++revision;
+    // Resume directly in the enabling gesture to unlock output on WebKit.
+    context.resume().then(() => {
+      if (request === revision && context.state === 'running') play();
+    }).catch(() => {
+      if (request === revision) setEnabled(false);
+    });
+  }
+
+  function quiet() {
+    ++revision;
+    clearTimeout(cueTimer);
+    lastHeard = null;
+    if (!context) return;
+    release();
+    suspendAfterTail();
+  }
+
+  function setEnabled(on) {
+    enabled = on;
     controls.forEach(control => {
       control.setAttribute('aria-pressed', String(enabled));
       control.querySelector('.sound-state').textContent = enabled ? 'Sound on' : 'Sound off';
     });
-    clearTimeout(cueTimer);
-    clearTimeout(suspendTimer);
-    if (!context) return;
-    if (enabled && !document.hidden) {
-      // Invoke resume within the enabling gesture so WebKit can unlock output.
-      context.resume().then(() => {
-        if (request === revision) play();
-      }).catch(() => {
-        if (request !== revision) return;
-        enabled = false;
-        synchronize();
-      });
-    } else {
-      lastHeard = null;
-      release();
-      suspendTimer = setTimeout(() => context.suspend().catch(() => {}), 165);
-    }
+    if (enabled) cue();
+    else quiet();
   }
 
   for (const control of controls) {
@@ -121,20 +136,27 @@ export function createSound(controls) {
     control.addEventListener('click', () => {
       try {
         if (!context) build();
-        enabled = !enabled;
-        synchronize();
+        setEnabled(!enabled);
       } catch {
         controls.forEach(item => { item.hidden = true; });
       }
     });
   }
-  document.addEventListener('visibilitychange', synchronize);
+  document.addEventListener('visibilitychange', () => {
+    if (enabled && document.hidden) quiet();
+  });
   return function tune(app) {
     const next = Object.hasOwn(scores, app) ? app : 'collection';
     if (next === current) return;
     current = next;
+    if (!enabled || document.hidden) return;
+    ++revision;
     clearTimeout(cueTimer);
-    // Give a passing pointer and focus restoration time to settle on one destination.
-    if (enabled && !document.hidden) cueTimer = setTimeout(play, 110);
+    // Opening a tile briefly clears its hover before the cover takes over.
+    // Remember the sound through that transition so it plays only once.
+    if (next === 'collection') {
+      cueTimer = setTimeout(() => { lastHeard = null; }, 350);
+      if (!phrase) suspendAfterTail();
+    } else if (next !== lastHeard) cueTimer = setTimeout(cue, 90);
   };
 }

@@ -76,7 +76,8 @@ body[data-app='lumen'] .lumen-library {
   width: clamp(2px, .22vw, 4px);
   height: 100%;
   border-radius: 50%;
-  background: linear-gradient(#fff5d8, #ffd7ab 25%, #e1edba 44%, #c0cdee 70%, #d0abf6);
+  /* Four evenly spaced stops keep this narrow light edge cheap to raster. */
+  background: linear-gradient(#fff5d8, #efdbab, #c0cdee, #d0abf6);
   box-shadow: 0 0 7px #ffeceab8;
   transform: translateX(-50%);
 }
@@ -132,7 +133,10 @@ body[data-app='lumen'] .lumen-library {
   content: '';
   grid-column: 1 / -1;
   height: 3px;
-  background: linear-gradient(90deg, #ff6863, #ffad62, #ffe684, #60dc92, #55bbff, #7c86ff, #d29bff);
+  /* Keep all seven colours without compiling a long gradient during the turn. */
+  background:
+    linear-gradient(90deg, #ff6863, #ffad62, #ffe684, #60dc92) left / 50% 100% no-repeat,
+    linear-gradient(90deg, #60dc92, #55bbff, #7c86ff, #d29bff) right / 50% 100% no-repeat;
 }
 .lumen-scroll-hint, :is(.story-scroll, .story-flow) .lumen-manual-hint { display: none; }
 :is(.story-scroll, .story-flow) .lumen-scroll-hint { display: inline; }
@@ -151,9 +155,9 @@ body[data-app='lumen'] .lumen-library {
 .lumen-plate-key input::-moz-range-track { height: 2px; background: #b6977d; }
 .lumen-plate-key input::-webkit-slider-thumb {
   width: 13px; height: 13px; margin-top: -5.5px; appearance: none;
-  border: 3px solid #302036; border-radius: 50%; background: var(--lumen-gilt); box-shadow: 0 0 0 1px var(--lumen-gilt);
+  border: 3px solid #302036; border-radius: 50%; background: var(--lumen-gilt); outline: 1px solid var(--lumen-gilt);
 }
-.lumen-plate-key input::-moz-range-thumb { width: 8px; height: 8px; border: 2px solid #302036; border-radius: 50%; background: var(--lumen-gilt); box-shadow: 0 0 0 1px var(--lumen-gilt); }
+.lumen-plate-key input::-moz-range-thumb { width: 8px; height: 8px; border: 2px solid #302036; border-radius: 50%; background: var(--lumen-gilt); outline: 1px solid var(--lumen-gilt); }
 .lumen-plate-key input:focus-visible { outline: 2px solid var(--lumen-gilt); outline-offset: 2px; }
 .lumen-next { width: min(100%, 1180px); margin: 19px auto 0; text-align: end; }
 .lumen-next a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; color: #ffe2ac; font: 500 13px/1.4 var(--body); }

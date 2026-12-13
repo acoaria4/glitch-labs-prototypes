@@ -342,8 +342,9 @@ function route(app, moveFocus, animate = moveFocus) {
   const fromIndex = menu.open;
   // Back can reopen a saved receipt, moon phase or book below the hero.
   // The full stop should never fly to a title above the viewport.
-  const coverScroll = from ? window.scrollY : savedVisit()?.scene.scrollY ?? 0;
-  const nearCover = coverScroll < window.innerHeight * .5;
+  const saved = app && savedVisit();
+  const restoringBelowCover = saved && saved.app === app && saved.scene.scrollY >= window.innerHeight * .5;
+  const nearCover = window.scrollY < window.innerHeight * .5;
   const serial = ++ticket;
   transition?.skipTransition();
   transition = null;
@@ -359,13 +360,13 @@ function route(app, moveFocus, animate = moveFocus) {
     }
     display(app, moveFocus, initial);
   };
-  if (!animate || active === app || reduce.matches) {
+  if (!animate || active === app || reduce.matches || restoringBelowCover) {
     apply();
     return;
   }
-  if (coarsePointer.matches || lastPointerType === 'touch' || !document.startViewTransition) {
-    // A phone only needs to composite the incoming title or emblem. The long
-    // chapter can change immediately without taking snapshots of both pages.
+  if (fromIndex || (from && app) || coarsePointer.matches || lastPointerType === 'touch' || !document.startViewTransition) {
+    // Touch and direct chapter switches only animate the arriving title or
+    // emblem. Neither needs a snapshot of both full pages or the open Index.
     apply();
     const element = app ? coverType : last && document.querySelector('#' + last + ' .object-seat');
     arrival = element?.animate([
@@ -374,14 +375,13 @@ function route(app, moveFocus, animate = moveFocus) {
     ], { duration: 240, easing: 'cubic-bezier(.2,.7,.25,1)' });
     return;
   }
-  // Only the collection and cover share a transparent masthead. Keep it
-  // steady across both snapshots, but never lift it over an open Index.
-  if (!fromIndex && (!from || !app) && nearCover) document.documentElement.classList.add('collection-flight');
-  if (!fromIndex && !from && app) framePlate(app, true);
+  // Only a collection-to-cover trip has a shared emblem and wordmark.
+  if (nearCover) document.documentElement.classList.add('collection-flight');
+  if (app) framePlate(app, true);
   if (app) document.addEventListener('pointermove', yieldToMasthead, { passive: true });
   transition = document.startViewTransition(() => {
     apply();
-    if (ticket === serial && !fromIndex && from && !app) framePlate(from, nearCover);
+    if (ticket === serial && !app) framePlate(from, nearCover);
   });
   // Replacing a route during a transition intentionally rejects ready.
   transition.ready.catch(() => {});
@@ -419,7 +419,8 @@ function followLocation() {
     destination.search = url.search;
     history.replaceState(history.state, '', destination);
   }
-  if (requestedApp !== app) route(app, true);
+  // Resolve legacy fragment redirects immediately, even in rapid succession.
+  if (requestedApp !== app) route(app, true, !legacy);
   else if (active === app && location.hash) {
     // Native fragment links create a fresh history entry with no state.
     // Keep the same chapter visit when someone uses Skip to content.

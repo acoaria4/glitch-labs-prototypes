@@ -1,5 +1,20 @@
 const surfaceURL = new URL('./assets/lunar-surface.webp', import.meta.url);
 
+async function loadSurface(signal) {
+  // Decode the packed data before upload. Passing a decoded HTML image to
+  // texImage2D can still trigger a second synchronous WebP decode on the GPU path.
+  if (typeof createImageBitmap === 'function') {
+    const response = await fetch(surfaceURL, { priority: 'low', signal });
+    if (!response.ok) throw new Error('Lunar surface unavailable');
+    return createImageBitmap(await response.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+  }
+  const image = new Image();
+  image.decoding = 'async';
+  image.src = surfaceURL.href;
+  await image.decode();
+  return image;
+}
+
 const vertex = `
   attribute vec2 position;
   varying vec2 uv;
@@ -148,8 +163,9 @@ function makeCanvas() {
 
 export function mountLunarDisc(element) {
   const gpuCanvas = makeCanvas();
-  const image = new Image();
-  image.decoding = 'async';
+  let image;
+  let request;
+  let nearby = false;
   let canvas;
   let gl;
   let paint;
@@ -163,7 +179,7 @@ export function mountLunarDisc(element) {
     if (poster !== -1 && next === progress) return;
     progress = next;
     if (paint) {
-      paint(progress);
+      if (nearby) paint(progress);
     } else {
       const nearest = Math.round(progress * 8) % 8;
       if (nearest !== poster) {
@@ -174,10 +190,10 @@ export function mountLunarDisc(element) {
   }
 
   function resize(force = false) {
-    if (!paint) return;
+    if (!paint || !nearby) return;
     const gpu = canvas === gpuCanvas;
     // On CPU, bound the work to 65k pixels even on a high-density display.
-    const size = gpu ? Math.min(image.naturalWidth, Math.round(element.clientWidth * Math.min(devicePixelRatio, 2)))
+    const size = gpu ? Math.min(image.width, Math.round(element.clientWidth * Math.min(devicePixelRatio, 2)))
       : Math.min(256, Math.round(element.clientWidth * devicePixelRatio));
     if (!size) return;
     if (size !== canvas.width || size !== canvas.height) canvas.width = canvas.height = size;
@@ -205,7 +221,12 @@ export function mountLunarDisc(element) {
   }
   function initialize() {
     if (destroyed) return;
-    gl = gpuCanvas.getContext('webgl', { alpha: false, depth: false, stencil: false, antialias: false, powerPreference: 'low-power' });
+    // Each tap may be the last draw for a long time. Keep that frame available
+    // for composition so WebKit shows the same phase as the readout.
+    gl = gpuCanvas.getContext('webgl', {
+      alpha: false, depth: false, stencil: false, antialias: false,
+      preserveDrawingBuffer: true, powerPreference: 'low-power',
+    });
     if (!gl || !usePainter(gpuCanvas, createPainter(gl, image))) useSoftware();
   }
   gpuCanvas.addEventListener('webglcontextlost', event => {
@@ -216,16 +237,25 @@ export function mountLunarDisc(element) {
     useSoftware();
   });
   gpuCanvas.addEventListener('webglcontextrestored', initialize);
-  // Keep shader compilation and the lighting texture out of the hero transition.
+  // Let the cover and phase atlas load first. Prepare the surface while the
+  // reader is on the hero, even on a phone where the copy precedes the disc.
+  function prepare() {
+    if (request || destroyed || !nearby) return;
+    request = new AbortController();
+    loadSurface(request.signal).then(surface => {
+      if (destroyed) return surface.close?.();
+      image = surface;
+      if (nearby) initialize();
+    }, () => {}); // The eight atlas phases remain usable offline.
+  }
   const approach = new IntersectionObserver(entries => {
-    if (!destroyed && entries.some(entry => entry.isIntersecting)) {
-      approach.disconnect();
-      image.src = surfaceURL.href;
-      // Avoid a synchronous WebP decode in texImage2D during a scroll frame.
-      // The phase atlas remains interactive if the texture can't be decoded.
-      image.decode().then(initialize, () => {});
-    }
-  }, { rootMargin: '192px 0px' });
+    nearby = entries[entries.length - 1].isIntersecting;
+    if (destroyed || !nearby) return;
+    if (paint) resize(true);
+    else if (image) initialize();
+    else if (document.readyState === 'complete') prepare();
+  }, { rootMargin: navigator.connection?.saveData ? '0px' : '480px 0px' });
+  if (document.readyState !== 'complete') window.addEventListener('load', prepare, { once: true });
   approach.observe(element);
   draw(0);
 
@@ -233,6 +263,9 @@ export function mountLunarDisc(element) {
     draw,
     destroy() {
       destroyed = true;
+      window.removeEventListener('load', prepare);
+      request?.abort();
+      image?.close?.();
       approach.disconnect();
       observer.disconnect();
       gpuCanvas.removeEventListener('webglcontextrestored', initialize);

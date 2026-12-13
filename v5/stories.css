@@ -86,7 +86,7 @@ body[data-app='lumen'] .product-features > div::before { content: ''; border-top
 .study-close {
   --footer-ink: var(--ink);
   --footer-rule: #ffffff38;
-  scroll-margin-top: 90px;
+  scroll-margin-top: calc(var(--masthead-height) + 10px);
   color: var(--footer-ink);
   padding: clamp(50px, 6vw, 92px) max(7vw, 22px) 22px;
 }

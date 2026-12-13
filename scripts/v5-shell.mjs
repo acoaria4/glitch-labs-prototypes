@@ -31,8 +31,10 @@ export function studioSignature(root, className = 'studio-signature') {
   return `<a class="${className}" href="${root}" tabindex="0" aria-label="gLitCh Labs collection">${face}</a>`;
 }
 
+export const velvettUrl = 'https://velvett.studio/';
+
 export function velvettLink(className, description = '') {
-  return `<a class="${className}" href="https://velvett.studio/" tabindex="0">
+  return `<a class="${className}" href="${velvettUrl}" tabindex="0">
           <span class="velvett-signature"><span class="velvett-mark">Velvett</span> <span aria-hidden="true">↗</span></span>${description}
         </a>`;
 }

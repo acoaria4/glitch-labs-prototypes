@@ -404,7 +404,7 @@ body[data-app='lumen'] .lumen-library.story-scroll {
   .story-scroll .lumen-next { margin-top: 4px; }
   .story-scroll .lumen-subject { padding-bottom: 4px; }
   .story-scroll .lumen-plate { padding-block: clamp(8px, 1.55svh, 15px) 5px; }
-  .story-scroll .lumen-prism { height: clamp(120px, min(62vw, calc(var(--reading-room) * .5 - 130px)), 300px); aspect-ratio: auto; container: optics / size; }
+  .story-scroll .lumen-prism { height: clamp(104px, min(62vw, calc(var(--reading-room) * .5 - 140px)), 300px); aspect-ratio: auto; container: optics / size; }
   .story-scroll .lumen-recall { padding-block: clamp(8px, 1.7svh, 18px) 5px; }
   .story-scroll .lumen-leaf { min-height: 0; gap: clamp(7px, 1.4svh, 13px); padding-block: clamp(7px, calc(var(--reading-room) * .06 - 22px), 23px); }
   .story-scroll .lumen-leaf h2 { font-size: clamp(32px, min(10.8vw, calc(var(--reading-room) * .073)), 62px); }

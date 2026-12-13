@@ -2,7 +2,7 @@
 
 “Small by choice. Thoughtful by nature.” The studio’s line sits beneath three app emblems on dark satin. Each emblem opens a photographic introduction and a story about the app.
 
-[Velvett](https://velvett.studio/) is the studio’s website for invitations and personal wishes. Its wordmark sits below the three apps on the collection and also links out from the Index and About. Hovering or focusing the link turns the signature petal pink. The collection and About add a local plum tint to the satin. On touchscreens the colour appears only during a press.
+[Velvett](https://velvett.studio/) is the studio’s website for invitations and personal wishes. Its wordmark sits below the three apps on the collection and also links out from the Index and About. Hovering or focusing the collection or Index link turns the signature petal pink. On the collection, plum spreads across the satin. Touchscreens show the colour only during a press. About pairs Velvett’s V with its wordmark and uses the same hover as the other products.
 
 | App | Scroll story | Product page |
 | --- | --- | --- |

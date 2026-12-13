@@ -202,6 +202,13 @@ These checks replace the Chennai date comparisons above. The dial represents ang
 ### Collection and Velvett
 
 - The studio motto sits below the wordmark, followed by the three app links. Velvett has its own centred link and caption below the apps. Check the same layout after closing each product.
-- Hover over the Velvett wordmark and caption. The satin folds should stay in place while their colour changes. Check that the Index signature turns pink and the About link gains a soft plum background.
+- Hover over the Velvett wordmark and caption on the collection. The satin folds should stay in place while their colour changes. Check that the Index signature turns pink.
+- On About, compare all four product rows. The artwork should lift, the name should gain an underline and the arrow should move right. Velvett’s V should fit inside the thumbnail and its external arrow should remain diagonal. Its row and lettering should keep their original colours.
 - On a phone, check for neutral satin before pressing. Hold the link, then drag to scroll and release. The tint should clear. Follow the link and return with Back to check it clears after navigation too. Look for Sound in the Index on browsers with audio support.
-- Tab to Velvett with reduced motion enabled. Check for a visible focus outline and a colour change with no arrow movement.
+- Tab to Velvett with reduced motion enabled. Expect a visible focus outline everywhere, a colour change on the collection and Index, an underline on About and no arrow movement.
+
+### Studio header · 14 December 2026
+
+- Check for about 22 px above the mark at 1920 × 937 and 15 px at 390 × 844. The Index uses the same vertical alignment and its mark stays still.
+- On hover, the full linked mark grows to 106% in 260 ms as the original 33 dots light up. The link bounds and navigation stay fixed. Check that the mark returns in 180 ms, including after a quick pointer pass. Touch and reduced motion skip the enlargement.
+- Open AURA at 1280 × 720 and Lumen at 320 × 568. Both stories should pin below the header with the bottom controls visible. The story and download checks passed in Chrome and WebKit.

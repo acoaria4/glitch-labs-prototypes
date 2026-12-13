@@ -27,8 +27,8 @@
 .page-masthead, .page-footer { padding-inline: var(--edge); }
 .page-masthead, .page-footer > div, .page-masthead nav, .page-footer nav { display: flex; align-items: center; }
 .page-masthead {
-  justify-content: space-between; flex-wrap: wrap; gap: 6px 1rem; min-height: clamp(64px, 6vw, 88px);
-  padding-block: 7px;
+  justify-content: space-between; flex-wrap: wrap; gap: 6px 1rem; min-height: var(--masthead-height);
+  padding-block: min(13px, (var(--masthead-height) - 46px) / 2);
   border-bottom: 1px solid var(--page-line);
 }
 .page-masthead nav { min-width: 0; max-width: 100%; }

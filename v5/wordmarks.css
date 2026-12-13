@@ -29,6 +29,7 @@
 .product-label [data-wordmark="lumen"] .name-dot { text-shadow: 0 0 1px var(--app-accent); }
 
 /* The mark keeps its proportions across the collection, Index and studio pages. */
+:root { --masthead-height: 100px; }
 .studio-signature, .page-signature {
   display: inline-grid;
   align-items: center;
@@ -79,7 +80,11 @@
 }
 .signature-type small::after { margin-inline-start: -.19em; }
 @media (max-width: 600px), (max-height: 620px) and (min-aspect-ratio: 1/1) {
+  :root { --masthead-height: 72px; }
   .studio-signature, .page-signature { font-size: clamp(23px, 6.7vw, 26px); }
+}
+@media (max-height: 460px) and (orientation: landscape) {
+  :root { --masthead-height: 60px; }
 }
 
 /* The Index and touch devices keep the single, uncut mark. Linked marks
@@ -87,6 +92,14 @@
 .studio-signature { --signature-metal: #ffcf8d; }
 .page-signature { --signature-metal: var(--key-accent, var(--page-accent)); }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* Scale the artwork inside the link so the press and the dots can
+     keep their own transforms without moving the navigation. */
+  a .signature-face { transition: transform 180ms var(--ease); }
+  .page-signature .signature-face { transform-origin: left center; }
+  a:hover:not(:focus-visible) .signature-face {
+    transform: scale(1.06);
+    transition-duration: 260ms;
+  }
   a .signature-symbol::before { display: none; }
   .signature-symbol i {
     --cx: calc(var(--x) * 100% / 512);

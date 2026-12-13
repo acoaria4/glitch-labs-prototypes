@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Velvett</title>
+  <rect width="64" height="64" rx="12" fill="#28152c"/>
+  <path fill="#fff2e8" stroke="#fff2e8" stroke-width="22" stroke-linejoin="round"
+        transform="translate(6.6 55) scale(.062 -.062)"
+        d="M0 584C16 662 66 715 124 718C198 723 236 677 248 598L312 146Q317 111 318 84C376 246 517 508 650 651C720 727 778 752 815 731C841 716 833 688 809 683C777 676 765 708 739 694C654 655 441 355 322 27L311-8H265L171 582C162 642 142 676 107 674C66 671 31 628 14 579Z"/>
+</svg>

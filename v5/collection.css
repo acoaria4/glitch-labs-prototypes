@@ -40,7 +40,7 @@ button, dialog { padding: 0; }
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 12px;
-  min-height: 80px;
+  min-height: var(--masthead-height);
   padding-inline: var(--edge);
   color: var(--ink);
   transition: background-color .3s, color .3s;
@@ -55,7 +55,7 @@ body:not([data-app]) .masthead::before {
   inset: 0;
   mask-image: linear-gradient(black 85%, transparent);
   background:
-    radial-gradient(ellipse 11rem 6rem at 50% 30px, rgb(10 7 6 / .56) 48%, transparent),
+    radial-gradient(ellipse 11rem 6rem at 50% 50%, rgb(10 7 6 / .56) 48%, transparent),
     radial-gradient(ellipse 14rem 7rem at var(--edge) 0, rgb(10 7 6 / .57) 56%, transparent);
 }
 /* Reserve the width of a conventional scrollbar while a dialog locks the page. */
@@ -192,11 +192,11 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
   justify-items: center;
   row-gap: clamp(16px, 3svh, 32px);
   min-height: 100svh;
-  padding-block: max(88px, 11.5svh) calc(22px + 8.6svh);
+  padding-block: max(var(--masthead-height), 11.5svh + 10px) calc(22px + 8.6svh);
   overflow: hidden;
   background: var(--night);
 }
-.fabric-stage, .fabric, .fabric-stage::before, .fabric-stage::after { position: absolute; inset: 0; height: 100%; width: 100%; pointer-events: none; }
+.fabric-stage, .fabric, .fabric-stage::before { position: absolute; inset: 0; height: 100%; width: 100%; pointer-events: none; }
 .fabric-stage { background: #251e1a url('assets/collection-satin.webp') center / cover; z-index: -1; }
 .fabric { display: block; opacity: 0; z-index: -1; }
 .fabric-stage::before {
@@ -207,16 +207,6 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
     linear-gradient(to bottom, rgb(12 11 11 / .38), transparent 24% 56%, rgb(16 12 13 / .44) 74%, rgb(16 12 13 / .52) 91%, rgb(16 12 13 / .32)),
     linear-gradient(95deg, rgb(6 9 12 / .13), transparent 55%);
 }
-/* Tint the existing folds, including the moving WebGL surface, in place. */
-.fabric-stage::after {
-  content: '';
-  --pool: min(38vw, 590px) min(23svh, 220px) at 50% 85%;
-  --dye: color-mix(in srgb, var(--velvett-rose) 64%, var(--velvett-plum));
-  background: radial-gradient(ellipse var(--pool), var(--dye) 12%, transparent);
-  mix-blend-mode: color;
-  opacity: 0;
-}
-.collection-view:has(.collection-velvett:is(:active, :focus-visible, [data-pressed])) .fabric-stage::after { opacity: 1; }
 .objects {
   align-self: center;
   width: min(clamp(65vw, 700px, 78vw), 964px);
@@ -323,6 +313,7 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
 .collection-foot { max-width: 100%; }
 .collection-velvett {
   --velvett-width: 112px;
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -331,6 +322,53 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
   padding-inline: 12px;
   text-align: center;
   color: #ead7cd;
+}
+/* Anchor the colour to the link. Only the tint spreads, so the satin's
+   highlights and shadows stay aligned with both the photo and WebGL. */
+.collection-velvett::before,
+.collection-velvett::after {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: min(96vw, 1470px);
+  height: clamp(280px, 44svh, 452px);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+.collection-velvett::before {
+  content: '';
+  background: radial-gradient(ellipse closest-side,
+    var(--velvett-rose) 4%,
+    color-mix(in srgb, var(--velvett-rose) 55%, var(--velvett-plum)) 45%,
+    transparent);
+  mix-blend-mode: color;
+}
+.collection-velvett:is(:active, :focus-visible, [data-pressed])::before { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .collection-velvett:hover::before { opacity: .88; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* A softer reflection catches the raised folds as the colour spreads. */
+  .collection-velvett::after {
+    content: '';
+    background: radial-gradient(ellipse closest-side, transparent 12%, #ffd2e7 44%, transparent 80%);
+    mix-blend-mode: overlay;
+  }
+  .collection-velvett:hover::after { opacity: .28; }
+  .collection-velvett::before, .collection-velvett::after {
+    transform: translate(-50%, -50%) scale(.12, .38);
+    transition: transform 340ms ease, opacity 290ms ease;
+  }
+  .collection-velvett:hover::before, .collection-velvett:hover::after {
+    transform: translate(-50%, -50%);
+    transition: transform 700ms ease-in-out, opacity 200ms ease;
+  }
+  .collection-velvett:is(:focus-visible, [data-pressed])::before {
+    transform: translate(-50%, -50%);
+    transition: none;
+  }
 }
 .collection-velvett .velvett-signature { position: relative; }
 .collection-velvett .velvett-signature [aria-hidden] { position: absolute; left: calc(100% + 11px); top: 14%; }
@@ -349,7 +387,7 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
 .story-view { background: var(--app-field); color: var(--app-foreground); }
 .story-cover {
   min-height: 100svh;
-  padding: 100px 6.5vw clamp(14px, 3svh, 36px);
+  padding: calc(var(--masthead-height) + 10px) 6.5vw clamp(14px, 3svh, 36px);
   isolation: isolate;
   overflow: hidden;
   position: relative;
@@ -409,7 +447,9 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
 }
 .cover-type { position: relative; width: min(100%, 36em); }
 /* Keep deep links and reverse Tab stops clear of the solid header. */
-#product-title, #download, .cover-type :is(a, button) { scroll-margin-top: 90px; }
+#product-title, #download, #details, #details-title, .cover-type :is(a, button) {
+  scroll-margin-top: calc(var(--masthead-height) + 10px);
+}
 #story-title { font: 500 clamp(90px, 11vw, 205px)/.97 var(--display); letter-spacing: -.07em; margin: 0 0 13px; outline: 0; }
 .cover-intro { max-width: 27em; font: 400 clamp(1rem, 1.3vw, 1.3125rem)/1.5 var(--body); text-wrap: pretty; }
 @media (min-width: 1101px) and (aspect-ratio > 1/1) {
@@ -751,15 +791,14 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
 }
 .index-sheet { border: 0; background: #171411; color: var(--ink); width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; }
 .index-sheet::backdrop { background: #171411; }
-.index-inner { display: flex; flex-direction: column; min-height: 100%; padding: 18px var(--edge) 19px; background: linear-gradient(100deg, #15120ff2 32%, #181310b8), url('assets/collection-satin.webp') center / cover; }
+.index-inner { display: flex; flex-direction: column; min-height: 100%; padding: 0 var(--edge) 19px; background: linear-gradient(100deg, #15120ff2 32%, #181310b8), url('assets/collection-satin.webp') center / cover; }
 .index-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; margin-top: auto; }
 .index-foot nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
 .index-foot nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .85rem; }
 .index-foot nav a:not(.index-velvett):hover { text-decoration: underline; text-underline-offset: .2em; }
 .index-velvett { --velvett-width: 67px; }
-#details, #details-title { scroll-margin-top: clamp(70px, 8vw, 100px); }
-.index-top { display: flex; align-items: center; justify-content: space-between; }
-.index-navigation { width: min(100%, 790px); margin: clamp(48px, 12svh, 140px) auto 0; }
+.index-top { display: flex; align-items: center; justify-content: space-between; min-height: var(--masthead-height); }
+.index-navigation { width: min(100%, 790px); margin: clamp(24px, 12svh - 24px, 116px) auto 0; }
 .index-navigation h2 { font: 500 clamp(52px, 7.5vw, 110px)/.95 var(--display); letter-spacing: -.055em; margin: 0 0 32px; }
 .index-item { position: relative; display: grid; grid-template-columns: minmax(20px, 5%) minmax(44px, 11%) 1fr auto; align-items: center; gap: clamp(12px, 3vw, 34px); border-top: 1px solid #e2c7ab52; padding: clamp(11px, 1.9svh, 22px) 0; }
 .index-item::before { content: ''; position: absolute; inset: -1px 0 auto; height: 1px; background: var(--champagne); transform: scaleX(0); transform-origin: left; }
@@ -780,7 +819,6 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
 :root:has(#scan-sheet[open], #collection-index[open]) { overflow: hidden; }
 @media (hover: hover) and (pointer: fine) {
   .index-toggle:hover .menu-glyph::after, .index-item:hover::before { transform: none; }
-  .collection-view:has(.collection-velvett:hover) .fabric-stage::after { opacity: .8; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .arriving .object-seat { animation: settle-object .52s var(--ease) both; }
@@ -814,8 +852,6 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .object-seat::before, .object-seat::after { transition: opacity 200ms ease, transform 240ms var(--ease); }
-  .fabric-stage::after { transition: opacity 140ms ease; }
-  .collection-view:has(.collection-velvett:hover) .fabric-stage::after { transition-duration: 220ms; }
   .menu-glyph::after, .index-item::before, .index-item i, .object-arrow,
   .diagonal-arrow, .sound-bars, .cross-glyph { transition: transform 180ms var(--ease); }
   .studio-site:hover .diagonal-arrow { transform: translateX(4px); }
@@ -890,7 +926,7 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
 @keyframes enter-view { from { opacity: 0; transform: translateY(6px); } }
 
 @media (max-aspect-ratio: 1/1) {
-  .collection-view { padding-block: max(95px, 10svh) max(32px, 6svh); }
+  .collection-view { padding-block: max(105px, 10svh + 10px) max(32px, 6svh); }
   .objects { width: min(78vw, 380px); flex-direction: column; gap: clamp(8px, 1.5svh, 24px); }
   .object { --size: clamp(85px, min(24vw, 14svh), 164px); margin: 0; }
   .object-caption { position: absolute; margin: 0; top: 50%; left: calc(100% + 12px); transform: translateY(-50%); align-items: flex-start; text-align: left; }
@@ -899,7 +935,7 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
   #aura { margin-left: 15%; --angle: 7deg; }
   #lumen { margin-left: -8%; --angle: -7deg; }
   .collection-title { font-size: clamp(26px, 4.2vw, 34px); }
-  .fabric-stage::after { --pool: 64vw 19svh at 50% 91%; }
+  .collection-velvett::before, .collection-velvett::after { width: 128vw; height: 38svh; }
   .collection-foot .sound-switch { display: none; }
   .story-cover::before { background-position: center 30%; }
   .cover-photo { background-position: 67% center; }
@@ -916,11 +952,9 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
   .cover-intro { max-width: 24ch; }
 }
 @media (max-width: 600px) {
-  .masthead { min-height: 60px; }
-  .index-inner { padding-top: 8px; }
   .chrome-control { gap: 8px; }
   .index-foot nav { column-gap: 1rem; }
-  .index-navigation { margin-top: clamp(40px, 10svh, 80px); }
+  .index-navigation { margin-top: clamp(20px, 10svh - 20px, 60px); }
   .index-navigation h2 { font-size: clamp(42px, 11vw, 64px); }
   .index-item { padding: 18px 0; }
 }
@@ -930,7 +964,7 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
 }
 @media (max-width: 600px) and (max-height: 660px) and (max-aspect-ratio: 1/1) {
   .index-inner { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
-  .index-navigation { margin-top: 20px; }
+  .index-navigation { margin-top: 0; }
   .index-navigation h2 { margin-bottom: 16px; }
   .index-item { padding: 10px 0; }
   .index-return { margin-top: 10px; }
@@ -940,9 +974,9 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
 @container studio-viewport (width <= 26rem) or (width <= min(600px, 100svh)) {
   .collection-view {
     gap: clamp(18px, 3svh, 34px);
-    padding: max(72px, 9.5svh) var(--edge) max(22px, 5.5svh, env(safe-area-inset-bottom));
+    padding: max(var(--masthead-height) + 6px, 9.5svh + 6px) var(--edge) max(22px, 5.5svh, env(safe-area-inset-bottom));
   }
-  .fabric-stage::after { --pool: 82vw 20svh at 50% 91%; }
+  .collection-velvett::before, .collection-velvett::after { width: 164vw; height: 40svh; }
   .objects { width: min(100%, 24.375rem); flex-direction: column; gap: clamp(10px, 3svh, 24px); }
   .object {
     --size: clamp(74px, min(31vw, 16svh), 132px);
@@ -1017,15 +1051,14 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
   body[data-app='aura'] .cover-stores::after { inset: 50% 8% auto; height: 1px; width: auto; background: #a6865b; }
 }
 @media (max-height: 620px) and (min-aspect-ratio: 1/1) {
-  .story-cover { padding-block: 62px 8px; }
+  .story-cover { padding-block: calc(var(--masthead-height) + 10px) 8px; }
   #story-title { font-size: clamp(53px, 16svh, 85px); margin-bottom: 5px; }
   .cover-downloads { margin: 12px 0 2px; }
-  .masthead { min-height: 52px; }
 }
 @media (max-height: 620px) and (aspect-ratio > 1/1) {
   @container studio-viewport (width > 26rem) {
     .collection-view {
-      padding-block: max(60px, 10svh) max(10px, 5svh, env(safe-area-inset-bottom));
+      padding-block: calc(var(--masthead-height) + 4px) max(10px, 5svh, env(safe-area-inset-bottom));
       row-gap: clamp(10px, 3svh, 18px);
     }
     .objects { width: min(70vw, 670px); }
@@ -1041,7 +1074,7 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
 }
 @media (min-aspect-ratio: 1/1) and (max-height: 500px) and (max-width: 1000px) {
   .collection-foot .sound-switch { display: none; }
-  .index-inner { padding-block: 4px; }
+  .index-inner { padding-bottom: 4px; }
   .index-navigation {
     display: grid;
     flex: 1;

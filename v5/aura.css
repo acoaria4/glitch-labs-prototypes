@@ -286,7 +286,7 @@ body[data-app='aura'] .lunar-study {
 
 /* Leave room for the masthead and the full control strip while the instrument is pinned. */
 body[data-app='aura'] .lunar-scroll {
-  --stage-height: calc(100svh - var(--story-header, 80px));
+  --stage-height: calc(100svh - var(--story-header, var(--masthead-height)));
   display: grid;
   align-items: center;
   min-height: var(--stage-height);
@@ -349,6 +349,12 @@ body[data-app='aura'] .lunar-scroll {
   .lunar-scroll .lunar-copy .study-prose { max-width: none; }
   .lunar-scroll .lunar-atlas { grid-template-rows: auto minmax(min-content, 1fr) auto; }
   .lunar-scroll .lunar-foot { margin-top: 0; }
+}
+/* Keep the complete phase strip below the Moon on short laptop screens. */
+@media (orientation: landscape) and (max-height: 820px) {
+  body[data-app='aura'] .lunar-scroll { padding-block: 12px; }
+  .lunar-scroll .lunar-atlas { row-gap: 12px; }
+  .lunar-scroll .lunar-readout { padding-block: 10px; }
 }
 @media (orientation: landscape) and (max-height: 700px) {
   body[data-app='aura'] .lunar-scroll { padding: 9px max(5vw, 16px); }

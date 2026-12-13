@@ -1,6 +1,6 @@
 import { products } from '../v5/page-meta.js';
 import { appWordmark } from '../v5/stories.js';
-import { shell, velvettLink } from './v5-shell.mjs';
+import { shell, velvettUrl } from './v5-shell.mjs';
 
 const productIntroductions = {
   expenses: 'Track your spending and split bills with friends.',
@@ -10,7 +10,7 @@ const productIntroductions = {
 
 function aboutPage() {
   const apps = Object.entries(products).map(([id, {name}]) => `
-      <li><a class="studio-product-link" href="${id}/">
+      <li><a class="studio-product-link" href="${id}/" tabindex="0">
         <picture class="studio-product-art" aria-hidden="true">
           <source media="(max-width: 40rem)" srcset="assets/${id}-288.webp" width="288" height="288">
           <img src="assets/${id}-world-1050.webp" width="1050" height="591" loading="lazy" fetchpriority="low" decoding="async" alt="">
@@ -51,9 +51,16 @@ function aboutPage() {
     <section class="studio-index" aria-labelledby="topic-7">
       <div class="studio-index-head"><h2 id="topic-7">Meet the <em>products</em></h2>
         <a class="studio-text-link" href="contact.html">Get in touch with the studio <span aria-hidden="true">→</span></a></div>
-      <ul class="studio-product-list">${apps}</ul>
-      ${velvettLink('studio-velvett', `
-          <span>Create an invitation website, collect RSVPs, or send someone a personal wish with a letter and photos.</span>`)}
+      <ul class="studio-product-list">${apps}
+      <li><a class="studio-velvett" href="${velvettUrl}" tabindex="0">
+        <span class="studio-product-art" aria-hidden="true">
+          <img src="assets/velvett-initial.svg" width="64" height="64" loading="lazy" decoding="async" alt="">
+        </span>
+        <span class="studio-product-name"><span class="velvett-mark">Velvett</span></span>
+        <span class="studio-product-intro">Create an invitation website or send a personal wish.</span>
+        <span class="studio-arrow" aria-hidden="true">↗</span>
+      </a></li>
+      </ul>
     </section>
   </main>`;
 }
@@ -94,7 +101,7 @@ function contactPage() {
 
 export function studioPages() {
   const pages = [
-    { path: 'about.html', title: 'About the studio · gLitCh Labs', description: 'Meet gLitCh Labs and see how everyday questions shape Expenses, AURA, Lumen and Velvett.', body: aboutPage(), scripts: ['velvett.js'] },
+    { path: 'about.html', title: 'About the studio · gLitCh Labs', description: 'Meet gLitCh Labs and see how everyday questions shape Expenses, AURA, Lumen and Velvett.', body: aboutPage() },
     { path: 'contact.html', title: 'Contact the studio · gLitCh Labs', description: 'Contact gLitCh Labs about a collaboration, share feedback, or find support for Expenses, AURA and Lumen.', body: contactPage() },
   ];
   return pages.map(page => [page.path, shell({ ...page, styles: ['wordmarks.css', 'studio.css'] })]);

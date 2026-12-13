@@ -70,9 +70,14 @@ function warmCover(id) {
 function showCover(id) {
   const phone = phoneCover.matches;
   const { image, ready } = warmCover(id);
-  photo.classList.toggle('awaiting-photo', !image.complete);
+  // Reuse the exact emblem the browser chose for the collection. A slow
+  // photograph should never hold up the title, links or navigation.
+  const waiting = !image.complete || !image.naturalWidth;
+  const emblem = document.querySelector('#' + id + ' .object-art');
+  cover.style.setProperty('--cover-preview', waiting && emblem.naturalWidth ? `url("${emblem.currentSrc}")` : '');
+  photo.classList.toggle('awaiting-photo', waiting);
   ready.then(() => {
-    if (active === id && phoneCover.matches === phone) photo.classList.remove('awaiting-photo');
+    if (image.naturalWidth && active === id && phoneCover.matches === phone) photo.classList.remove('awaiting-photo');
   });
 }
 phoneCover.addEventListener('change', () => {
@@ -294,7 +299,15 @@ function display(app, moveFocus, initial) {
   tune(app);
 }
 
+// Chrome sends clicks to the root while the snapshots cover the page.
+// Finish opening the product as soon as the pointer reaches its controls.
+function yieldToMasthead(event) {
+  if (event.target === document.documentElement && event.pointerType === 'mouse' &&
+      !event.buttons && event.clientY <= masthead.offsetHeight) transition?.skipTransition();
+}
+
 function clearFlight() {
+  document.removeEventListener('pointermove', yieldToMasthead);
   flightPlate?.style.removeProperty('view-transition-name');
   flightPlate = null;
   document.documentElement.classList.remove('collection-flight');
@@ -358,6 +371,7 @@ function route(app, moveFocus, animate = moveFocus) {
   // steady across both snapshots, but never lift it over an open Index.
   if (!fromIndex && (!from || !app) && nearCover) document.documentElement.classList.add('collection-flight');
   if (!fromIndex && !from && app) framePlate(app, true);
+  if (app) document.addEventListener('pointermove', yieldToMasthead, { passive: true });
   transition = document.startViewTransition(() => {
     apply();
     if (ticket === serial && !fromIndex && from && !app) framePlate(from, nearCover);

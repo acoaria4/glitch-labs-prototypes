@@ -40,19 +40,22 @@ button, dialog { padding: 0; }
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 12px;
-  padding: 18px var(--edge);
+  min-height: 80px;
+  padding-inline: var(--edge);
   color: var(--ink);
   transition: background-color .3s, color .3s;
   pointer-events: none;
 }
 .masthead > * { pointer-events: auto; }
-/* Keep Index legible where the satin fold catches the light. */
+/* Keep the lettering legible as the bright satin fold crosses the header. */
 body:not([data-app]) .masthead::before {
   content: '';
   position: absolute;
   z-index: -1;
   inset: 0 0 -7rem;
-  background: radial-gradient(ellipse 14rem 7rem at var(--edge) 0, rgb(10 7 6 / .57) 56%, transparent);
+  background:
+    radial-gradient(ellipse 11rem 6rem at 50% 30px, rgb(10 7 6 / .56) 48%, transparent),
+    radial-gradient(ellipse 14rem 7rem at var(--edge) 0, rgb(10 7 6 / .57) 56%, transparent);
 }
 /* Product fields and metallic controls from the studio's product-themes.css. */
 body[data-app='expenses'] {
@@ -153,18 +156,8 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
 .chrome-control:hover, .index-return:hover { color: var(--champagne); }
 .index-toggle { justify-self: start; }
 .studio-site, .close-story { justify-self: end; }
-.studio-signature {
-  display: inline-flex;
-  align-items: center;
-  justify-self: center;
-  gap: .36em;
-  min-height: 44px;
-  font: 400 clamp(23px, 1.85vw, 30px)/1 var(--body);
-  white-space: nowrap;
-}
-.masthead .studio-signature .signature-type,
+.studio-signature { justify-self: center; }
 .chrome-control:not(.index-toggle), .index-return { position: relative; }
-.masthead .studio-signature .signature-type::after,
 .chrome-control:not(.index-toggle)::after, .index-return::after {
   content: '';
   position: absolute;
@@ -174,41 +167,11 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
   transform: scaleX(0);
   transform-origin: left;
 }
-.masthead .studio-signature .signature-type::after { inset: auto 0 -5px; }
-.masthead .studio-signature:focus-visible .signature-type::after { transform: none; }
 @media (hover: hover) and (pointer: fine) {
-  .masthead .studio-signature:hover .signature-type::after,
   .chrome-control:not(.index-toggle):hover::after, .index-return:hover::after { transform: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .masthead .studio-signature .signature-type::after,
   .chrome-control:not(.index-toggle)::after, .index-return::after { transition: transform 180ms var(--ease); }
-}
-.studio-signature::before {
-  content: '';
-  width: 1.52em;
-  aspect-ratio: 1;
-  background: color-mix(in srgb, currentColor 56%, var(--masthead-accent, var(--champagne)));
-  mask: url('assets/studio-dots.png') center / contain no-repeat;
-}
-.signature-type { display: grid; gap: .16em; letter-spacing: .055em; }
-.signature-type small {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: .55em;
-  font-size: max(8px, .3em);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: .25em;
-  text-transform: uppercase;
-}
-.signature-type small::before, .signature-type small::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: currentColor;
-  opacity: .48;
 }
 .menu-glyph, .menu-glyph::after { width: 20px; height: 1px; background: currentColor; }
 .menu-glyph { position: relative; margin-top: -5px; }
@@ -383,6 +346,13 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
   background: var(--cover-shadow);
   color: var(--cover-ink);
 }
+.story-cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background: var(--cover-preview, none) 74% 40% / min(20vw, 30svh, 240px) auto no-repeat;
+}
 .cover-photo {
   background-image: var(--cover-photo, none);
   position: absolute;
@@ -393,6 +363,10 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
   transform: scale(1.02);
 }
 @media (prefers-reduced-motion: no-preference) {
+  /* Avoid flashing the small emblem when the photograph arrives quickly. */
+  .story-cover::before { opacity: 0; transition: opacity 200ms ease-out; }
+  .story-cover:has(.awaiting-photo)::before { opacity: 1; transition-delay: 140ms; }
+  @starting-style { .story-cover:has(.awaiting-photo)::before { opacity: 0; } }
   .cover-photo { transition: opacity 200ms ease-out; }
   .cover-photo.awaiting-photo { opacity: 0; transition: none; }
 }
@@ -698,26 +672,32 @@ body:has(dialog[open]) { overflow: hidden; }
 @keyframes settle-object {
   from { opacity: .3; transform: translateY(13px) rotate(-2deg) scale(.96); }
 }
-/* The old copy clears before the new copy appears. The emblem and satin
-   remain visible between the two scenes, with the studio mark held in place. */
+/* Keep the masthead steady. Crossfade the emblem with the still life,
+   then bring in the title separately so the two headlines never overlap. */
 ::view-transition { pointer-events: none; background: var(--night); }
 .collection-flight::view-transition {
   background: linear-gradient(#100c0966, #100c0980), url('assets/collection-satin.webp') center / cover;
 }
 .collection-flight .masthead .studio-signature { view-transition-name: studio-mark; }
 .collection-flight .index-toggle { view-transition-name: studio-index; }
+.collection-flight .cover-type { view-transition-name: cover-copy; }
 ::view-transition-group(root), ::view-transition-group(selected-plate) { animation-duration: 350ms; }
-::view-transition-old(root) { animation: leave-view 110ms ease-out both; }
+::view-transition-old(root), ::view-transition-old(cover-copy) { animation: leave-view 110ms ease-out both; }
 ::view-transition-new(root) { animation: enter-view 230ms 110ms var(--ease) both; }
-.collection-flight::view-transition-new(root) { animation: enter-view 200ms 150ms var(--ease) both; }
-::view-transition-old(selected-plate) { animation: approach-plate 150ms ease-in-out both; }
-::view-transition-new(selected-plate) { animation: return-plate 240ms 110ms var(--ease) both; }
-@keyframes approach-plate {
-  45% { opacity: 1; }
-  to { opacity: 0; transform: translate(var(--approach-x), var(--approach-y)) scale(var(--approach-scale)); }
+.collection-flight::view-transition-new(root) { animation: reveal-view 200ms 110ms var(--ease) both; }
+::view-transition-new(cover-copy) { animation: enter-view 180ms 170ms var(--ease) both; }
+::view-transition-old(selected-plate) {
+  animation: approach-plate 240ms ease-in-out both, leave-view 200ms 110ms var(--ease) both;
 }
-@keyframes return-plate { from { opacity: 0; transform: translate(var(--approach-x), var(--approach-y)) scale(var(--approach-scale)); } }
+::view-transition-new(selected-plate) {
+  animation: approach-plate 240ms ease-in-out reverse both, reveal-view 110ms ease-out both;
+}
+:root:not(.collection-flight)::view-transition-new(selected-plate) { animation-delay: 110ms; }
+@keyframes approach-plate {
+  to { transform: translate(var(--approach-x), var(--approach-y)) scale(var(--approach-scale)); }
+}
 @keyframes leave-view { to { opacity: 0; } }
+@keyframes reveal-view { from { opacity: 0; } }
 @keyframes enter-view { from { opacity: 0; transform: translateY(6px); } }
 
 @media (max-aspect-ratio: 1/1) {
@@ -731,6 +711,7 @@ body:has(dialog[open]) { overflow: hidden; }
   #lumen { margin-left: -8%; --angle: -7deg; }
   .collection-title { font-size: clamp(35px, 8.3vw, 84px); bottom: max(10%, 58px); }
   .collection-foot { bottom: 14px; }
+  .story-cover::before { background-position: center 30%; }
   .cover-photo { background-position: 67% center; }
   .story-cover::after {
     background:
@@ -745,15 +726,18 @@ body:has(dialog[open]) { overflow: hidden; }
   .cover-intro { max-width: 24ch; }
 }
 @media (max-width: 600px) {
-  .masthead { padding-block: 8px; }
+  .masthead { min-height: 60px; }
   .index-inner { padding-top: 8px; }
   .chrome-control { gap: 8px; }
-  .studio-signature { font-size: clamp(19px, 5.7vw, 21px); }
   .collection-foot { gap: 8px; }
   .index-foot nav { column-gap: 1rem; }
   .index-navigation { margin-top: clamp(40px, 10svh, 80px); }
   .index-navigation h2 { font-size: clamp(42px, 11vw, 64px); }
   .index-item { padding: 18px 0; }
+}
+@media (max-width: 360px) {
+  .masthead { padding-inline: 12px; gap: 6px; }
+  .masthead .chrome-control { gap: 6px; letter-spacing: .1em; }
 }
 @media (max-width: 600px) and (max-height: 660px) and (max-aspect-ratio: 1/1) {
   .index-inner { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
@@ -798,6 +782,7 @@ body:has(dialog[open]) { overflow: hidden; }
   }
   body[data-app='aura'] .story-cover { --photo-focus: 77%; }
   body[data-app='lumen'] .story-cover { --photo-focus: 94%; }
+  .story-cover::before { grid-area: 1 / 1 / 2 / 2; background-position: center; background-size: min(38vw, 22svh); }
   .cover-photo, .story-cover::after {
     grid-area: 1 / 1 / 2 / 2;
     inset: 0 0 -48px;
@@ -822,7 +807,8 @@ body:has(dialog[open]) { overflow: hidden; }
    a wide phone. Keep each destination and its availability label together. */
 @container studio-viewport (max-width: 18rem) {
   .masthead { padding-inline: 10px; gap: 4px; }
-  .masthead .chrome-control { letter-spacing: .04em; gap: 4px; }
+  .masthead .chrome-control { letter-spacing: normal; gap: 4px; }
+  .masthead :focus-visible { outline-offset: 2px; }
   .masthead .menu-glyph, .masthead .cross-glyph, .masthead .diagonal-arrow { display: none; }
   .collection-foot { flex-wrap: wrap; }
   .objects { gap: 16px; }
@@ -844,7 +830,7 @@ body:has(dialog[open]) { overflow: hidden; }
   #story-title { font-size: clamp(53px, 16svh, 85px); margin-bottom: 5px; }
   .cover-stores { margin: 12px 0 2px; }
   .collection-view { min-height: 300px; }
-  .masthead { padding-block: 4px; }
+  .masthead { min-height: 52px; }
   .objects { top: 43%; width: min(68vw, 670px); }
   .object { --size: clamp(62px, 17svh, 105px); margin-top: 0; }
   .object-caption { margin-top: 5px; gap: 3px; }

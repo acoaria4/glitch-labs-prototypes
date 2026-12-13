@@ -1,6 +1,7 @@
 .studio-shell {
   --page-bg: #211b17;
   --page-ink: #f6ebdc;
+  --page-accent: #e6c39b;
   --page-muted: #d2c2b0;
   --page-line: #58493c;
   display: flex;
@@ -47,9 +48,11 @@
 .missing-name { font: 500 clamp(2rem, 3.5vw, 3.5rem)/1 var(--display); letter-spacing: -.04em; }
 .missing-name small { display: block; margin-top: .4rem; color: var(--page-muted); font: 400 .88rem/1.4 var(--body); letter-spacing: normal; }
 .missing-message a:is(:focus-visible, :active) { color: #e6c39b; text-decoration-thickness: 2px; }
+.missing-message p a:is(:focus-visible, :active) { box-shadow: inset 0 -.45em #e6c39b33; }
 .missing-app:is(:focus-visible, :active) .missing-name > span { text-decoration: underline 1px; }
 @media (hover: hover) and (pointer: fine) {
   .missing-message a:hover { color: #e6c39b; text-decoration-thickness: 2px; }
+  .missing-message p a:hover { box-shadow: inset 0 -.45em #e6c39b33; }
   .missing-app:hover .missing-name > span { text-decoration: underline 1px; }
 }
 .missing-arrow { color: #e6c39b; }

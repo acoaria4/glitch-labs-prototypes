@@ -3,7 +3,7 @@ import { cp, mkdir, mkdtemp, readdir, readFile, writeFile } from 'node:fs/promis
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { coverAsset, pageMetadata, PHONE_COVER_MEDIA, products } from '../v5/page-meta.js';
 import { appWordmark, productDetails, storeLinks } from '../v5/stories.js';
-import { html, metadataHead, publicBase, rehearsal, shell, velvettLink } from './v5-shell.mjs';
+import { html, metadataHead, publicBase, rehearsal, shell, studioSignature, velvettLink } from './v5-shell.mjs';
 import { downloadPages } from './v5-downloads.mjs';
 import { documentPages } from './v5-documents.mjs';
 import { studioPages } from './v5-studio.mjs';
@@ -81,7 +81,7 @@ function indexDialog(active, rootPrefix) {
   const links = ids.map((id, index) => `<a class="index-item" href="${rootPrefix}${id}/" tabindex="0"${active === id ? ' aria-current="page"' : ''}><span class="index-num">${String(index + 1).padStart(2, '0')}</span><img data-src="${rootPrefix}assets/${id}-288.webp" width="60" height="60" alt=""><span>${appWordmark(products[id].name)} <small>${html(products[id].category)}</small></span><i aria-hidden="true">↗</i></a>`);
   return `<dialog id="collection-index" class="index-sheet" aria-labelledby="index-heading">
     <div class="index-inner">
-      <div class="index-top"><span class="studio-signature"><span class="signature-type">gLitCh <small>Labs</small></span></span>
+      <div class="index-top">${studioSignature()}
         <button class="chrome-control index-close" type="button">Close <span class="cross-glyph" aria-hidden="true"></span></button>
       </div>
       <nav class="index-navigation" aria-labelledby="index-heading">
@@ -141,9 +141,7 @@ function documentFor(id) {
     <button class="chrome-control index-toggle js-control" type="button" aria-haspopup="dialog" aria-controls="collection-index" aria-expanded="false">
       <span class="menu-glyph" aria-hidden="true"></span>Index
     </button>
-    <a class="studio-signature" href="${rootPrefix}" aria-label="gLitCh Labs collection">
-      <span class="signature-type">gLitCh <small>Labs</small></span>
-    </a>
+    ${studioSignature(rootPrefix)}
     <a id="studio" class="chrome-control studio-site" href="${rootPrefix}about.html"${app ? ' hidden' : ''}>Studio <span class="diagonal-arrow" aria-hidden="true">→</span></a>
     <a class="chrome-control close-story" href="${rootPrefix}" aria-label="Close story and return to collection"${app ? '' : ' hidden'}>Close <span class="cross-glyph" aria-hidden="true"></span></a>
   </header>

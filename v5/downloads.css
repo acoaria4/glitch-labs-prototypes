@@ -12,6 +12,8 @@
   --key-foot: #8d7456;
   --key-accent: #e6c49b;
   --edge: clamp(1rem, 4.8vw, 6rem);
+  display: flex;
+  flex-direction: column;
   color: var(--desk-text);
   background: var(--desk);
 }
@@ -26,6 +28,7 @@
   --key: #552137; --key-foot: #9b5966; --key-accent: #ffda9f;
 }
 .page-masthead, .page-footer { border-color: var(--desk-line); }
+.page-footer { margin-block-start: auto; }
 .page-masthead nav, .page-footer { color: var(--desk-muted); }
 .studio-shell .page-skip { background: var(--paper); color: var(--print); }
 
@@ -135,9 +138,10 @@
 .handoff-codes img { display: block; width: min(100%, 164px); height: auto; }
 .handoff-codes figcaption { font-size: .8rem; margin-top: .35rem; }
 .install-story { margin-inline-start: auto; text-decoration: none; }
-.install-tools summary:hover, .install-story:hover { text-decoration: underline; }
+.install-tools :is(summary, .install-story):is(:focus-visible, :active) { text-decoration: underline; }
 .page-footer > nav { border-color: var(--desk-line); }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
+  .install-tools summary:hover, .install-story:hover { text-decoration: underline; }
   .install-stores a:hover { background: color-mix(in srgb, var(--key) 92%, white); }
 }
 @media (prefers-reduced-motion: no-preference) {

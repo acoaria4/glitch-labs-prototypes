@@ -1,6 +1,9 @@
 #story-content { font-family: var(--body); }
 
 .study-material { padding: clamp(84px, 14vh, 175px) clamp(24px, 7vw, 132px); }
+/* The pin keeps the controls in place. Anchoring to a focused control as
+   it becomes fixed would apply the same scroll distance a second time. */
+.study-material:is(.story-scroll, .lunar-scroll) { overflow-anchor: none; }
 .study-kicker {
   margin: 0 0 24px;
   color: var(--app-accent);

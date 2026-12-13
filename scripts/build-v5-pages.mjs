@@ -25,7 +25,7 @@ function missingPage() {
   });
   return shell({
     path: '404.html', title: 'Page not found · gLitCh Labs',
-    description: 'Find your way back to the gLitCh Labs collection.',
+    description: 'Return to the gLitCh Labs collection, open an app or tell the studio about a broken link.',
     styles: ['wordmarks.css', 'missing.css'],
     body: `<main class="page-missing" id="main-content" tabindex="-1">
       <header class="missing-message">
@@ -101,6 +101,16 @@ function indexDialog(active, rootPrefix) {
   </dialog>`;
 }
 
+function studioIdentity(meta) {
+  const studio = { '@type': 'Organization', '@id': meta.url + '#organization', name: 'gLitCh Labs', url: meta.url };
+  const site = {
+    '@type': 'WebSite', '@id': meta.url + '#website', name: studio.name, url: meta.url,
+    description: meta.description, inLanguage: 'en', publisher: { '@id': studio['@id'] },
+  };
+  const data = { '@context': 'https://schema.org', '@graph': [studio, site] };
+  return `<script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>`;
+}
+
 function documentFor(id) {
   const app = products[id];
   const meta = pageMetadata(id, publicBase);
@@ -119,7 +129,7 @@ function documentFor(id) {
 <head>
   <meta charset="utf-8">
   <base href="./">${legacy}
-  ${metadataHead(meta, rootPrefix)}
+  ${metadataHead(meta, rootPrefix)}${app ? '' : '\n  ' + studioIdentity(meta)}
   ${app ? `<link rel="preload" as="image" fetchpriority="high" data-cover-preload media="${PHONE_COVER_MEDIA}" href="${rootPrefix}${coverAsset(id, true)}">
   <link rel="preload" as="image" fetchpriority="high" data-cover-preload media="not all and ${PHONE_COVER_MEDIA}" href="${rootPrefix}${coverAsset(id, false)}">` : `<link rel="preload" as="image" fetchpriority="low" href="${rootPrefix}assets/collection-satin.webp">`}
   ${['fonts', 'vendor/lenis', 'collection', 'stories', 'expenses', 'aura', 'lumen', 'wordmarks'].map(sheet => `<link rel="stylesheet" href="${rootPrefix}${sheet}.css">`).join('\n  ')}

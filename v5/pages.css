@@ -8,6 +8,9 @@
   --display: 'Cormorant Garamond', Georgia, serif;
   --body: 'DM Sans', system-ui, sans-serif;
   --edge: clamp(1.25rem, 5vw, 6rem);
+  --ease: cubic-bezier(.22,.7,.24,1);
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
   margin: 0;
   background: var(--page-bg);
   color: var(--page-ink);
@@ -31,15 +34,38 @@
 .page-masthead nav, .page-footer nav { gap: .4rem clamp(.9rem, 2.5vw, 2.4rem); flex-wrap: wrap; }
 .page-masthead a, .page-footer a { display: inline-flex; align-items: center; gap: .4em; min-height: 44px; text-decoration: none; }
 .page-masthead nav a, .page-footer { font-size: .87rem; }
-.page-masthead a[aria-current], .page-footer a[aria-current], .page-masthead nav a:hover, .page-footer a:hover { text-decoration: underline; }
+.page-masthead a[aria-current], .page-footer a[aria-current] { text-decoration: underline; }
 .page-signature { font-size: clamp(1.3rem, 2vw, 1.8rem); line-height: 1; letter-spacing: .055em; }
 .page-signature::before { content: ''; width: 1.5em; aspect-ratio: 1; background: currentColor; mask: url('assets/studio-dots.png') center / contain no-repeat; }
-.page-signature span { display: grid; gap: .15em; }
+.page-signature span { position: relative; display: grid; gap: .15em; }
+.page-signature span::after {
+  content: ''; position: absolute; inset: auto 0 -5px; height: 1px;
+  background: currentColor; transform-origin: left; transform: scaleX(0);
+}
 .page-signature small { display: flex; align-items: center; gap: .5em; font-size: .34em; font-weight: 500; letter-spacing: .25em; text-transform: uppercase; }
 .page-signature small::before, .page-signature small::after { content: ''; height: 1px; background: currentColor; flex: 1; opacity: .5; }
 .page-footer { border-top: 1px solid var(--page-line); padding-block: 1rem; }
 .page-footer > div { justify-content: space-between; flex-wrap: wrap; gap: 0 2rem; }
 .page-footer > nav { border-bottom: 1px solid var(--page-line); padding-bottom: .5rem; margin-bottom: .5rem; }
+.page-signature:is(:focus-visible, :active) span::after { transform: none; }
+:is(.page-masthead nav, .page-footer) a:is(:focus-visible, :active) { text-decoration: underline 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .page-signature:hover span::after { transform: none; }
+  :is(.page-masthead nav, .page-footer) a:hover { text-decoration: underline 2px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page-signature span::after { transition: transform 180ms var(--ease); }
+}
+/* Keep the arrows out of the text underline, even on wrapping labels. */
+.studio-text-link, .missing-home, .install-story { position: relative; padding-inline-end: 1.5em; }
+:is(.studio-text-link, .missing-home, .install-story) > [aria-hidden] { position: absolute; inset-inline-end: 0; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.studio-text-link, .studio-email, .missing-home, .install-story) > [aria-hidden],
+  .studio-arrow, .missing-arrow, .install-stores .store-arrow { transition: transform 180ms var(--ease); }
+  :is(.studio-text-link, .missing-home, .install-story):hover > [aria-hidden],
+  a:hover :is(.studio-arrow, .missing-arrow) { transform: translateX(4px); }
+  .studio-email:hover > [aria-hidden], .install-stores a:hover .store-arrow { transform: translate(3px, -3px); }
+}
 @media (max-width: 450px) {
   .page-footer > div { align-items: flex-start; flex-direction: column; }
 }

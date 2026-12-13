@@ -48,7 +48,7 @@ export function moonPhases() {
         <div class="lunar-keys"><i class="lunar-progress" aria-hidden="true"></i>${choices}</div>
       </fieldset>
       <div class="lunar-foot">
-        <a class="lunar-credit" href="https://svs.gsfc.nasa.gov/4720/">Lunar maps · NASA SVS</a>
+        <a class="lunar-credit" href="https://svs.gsfc.nasa.gov/4720/">Lunar maps · NASA SVS <span aria-hidden="true">↗</span></a>
         <a class="lunar-skip" data-story-skip href="#story-links">Skip to app links <span aria-hidden="true">↓</span></a>
       </div>
     </div>`;

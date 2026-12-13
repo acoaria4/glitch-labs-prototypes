@@ -88,3 +88,14 @@ Median of three cold runs per version in Lighthouse 13.6 with simulated mobile t
 | Transfer | 632 KiB | 434 KiB |
 | Largest contentful paint | 5.12 s | 3.04 s |
 | Cumulative layout shift | 0.073 | 0.002 |
+
+## Studio refinements · 13 December 2026
+
+Checked the local v5 preview and a root-mounted production rehearsal. The phone tests used browser emulation. Physical devices and screen reader speech remain unverified.
+
+- **Receipt.** In Chrome and WebKit at 390 × 844 and 412 × 915, tap Explore the story and then tap the centre of Print next purchase once. Wait for scroll to settle. The receipt must show two purchases and ₹55, and the status must announce the ₹20 bus fare and ₹55 total. A second tap reaches ₹185. Starting a new tape returns to ₹35. These checks passed with normal and reduced motion. With motion on, reversing the scroll also restored the earlier totals.
+- **Lunar cycle.** At 1440 × 900 in Chrome, Tab from Explore the story reached New moon with the top of the pinned section at the 80 px masthead edge. The first Right Arrow advanced scrollY from 820 to 1068. Traversing all eight phases in both directions kept the selected radio and readout together. Under reduced motion the scroll position stayed fixed throughout the arrow sequence.
+- **Navigation.** Chrome entry and return checks covered all three apps. The outgoing and incoming headlines appeared separately. Chrome and WebKit restored the selected phase or the reader’s place in Lumen after closing the story and going back. All three install pages filled the viewport at 320 × 568, 390 × 844, 412 × 915, 768 × 1024, 1024 × 1366 and 844 × 390.
+- **About.** Median largest contentful paint across three local runs per version improved from 2.53 s to 2.20 s at 390 × 844 with a 4× CPU slowdown, 150 ms latency and 1.6 Mbit/s downloads. Phones use the app icons in the product list. Larger screens retain the photographs.
+- **Scroll timing.** On that throttled Chrome profile, scrolling 6 px per animation frame for 2.5 s produced longest frames of 117 ms on Expenses and 125 ms on AURA in the first pass. A second pass in the same browser measured 9 ms and 67 ms respectively. These samples show that first-use stalls can still occur.
+- **Access and release.** Automated axe checks reported no WCAG 2.1 A/AA violations on 12 routes at 390 and 1440 px. The preview and production rehearsal passed the release checks against v1. The static audit crawled 24 URLs with zero failures and 27 warnings about punctuation or headings repeated in navigation.

@@ -39,7 +39,7 @@ export function metadataHead(meta, root, indexable = rehearsal) {
   <link rel="icon" href="${root}assets/studio-favicon.ico" type="image/x-icon">`;
 }
 
-export function shell({ path, title, description, appId, body, styles = [], scripts = [], footerResources = true }) {
+export function shell({ path, title, description, appId, body, preloadImage, styles = [], scripts = [], footerResources = true }) {
   const missing = path === '404.html';
   // A host serves 404.html at the requested (possibly nested) URL.
   const root = missing && rehearsal ? '/' : '../'.repeat(path.split('/').length - 1) || './';
@@ -60,7 +60,7 @@ export function shell({ path, title, description, appId, body, styles = [], scri
 <html lang="en">
 <head>
   <meta charset="utf-8">${invite ? '\n  <meta name="referrer" content="no-referrer">' : ''}
-  ${metadataHead(meta, root, rehearsal && !missing && !invite)}
+  ${metadataHead(meta, root, rehearsal && !missing && !invite)}${preloadImage ? `\n  <link rel="preload" as="image" fetchpriority="high" href="${root}${preloadImage}">` : ''}
   ${['fonts.css', 'pages.css', ...styles].map(s => `<link rel="stylesheet" href="${root}${s}">`).join('\n  ')}${scripts.map(s => `\n  <script defer src="${root}${s}"></script>`).join('')}
 </head>
 <body class="studio-shell"${app ? ` data-app="${appId}"` : ''}>

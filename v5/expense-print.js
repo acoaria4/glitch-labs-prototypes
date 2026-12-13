@@ -83,6 +83,8 @@ export function mountExpensePrint(section) {
     label.textContent = count === purchases.length ? 'Start a new tape' : 'Print next purchase';
     countLabel.textContent = String(count);
     scrollNote.textContent = count === purchases.length ? 'End of tape' : 'Scroll to feed the tape';
+    const purchase = purchases[count - 1];
+    status.textContent = purchase.item + ', ' + money(purchase.amount) + '. Day total ' + total.textContent + '.';
   }
 
   const motion = mountStoryScroll(section, { id: 'expenses-receipt', draw, distance: 1.65 });
@@ -90,7 +92,6 @@ export function mountExpensePrint(section) {
     const next = count === purchases.length ? 0 : count;
     const progress = next / (purchases.length - 1);
     if (!motion.seek(progress)) draw(progress);
-    status.textContent = purchases[next].item + ', ' + money(purchases[next].amount) + '. Day total ' + total.textContent + '.';
   }
   button.addEventListener('click', printNext);
   return {

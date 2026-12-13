@@ -151,22 +151,27 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
   font: 400 clamp(23px, 1.85vw, 30px)/1 var(--body);
   white-space: nowrap;
 }
-.masthead .studio-signature .signature-type { position: relative; }
-.masthead .studio-signature .signature-type::after {
+.masthead .studio-signature .signature-type,
+.chrome-control:not(.index-toggle), .index-return { position: relative; }
+.masthead .studio-signature .signature-type::after,
+.chrome-control:not(.index-toggle)::after, .index-return::after {
   content: '';
   position: absolute;
-  inset: auto 0 -5px;
+  inset: calc(50% + .95em) 0 auto;
   height: 1px;
   background: currentColor;
   transform: scaleX(0);
   transform-origin: left;
 }
+.masthead .studio-signature .signature-type::after { inset: auto 0 -5px; }
 .masthead .studio-signature:focus-visible .signature-type::after { transform: none; }
 @media (hover: hover) and (pointer: fine) {
-  .masthead .studio-signature:hover .signature-type::after { transform: none; }
+  .masthead .studio-signature:hover .signature-type::after,
+  .chrome-control:not(.index-toggle):hover::after, .index-return:hover::after { transform: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .masthead .studio-signature .signature-type::after { transition: transform 180ms var(--ease); }
+  .masthead .studio-signature .signature-type::after,
+  .chrome-control:not(.index-toggle)::after, .index-return::after { transition: transform 180ms var(--ease); }
 }
 .studio-signature::before {
   content: '';
@@ -666,7 +671,11 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .object-seat::before { transition: opacity 200ms ease, transform 240ms var(--ease); }
-  .menu-glyph::after, .index-item::before, .index-item i, .object-arrow { transition: transform 180ms var(--ease); }
+  .menu-glyph::after, .index-item::before, .index-item i, .object-arrow,
+  .diagonal-arrow, .sound-bars, .cross-glyph { transition: transform 180ms var(--ease); }
+  .studio-site:hover .diagonal-arrow { transform: translateX(4px); }
+  .sound-switch:hover .sound-bars { transform: scale(1.2, 1.45); }
+  .chrome-control:hover .cross-glyph { transform: scale(1.15); }
   .object:hover:not(:active) .object-art { transform: perspective(800px) translateY(-5px) rotateX(6deg) rotateZ(var(--angle)) scale(calc(var(--fit) * 1.045)); }
   .object:hover .object-seat::before { opacity: 1; transform: rotate(-12deg) scale(1.14); }
   .object:hover .object-arrow, .index-item:hover i { transform: translate(2px,-2px); }
@@ -676,15 +685,25 @@ body:has(dialog[open]) { overflow: hidden; }
 @keyframes settle-object {
   from { opacity: .3; transform: translateY(13px) rotate(-2deg) scale(.96); }
 }
-::view-transition { pointer-events: none; }
-::view-transition-group(root) { animation-duration: 300ms; animation-timing-function: var(--ease); }
-::view-transition-group(selected-plate) { animation-duration: 420ms; animation-timing-function: var(--ease); }
-::view-transition-old(root) { animation: leave-view 200ms var(--ease) both; }
-::view-transition-new(root) { animation: enter-view 300ms var(--ease) both; }
-::view-transition-old(selected-plate) { animation: approach-plate 380ms var(--ease) both; }
-::view-transition-new(selected-plate) { animation: return-plate 420ms var(--ease) both; }
-@keyframes approach-plate { to { opacity: 0; transform: translate(var(--approach-x), var(--approach-y)) scale(var(--approach-scale)); } }
-@keyframes return-plate { from { opacity: .15; transform: translate(var(--approach-x), var(--approach-y)) scale(var(--approach-scale)); } }
+/* The old copy clears before the new copy appears. The emblem and satin
+   remain visible between the two scenes, with the studio mark held in place. */
+::view-transition { pointer-events: none; background: var(--night); }
+.collection-flight::view-transition {
+  background: linear-gradient(#100c0966, #100c0980), url('assets/collection-satin.webp') center / cover;
+}
+.collection-flight .masthead .studio-signature { view-transition-name: studio-mark; }
+.collection-flight .index-toggle { view-transition-name: studio-index; }
+::view-transition-group(root), ::view-transition-group(selected-plate) { animation-duration: 350ms; }
+::view-transition-old(root) { animation: leave-view 110ms ease-out both; }
+::view-transition-new(root) { animation: enter-view 230ms 110ms var(--ease) both; }
+.collection-flight::view-transition-new(root) { animation: enter-view 200ms 150ms var(--ease) both; }
+::view-transition-old(selected-plate) { animation: approach-plate 150ms ease-in-out both; }
+::view-transition-new(selected-plate) { animation: return-plate 240ms 110ms var(--ease) both; }
+@keyframes approach-plate {
+  45% { opacity: 1; }
+  to { opacity: 0; transform: translate(var(--approach-x), var(--approach-y)) scale(var(--approach-scale)); }
+}
+@keyframes return-plate { from { opacity: 0; transform: translate(var(--approach-x), var(--approach-y)) scale(var(--approach-scale)); } }
 @keyframes leave-view { to { opacity: 0; } }
 @keyframes enter-view { from { opacity: 0; transform: translateY(6px); } }
 

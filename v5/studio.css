@@ -81,7 +81,6 @@
 .studio-product-name, .studio-support-links a > span:first-of-type { font: 500 clamp(2.1rem, 3.8vw, 4rem)/1.05 var(--display); letter-spacing: -.045em; }
 .studio-product-intro { color: #e2d5c7; }
 .studio-product-link .studio-arrow, .studio-support-links .studio-arrow { justify-self: end; }
-.studio-product-link:hover .studio-product-name, .studio-support-links a:hover > span:first-of-type { text-decoration: underline; text-decoration-thickness: 1px; }
 .studio-velvett {
   --velvett-width: clamp(7rem, 12vw, 11rem);
   display: flex;
@@ -129,7 +128,6 @@
   padding: .5em 0; color: #5f303a;
 }
 .studio-email span { flex: none; }
-.studio-email:hover { color: #673143; text-decoration: underline; }
 .studio-help {
   padding: clamp(3rem, 6.5vw, 7rem) var(--outer); display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
   gap: clamp(3rem, 10vw, 9rem); align-items: start;
@@ -144,6 +142,17 @@
 .studio-support-links a > span:first-of-type { font-size: clamp(1.65rem, 2.5vw, 2.4rem); }
 .studio-issue { border-top: 1px solid var(--line); padding-top: 1.2rem; }
 .studio-issue h2 { font-size: clamp(2.1rem, 3.3vw, 3.5rem); }
+
+.studio-text-link:is(:focus-visible, :active) { text-decoration-thickness: 2px; }
+.studio-email:is(:focus-visible, :active) { box-shadow: inset 0 -1px #8a6b54; }
+.studio-product-link:is(:focus-visible, :active) .studio-product-name,
+.studio-support-links a:is(:focus-visible, :active) > span:first-of-type { text-decoration: underline 1px; }
+@media (hover: hover) and (pointer: fine) {
+  .studio-text-link:hover { text-decoration-thickness: 2px; }
+  .studio-email:hover { box-shadow: inset 0 -1px #8a6b54; }
+  .studio-product-link:hover .studio-product-name,
+  .studio-support-links a:hover > span:first-of-type { text-decoration: underline 1px; }
+}
 
 @media (min-width: 50rem) and (min-height: 38rem) {
   .principles-intro { align-self: start; position: sticky; top: 2.5rem; }
@@ -165,7 +174,7 @@
   .principles-list h3 { font-size: clamp(1.8rem, 6.3vw, 2.55rem); }
   .principles-list p { margin: 0; font-size: .97rem; }
   .studio-product-link { grid-template-columns: minmax(4.25rem, 22%) 1fr auto; row-gap: .15rem; column-gap: .8rem; }
-  .studio-product-art { grid-row: 1 / 3; aspect-ratio: 1.25; }
+  .studio-product-art { grid-row: 1 / 3; aspect-ratio: 1; }
   .studio-product-name { align-self: end; }
   .studio-product-intro { grid-column: 2; align-self: start; font-size: .86rem; }
   .studio-product-link .studio-arrow { grid-area: 1 / 3 / 3; }

@@ -1,5 +1,6 @@
 """Check the studio's public routes, downloads, documents and hosting identity."""
 import argparse
+import json
 import os
 import subprocess
 from html.parser import HTMLParser
@@ -66,6 +67,8 @@ class Page(HTMLParser):
         super().__init__()
         self.ids, self.meta, self.links, self.scripts = {}, {}, [], []
         self.velvett_links = []
+        self.structured_data = []
+        self.in_json_ld = False
         self.title, self.canonical = '', ''
         self.article_text, self.article_links = [], []
         self.in_title = self.in_article = self.in_details = False
@@ -85,6 +88,8 @@ class Page(HTMLParser):
             self.canonical = a['href']
         elif tag == 'script' and 'src' in a:
             self.scripts.append(a['src'])
+        elif tag == 'script' and a.get('type') == 'application/ld+json':
+            self.in_json_ld = True
         elif tag == 'article' and a.get('id') == 'content':
             self.in_article = True
         elif tag == 'details' and self.in_article:
@@ -101,6 +106,8 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if tag == 'title':
             self.in_title = False
+        elif tag == 'script':
+            self.in_json_ld = False
         elif tag == 'article':
             self.in_article = False
         elif tag == 'details':
@@ -109,6 +116,8 @@ class Page(HTMLParser):
     def handle_data(self, data):
         if self.in_title:
             self.title += data
+        if self.in_json_ld:
+            self.structured_data.append(json.loads(data))
         if self.in_article and not self.in_details:
             self.article_text.extend(data.split())
 
@@ -123,11 +132,23 @@ def check_metadata(page, path, base, production, root):
         value = page.meta.get('og:' + name)
         require(value and value == page.meta.get('twitter:' + name), f'{path}: social {name}')
     require(page.title == page.meta['og:title'], f'{path}: title differs from share title')
+    require(page.meta.get('description') == page.meta['og:description'], f'{path}: description differs from share description')
     image = page.meta['og:image']
     require(image.startswith(base) and (root / image[len(base):]).is_file(), f'{path}: share image')
     indexable = production and path not in (INVITE, '404.html')
     robots = {s.strip() for s in page.meta.get('robots', '').lower().split(',')}
     require(robots == ({'index', 'follow'} if indexable else {'noindex', 'nofollow'}), f'{path}: robots')
+
+
+def check_studio_identity(home):
+    graph = {node['@type']: node for block in home.structured_data if block.get('@context') == 'https://schema.org'
+             for node in block.get('@graph', [])}
+    for kind in ('Organization', 'WebSite'):
+        node = graph.get(kind, {})
+        require(node.get('url') == home.canonical and node.get('name') == home.meta['og:site_name'],
+                f'Collection: {kind} name or URL')
+    require(graph['WebSite'].get('publisher', {}).get('@id') == graph['Organization']['@id'],
+            'Collection: site publisher must reference the studio')
 
 
 def check_product(app, pages, base):
@@ -237,6 +258,7 @@ def main():
     pages = {path: Page(root / path) for path in sorted(ROUTES | {'404.html'})}
     for path, page in pages.items():
         check_metadata(page, path, base, args.production, root)
+    check_studio_identity(pages['index.html'])
     if args.production:
         check_sitemap(root, pages)
     for path in ['index.html', 'about.html', *(f'{app}/index.html' for app in RESOURCES)]:

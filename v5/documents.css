@@ -58,7 +58,6 @@
   padding-block: .65rem; border-bottom: 1px solid color-mix(in srgb, var(--foil) 27%, transparent);
 }
 .resource-strip a { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; text-decoration: none; }
-.resource-strip a:hover, .resource-directory a:hover { text-decoration: underline; }
 .resource-strip a:last-child { font-size: .87rem; color: var(--cover-light); }
 .resource-brand { font: 500 1.8rem/.95 var(--display); letter-spacing: -.04em; }
 .resource-brand img { width: 2.25rem; height: auto; }
@@ -122,7 +121,6 @@
   min-height: 2.75rem; padding-block: .52rem; color: var(--muted); text-decoration: none;
 }
 .reader-index li a::before { content: counter(topic, decimal-leading-zero); font-size: .73rem; font-variant-numeric: tabular-nums; color: var(--action); }
-.reader-index li a:hover, .reader-index li a:focus-visible { color: var(--ink); text-decoration: underline; }
 .reading-column {
   min-width: 0; max-width: 40rem; font: 400 clamp(1rem, 1.13vw, 1.13rem)/1.72 var(--body);
   overflow-wrap: break-word;
@@ -135,7 +133,6 @@
 .reading-column li::marker { color: var(--action); }
 .reading-column ol li::marker { font-weight: 600; }
 .reading-column a { color: var(--action); text-decoration-thickness: 1px; overflow-wrap: anywhere; }
-.reading-column a:hover { text-decoration-thickness: 2px; }
 .reading-column h2 {
   border-block-start: 1px solid var(--rule); padding-top: .72em; margin: 1.25em 0 .42em;
   scroll-margin-block-start: clamp(1.5rem, 10svh, 7rem);
@@ -150,7 +147,6 @@
   padding: .65rem 1.2rem; border-radius: .2rem; margin-block: .2rem;
   background: var(--cover); color: var(--cover-light); text-decoration: none; font-weight: 500;
 }
-.reading-column .doc-action[href]:hover { text-decoration: underline; }
 .reading-column .doc-action[aria-disabled] { color: var(--muted); background: transparent; border: 1px solid var(--rule); }
 .reading-column .help-note { border-inline-start: 2px solid var(--action); padding-inline-start: 1rem; }
 .reading-column .footer-nav { font-size: .9em; }
@@ -163,6 +159,11 @@
 .resource-directory nav { display: flex; align-items: center; gap: .2rem 1.25rem; flex-wrap: wrap; }
 .resource-directory a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--action); font-size: .92rem; text-decoration: none; }
 .resource-directory [aria-current] { text-decoration: underline; font-weight: 500; }
+.resource-document :is(a[href], summary):is(:focus-visible, :active) { text-decoration: underline 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .resource-document :is(a[href], summary):hover { text-decoration: underline 2px; }
+  .reader-index li a:hover { color: var(--ink); }
+}
 @media (max-width: 54rem) {
   .document-spread { display: block; max-width: 44rem; padding-top: 1.25rem; }
   .reader-index { position: static; margin-bottom: 1.4rem; }

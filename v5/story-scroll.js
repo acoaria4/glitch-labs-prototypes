@@ -318,6 +318,14 @@ function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onP
     draw(progress);
     return true;
   }
+
+  // Tab can centre the first control before the next scroll event, scrubbing
+  // past the opening step. Put the whole scene below the header on entry.
+  function alignKeyboardEntry(event) {
+    if (!pin?.pin || pin.progress > 0 || !event.relatedTarget || section.contains(event.relatedTarget)) return;
+    if (event.target.tabIndex >= 0 && event.target.matches(':focus-visible')) seek(0);
+  }
+
   function resize() {
     // The cover uses 100svh. Browser chrome and pinch zoom can resize the
     // visible viewport without changing the space used to lay out the story.
@@ -331,6 +339,7 @@ function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onP
   document.fonts.ready.then(configure);
   ScrollTrigger.addEventListener('refreshInit', rememberFocus);
   ScrollTrigger.addEventListener('refresh', finishRefresh);
+  section.addEventListener('focusin', alignKeyboardEntry);
   window.addEventListener('resize', resize);
   menu.addEventListener('toggle', syncMenu);
   return {
@@ -354,6 +363,7 @@ function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onP
       cancelAnimationFrame(layoutFrame);
       ScrollTrigger.removeEventListener('refreshInit', rememberFocus);
       ScrollTrigger.removeEventListener('refresh', finishRefresh);
+      section.removeEventListener('focusin', alignKeyboardEntry);
       window.removeEventListener('resize', resize);
       menu.removeEventListener('toggle', syncMenu);
       clearPin();

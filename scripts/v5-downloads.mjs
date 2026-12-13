@@ -32,7 +32,8 @@ export function downloadPages() {
       </section>
     </main>`;
     return [path, shell({
-      path, title: `Get ${name} · gLitCh Labs`, description: `Get ${name}. ${product.availability}`,
+      path, title: `Get ${name} · gLitCh Labs`,
+      description: beta ? `Get ${name}. ${product.availability}` : `Download ${name} for Android or iOS. ${product.installNote}`,
       appId: id, body, styles: ['wordmarks.css', 'downloads.css', 'install-covers.css'],
     })];
   });

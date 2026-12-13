@@ -24,6 +24,7 @@
   <meta name="twitter:image" content="https://acoaria4.github.io/glitch-labs-prototypes/v5/assets/share/collection.jpg">
   <meta name="twitter:image:alt" content="Expenses, AURA and Lumen on dark satin. gLitCh Labs: Small by choice. Thoughtful by nature.">
   <link rel="icon" href="./assets/studio-favicon.ico" type="image/x-icon">
+  <link rel="preload" as="image" fetchpriority="high" href="./assets/collection-satin.webp">
   <link rel="stylesheet" href="./fonts.css">
   <link rel="stylesheet" href="./pages.css">
   <link rel="stylesheet" href="./wordmarks.css">
@@ -49,34 +50,43 @@
     <section class="studio-principles" aria-labelledby="principles-title">
       <div class="principles-intro">
         <h2 id="principles-title">Our <em>principles.</em></h2>
-        <p>These six principles shape the way our products look, feel, and work.</p>
+        <p>Six choices that show how we work, from the length of a quiz to the way we split a bill.</p>
       </div>
       <ol class="principles-list">
-      <li><h3 id="topic-1">Silence</h3><p>Not emptiness — the deliberate removal of distraction so people can focus on what matters.</p></li>
-      <li><h3 id="topic-2">Clarity</h3><p>Interfaces should communicate themselves. You should sense what something is, where it belongs, and when you need it.</p></li>
-      <li><h3 id="topic-3">Balance</h3><p>Beauty should never reduce usability. Functionality should never diminish elegance. Every decision seeks equilibrium.</p></li>
-      <li><h3 id="topic-4">Restraint</h3><p>Every feature, colour, animation, and component must justify itself. If it doesn’t improve understanding, confidence, or delight — it doesn’t belong.</p></li>
-      <li><h3 id="topic-5">Calm</h3><p>Attention is precious. Interfaces should guide it intentionally rather than constantly demand it. Calm creates confidence.</p></li>
-      <li><h3 id="topic-6">Belonging</h3><p>People should feel at home. Information belongs where it’s expected. Products adapt to people — not the other way around.</p></li></ol>
+      <li><h3 id="topic-1">Silence</h3><p>We left the timer out of Lumen’s unranked Daily Spark. Take as long as you need on a difficult question.</p></li>
+      <li><h3 id="topic-2">Clarity</h3><p>Expenses keeps the balance for a trip with friends separate from your personal spending. You can see who owes what at a glance.</p></li>
+      <li><h3 id="topic-3">Balance</h3><p>Lumen keeps Daily Spark to ten questions and explains each answer. Even a short quiz leaves room to learn from a mistake.</p></li>
+      <li><h3 id="topic-4">Restraint</h3><p>You can keep a personal ledger in Expenses without an account. Sign in when you want to sync devices or share a group.</p></li>
+      <li><h3 id="topic-5">Calm</h3><p>Save a birth chart in AURA and come back to it another day. You won’t need to enter the birth details again.</p></li>
+      <li><h3 id="topic-6">Belonging</h3><p>A letter in your own words and a few favourite photos make a Velvett wish personal.</p></li></ol>
     </section>
     <section class="studio-index" aria-labelledby="topic-7">
       <div class="studio-index-head"><h2 id="topic-7">Meet the <em>products</em></h2>
         <a class="studio-text-link" href="contact.html">Get in touch with the studio <span aria-hidden="true">→</span></a></div>
       <ul class="studio-product-list">
       <li><a class="studio-product-link" href="expenses/">
-        <span class="studio-product-art" aria-hidden="true"><img src="assets/expenses-world-1050.webp" width="1050" height="591" loading="lazy" alt=""></span>
+        <picture class="studio-product-art" aria-hidden="true">
+          <source media="(max-width: 40rem)" srcset="assets/expenses-288.webp" width="288" height="288">
+          <img src="assets/expenses-world-1050.webp" width="1050" height="591" loading="lazy" fetchpriority="low" decoding="async" alt="">
+        </picture>
         <span class="studio-product-name"><span data-wordmark="expenses">Expenses<span class="name-dot" aria-hidden="true">.</span></span></span>
         <span class="studio-product-intro">Track your spending and split bills with friends.</span>
         <span class="studio-arrow" aria-hidden="true">→</span>
       </a></li>
       <li><a class="studio-product-link" href="aura/">
-        <span class="studio-product-art" aria-hidden="true"><img src="assets/aura-world-1050.webp" width="1050" height="591" loading="lazy" alt=""></span>
+        <picture class="studio-product-art" aria-hidden="true">
+          <source media="(max-width: 40rem)" srcset="assets/aura-288.webp" width="288" height="288">
+          <img src="assets/aura-world-1050.webp" width="1050" height="591" loading="lazy" fetchpriority="low" decoding="async" alt="">
+        </picture>
         <span class="studio-product-name"><span data-wordmark="aura">AURA<span class="name-dot" aria-hidden="true">.</span></span></span>
         <span class="studio-product-intro">Explore your Vedic birth chart and the Tamil calendar.</span>
         <span class="studio-arrow" aria-hidden="true">→</span>
       </a></li>
       <li><a class="studio-product-link" href="lumen/">
-        <span class="studio-product-art" aria-hidden="true"><img src="assets/lumen-world-1050.webp" width="1050" height="591" loading="lazy" alt=""></span>
+        <picture class="studio-product-art" aria-hidden="true">
+          <source media="(max-width: 40rem)" srcset="assets/lumen-288.webp" width="288" height="288">
+          <img src="assets/lumen-world-1050.webp" width="1050" height="591" loading="lazy" fetchpriority="low" decoding="async" alt="">
+        </picture>
         <span class="studio-product-name"><span data-wordmark="lumen">Lumen<span class="name-dot" aria-hidden="true">.</span></span></span>
         <span class="studio-product-intro">Test what you remember with a short daily quiz.</span>
         <span class="studio-arrow" aria-hidden="true">→</span>

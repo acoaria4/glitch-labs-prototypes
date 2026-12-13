@@ -3,12 +3,12 @@ import { appWordmark } from '../v5/stories.js';
 import { shell, velvettLink } from './v5-shell.mjs';
 
 const principles = [
-  ['Silence', 'Not emptiness — the deliberate removal of distraction so people can focus on what matters.'],
-  ['Clarity', 'Interfaces should communicate themselves. You should sense what something is, where it belongs, and when you need it.'],
-  ['Balance', 'Beauty should never reduce usability. Functionality should never diminish elegance. Every decision seeks equilibrium.'],
-  ['Restraint', 'Every feature, colour, animation, and component must justify itself. If it doesn’t improve understanding, confidence, or delight — it doesn’t belong.'],
-  ['Calm', 'Attention is precious. Interfaces should guide it intentionally rather than constantly demand it. Calm creates confidence.'],
-  ['Belonging', 'People should feel at home. Information belongs where it’s expected. Products adapt to people — not the other way around.'],
+  ['Silence', 'We left the timer out of Lumen’s unranked Daily Spark. Take as long as you need on a difficult question.'],
+  ['Clarity', 'Expenses keeps the balance for a trip with friends separate from your personal spending. You can see who owes what at a glance.'],
+  ['Balance', 'Lumen keeps Daily Spark to ten questions and explains each answer. Even a short quiz leaves room to learn from a mistake.'],
+  ['Restraint', 'You can keep a personal ledger in Expenses without an account. Sign in when you want to sync devices or share a group.'],
+  ['Calm', 'Save a birth chart in AURA and come back to it another day. You won’t need to enter the birth details again.'],
+  ['Belonging', 'A letter in your own words and a few favourite photos make a Velvett wish personal.'],
 ];
 
 const productIntroductions = {
@@ -22,7 +22,10 @@ function aboutPage() {
       <li><h3 id="topic-${index + 1}">${name}</h3><p>${description}</p></li>`).join('');
   const apps = Object.entries(products).map(([id, {name}]) => `
       <li><a class="studio-product-link" href="${id}/">
-        <span class="studio-product-art" aria-hidden="true"><img src="assets/${id}-world-1050.webp" width="1050" height="591" loading="lazy" alt=""></span>
+        <picture class="studio-product-art" aria-hidden="true">
+          <source media="(max-width: 40rem)" srcset="assets/${id}-288.webp" width="288" height="288">
+          <img src="assets/${id}-world-1050.webp" width="1050" height="591" loading="lazy" fetchpriority="low" decoding="async" alt="">
+        </picture>
         <span class="studio-product-name">${appWordmark(name)}</span>
         <span class="studio-product-intro">${productIntroductions[id]}</span>
         <span class="studio-arrow" aria-hidden="true">→</span>
@@ -41,7 +44,7 @@ function aboutPage() {
     <section class="studio-principles" aria-labelledby="principles-title">
       <div class="principles-intro">
         <h2 id="principles-title">Our <em>principles.</em></h2>
-        <p>These six principles shape the way our products look, feel, and work.</p>
+        <p>Six choices that show how we work, from the length of a quiz to the way we split a bill.</p>
       </div>
       <ol class="principles-list">${entries}</ol>
     </section>
@@ -91,7 +94,7 @@ function contactPage() {
 
 export function studioPages() {
   const pages = [
-    { path: 'about.html', title: 'About the studio · gLitCh Labs', description: 'Meet the studio behind Expenses, AURA, Lumen and Velvett, and the six principles that guide our work.', body: aboutPage() },
+    { path: 'about.html', title: 'About the studio · gLitCh Labs', description: 'Meet the studio behind Expenses, AURA, Lumen and Velvett, and the six principles that guide our work.', preloadImage: 'assets/collection-satin.webp', body: aboutPage() },
     { path: 'contact.html', title: 'Contact the studio · gLitCh Labs', description: 'Contact gLitCh Labs about a collaboration, share feedback, or find support for Expenses, AURA and Lumen.', body: contactPage() },
   ];
   return pages.map(page => [page.path, shell({ ...page, styles: ['wordmarks.css', 'studio.css'] })]);

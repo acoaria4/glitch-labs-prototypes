@@ -3,6 +3,23 @@ import { products } from '../v5/page-meta.js';
 import { appWordmark } from '../v5/stories.js';
 import { shell } from './v5-shell.mjs';
 
+// Keep search and share summaries separate from the published document text.
+const descriptions = {
+  'expenses/support.html': 'Get help restoring an Expenses backup, syncing across devices or reporting a problem to the studio.',
+  'expenses/privacy.html': 'See what Expenses stores on your device, how optional cloud sync works and how to request deletion of your data.',
+  'expenses/delete-account.html': 'Request deletion of your Expenses account and cloud data. Check what may remain and how to sign out without deleting your account.',
+  'expenses/invite.html': 'Open your invitation to join a shared group in Expenses, download the app or get help with the invitation link.',
+  'aura/support.html': 'Check the birth details and location used in an AURA chart, manage saved profiles or ask for help with a purchased report.',
+  'aura/privacy.html': 'Learn how AURA uses birth details to calculate charts, where it stores profiles and how to control optional cloud backups.',
+  'aura/data-controls.html': 'Export or import AURA horoscopes, manage cloud backups, clear the local cache or request account deletion.',
+  'aura/terms.html': 'Read the terms for using AURA, entering birth details and buying detailed prediction reports, including help with payment or delivery.',
+  'lumen/support.html': 'Report an error in a Lumen quiz, get help with Daily Spark or find out how to restore or cancel a Lumen Pro subscription.',
+  'lumen/privacy.html': 'See how Lumen handles learning profiles, quiz progress, leaderboard entries and subscriptions, and how to make a privacy request.',
+  'lumen/data-controls.html': 'Manage your Lumen profile, reset local quiz progress, check backup options or find the controls for your account and subscription.',
+  'lumen/terms.html': 'Read the terms for Daily Spark and Lumen Pro, including offline access, subscription renewal, cancellation and purchase restoration.',
+  'lumen/delete-account.html': 'Delete your Lumen account in the app or by email. Follow separate steps to clear local progress and cancel subscription renewal.',
+};
+
 // Numbered topics and manually named exceptions are already public bookmarks.
 function documentContent(source) {
   const topics = [];
@@ -46,6 +63,7 @@ export async function documentPages() {
     for (const file of files) {
       const key = file.slice(0, -4);
       const path = `${appId}/${key}.html`;
+      if (!descriptions[path]) throw new Error('Missing document description for ' + path);
       const { title, mast, topics, content } = documentContent(await readFile(new URL(file, directory), 'utf8'));
       const index = topics.length > 2 ? sectionIndex(topics) : '';
       const links = product.resources.map(({ label, href }) =>
@@ -72,7 +90,7 @@ export async function documentPages() {
 </main>`;
       pages.push([path, shell({
         path, appId, title: `${title} · ${name}`,
-        description: `${title} for ${name} by gLitCh Labs.`, body,
+        description: descriptions[path], body,
         styles: ['wordmarks.css', 'documents.css'], scripts: key === 'invite' ? ['invite.js'] : [], footerResources: false,
       })]);
     }

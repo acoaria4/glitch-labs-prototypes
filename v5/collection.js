@@ -293,6 +293,7 @@ function display(app, moveFocus, initial) {
 function clearFlight() {
   flightPlate?.style.removeProperty('view-transition-name');
   flightPlate = null;
+  document.documentElement.classList.remove('collection-flight');
   const style = document.documentElement.style;
   style.removeProperty('--approach-x');
   style.removeProperty('--approach-y');
@@ -304,11 +305,11 @@ function framePlate(id, nearCover) {
   flightPlate = document.querySelector('#' + id + ' .object-art');
   const rect = flightPlate.getBoundingClientRect();
   const subjectX = innerWidth * (innerWidth > innerHeight ? .68 : .55);
-  const subjectY = innerHeight * .42;
+  const subjectY = innerHeight * .3;
   const style = document.documentElement.style;
-  style.setProperty('--approach-x', (nearCover ? (subjectX - rect.left - rect.width / 2) * .42 : 0) + 'px');
+  style.setProperty('--approach-x', (nearCover ? (subjectX - rect.left - rect.width / 2) * .22 : 0) + 'px');
   style.setProperty('--approach-y', (nearCover ? (subjectY - rect.top - rect.height / 2) * .42 : 14) + 'px');
-  style.setProperty('--approach-scale', nearCover ? '1.55' : '1.08');
+  style.setProperty('--approach-scale', nearCover ? '1.22' : '1.08');
   flightPlate.style.viewTransitionName = 'selected-plate';
 }
 
@@ -349,6 +350,9 @@ function route(app, moveFocus, animate = moveFocus) {
     ], { duration: 240, easing: 'cubic-bezier(.2,.7,.25,1)' });
     return;
   }
+  // Only the collection and cover share a transparent masthead. Keep it
+  // steady across both snapshots, but never lift it over an open Index.
+  if (!fromIndex && (!from || !app) && nearCover) document.documentElement.classList.add('collection-flight');
   if (!fromIndex && !from && app) framePlate(app, true);
   transition = document.startViewTransition(() => {
     apply();

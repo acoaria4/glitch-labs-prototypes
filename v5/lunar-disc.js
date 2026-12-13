@@ -216,12 +216,14 @@ export function mountLunarDisc(element) {
     useSoftware();
   });
   gpuCanvas.addEventListener('webglcontextrestored', initialize);
-  image.onload = initialize;
   // Keep shader compilation and the lighting texture out of the hero transition.
   const approach = new IntersectionObserver(entries => {
     if (!destroyed && entries.some(entry => entry.isIntersecting)) {
       approach.disconnect();
       image.src = surfaceURL.href;
+      // Avoid a synchronous WebP decode in texImage2D during a scroll frame.
+      // The phase atlas remains interactive if the texture can't be decoded.
+      image.decode().then(initialize, () => {});
     }
   }, { rootMargin: '192px 0px' });
   approach.observe(element);
@@ -231,7 +233,6 @@ export function mountLunarDisc(element) {
     draw,
     destroy() {
       destroyed = true;
-      image.onload = null;
       approach.disconnect();
       observer.disconnect();
       gpuCanvas.removeEventListener('webglcontextrestored', initialize);

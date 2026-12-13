@@ -55,7 +55,7 @@ function collection(card, rootPrefix) {
   const links = ids.map(id => `<a id="${id}" href="${rootPrefix}${id}/" class="object" tabindex="0">
           <span class="object-seat"><img ${src}="${rootPrefix}assets/${id}.webp" ${srcset}="${rootPrefix}assets/${id}-288.webp 288w, ${rootPrefix}assets/${id}-480.webp 480w, ${rootPrefix}assets/${id}.webp 1024w" sizes="(max-width: 600px) 140px, (max-aspect-ratio: 1/1) 184px, 240px"${!card && id === ids[0] ? ' fetchpriority="high"' : ''} class="object-art" width="1024" height="1024" alt=""></span>
           <span class="object-caption">
-            <span class="object-name">${appWordmark(products[id].name)} <span class="object-arrow" aria-hidden="true">↗</span></span>
+            <span class="object-name">${appWordmark(products[id].name)} <span class="object-arrow" aria-hidden="true">→</span></span>
             <span class="object-purpose">${html(products[id].category)}</span>
           </span>
         </a>`);
@@ -78,7 +78,7 @@ function collection(card, rootPrefix) {
 }
 
 function indexDialog(active, rootPrefix) {
-  const links = ids.map((id, index) => `<a class="index-item" href="${rootPrefix}${id}/" tabindex="0"${active === id ? ' aria-current="page"' : ''}><span class="index-num">${String(index + 1).padStart(2, '0')}</span><img data-src="${rootPrefix}assets/${id}-288.webp" width="60" height="60" alt=""><span>${appWordmark(products[id].name)} <small>${html(products[id].category)}</small></span><i aria-hidden="true">↗</i></a>`);
+  const links = ids.map((id, index) => `<a class="index-item" href="${rootPrefix}${id}/" tabindex="0"${active === id ? ' aria-current="page"' : ''}><span class="index-num">${String(index + 1).padStart(2, '0')}</span><img data-src="${rootPrefix}assets/${id}-288.webp" width="60" height="60" alt=""><span>${appWordmark(products[id].name)} <small>${html(products[id].category)}</small></span><i aria-hidden="true">→</i></a>`);
   return `<dialog id="collection-index" class="index-sheet" aria-labelledby="index-heading">
     <div class="index-inner">
       <div class="index-top">${studioSignature()}

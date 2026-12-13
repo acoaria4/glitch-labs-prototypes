@@ -8,28 +8,24 @@ export function html(value) {
   return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 }
 
-// Each quarter takes eight dots from the studio mark. The 33rd stays at the centre.
-const quarter = [
-  'M0 -50 L3 -45 0 -40 -3 -45Z',
-  'M0 -37 Q8 -27 0 -17 Q-8 -27 0 -37Z',
-  'M0 -14 L2.5 -10 0 -6 -2.5 -10Z',
-  'M3 -39 Q20 -26 4 -10 Q12 -26 3 -39Z',
-  'M5 -5 Q12 -7 12 -12 Q6 -12 5 -5Z',
-  'M32 -32 L30 -26 26 -26 26 -30Z',
-  'M24 -24 Q23 -15 14 -14 Q15 -23 24 -24Z',
-  'M39 -3 Q26 -20 10 -4 Q26 -12 39 -3Z',
-].map(d => `<path d="${d}"/>`).join('');
-const rosette = `<svg viewBox="-50 -50 100 100" width="0" height="0" focusable="false">
-          <circle r="4"/>
-          ${[0, 90, 180, 270].map(angle => `<g transform="rotate(${angle})">${quarter}</g>`).join('\n          ')}
-        </svg>`;
+// Centres in the original 512 px studio-dots.png. The seven rows have
+// different spacing, so each facet grows around its own centre.
+const columns = [14, 91, 172, 256, 341, 422, 499];
+const rows = [23, 93, 171, 260, 349, 426, 495];
+const rowWidths = [1, 5, 7, 7, 7, 5, 1];
+const studioDots = rows.map((y, row) => {
+  const half = (rowWidths[row] - 1) / 2;
+  return columns.slice(3 - half, 4 + half).map((x, index) => {
+    const delay = Math.round(Math.hypot(index - half, row - 3) * 32);
+    const axis = (row === 3) !== (index === half);
+    return `<i style="--x:${x};--y:${y};--delay:${delay}ms"${axis ? ' class="axis"' : ''}></i>`;
+  }).join('');
+}).join('\n          ');
 
 export function studioSignature(root, className = 'studio-signature') {
-  const name = 'gLitCh';
-  const letters = [...name].map(letter => `<span data-letter="${letter}">${letter}</span>`).join('');
   const face = `<span class="signature-face">
-        <span class="signature-symbol" aria-hidden="true">${root ? rosette : ''}</span>
-        <span class="signature-type"><span class="signature-name">${root ? letters : name}</span> <small>Labs</small></span>
+        <span class="signature-symbol" aria-hidden="true">${root ? studioDots : ''}</span>
+        <span class="signature-type"><span class="signature-name">${root ? 'gL<span>i</span>tCh' : 'gLitCh'}</span> <small>Labs</small></span>
       </span>`;
   if (!root) return `<span class="studio-signature">${face}</span>`;
   return `<a class="${className}" href="${root}" tabindex="0" aria-label="gLitCh Labs collection">${face}</a>`;

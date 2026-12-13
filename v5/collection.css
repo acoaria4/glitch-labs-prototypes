@@ -184,7 +184,7 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
   position: relative;
   isolation: isolate;
   height: 100svh;
-  min-height: 540px;
+  min-height: max(540px, 23rem);
   overflow: hidden;
   background: var(--night);
 }
@@ -201,14 +201,14 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
   position: absolute;
   top: 42%;
   left: 50%;
-  width: min(63vw, 900px);
+  width: min(clamp(63vw, 700px, 78vw), 900px);
   transform: translate(-50%, -50%);
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 .object {
-  --size: clamp(118px, 13.5vw, 212px);
+  --size: clamp(118px, min(13.5vw, 25svh), 212px);
   --angle: 0deg;
   --offset: 0px;
   --reflect: 226 168 98;
@@ -236,6 +236,17 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
   transform: rotate(-12deg);
   opacity: .85;
 }
+/* A small pool of light follows each lower bevel, even without WebGL. */
+.object-seat::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 80% -6% -11%;
+  background: radial-gradient(ellipse closest-side, rgb(var(--reflect) / .42), rgb(var(--reflect) / .12) 55%, transparent);
+  transform: rotate(var(--angle)) scaleX(.8);
+  opacity: .52;
+}
 .object-art {
   width: 100%;
   height: auto;
@@ -256,7 +267,7 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
   flex-direction: column;
   align-items: center;
   width: max-content;
-  max-width: min(190px, 24vw);
+  max-width: min(215px, 24vw);
   gap: 6px;
   margin: 14px 0 0;
   text-shadow: 0 1px 8px #100e0d;
@@ -269,23 +280,11 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
   letter-spacing: -.025em;
 }
 .object-arrow { color: var(--champagne); font: 400 13px/1 var(--body); }
-.object-purpose { color: #e5d4c2; font: 400 clamp(.8125rem, .9vw, .875rem)/1.4 var(--body); text-wrap: balance; }
-/* Keep captions visible when a touchscreen is available, including on hybrid devices. */
-@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
-  .object-purpose { opacity: 0; }
-  .object:hover .object-purpose { opacity: 1; }
-  .collection-view:not(.pointer-input) .object:focus .object-purpose {
-    opacity: 1;
-    transition: none;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .object-purpose { transition: opacity 150ms var(--ease); }
-  }
-}
+.object-purpose { color: #e5d4c2; font: 400 clamp(.8125rem, 1vw, .875rem)/1.4 var(--body); text-wrap: balance; }
 .collection-title {
   position: absolute;
   left: 50%;
-  bottom: max(7.1%, 60px);
+  bottom: max(11%, 88px, 3.15rem);
   width: max-content;
   max-width: 92%;
   transform: translateX(-50%);
@@ -309,9 +308,17 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
   font-family: 'Cormorant Garamond', 'Collection Italic Fallback', serif;
   font-weight: inherit;
 }
-.collection-foot { position: absolute; inset: auto var(--edge) 19px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-.collection-velvett { display: flex; gap: 17px; align-items: center; min-height: 44px; color: #e5d4c2; }
-.velvett-caption { font-size: .875rem; line-height: 1.35; border-inline-start: 1px solid #e7caaa66; padding-inline-start: 16px; }
+.collection-foot { position: absolute; inset: auto var(--edge) 22px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.collection-velvett { display: flex; gap: 14px; align-items: center; min-height: 44px; color: #e5d4c2; }
+.velvett-caption { display: inline-flex; align-items: center; gap: 14px; font-size: .875rem; line-height: 1.35; }
+.velvett-caption::before {
+  content: '';
+  width: 42px;
+  height: 1px;
+  background: var(--champagne);
+  opacity: .7;
+  transform: scaleX(.68);
+}
 .velvett-short { display: none; }
 .sound-switch { white-space: nowrap; }
 @container studio-viewport (max-width: 69rem) {
@@ -400,6 +407,9 @@ body[data-app] .masthead .chrome-control:hover { color: var(--masthead-accent); 
 #product-title, #download, .cover-type :is(a, button) { scroll-margin-top: 90px; }
 #story-title { font: 500 clamp(90px, 11vw, 205px)/.97 var(--display); letter-spacing: -.07em; margin: 0 0 13px; outline: 0; }
 .cover-intro { max-width: 27em; font: 400 clamp(1rem, 1.3vw, 1.3125rem)/1.5 var(--body); text-wrap: pretty; }
+@media (min-width: 1101px) and (aspect-ratio > 1/1) {
+  body[data-app='lumen'] .cover-intro { text-wrap: balance; }
+}
 .download-options {
   display: flex;
   align-items: center;
@@ -657,15 +667,18 @@ body:has(dialog[open]) { overflow: hidden; }
   }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .object-seat::before { transition: opacity 200ms ease, transform 240ms var(--ease); }
+  .object-seat::before, .object-seat::after { transition: opacity 200ms ease, transform 240ms var(--ease); }
+  .velvett-caption::before { transition: transform 220ms var(--ease), opacity 180ms ease; }
+  .collection-velvett:hover .velvett-caption::before { opacity: 1; transform: none; }
   .menu-glyph::after, .index-item::before, .index-item i, .object-arrow,
   .diagonal-arrow, .sound-bars, .cross-glyph { transition: transform 180ms var(--ease); }
   .studio-site:hover .diagonal-arrow { transform: translateX(4px); }
   .sound-switch:hover .sound-bars { transform: scale(1.2, 1.45); }
   .chrome-control:hover .cross-glyph { transform: scale(1.15); }
   .object:hover:not(:active) .object-art { transform: perspective(800px) translateY(-5px) rotateX(6deg) rotateZ(var(--angle)) scale(calc(var(--fit) * 1.045)); }
-  .object:hover .object-seat::before { opacity: 1; transform: rotate(-12deg) scale(1.14); }
-  .object:hover .object-arrow, .index-item:hover i { transform: translate(2px,-2px); }
+  .object:hover .object-seat::before { opacity: 1; transform: rotate(-12deg) scale(1.06); }
+  .object:hover .object-seat::after { opacity: 1; transform: translateY(4px) rotate(var(--angle)) scaleX(1.08); }
+  .object:hover .object-arrow, .index-item:hover i { transform: translateX(4px); }
   .index-item:focus-visible::before { transition: none; }
 }
 @keyframes settle-title { from { opacity: .45; transform: translateY(.27em); } }
@@ -681,18 +694,45 @@ body:has(dialog[open]) { overflow: hidden; }
 .collection-flight .masthead .studio-signature { view-transition-name: studio-mark; }
 .collection-flight .index-toggle { view-transition-name: studio-index; }
 .collection-flight .cover-type { view-transition-name: cover-copy; }
+.flight-plate .object-art { view-transition-name: selected-plate; }
+/* Carry the full stop and lettering together. Switch snapshots at the
+   smaller end of the journey to keep the growing wordmark sharp. */
+.collection-flight :is(.flight-plate, #story-title) [data-wordmark] {
+  display: inline-block;
+  view-transition-name: selected-wordmark;
+}
+::view-transition-group(selected-wordmark) {
+  z-index: 1;
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(.36, 0, .2, 1);
+}
+::view-transition-old(selected-wordmark), ::view-transition-new(selected-wordmark) {
+  height: 100%;
+  animation-duration: 60ms;
+}
+:root:not(:has(body[data-app]))::view-transition-old(selected-wordmark),
+:root:not(:has(body[data-app]))::view-transition-new(selected-wordmark) { animation-delay: 240ms; }
 ::view-transition-group(root), ::view-transition-group(selected-plate) { animation-duration: 350ms; }
 ::view-transition-old(root), ::view-transition-old(cover-copy) { animation: leave-view 110ms ease-out both; }
 ::view-transition-new(root) { animation: enter-view 230ms 110ms var(--ease) both; }
 .collection-flight::view-transition-new(root) { animation: reveal-view 200ms 110ms var(--ease) both; }
+/* Clear the captions before the name lifts, then wait for it to settle
+   on the way back before bringing the surrounding type into view. */
+.collection-flight:has(body[data-app])::view-transition-old(root) { animation-duration: 60ms; }
+.collection-flight:has(body[data-app])::view-transition-group(selected-wordmark) {
+  animation-delay: 36ms;
+  animation-duration: 264ms;
+}
+.collection-flight:not(:has(body[data-app]))::view-transition-new(root) {
+  animation: reveal-view 140ms 210ms var(--ease) both;
+}
 ::view-transition-new(cover-copy) { animation: enter-view 180ms 170ms var(--ease) both; }
 ::view-transition-old(selected-plate) {
-  animation: approach-plate 240ms ease-in-out both, leave-view 200ms 110ms var(--ease) both;
+  animation: approach-plate 155ms ease-out both, leave-view 85ms 55ms ease-out both;
 }
 ::view-transition-new(selected-plate) {
-  animation: approach-plate 240ms ease-in-out reverse both, reveal-view 110ms ease-out both;
+  animation: approach-plate 200ms 90ms var(--ease) reverse both, reveal-view 140ms 90ms var(--ease) both;
 }
-:root:not(.collection-flight)::view-transition-new(selected-plate) { animation-delay: 110ms; }
 @keyframes approach-plate {
   to { transform: translate(var(--approach-x), var(--approach-y)) scale(var(--approach-scale)); }
 }
@@ -709,7 +749,7 @@ body:has(dialog[open]) { overflow: hidden; }
   #expenses { margin-left: -17%; --angle: -10deg; }
   #aura { margin-left: 15%; --angle: 7deg; }
   #lumen { margin-left: -8%; --angle: -7deg; }
-  .collection-title { font-size: clamp(35px, 8.3vw, 84px); bottom: max(10%, 58px); }
+  .collection-title { font-size: clamp(35px, 8.3vw, 84px); bottom: max(11%, 80px, 3.15rem); }
   .collection-foot { bottom: 14px; }
   .story-cover::before { background-position: center 30%; }
   .cover-photo { background-position: 67% center; }
@@ -746,18 +786,20 @@ body:has(dialog[open]) { overflow: hidden; }
   .index-item { padding: 10px 0; }
   .index-return { margin-top: 10px; }
 }
-@media (max-width: 600px) and (max-aspect-ratio: 1/1) {
+/* Use the phone arrangement for narrow portraits and when enlarged
+   captions leave too little room for the three objects side by side. */
+@container studio-viewport (width <= 26rem) or (width <= min(600px, 100svh)) {
   .collection-view {
     display: grid;
     height: auto;
     min-height: max(555px, 100svh);
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 1fr auto auto;
-    gap: clamp(10px, 2svh, 20px);
-    padding: 64px var(--edge) max(8px, env(safe-area-inset-bottom));
+    gap: clamp(14px, 3.2svh, 32px);
+    padding: 64px var(--edge) max(12px, env(safe-area-inset-bottom));
   }
   .objects, .collection-title, .collection-foot { position: static; transform: none; }
-  .objects { place-self: center; width: min(100%, 390px); gap: clamp(8px, 2svh, 20px); }
+  .objects { place-self: center; width: min(100%, 24.375rem); flex-direction: column; gap: clamp(8px, 2svh, 20px); }
   .object {
     --size: clamp(74px, min(31vw, 16svh), 132px);
     flex-direction: row;
@@ -768,11 +810,15 @@ body:has(dialog[open]) { overflow: hidden; }
   #expenses, #aura, #lumen { margin: 0; }
   #aura { flex-direction: row-reverse; }
   .object-seat { flex: 0 0 var(--size); width: var(--size); }
-  .object-caption { position: static; transform: none; max-width: 45%; }
+  .object-caption { position: static; transform: none; margin: 0; max-width: 45%; align-items: flex-start; text-align: left; }
+  #aura .object-caption { align-items: flex-end; text-align: right; }
   /* Keep the longer caption on two lines through the web font swap. */
   #aura .object-purpose { max-width: 12em; }
   .object-name { font-size: clamp(25px, 6.7vw, 32px); }
-  .collection-title { justify-self: center; max-width: 100%; }
+  .collection-title { justify-self: center; max-width: 100%; font-size: clamp(35px, 10.9vw, 60px); line-height: .96; }
+  .collection-title em { display: block; }
+}
+@media (max-width: 600px) and (max-aspect-ratio: 1/1) {
   .story-cover {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -800,8 +846,6 @@ body:has(dialog[open]) { overflow: hidden; }
   body[data-app='expenses'] #story-title { font-size: min(16.9vw, 5.25rem); }
   .cover-intro { max-width: 33ch; }
   .cover-stores { margin: 16px 0 6px; }
-  .collection-title { font-size: clamp(35px, 10.9vw, 60px); line-height: .96; }
-  .collection-title em { display: block; }
 }
 /* Resizing text can leave less space than the two store panels need, even on
    a wide phone. Keep each destination and its availability label together. */
@@ -829,14 +873,19 @@ body:has(dialog[open]) { overflow: hidden; }
   .story-cover { padding-block: 62px 8px; }
   #story-title { font-size: clamp(53px, 16svh, 85px); margin-bottom: 5px; }
   .cover-stores { margin: 12px 0 2px; }
-  .collection-view { min-height: 300px; }
   .masthead { min-height: 52px; }
-  .objects { top: 43%; width: min(68vw, 670px); }
-  .object { --size: clamp(62px, 17svh, 105px); margin-top: 0; }
-  .object-caption { margin-top: 5px; gap: 3px; }
-  .object-name { font-size: clamp(20px, 4.6svh, 26px); }
-  .collection-title { font-size: clamp(32px, 9.1svh, 53px); bottom: max(7%, 39px); }
-  .collection-foot { bottom: 3px; }
+}
+@media (max-height: 620px) and (aspect-ratio > 1/1) {
+  @container studio-viewport (width > 26rem) {
+    .collection-view { min-height: max(300px, 17rem); }
+    .objects { top: 40%; width: min(70vw, 670px); }
+    .object { --size: clamp(62px, 17svh, 105px); }
+    #expenses, #aura, #lumen { --offset: 0px; }
+    .object-caption { margin-top: 5px; gap: 3px; }
+    .object-name { font-size: clamp(20px, 4.6svh, 26px); }
+    .collection-title { font-size: clamp(28px, 9.1svh, 53px); bottom: max(11%, 54px, 2.65rem); }
+    .collection-foot { bottom: 3px; }
+  }
 }
 @media (min-aspect-ratio: 1/1) and (max-height: 500px) and (max-width: 1000px) {
   .collection-velvett { --velvett-width: 63px; flex-direction: row; align-items: center; gap: 12px; }
@@ -868,6 +917,6 @@ body:has(dialog[open]) { overflow: hidden; }
   .index-return { grid-area: 3 / 1; justify-self: start; align-self: end; margin: 0; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
   .cover-photo { transform: none; }
 }

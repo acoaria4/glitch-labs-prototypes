@@ -44,18 +44,21 @@
   gap: .34em;
 }
 .signature-symbol {
+  position: relative;
   display: grid;
   width: 1.52em;
   aspect-ratio: 1;
+  --dot-ink: currentColor;
+  --dot-mask: url('assets/studio-dots.png') center / contain no-repeat;
 }
-.signature-symbol::before, .signature-symbol svg { grid-area: 1 / 1; }
+.signature-symbol i { display: none; }
 .signature-symbol::before {
   content: '';
-  background: currentColor;
-  mask: url('assets/studio-dots.png') center / contain no-repeat;
+  background: var(--dot-ink);
+  mask: var(--dot-mask);
 }
-.studio-signature .signature-symbol::before {
-  background: color-mix(in srgb, currentColor 56%, var(--masthead-accent, var(--champagne)));
+.studio-signature .signature-symbol {
+  --dot-ink: color-mix(in srgb, currentColor 56%, var(--masthead-accent, var(--champagne)));
 }
 .signature-type { display: grid; gap: .12em; letter-spacing: .045em; }
 .signature-type small {
@@ -79,68 +82,64 @@
   .studio-signature, .page-signature { font-size: clamp(23px, 6.7vw, 26px); }
 }
 
-/* The decorative layer has the same 7 × 7 dot positions as the resting mask. */
-.studio-signature { --signature-metal: #e4b77f; }
-body[data-app] .studio-signature { --signature-metal: var(--champagne); }
+/* The Index and touch devices keep the single, uncut mark. Linked marks
+   use the same mask in 33 windows when a pointer can play the light. */
+.studio-signature { --signature-metal: #ffcf8d; }
 .page-signature { --signature-metal: var(--key-accent, var(--page-accent)); }
-.signature-symbol svg { display: none; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  a .signature-symbol { transition: transform 280ms ease-in-out; }
-  a .signature-symbol::before { transition: opacity 140ms ease 140ms; }
-  .signature-symbol svg {
+  a .signature-symbol::before { display: none; }
+  .signature-symbol i {
+    --cx: calc(var(--x) * 100% / 512);
+    --cy: calc(var(--y) * 100% / 512);
     display: block;
-    width: 100%;
-    height: 100%;
-    fill: var(--signature-metal);
+    position: absolute;
+    inset: 0;
+    clip-path: inset(calc(var(--cy) - 6.5%) calc(93.5% - var(--cx)) calc(93.5% - var(--cy)) calc(var(--cx) - 6.5%));
+    background: var(--dot-ink);
+    mask: var(--dot-mask);
+    transform-origin: var(--cx) var(--cy);
+    transition: scale 130ms var(--ease), transform 115ms var(--ease);
+  }
+  .signature-symbol i::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(147deg, var(--signature-metal), color-mix(in srgb, var(--signature-metal) 55%, currentColor) 45%, var(--signature-metal) 78%);
     opacity: 0;
-    transition: opacity 140ms ease 140ms;
+    transition: opacity 120ms var(--ease);
   }
-  .signature-symbol path {
-    transform-box: fill-box;
-    transform-origin: center;
-    transition: transform 250ms ease-in-out;
+  .studio-signature .signature-symbol i::after {
+    background: linear-gradient(147deg, #e39b4b, #ffe5ac 28%, #fff6d5 48%, #e4a04a 77%);
   }
-  .signature-symbol path:nth-child(1) { transform: translateY(-2px) scale(.6); }
-  .signature-symbol path:nth-child(2) { transform: translateY(-6px) scale(.65, .4); }
-  .signature-symbol path:nth-child(3) { transform: translateY(-7px) scale(1.2, 1); }
-  .signature-symbol path:nth-child(4) { transform: translate(9px, -8px) scale(.45, .2); }
-  .signature-symbol path:nth-child(5) { transform: translate(8px, -8px) scale(.9); }
-  .signature-symbol path:nth-child(6) { transform: translate(3px, -3px) scale(.6); }
-  .signature-symbol path:nth-child(7) { transform: translate(13px, 2px) scale(.4, .6); }
-  .signature-symbol path:nth-child(8) { transform: translate(23px, -9px) scale(.14, .55); }
-  .signature-symbol path:is(:nth-child(4), :nth-child(8)), .signature-symbol circle { fill: currentColor; }
-  a:hover:not(:focus-visible) .signature-symbol { transform: rotate(90deg); }
-  a:hover:not(:focus-visible) .signature-symbol::before { opacity: 0; transition-delay: 0s; }
-  a:hover:not(:focus-visible) .signature-symbol svg { opacity: 1; transition-delay: 0s; }
-  a:hover:not(:focus-visible) .signature-symbol path { transform: none; }
-
-  /* Two offset movements lift each letter and set it back on its baseline. */
-  a .signature-name { display: flex; }
-  .signature-name span {
-    --step: 0ms;
-    --return: calc(120ms - var(--step));
-    position: relative;
-    transition: translate 110ms var(--ease) var(--return),
-                transform 110ms var(--ease) calc(var(--return) + 60ms);
+  /* A short expansion followed by a smaller settling movement. Both
+     transitions retarget from the current frame if the pointer leaves. */
+  a:hover:not(:focus-visible) .signature-symbol i {
+    scale: var(--growth, 1.53);
+    transform: scale(.74);
+    transition: scale 102ms cubic-bezier(.23,1,.32,1) var(--delay),
+                transform 108ms cubic-bezier(.23,1,.32,1) calc(var(--delay) + 75ms);
   }
+  .signature-symbol .axis { --growth: 1.82; }
+  a:hover:not(:focus-visible) .signature-symbol i::after {
+    opacity: 1;
+    transition-delay: var(--delay);
+  }
+  .signature-name span { display: inline-block; position: relative; }
   .signature-name span::after {
-    content: attr(data-letter);
+    content: 'i';
     position: absolute;
     inset: 0;
     color: var(--signature-metal);
+    clip-path: inset(0 0 66%);
+    transform-origin: 50% 19%;
     opacity: 0;
-    transition: opacity 140ms ease var(--return);
+    transition: opacity 100ms var(--ease), transform 110ms var(--ease);
   }
-  .signature-name span:nth-child(2) { --step: 30ms; }
-  .signature-name span:nth-child(3), .signature-name span:nth-child(4) { --step: 60ms; }
-  .signature-name span:nth-child(5) { --step: 90ms; }
-  .signature-name span:nth-child(6) { --step: 120ms; }
-  a:hover:not(:focus-visible) .signature-name span {
-    transform: translateY(-.165em);
-    translate: 0 .165em;
-    transition-delay: calc(var(--step) + 60ms), var(--step);
+  a:hover:not(:focus-visible) .signature-name span::after {
+    opacity: 1;
+    transform: scale(1.22);
+    transition-delay: 150ms;
   }
-  a:hover:not(:focus-visible) .signature-name span::after { opacity: 1; transition-delay: var(--step); }
 }
 @media (prefers-reduced-motion: no-preference) {
   a:is(.studio-signature, .page-signature):not(:focus-visible) { transition: transform 160ms var(--ease); }

@@ -223,6 +223,10 @@ function captureVisit() {
   };
 }
 
+function savedVisit() {
+  return storyVisits.get(history.state?.studioVisit) ?? history.state?.story;
+}
+
 // popstate fires after the browser has moved to another entry. Keep each
 // visit's place in memory, and persist it when leaving the document entirely.
 window.addEventListener('pagehide', () => {
@@ -274,7 +278,7 @@ function display(app, moveFocus, initial) {
       visit = ++visitNumber;
       history.replaceState({ ...history.state, studioVisit: visit }, '');
     }
-    const saved = storyVisits.get(visit) ?? history.state.story;
+    const saved = savedVisit();
     if (saved?.app === app) {
       storyMotion.restore(saved.scene);
       const control = story.querySelectorAll(storyControls)[saved.control] ?? heading;
@@ -308,7 +312,7 @@ function yieldToMasthead(event) {
 
 function clearFlight() {
   document.removeEventListener('pointermove', yieldToMasthead);
-  flightPlate?.style.removeProperty('view-transition-name');
+  flightPlate?.classList.remove('flight-plate');
   flightPlate = null;
   document.documentElement.classList.remove('collection-flight');
   const style = document.documentElement.style;
@@ -317,17 +321,17 @@ function clearFlight() {
   style.removeProperty('--approach-scale');
 }
 
-// Give the collection emblem its own snapshot on the way out or the way back.
+// Only the chosen app lends its emblem and wordmark to the transition.
 function framePlate(id, nearCover) {
-  flightPlate = document.querySelector('#' + id + ' .object-art');
-  const rect = flightPlate.getBoundingClientRect();
+  flightPlate = document.getElementById(id);
+  const rect = flightPlate.querySelector('.object-art').getBoundingClientRect();
   const subjectX = innerWidth * (innerWidth > innerHeight ? .68 : .55);
   const subjectY = innerHeight * .3;
   const style = document.documentElement.style;
   style.setProperty('--approach-x', (nearCover ? (subjectX - rect.left - rect.width / 2) * .22 : 0) + 'px');
   style.setProperty('--approach-y', (nearCover ? (subjectY - rect.top - rect.height / 2) * .42 : 14) + 'px');
   style.setProperty('--approach-scale', nearCover ? '1.22' : '1.08');
-  flightPlate.style.viewTransitionName = 'selected-plate';
+  flightPlate.classList.add('flight-plate');
 }
 
 let requestedApp;
@@ -336,7 +340,10 @@ function route(app, moveFocus, animate = moveFocus) {
   requestedApp = app;
   const from = active;
   const fromIndex = menu.open;
-  const nearCover = window.scrollY < window.innerHeight * .5;
+  // Back can reopen a saved receipt, moon phase or book below the hero.
+  // The full stop should never fly to a title above the viewport.
+  const coverScroll = from ? window.scrollY : savedVisit()?.scene.scrollY ?? 0;
+  const nearCover = coverScroll < window.innerHeight * .5;
   const serial = ++ticket;
   transition?.skipTransition();
   transition = null;

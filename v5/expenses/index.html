@@ -142,7 +142,7 @@
         <h2 id="details-title"><span>What you paid.</span> <span>What you spent.</span></h2>
       </header>
       <dl class="product-features">
-        <div><dt>Split the ₹130 lunch</dt><dd>Coffee, a bus ride and lunch came to ₹185. If you split lunch equally with a friend, ₹120 is yours. The ₹65 they owe you stays in the group balance.</dd></div>
+        <div><dt>Split the ₹130 lunch</dt><dd>Coffee, a bus ride and lunch came to ₹185. Split lunch with a friend and your spending drops to ₹120. The ₹65 they owe you stays in the group balance.</dd></div>
         <div><dt>See a month of lunches</dt><dd>Give each purchase an amount and a category. Open Insights to see how much went on food, travel and everything else.</dd></div>
         <div><dt>Keep a private ledger</dt><dd>Your personal ledger works on your phone without an account. Sign in to sync across devices or share a group with friends.</dd></div></dl>
     </div>
@@ -214,12 +214,18 @@
       </div>
     </div>
   </dialog>
-  <dialog id="scan-sheet" aria-labelledby="scan-title" aria-describedby="scan-note" data-lenis-prevent>
+  <dialog id="scan-sheet" aria-labelledby="scan-title scan-instruction" aria-describedby="scan-note" data-lenis-prevent>
     <div class="scan-content">
       <button type="button" class="scan-close" aria-label="Close QR codes" autofocus><span class="cross-glyph" aria-hidden="true"></span></button>
-      <h2 id="scan-title"></h2>
-      <div class="scan-codes"></div>
-      <p id="scan-note"></p>
+      <div class="scan-cover">
+        <div class="scan-emblem" aria-hidden="true"></div>
+        <h2 id="scan-title"></h2>
+        <p id="scan-note"></p>
+      </div>
+      <div class="scan-page">
+        <p id="scan-instruction">Scan with your <em>phone</em></p>
+        <div class="scan-codes"></div>
+      </div>
     </div>
   </dialog>
 </body>

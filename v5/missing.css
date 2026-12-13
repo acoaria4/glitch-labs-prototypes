@@ -18,8 +18,7 @@
   margin-inline: auto;
   padding-block: clamp(3.5rem, 9vh, 8rem);
 }
-.missing-message p { max-width: 33ch; margin: 0; color: var(--page-muted); line-height: 1.55; }
-.missing-message .missing-code { font-size: .8rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+.missing-code { margin: 0; color: var(--page-muted); font-size: .8rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
 .missing-message h1 {
   max-width: 8ch;
   margin: .22em 0;
@@ -27,10 +26,10 @@
   letter-spacing: -.055em;
 }
 .missing-message h1 em { color: #e6c39b; white-space: nowrap; }
-.missing-home {
-  display: inline-flex; align-items: center; gap: .65rem; min-height: 44px;
-  margin-top: 1.15rem; font-weight: 500; text-decoration-thickness: 1px;
-}
+.missing-actions { display: flex; flex-wrap: wrap; gap: .25rem 2rem; }
+.missing-actions a { display: inline-flex; align-items: center; min-height: 44px; text-decoration-thickness: 1px; text-wrap: balance; }
+.missing-actions .missing-home { font-weight: 500; }
+.missing-actions a:last-child { color: var(--page-muted); }
 .missing-apps { border-top: 1px solid var(--page-line); }
 .missing-app {
   display: grid;
@@ -48,16 +47,19 @@
 .missing-name { font: 500 clamp(2rem, 3.5vw, 3.5rem)/1 var(--display); letter-spacing: -.04em; }
 .missing-name small { display: block; margin-top: .4rem; color: var(--page-muted); font: 400 .88rem/1.4 var(--body); letter-spacing: normal; }
 .missing-message a:is(:focus-visible, :active) { color: #e6c39b; text-decoration-thickness: 2px; }
-.missing-message p a:is(:focus-visible, :active) { box-shadow: inset 0 -.45em #e6c39b33; }
 .missing-app:is(:focus-visible, :active) .missing-name > span { text-decoration: underline 1px; }
 @media (hover: hover) and (pointer: fine) {
   .missing-message a:hover { color: #e6c39b; text-decoration-thickness: 2px; }
-  .missing-message p a:hover { box-shadow: inset 0 -.45em #e6c39b33; }
   .missing-app:hover .missing-name > span { text-decoration: underline 1px; }
 }
 .missing-arrow { color: #e6c39b; }
-@media (max-width: 45rem) {
+@container studio-viewport (max-width: 45rem) {
   .page-missing { grid-template-columns: minmax(0, 1fr); max-width: 34rem; gap: 1.7rem; padding-block: clamp(1.6rem, 6vw, 2.6rem); }
   .missing-message h1 { max-width: none; font-size: clamp(2.85rem, 9.5vw, 4.5rem); }
-  .missing-home { margin-top: .7rem; }
+}
+@container studio-viewport (max-width: 18rem) {
+  .missing-message h1 { font-size: 15vw; }
+  .missing-art { display: none; }
+  .missing-app { grid-template-columns: 1fr auto; }
+  .missing-name { font-size: 12vw; }
 }

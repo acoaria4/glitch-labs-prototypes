@@ -4,7 +4,7 @@ export const expensesProduct = {
   features: [
     {
       title: 'Split the ₹130 lunch',
-      text: 'Coffee, a bus ride and lunch came to ₹185. If you split lunch equally with a friend, ₹120 is yours. The ₹65 they owe you stays in the group balance.',
+      text: 'Coffee, a bus ride and lunch came to ₹185. Split lunch with a friend and your spending drops to ₹120. The ₹65 they owe you stays in the group balance.',
     },
     {
       title: 'See a month of lunches',

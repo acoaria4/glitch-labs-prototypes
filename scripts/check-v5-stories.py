@@ -1,6 +1,5 @@
 """Exercise the three interactive stories in an already running local v5 preview."""
 import argparse
-from datetime import date, timedelta
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -36,47 +35,83 @@ def exercise(page, base, mobile):
         expect(page.locator('.expense-slip-total')).to_have_text(total)
         activate(feed)
     expect(feed).to_contain_text('Undo split')
+    headline = page.locator('#details-title')
+    expect(headline).to_have_text('₹185 paid. ₹120 spent.')
     reopen()
     expect(page.locator('.expense-slip-total')).to_have_text('₹185')
     expect(page.locator('[data-spent]')).to_have_text('₹120')
     expect(page.locator('[data-owed]')).to_have_text('₹65')
+    expect(headline).to_have_text('₹185 paid. ₹120 spent.')
     activate(feed)
+    expect(headline).to_have_text('What you paid. What you spent.')
     expect(page.locator('[data-spent]')).to_have_text('₹185')
     expect(page.locator('[data-owed]')).to_have_text('₹0')
     activate(page.locator('.expense-restart'))
     expect(page.locator('.expense-slip-total')).to_have_text('₹35')
 
     open_story('aura', 'Explore the lunar month')
-    current = page.locator('.lunar-date time')
-    previous = page.get_by_role('button', name='Previous day')
-    following = page.get_by_role('button', name='Next day')
+    label = page.locator('.lunar-day')
+    tithi = page.locator('.lunar-tithi strong')
+    light = page.locator('.lunar-percentage')
+    phase = page.locator('.lunar-readout strong')
+    previous = page.get_by_role('button', name='Previous lunar day')
+    following = page.get_by_role('button', name='Next lunar day')
+    expect(page.locator('.lunar-study time, .lunar-study [data-date]')).to_have_count(0)
+    expect(page.locator('#details-title')).to_have_text('One cycle. Thirty lunar days.')
     expect(previous).to_be_disabled()
-    light = {0: '0', 8: '50', 15: '100', 22: '50', 30: '0'}
-    for day in range(31):
-        if day:
-            activate(following)
-        iso = date(2026, 11, 9) + timedelta(days=day)
-        expect(current).to_have_attribute('datetime', iso.isoformat())
-        if day in (9, 10):
-            expect(page.locator('.lunar-tithi strong')).to_have_text('Shukla Navami')
-        if day in light:
-            expect(page.locator('.lunar-percentage')).to_have_text(light[day])
+    expect(tithi).to_have_text('Amavasya')
+    expect(light).to_have_text('0')
+    names = [
+        'Pratipada', 'Dvitiya', 'Tritiya', 'Chaturthi', 'Panchami', 'Shashthi', 'Saptami',
+        'Ashtami', 'Navami', 'Dashami', 'Ekadashi', 'Dwadashi', 'Trayodashi', 'Chaturdashi',
+    ]
+    for day in range(1, 31):
+        activate(following)
+        if day in (15, 30):
+            expect(tithi).to_have_text('Purnima' if day == 15 else 'Amavasya')
+            expect(light).to_have_text('100' if day == 15 else '0')
+        else:
+            half = 'Shukla' if day < 15 else 'Krishna'
+            state = 'Waxing' if day < 15 else 'Waning'
+            expect(label).to_have_text(f'Lunar day {day} · {state}')
+            expect(tithi).to_have_text(f'{half} {names[(day - 1) % 15]}')
     expect(following).to_be_disabled()
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'The Moon marker overflowed at the end of the cycle'
     activate(previous)
-    expect(current).to_have_attribute('datetime', '2026-12-08')
-    for day in (18, 19):
-        link = page.get_by_role('button', name=f'{day} Nov')
-        activate(link)
-        expect(current).to_have_attribute('datetime', f'2026-11-{day}')
-        expect(link).to_have_attribute('aria-pressed', 'true')
-        expect(page.locator('.lunar-tithi strong')).to_have_text('Shukla Navami')
+    expect(tithi).to_have_text('Krishna Chaturdashi')
+    for name, lunar_day, percent in [
+        ('New moon', 'Amavasya', '0'), ('Waxing crescent', 'Shukla Chaturthi', '15'),
+        ('First quarter', 'Shukla Ashtami', '50'), ('Waxing gibbous', 'Shukla Dwadashi', '85'),
+        ('Full moon', 'Purnima', '100'), ('Waning gibbous', 'Krishna Chaturthi', '85'),
+        ('Last quarter', 'Krishna Ashtami', '50'), ('Waning crescent', 'Krishna Dwadashi', '15'),
+    ]:
+        radio = page.get_by_role('radio', name=name, exact=True)
+        if mobile:
+            page.locator('.lunar-key').get_by_text(name, exact=True).tap()
+        else:
+            radio.press('Space')
+        expect(phase).to_have_text(name)
+        expect(tithi).to_have_text(lunar_day)
+        expect(light).to_have_text(percent)
+        expect(radio).to_be_checked()
+    reopen()
+    expect(phase).to_have_text('Waning crescent')
+    expect(tithi).to_have_text('Krishna Dwadashi')
+    expect(light).to_have_text('15')
+    expect(page.get_by_role('radio', name='Waning crescent')).to_be_checked()
 
     open_story('lumen', 'Try an optics question')
     turn = page.locator('.lumen-turn')
     answer = page.locator('.lumen-leaf-answer')
+    review = page.locator('.product-features dt').nth(1)
+    compare = page.get_by_role('button', name='Compare the rays')
+    slider = page.locator('#lumen-light-trace')
+    book = page.locator('.lumen-book')
+    slider.fill('37')
     for colour in (None, 'Violet', 'Red', 'Green'):
         if colour:
             activate(page.get_by_role('radio', name=colour))
+        before = book.bounding_box()['y']
         activate(turn)
         expect(answer).to_be_visible()
         expect(answer.locator('strong')).to_have_text({
@@ -85,8 +120,27 @@ def exercise(page, base, mobile):
         }[colour])
         expect(page.locator('.lumen-leaf-question')).to_be_hidden()
         expect(page.locator('.lumen-red-ray')).to_have_css('opacity', '1')
+        expect(page.locator('.lumen-violet-ray')).to_have_css('opacity', '1')
+        expect(review).to_have_text(f'You chose {colour.lower()}' if colour else 'Why red bends least')
+        if colour is None:
+            assert abs(book.bounding_box()['y'] - before) < 2, 'Turning the page moved the book'
+            # With the answer open, scrolling both ways should move the book immediately.
+            for distance in (120, -120):
+                top = book.bounding_box()['y']
+                page.evaluate('y => window.scrollBy(0, y)', distance)
+                page.wait_for_function(
+                    "y => Math.abs(document.querySelector('.lumen-book').getBoundingClientRect().top - y) < 2",
+                    arg=top - distance)
+        if colour == 'Violet':
+            activate(compare)
+            expect(page.locator('.lumen-prism')).to_be_focused()
+            expect(page.locator('.lumen-prism')).to_be_in_viewport(ratio=0.95)
+            expect(answer).to_be_visible()
         activate(turn)
         expect(answer).to_be_hidden()
+        expect(slider).to_have_value('37')
+        expect(compare).to_have_count(0)
+        expect(review).to_have_text('Review your answers')
         if colour:
             expect(page.get_by_role('radio', name=colour)).to_be_checked()
 

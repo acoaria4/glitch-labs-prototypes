@@ -90,7 +90,7 @@ body[data-app='lumen'] .lumen-library {
   stroke-dashoffset: 1;
 }
 .is-turned .lumen-red-path { stroke-dashoffset: 0; }
-.lumen-red-ray {
+.lumen-ray {
   position: absolute;
   top: 55.6%;
   left: 86%;
@@ -102,7 +102,7 @@ body[data-app='lumen'] .lumen-library {
   background: #c0313a;
   opacity: 0;
 }
-.lumen-red-ray::before {
+.lumen-ray::before {
   content: '';
   position: absolute;
   right: 2px;
@@ -111,7 +111,7 @@ body[data-app='lumen'] .lumen-library {
   border-right: 1px solid var(--lumen-leaf);
   transform-origin: bottom;
 }
-.lumen-red-ray span {
+.lumen-ray span {
   position: absolute;
   left: 0;
   bottom: calc(8px + clamp(21px, 2.6vw, 42px));
@@ -119,7 +119,21 @@ body[data-app='lumen'] .lumen-library {
   color: var(--lumen-leaf);
   font: 500 clamp(16px, 1.5vw, 21px)/1 var(--display);
 }
-.is-turned .lumen-red-ray { opacity: 1; }
+.lumen-violet-ray { top: 67.4%; background: #7851d1; }
+.lumen-violet-ray::before { bottom: auto; top: 5px; height: clamp(9px, 1.6vw, 24px); transform-origin: top; }
+.lumen-violet-ray span { bottom: auto; top: calc(8px + clamp(9px, 1.6vw, 24px)); }
+.is-turned .lumen-ray { opacity: 1; }
+.lumen-compare {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  min-height: 44px;
+  font-weight: 500;
+  color: var(--app-foreground);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.lumen-compare:hover { text-decoration-thickness: 2px; }
 .lumen-plate-key, .lumen-subject {
   font: 500 11px/1.5 var(--body);
 }
@@ -320,11 +334,13 @@ body[data-app='lumen'] .study-close {
   .turn-by-pointer .lumen-leaf-answer { transition: visibility 0s 220ms; }
   .turn-by-pointer.is-turned .lumen-leaf-answer { transition-delay: 0s; }
   .turn-by-pointer.is-turned .lumen-red-path { transition: stroke-dashoffset 270ms var(--ease); }
-  .turn-by-pointer .lumen-red-ray { transition: opacity 120ms ease; }
-  .turn-by-pointer .lumen-red-ray::before { transform: scaleY(.15); transition: transform 180ms var(--ease); }
-  .turn-by-pointer .lumen-red-ray span { opacity: 0; transition: opacity 120ms ease; }
-  .turn-by-pointer.is-turned .lumen-red-ray::before { transform: none; }
-  .turn-by-pointer.is-turned .lumen-red-ray span { opacity: 1; transition-delay: 90ms; }
+  .turn-by-pointer .lumen-ray { transition: opacity 120ms ease; }
+  .turn-by-pointer .lumen-ray::before { transform: scaleY(.15); transition: transform 180ms var(--ease); }
+  .turn-by-pointer .lumen-ray span { opacity: 0; transition: opacity 120ms ease; }
+  .turn-by-pointer.is-turned .lumen-ray::before { transform: none; }
+  .turn-by-pointer.is-turned .lumen-ray span { opacity: 1; transition-delay: 90ms; }
+  .lumen-compare span { transition: transform 180ms var(--ease); }
+  .lumen-compare:hover span { transform: translateY(-3px); }
 }
 @media (max-width: 760px) {
   body[data-app='lumen'] .lumen-library { padding: 32px max(4vw, 14px) 24px; }
@@ -419,4 +435,8 @@ body[data-app='lumen'] .lumen-library.story-scroll {
     transform: translate(-50%, -44%);
     mask-image: linear-gradient(90deg, transparent, black 7% 93%, transparent);
   }
+}
+@container optics (max-height: 182px) {
+  .lumen-violet-ray::before { display: none; }
+  .lumen-violet-ray span { top: 3px; left: -4px; transform: translateX(-100%); }
 }

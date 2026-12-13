@@ -17,7 +17,7 @@ function missingPage() {
   const root = rehearsal ? '/' : './';
   const appLinks = ids.map(id => {
     const app = products[id];
-    return `<a class="missing-app missing-${id}" href="${root}${id}/">
+    return `<a class="missing-app missing-${id}" href="${root}${id}/" tabindex="0">
           <span class="missing-art" aria-hidden="true"></span>
           <span class="missing-name">${appWordmark(app.name)}<small>${html(app.category)}</small></span>
           <span class="missing-arrow" aria-hidden="true">→</span>
@@ -31,8 +31,10 @@ function missingPage() {
       <header class="missing-message">
         <p class="missing-code">Error 404</p>
         <h1>Page <em>not found.</em></h1>
-        <p>If you followed a broken link, <a href="${root}contact.html">let the studio know</a>.</p>
-        <a class="missing-home" href="${root}">Explore the collection <span aria-hidden="true">→</span></a>
+        <div class="missing-actions">
+          <a class="missing-home" href="${root}" tabindex="0">Explore the collection <span aria-hidden="true">→</span></a>
+          <a class="studio-text-link" href="${root}contact.html" tabindex="0">Report a broken link <span aria-hidden="true">→</span></a>
+        </div>
       </header>
       <nav class="missing-apps" aria-label="Find an app">${appLinks.join('\n        ')}</nav>
     </main>`,
@@ -170,12 +172,18 @@ function documentFor(id) {
     </article>
   </main>
   ${indexDialog(id, rootPrefix)}
-  <dialog id="scan-sheet" aria-labelledby="scan-title" aria-describedby="scan-note" data-lenis-prevent>
+  <dialog id="scan-sheet" aria-labelledby="scan-title scan-instruction" aria-describedby="scan-note" data-lenis-prevent>
     <div class="scan-content">
       <button type="button" class="scan-close" aria-label="Close QR codes" autofocus><span class="cross-glyph" aria-hidden="true"></span></button>
-      <h2 id="scan-title"></h2>
-      <div class="scan-codes"></div>
-      <p id="scan-note"></p>
+      <div class="scan-cover">
+        <div class="scan-emblem" aria-hidden="true"></div>
+        <h2 id="scan-title"></h2>
+        <p id="scan-note"></p>
+      </div>
+      <div class="scan-page">
+        <p id="scan-instruction">Scan with your <em>phone</em></p>
+        <div class="scan-codes"></div>
+      </div>
     </div>
   </dialog>
 </body>

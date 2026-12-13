@@ -96,7 +96,18 @@ export function renderStory(appId, container, rootPrefix = './') {
   }
   container.querySelector('.study-material')?.remove();
   container.prepend(opening);
-  const scene = chapter.mount(opening);
+  // Carry a completed example into the existing editorial spread. Undo and
+  // replay restore the same copy visitors see in the static document.
+  const lines = container.querySelectorAll('#details-title span');
+  const features = container.querySelectorAll('.product-features > div');
+  function showResult(index, feature = chapter.product.features[index], title = chapter.product.title) {
+    lines.forEach((line, i) => { line.textContent = title[i]; });
+    features[index].querySelector('dt').textContent = feature.title;
+    const description = features[index].querySelector('dd');
+    description.textContent = feature.text;
+    if (feature.action) description.append(feature.action);
+  }
+  const scene = chapter.mount(opening, showResult);
   const entries = watchEditorialEntries(container);
   return {
     ...scene,

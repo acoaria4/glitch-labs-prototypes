@@ -4,11 +4,11 @@ export const lumenProduct = {
   features: [
     {
       title: 'Try Daily Spark',
-      text: 'Try ten free questions a day, drawn from different subjects in your grade. Take as long as you need. There’s no ranking or sign-in.',
+      text: 'Try ten free questions a day from across your grade. The unranked quiz needs no sign-in and explains each answer as you go.',
     },
     {
-      title: 'Look again at the prism',
-      text: 'Did the light bend the way you expected? Read the explanation after each answer, then review the whole quiz to see what’s worth another try.',
+      title: 'Review your answers',
+      text: 'Was that a lucky guess? At the end of the quiz, go back through your answers and see which ideas you can explain in your own words.',
     },
     {
       title: 'Return to a chapter',
@@ -16,7 +16,7 @@ export const lumenProduct = {
     },
   ],
   availability: 'The Android closed beta is for invited testers. Join the iOS beta through TestFlight.',
-  installNote: 'On Android, use the Google account that received your invitation.',
+  installNote: 'Google Play requires an invitation. Use the Google account we invited. On iPhone, join the beta through TestFlight.',
   stores: [
     { platform: 'Android', status: 'Invite only', label: 'Google Play', href: 'https://play.google.com/apps/testing/com.glitchlabs.lumen' },
     { platform: 'iOS', status: 'Beta', label: 'TestFlight', href: 'https://testflight.apple.com/join/hsANVXa9' },

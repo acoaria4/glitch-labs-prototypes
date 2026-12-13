@@ -155,12 +155,18 @@
       </div>
     </div>
   </dialog>
-  <dialog id="scan-sheet" aria-labelledby="scan-title" aria-describedby="scan-note" data-lenis-prevent>
+  <dialog id="scan-sheet" aria-labelledby="scan-title scan-instruction" aria-describedby="scan-note" data-lenis-prevent>
     <div class="scan-content">
       <button type="button" class="scan-close" aria-label="Close QR codes" autofocus><span class="cross-glyph" aria-hidden="true"></span></button>
-      <h2 id="scan-title"></h2>
-      <div class="scan-codes"></div>
-      <p id="scan-note"></p>
+      <div class="scan-cover">
+        <div class="scan-emblem" aria-hidden="true"></div>
+        <h2 id="scan-title"></h2>
+        <p id="scan-note"></p>
+      </div>
+      <div class="scan-page">
+        <p id="scan-instruction">Scan with your <em>phone</em></p>
+        <div class="scan-codes"></div>
+      </div>
     </div>
   </dialog>
 </body>

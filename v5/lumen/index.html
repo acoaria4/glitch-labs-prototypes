@@ -142,8 +142,8 @@
         <h2 id="details-title"><span>Ten questions.</span> <span>No timer.</span></h2>
       </header>
       <dl class="product-features">
-        <div><dt>Try Daily Spark</dt><dd>Try ten free questions a day, drawn from different subjects in your grade. Take as long as you need. There’s no ranking or sign-in.</dd></div>
-        <div><dt>Look again at the prism</dt><dd>Did the light bend the way you expected? Read the explanation after each answer, then review the whole quiz to see what’s worth another try.</dd></div>
+        <div><dt>Try Daily Spark</dt><dd>Try ten free questions a day from across your grade. The unranked quiz needs no sign-in and explains each answer as you go.</dd></div>
+        <div><dt>Review your answers</dt><dd>Was that a lucky guess? At the end of the quiz, go back through your answers and see which ideas you can explain in your own words.</dd></div>
         <div><dt>Return to a chapter</dt><dd>With Lumen Pro, pick a subject and chapter from the available material for Grades 9–12. Track your practice through quiz history, XP and streaks.</dd></div></dl>
     </div>
   </section>
@@ -214,12 +214,18 @@
       </div>
     </div>
   </dialog>
-  <dialog id="scan-sheet" aria-labelledby="scan-title" aria-describedby="scan-note" data-lenis-prevent>
+  <dialog id="scan-sheet" aria-labelledby="scan-title scan-instruction" aria-describedby="scan-note" data-lenis-prevent>
     <div class="scan-content">
       <button type="button" class="scan-close" aria-label="Close QR codes" autofocus><span class="cross-glyph" aria-hidden="true"></span></button>
-      <h2 id="scan-title"></h2>
-      <div class="scan-codes"></div>
-      <p id="scan-note"></p>
+      <div class="scan-cover">
+        <div class="scan-emblem" aria-hidden="true"></div>
+        <h2 id="scan-title"></h2>
+        <p id="scan-note"></p>
+      </div>
+      <div class="scan-page">
+        <p id="scan-instruction">Scan with your <em>phone</em></p>
+        <div class="scan-codes"></div>
+      </div>
     </div>
   </dialog>
 </body>

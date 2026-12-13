@@ -17,7 +17,8 @@ export function recallBook() {
             <svg class="lumen-red-path" viewBox="0 0 1200 960">
               <path d="M413 449 L742 470 L1200 566" pathLength="1" fill="none" stroke="#ff8474" stroke-width="5"/>
             </svg>
-            <span class="lumen-red-ray"><span>Red</span></span>
+            <span class="lumen-ray lumen-red-ray"><span>Red</span></span>
+            <span class="lumen-ray lumen-violet-ray"><span>Violet</span></span>
           </div>
         </div>
         <div class="lumen-plate-key">
@@ -57,7 +58,7 @@ export function recallBook() {
   return section;
 }
 
-export function mountRecallBook(section) {
+export function mountRecallBook(section, showResult) {
   const turn = section.querySelector('.lumen-turn');
   const question = section.querySelector('.lumen-leaf-question');
   const answer = section.querySelector('.lumen-leaf-answer');
@@ -68,6 +69,22 @@ export function mountRecallBook(section) {
     red: 'You’re right. ',
     violet: 'Violet bends the most. ',
   };
+  const review = {
+    red: 'You spotted the smallest bend. Red light travels faster through the glass than the other colours.',
+    green: 'Green bends more than red and less than violet. That puts it near the middle of the spectrum.',
+    violet: 'Violet bends the most. It travels more slowly through the glass than red, which bends the least.',
+  };
+  const prism = section.querySelector('.lumen-prism');
+  const questionDescription = prism.getAttribute('aria-label');
+  const compare = document.createElement('button');
+  compare.type = 'button';
+  compare.className = 'lumen-compare';
+  compare.innerHTML = 'Compare the rays <span aria-hidden="true">↑</span>';
+  compare.addEventListener('click', event => {
+    prism.tabIndex = -1;
+    prism.focus({ preventScroll: true });
+    if (!motion.enter(event.detail === 0)) prism.scrollIntoView({ block: 'center', behavior: 'instant' });
+  });
   const plate = section.querySelector('.lumen-prism-art');
   const litGlass = plate.querySelector('.lumen-lit-glass');
   const front = plate.querySelector('.lumen-wavefront');
@@ -76,6 +93,7 @@ export function mountRecallBook(section) {
   const status = section.querySelector('[role="status"]');
   let lastReadout;
   let questionProgress = 0;
+  let revealed = false;
 
   // Coordinates are those of the 1200 × 960 optics plate. The ray refracts
   // at (413, 449) and leaves the glass along its sloping right-hand face.
@@ -95,7 +113,7 @@ export function mountRecallBook(section) {
 
   // Preserve the trace and its controls while the answer shows a static plate.
   function draw(progress) {
-    if (section.classList.contains('is-turned')) return;
+    if (revealed) return;
     questionProgress = progress;
     const x = renderPlate(progress);
     const label = x < 413 ? 'Incident ray' : x < 747 ? 'Inside the prism' : 'Visible spectrum';
@@ -109,7 +127,10 @@ export function mountRecallBook(section) {
     }
   }
   draw(0);
-  const motion = mountStoryScroll(section, { id: 'lumen-prism', draw, distance: 1.85, scrollWhenOversized: true });
+  const motion = mountStoryScroll(section, {
+    id: 'lumen-prism', draw, distance: 1.85, scrollWhenOversized: true,
+    shouldPin: () => !revealed,
+  });
   function trace(progress) {
     if (!motion.seek(progress)) draw(progress);
   }
@@ -117,11 +138,14 @@ export function mountRecallBook(section) {
 
   function updateTurnLabel() {
     const prompt = prediction() ? 'Turn to check your answer' : 'Turn for the answer';
-    turn.querySelector('span').textContent = section.classList.contains('is-turned') ? 'Back to the question' : prompt;
+    turn.querySelector('span').textContent = revealed ? 'Back to the question' : prompt;
   }
   question.addEventListener('change', updateTurnLabel);
 
-  function showAnswer(revealed) {
+  function showAnswer(open) {
+    revealed = open;
+    // ScrollTrigger reparents the book. Finish that before animating the page turn.
+    motion.refreshPin(questionProgress);
     if (revealed && question.contains(document.activeElement)) turn.focus({ preventScroll: true });
     section.classList.toggle('is-turned', revealed);
     if (revealed) renderPlate(1);
@@ -130,21 +154,33 @@ export function mountRecallBook(section) {
     question.inert = revealed;
     question.setAttribute('aria-hidden', String(revealed));
     answer.setAttribute('aria-hidden', String(!revealed));
-    answer.querySelector('strong').textContent = feedback[prediction()] ?? '';
+    const colour = prediction();
+    answer.querySelector('strong').textContent = feedback[colour] ?? '';
+    prism.setAttribute('aria-label', revealed
+      ? 'The red ray at the top bends the least. The violet ray at the bottom bends the most.'
+      : questionDescription);
+    if (revealed) {
+      showResult(1, {
+        title: colour ? `You chose ${colour}` : 'Why red bends least',
+        text: review[colour] ?? 'Red light travels faster through the glass than violet light, so it changes direction less.',
+        action: compare,
+      });
+    } else {
+      showResult(1);
+    }
     section.setAttribute('aria-labelledby', revealed ? 'lumen-answer-title' : 'study-material-title');
     updateTurnLabel();
     turn.querySelector('i').textContent = revealed ? '↶' : '↗';
   }
   turn.addEventListener('click', event => {
     section.classList.toggle('turn-by-pointer', event.detail > 0);
-    const revealed = !section.classList.contains('is-turned');
-    showAnswer(revealed);
+    showAnswer(!revealed);
     status.textContent = revealed ? answer.textContent.trim().replace(/\s+/g, ' ') : '';
   });
   return {
     ...motion,
     capture() {
-      return { ...motion.capture(), questionProgress, prediction: prediction(), revealed: section.classList.contains('is-turned') };
+      return { ...motion.capture(), questionProgress, prediction: prediction(), revealed };
     },
     restore(saved) {
       motion.restore(saved);

@@ -115,6 +115,7 @@ export function mountStoryScroll(section, options) {
   configureMotion();
   return {
     enter: immediate => Boolean(navigation?.enter(immediate)),
+    refreshPin: value => navigation?.refreshPin(value),
     capture() {
       const place = readingPosition();
       return {
@@ -149,7 +150,7 @@ function restoreAnchor(place) {
   if (Math.abs(delta) > .5) window.scrollBy({ top: delta, behavior: 'instant' });
 }
 
-function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onPinChange, scrollWhenOversized = false, WheelScroller, readingPosition }) {
+function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onPinChange, shouldPin = () => true, scrollWhenOversized = false, WheelScroller, readingPosition }) {
   const { gsap, ScrollTrigger } = window;
   gsap.registerPlugin(ScrollTrigger);
   const masthead = document.querySelector('.masthead');
@@ -236,7 +237,7 @@ function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onP
   function position() {
     return pin && {
       progress: pin.progress,
-      active: pin.isActive,
+      active: pin.isActive || Math.abs(window.scrollY - pin.start) < 2,
       after: window.scrollY > pin.end ? window.scrollY - pin.end : null,
     };
   }
@@ -280,19 +281,9 @@ function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onP
         if (event.type === 'wheel' && !event.ctrlKey && !dialogOpen()) startWheelFrames();
       });
     }
-    const control = document.activeElement;
-    pin = ScrollTrigger.create({
-      id,
-      trigger: section,
-      start: () => 'top ' + masthead.offsetHeight + 'px',
-      end: () => fits ? '+=' + Math.max(1000, Math.round(window.innerHeight * distance)) : 'clamp(bottom 85%)',
-      pin: fits,
-      onUpdate: self => { if (!resizePosition) draw(self.progress); },
-    });
-    pin.refresh();
-    restoreFocus(control);
-    lenis?.resize();
-    if (place?.element === section && fits) seek(place.progress);
+    const pinned = fits && shouldPin();
+    bindTrigger(pinned);
+    if (place?.element === section && pinned) seek(place.progress);
     else if (place) {
       restoreAnchor(place);
       ScrollTrigger.update();
@@ -301,8 +292,24 @@ function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onP
       scrollToPosition(pin.end + previous.after);
     }
     // A flowing scene can show a manually chosen step at any scroll position.
-    draw(!fits && place?.element === section ? place.progress : pin.progress);
+    draw(!pinned && place?.element === section ? place.progress : pin.progress);
     syncDialogs();
+  }
+
+  function bindTrigger(pinned) {
+    const control = document.activeElement;
+    pin?.kill();
+    pin = ScrollTrigger.create({
+      id,
+      trigger: section,
+      start: () => 'top ' + masthead.offsetHeight + 'px',
+      end: () => pinned ? '+=' + Math.max(1000, Math.round(window.innerHeight * distance)) : 'clamp(bottom 85%)',
+      pin: pinned,
+      onUpdate: self => { if (!resizePosition) draw(self.progress); },
+    });
+    pin.refresh();
+    restoreFocus(control);
+    lenis?.resize();
   }
 
   function seek(progress, duration = 0) {
@@ -347,6 +354,16 @@ function createPin(section, { id, draw, distance, pinClass = 'story-scroll', onP
   window.addEventListener('resize', resize);
   for (const dialog of dialogs) dialog.addEventListener('toggle', syncDialogs);
   return {
+    // A static result needs the same layout, without the trace's scroll distance.
+    refreshPin(progress) {
+      if (!pin || !section.classList.contains(pinClass)) return;
+      const pinned = shouldPin();
+      if (Boolean(pin.pin) === pinned) return;
+      const top = section.getBoundingClientRect().top;
+      bindTrigger(pinned);
+      if (pinned) seek(progress);
+      else scrollToPosition(window.scrollY + section.getBoundingClientRect().top - top);
+    },
     // In a flowing scene, keep a reader's hand on the slider as they drag it.
     seek: (progress, duration) => Boolean(pin?.pin) && seek(progress, duration),
     enter(immediate = false) {

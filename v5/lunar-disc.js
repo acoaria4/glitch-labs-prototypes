@@ -1,17 +1,31 @@
 const surfaceURL = new URL('./assets/lunar-surface.webp', import.meta.url);
 
 async function loadSurface(signal) {
-  // Decode the packed data before upload. Passing a decoded HTML image to
-  // texImage2D can still trigger a second synchronous WebP decode on the GPU path.
-  if (typeof createImageBitmap === 'function') {
+  // Decode off the main thread. Uploading the decoded frame directly avoids
+  // a second WebP decode just as a phone starts scrolling past the cover.
+  if (globalThis.ImageDecoder && await ImageDecoder.isTypeSupported('image/webp')) {
     const response = await fetch(surfaceURL, { priority: 'low', signal });
     if (!response.ok) throw new Error('Lunar surface unavailable');
-    return createImageBitmap(await response.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+    const decoder = new ImageDecoder({ data: response.body, type: 'image/webp', colorSpaceConversion: 'none' });
+    try {
+      return (await decoder.decode()).image;
+    } finally {
+      decoder.close();
+    }
   }
+  // Use the file URL directly. WebKit can invalidate the temporary blob URL
+  // inside createImageBitmap(blob) if a reader leaves during decoding.
   const image = new Image();
   image.decoding = 'async';
+  image.fetchPriority = 'low';
+  const cancel = () => image.removeAttribute('src');
+  signal.addEventListener('abort', cancel, { once: true });
   image.src = surfaceURL.href;
-  await image.decode();
+  try {
+    await image.decode();
+  } finally {
+    signal.removeEventListener('abort', cancel);
+  }
   return image;
 }
 
@@ -193,7 +207,7 @@ export function mountLunarDisc(element) {
     if (!paint || !nearby) return;
     const gpu = canvas === gpuCanvas;
     // On CPU, bound the work to 65k pixels even on a high-density display.
-    const size = gpu ? Math.min(image.width, Math.round(element.clientWidth * Math.min(devicePixelRatio, 2)))
+    const size = gpu ? Math.min(image.displayWidth ?? image.width, Math.round(element.clientWidth * Math.min(devicePixelRatio, 2)))
       : Math.min(256, Math.round(element.clientWidth * devicePixelRatio));
     if (!size) return;
     if (size !== canvas.width || size !== canvas.height) canvas.width = canvas.height = size;

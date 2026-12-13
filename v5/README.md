@@ -7,7 +7,7 @@
 | App | Scroll story | Product page |
 | --- | --- | --- |
 | Expenses | Print a ₹185 receipt, then split lunch to see what a friend owes | Personal spending, shared balances and optional sync. Available on Google Play and the App Store. |
-| AURA | Explore each day of a lunar cycle in Chennai by date or Moon phase | Vedic birth charts, Porutham compatibility and the Tamil calendar. Available in beta on Google Play and TestFlight. |
+| AURA | Follow the Moon from new to full and back, or step through 30 lunar days | Vedic birth charts, Porutham compatibility and the Tamil calendar. Available in beta on Google Play and TestFlight. |
 | Lumen | Trace light through a prism, predict which colour bends least and turn the page to check | Daily Spark and chapter practice for Grades 9–12. Android beta access is by invitation. The iOS beta is on TestFlight. |
 
 Expenses pairs graphite leather and champagne hardware with warm receipt stock. AURA carries plum velvet and gold into its lunar instrument. Lumen’s berry lacquer and gold frame an ivory optics book. [Studio product stylesheet](../v1/product-themes.css)
@@ -40,19 +40,19 @@ The three chapters share local copies of GSAP and ScrollTrigger. Touch scrolling
 
 On desktop, the selected emblem and name travel from the collection into the chapter and return on close. Touch, the Index and direct switches between apps use a shorter arrival animation. Returning gives the selected emblem a small settling movement. Keyboard navigation places a visible outline around the app name. Reduced motion presents the final composition immediately. Back and Forward restore a chapter’s reading position and controls. Returning to a saved place below the hero skips the entrance animation. When Lumen’s book is taller than the screen, moving the slider overrides scrolling until the book leaves the viewport. [Oil Motion runtime guidance](https://github.com/oil-oil/oil-motion/blob/main/references/runtime.md)
 
-The Expenses printer adds coffee, a bus fare and lunch. Split lunch divides only the ₹130 lunch. The receipt keeps ₹185 as the amount paid and now shows ₹120 as personal spending and ₹65 as owed. Undo split reverses the choice. Start over clears it and returns to coffee.
+The Expenses printer adds coffee, a bus fare and lunch. Split lunch divides only the ₹130 lunch. The receipt and the heading below it show ₹185 paid and ₹120 spent. The first feature explains where the other ₹65 went. Undo split restores the original copy. Start over also returns the printer to coffee.
 
 AURA waits for page load before preparing NASA’s packed surface and elevation maps near the viewport. When the browser signals data saving, the texture request waits until the Moon is visible. WebGL and the lightweight Canvas renderer both calculate continuous illumination. An eight-phase image supplies the initial poster, phase controls and fallback if the surface cannot load. [NASA’s CGI Moon Kit](https://svs.gsfc.nasa.gov/4720/)
 
-The calendar uses a fixed Chennai example from 9 November through 9 December 2026. The arrows move one civil day at a time. Selecting a Moon phase seeks its date on the same dial. The continuous illumination is illustrative. The tithi and solar times are local readings from AURA at sunrise. The dates stay in India Standard Time regardless of the browser’s time zone. No location permission or external service is needed. [Calendar verification](../docs/v5-study/QA.md#sprint-5)
+The lunar story illustrates a complete cycle without a date, location or live lookup. Each of the 30 lunar days, or tithis, covers 12° of the Moon’s progress relative to the Sun. The arrows move one tithi at a time. The eight phase controls and the scrolling dial follow the same cycle. [Lunar cycle checks](../docs/v5-study/QA.md#evergreen-lunar-cycle)
 
-Lumen’s optics plate combines matching unlit and illuminated views of the same piece of glass. The reader controls the beam’s progress independently of the page turn that reveals the answer. Choosing a colour first is optional. The answer explains the prediction and traces the red ray. Turning back keeps the choice and the original beam position. The optics question is adapted from Lumen item `lumen-g10-science-10-014`.
+Lumen’s optics plate combines matching unlit and illuminated views of the same piece of glass. The reader controls the beam’s progress independently of the page turn that reveals the answer. Choosing a colour first is optional. Turning the page releases the scroll pin, labels the red and violet rays and updates the review below the book to explain the prediction. “Compare the rays” returns to the revealed diagram. Turning back restores the choice, the original beam position and scroll control of the trace. The optics question is adapted from Lumen item `lumen-g10-science-10-014`.
 
 ## App content
 
 Each product hero and its dedicated download page share the same store destinations and availability labels. Expenses is public, AURA is in beta, and Lumen’s Android beta requires an invitation. The product footer links to the install page, support and policies. [Get Expenses](expenses/get/) · [Get AURA](aura/get/) · [Get Lumen](lumen/get/)
 
-On desktops with a fine pointer and at least 960 CSS pixels of width, **Scan with your phone** appears beside the product’s store links. The dialog loads both QR codes on demand. Phones keep the direct links. The dedicated download pages also offer the same QR codes on larger screens through a native disclosure that works without JavaScript.
+On desktops with a fine pointer and at least 960 CSS pixels of width, **Scan with your phone** appears beside the product’s store links. The dialog pairs the app’s installation notes with two labelled QR codes loaded on demand. The page locks at the root so the hero keeps its width and scroll position. Phones keep the direct links. The dedicated download pages also offer the same QR codes on larger screens through a native disclosure that works without JavaScript.
 
 After changing a store URL, run `node scripts/v5-install-codes.mjs` to regenerate the local codes, then rebuild the pages. The build checks each code’s recorded destination. With the preview running, use `python -X utf8 scripts/check-v5-downloads.py` to verify the store links, modal navigation and no-script fallback. Add `--webkit` to test in Playwright WebKit. [QR generator](../scripts/v5-install-codes.mjs)
 

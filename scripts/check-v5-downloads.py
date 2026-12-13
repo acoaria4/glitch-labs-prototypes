@@ -8,6 +8,15 @@ from playwright.sync_api import expect, sync_playwright
 APPS = ('expenses', 'aura', 'lumen')
 
 
+def cover_geometry(page):
+    # Let the scroll-driven photo transform settle before sampling its position.
+    return page.evaluate("""async () => {
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        const photo = document.querySelector('.cover-photo').getBoundingClientRect();
+        return [scrollY, photo.x, photo.y, photo.width, photo.height].map(v => Math.round(v * 10));
+    }""")
+
+
 def stores(page):
     links = page.locator('#download a')
     expect(links).to_have_count(2)
@@ -52,9 +61,16 @@ def check_downloads(browser, root):
         expect(dialog).not_to_be_visible()
         expect(toggle).to_be_focused()
         expect(desktop).to_have_url(url)
+        # A change of scroll container can reset the parallax partway down the hero.
+        desktop.evaluate('window.scrollTo(0, 120)')
+        desktop.wait_for_function('scrollY === 120')
+        cover = cover_geometry(desktop)
         toggle.click()
+        expect(dialog).to_be_visible()
+        assert cover_geometry(desktop) == cover, f'{app} hero moved when opening the scanner'
         desktop.mouse.click(8, 8)
         expect(dialog).not_to_be_visible()
+        assert cover_geometry(desktop) == cover, f'{app} hero moved when closing the scanner'
         toggle.click()
         desktop.go_back()
         expect(dialog).not_to_be_visible()
@@ -86,6 +102,9 @@ if __name__ == '__main__':
     parser.add_argument('--webkit', action='store_true')
     args = parser.parse_args()
     with sync_playwright() as playwright:
-        browser = playwright.webkit.launch() if args.webkit else playwright.chromium.launch(channel='chrome')
+        # Headless Chrome hides the scrollbar by default, masking layout shifts.
+        browser = playwright.webkit.launch() if args.webkit else playwright.chromium.launch(
+            channel='chrome', ignore_default_args=['--hide-scrollbars'], args=['--disable-features=OverlayScrollbar']
+        )
         check_downloads(browser, args.base.rstrip('/') + '/')
         browser.close()

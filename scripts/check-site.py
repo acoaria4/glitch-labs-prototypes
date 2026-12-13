@@ -5,6 +5,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 from urllib.request import url2pathname
 import hashlib
 import json
+import os
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,7 +48,18 @@ def check_v1_backup(files):
     return len(expected)
 
 
-files = [p for p in ROOT.rglob('*') if not SKIP.intersection(p.relative_to(ROOT).parts)]
+def site_files():
+    # Prune generated evidence before descending into it. The local Jury
+    # gallery links to reports that may still be in the process of writing.
+    for parent, directories, names in os.walk(ROOT):
+        folder = Path(parent)
+        directories[:] = [d for d in directories if d not in SKIP and not (folder == ROOT and d == '.jury')]
+        for name in directories + names:
+            if name not in SKIP:
+                yield folder / name
+
+
+files = list(site_files())
 assert not any(p.is_symlink() for p in files), 'Keep versions independent: symbolic links are not allowed'
 backup_count = check_v1_backup(files)
 proofs = {ROOT / version / 'googleb368479d645c4aab.html' for version in ('v1', 'v5')}

@@ -139,10 +139,10 @@
     <div class="product-spread">
       <header class="product-heading">
         <p class="product-label">Inside <span data-wordmark="aura">AURA<span class="name-dot" aria-hidden="true">.</span></span></p>
-        <h2 id="details-title"><span>One lunar day.</span> <span>Two sunrises.</span></h2>
+        <h2 id="details-title"><span>One cycle.</span> <span>Thirty lunar days.</span></h2>
       </header>
       <dl class="product-features">
-        <div><dt>Tamil calendar</dt><dd>In Chennai, the sun rises twice during Shukla Navami, on 18 and 19 November 2026. Look up the lunar day, sunrise and sunset where you live.</dd></div>
+        <div><dt>Tamil calendar</dt><dd>In the Tamil calendar, each lunar day is called a tithi. Choose a date and place in AURA to find the tithi at sunrise.</dd></div>
         <div><dt>Saved birth charts</dt><dd>Enter a birth date, time and place to read a Vedic chart. Save the profile and you can revisit the interpretation without entering those details again.</dd></div>
         <div><dt>Porutham</dt><dd>Choose two birth charts to explore Porutham, the Tamil tradition of reading compatibility between partners.</dd></div></dl>
     </div>
@@ -214,12 +214,18 @@
       </div>
     </div>
   </dialog>
-  <dialog id="scan-sheet" aria-labelledby="scan-title" aria-describedby="scan-note" data-lenis-prevent>
+  <dialog id="scan-sheet" aria-labelledby="scan-title scan-instruction" aria-describedby="scan-note" data-lenis-prevent>
     <div class="scan-content">
       <button type="button" class="scan-close" aria-label="Close QR codes" autofocus><span class="cross-glyph" aria-hidden="true"></span></button>
-      <h2 id="scan-title"></h2>
-      <div class="scan-codes"></div>
-      <p id="scan-note"></p>
+      <div class="scan-cover">
+        <div class="scan-emblem" aria-hidden="true"></div>
+        <h2 id="scan-title"></h2>
+        <p id="scan-note"></p>
+      </div>
+      <div class="scan-page">
+        <p id="scan-instruction">Scan with your <em>phone</em></p>
+        <div class="scan-codes"></div>
+      </div>
     </div>
   </dialog>
 </body>

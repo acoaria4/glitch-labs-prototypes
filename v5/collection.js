@@ -458,9 +458,13 @@ scanToggle.addEventListener('click', () => {
   scanSheet.querySelector('#scan-note').textContent = product.installNote;
   scanSheet.querySelector('.scan-codes').innerHTML = product.stores.map(store => `
     <a href="${store.href}" tabindex="0">
-      <img src="${new URL(installCodeAsset(active, store), siteRoot)}" alt="QR code" width="180" height="180">
+      <img src="${new URL(installCodeAsset(active, store), siteRoot)}" alt="QR code" width="188" height="188">
+      <span class="store-destination">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><use href="${siteRoot}assets/store-marks.svg#${store.platform.toLowerCase()}"></use></svg>
+        <span class="store-name">${store.label}</span>
+        <span class="store-arrow" aria-hidden="true">↗</span>
+      </span>
       <span class="store-platform">${[store.platform, store.status].filter(Boolean).join(' · ')}</span>
-      <span class="store-name">${store.label} <span class="store-arrow" aria-hidden="true">↗</span></span>
     </a>`).join('');
   scanSheet.showModal();
 });

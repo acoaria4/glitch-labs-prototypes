@@ -68,7 +68,7 @@ export function expensePrint() {
   return section;
 }
 
-export function mountExpensePrint(section) {
+export function mountExpensePrint(section, showResult) {
   const total = section.querySelector('.expense-slip-total');
   const tape = section.querySelector('.expense-slip');
   const lines = [...section.querySelectorAll('[data-purchase]')];
@@ -95,7 +95,17 @@ export function mountExpensePrint(section) {
     owed.textContent = money(share);
     spent.textContent = money(paid - share);
     section.classList.toggle('is-complete', complete);
-    section.classList.toggle('is-shared', share > 0);
+    if (section.classList.contains('is-shared') !== (share > 0)) {
+      section.classList.toggle('is-shared', share > 0);
+      if (share) {
+        showResult(0, {
+          title: `Where the other ${money(share)} went`,
+          text: `Your friend’s half of lunch stays in the group balance. Only your ${money(share)} share counts towards your food spending.`,
+        }, [`${money(paid)} paid.`, `${money(paid - share)} spent.`]);
+      } else {
+        showResult(0);
+      }
+    }
     if (!complete && document.activeElement === restart) button.focus({ preventScroll: true });
     restart.hidden = !complete;
     counter.hidden = complete;

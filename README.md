@@ -2,6 +2,31 @@
 
 Independent website versions, separate from the production site repository.
 
+## Studio promotions
+
+Prototypes assigns the studio version. The shared baseline is `5.0`. Start the next change on
+`5.1-camelCaseSlug` and increment the minor number for subsequent branches. Releases inherits
+the exact branch name when a version is promoted. A tested `5.3` can follow a live `5.0` directly.
+
+Keep sibling checkouts of this repository and [Releases](https://github.com/acoaria4/gLitCh-Labs-Releases)
+with their GitHub remotes named `origin`. Sign in to the GitHub CLI and use Python 3.11 or later.
+Push and test the source branch. Merge it into Prototypes `main` without squashing or rebasing
+and keep the branch until the promotion is open. From this checkout, preview the approved branch.
+
+```powershell
+python scripts/promote-studio.py 5.1-homepagePolish
+```
+
+Confirm the printed SHA matches the tested revision. After approval, run the same command with `--apply`.
+The helper creates the source tag, pushes a matching Releases branch with only the manifest change
+and opens a draft PR. It leaves both working trees alone. If PR creation fails, the pushed branch
+can be used to open the PR directly. Run `python scripts/test-promote-studio.py` for offline tests.
+
+Review the build before merging the Releases PR. A matching `studio-vX.Y` tag in Releases records
+the first deployment that passed live verification. The source tag alone means the version was
+selected for promotion. Check [the live version](https://theglitchlabs.com/version.json) for the
+current production version and source SHA, including after a rollback.
+
 ## Open locally
 
 In PowerShell:

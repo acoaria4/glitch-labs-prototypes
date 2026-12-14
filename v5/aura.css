@@ -245,7 +245,8 @@ body[data-app='aura'] .lunar-study {
 @keyframes lunar-underline {
   from { opacity: .55; transform: scaleX(.45); }
 }
-.lunar-choice input:focus-visible + .lunar-key { outline: 2px solid var(--aura-gold); outline-offset: -2px; }
+.lunar-choice input:focus-visible + .lunar-key,
+.lunar-picker[data-keyboard] input:focus + .lunar-key { outline: 2px solid var(--aura-gold); outline-offset: -2px; }
 .lunar-foot {
   grid-column: 1 / -1;
   display: flex;

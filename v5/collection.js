@@ -118,7 +118,8 @@ document.addEventListener('pointerdown', event => {
   lastPointerType = event.pointerType;
   home.classList.add('pointer-input');
   const link = event.target.closest('.object, .index-item');
-  if (link) warmCover(appAt(new URL(link.href)));
+  const app = link && appAt(new URL(link.href));
+  if (app) warmCover(app);
 }, { capture: true, passive: true });
 document.addEventListener('keydown', () => {
   lastPointerType = '';

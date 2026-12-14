@@ -795,12 +795,22 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
 .index-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; margin-top: auto; }
 .index-foot nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
 .index-foot nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .85rem; }
-.index-foot nav a:not(.index-velvett):hover { text-decoration: underline; text-underline-offset: .2em; }
-.index-velvett { --velvett-width: 67px; }
+.index-foot nav a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.index-velvett { --velvett-width: clamp(86px, 8.5vw, 126px); }
+.index-velvett .velvett-signature { vertical-align: middle; }
+.index-velvett :is(.index-num, i) { color: var(--velvett-petal); }
 .index-top { display: flex; align-items: center; justify-content: space-between; min-height: var(--masthead-height); }
-.index-navigation { width: min(100%, 790px); margin: clamp(24px, 12svh - 24px, 116px) auto 0; }
-.index-navigation h2 { font: 500 clamp(52px, 7.5vw, 110px)/.95 var(--display); letter-spacing: -.055em; margin: 0 0 32px; }
-.index-item { position: relative; display: grid; grid-template-columns: minmax(20px, 5%) minmax(44px, 11%) 1fr auto; align-items: center; gap: clamp(12px, 3vw, 34px); border-top: 1px solid #e2c7ab52; padding: clamp(11px, 1.9svh, 22px) 0; }
+.index-navigation { width: min(100%, 790px); margin: auto auto 0; }
+.index-navigation h2 { font: 500 clamp(52px, min(7.5vw, 10.5svh), 110px)/.95 var(--display); letter-spacing: -.055em; margin: 0 0 clamp(16px, 6svh - 22px, 32px); }
+.index-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(1.875rem, 5%) minmax(40px, 11%) 1fr auto;
+  align-items: center;
+  gap: clamp(10px, 3vw, 34px);
+  border-top: 1px solid #e2c7ab52;
+  padding: clamp(8px, 4svh - 19px, 22px) 0;
+}
 .index-item::before { content: ''; position: absolute; inset: -1px 0 auto; height: 1px; background: var(--champagne); transform: scaleX(0); transform-origin: left; }
 .index-item:focus-visible::before { transform: none; }
 .index-num, .index-item small { font: 400 .8125rem/1.35 var(--body); letter-spacing: .04em; color: #d6cbbf; }
@@ -814,7 +824,7 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
   text-decoration: underline;
   text-underline-offset: .2em;
 }
-.index-return { display: inline-flex; align-items: center; gap: 18px; min-height: 44px; margin-top: 24px; }
+.index-return { display: inline-flex; align-items: center; gap: 18px; min-height: 44px; margin-top: clamp(10px, 5svh - 21px, 24px); }
 /* Lock the root only. A scrolling body would take over the hero's view timeline. */
 :root:has(#scan-sheet[open], #collection-index[open]) { overflow: hidden; }
 @media (hover: hover) and (pointer: fine) {
@@ -844,6 +854,7 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
   }
   .index-motion[open] .index-item:nth-of-type(2) { transition-delay: 35ms; }
   .index-motion[open] .index-item:nth-of-type(3) { transition-delay: 70ms; }
+  .index-motion[open] .index-velvett { transition-delay: 105ms; }
   @starting-style {
     .index-sheet.index-motion[open] { opacity: 0; transform: translateY(-15px); }
     .index-sheet.index-motion[open]::backdrop { opacity: 0; }
@@ -861,6 +872,7 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
   .object:hover .object-seat::before { opacity: 1; transform: rotate(-12deg) scale(1.06); }
   .object:hover .object-seat::after { opacity: 1; transform: translateY(4px) rotate(var(--angle)) scaleX(1.08); }
   .object:hover .object-arrow, .index-item:hover i { transform: translateX(4px); }
+  .index-velvett:hover i { transform: translate(3px, -3px); }
   .index-item:focus-visible::before { transition: none; }
 }
 @keyframes settle-title { from { opacity: .45; transform: translateY(.27em); } }
@@ -951,12 +963,34 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
   .story-cover { --cover-shade-strength: 84%; --cover-shade-stop: 44%; --cover-shade-end: 76%; }
   .cover-intro { max-width: 24ch; }
 }
+/* The last stud and the star sit at 91% and 86% of their photographs.
+   Keep the centred crop until those details approach the right edge. */
+@media (width > 600px) {
+  body[data-app='expenses'] .cover-photo { background-position-x: min(50%, 91% + 8vw - 30px); }
+  body[data-app='lumen'] .cover-photo { background-position-x: min(50%, 86% + 5vw); }
+}
+/* Leave space below the E for the title on short tablets and keep its
+   left edge in frame on tall ones. Fade the leather into the page. */
+@media (width > 600px) and (aspect-ratio < 3/2) and (height < 740px),
+       (width > 600px) and (aspect-ratio < 2/3) {
+  body[data-app='expenses'] .cover-photo {
+    bottom: clamp(0px, 740px - 100svh, 15svh);
+    max-height: 150vw;
+    mask-image: linear-gradient(black 80%, transparent);
+  }
+}
+@media (width > 1100px) and (1/1 < aspect-ratio < 3/2) {
+  body:is([data-app='expenses'], [data-app='lumen']) .story-cover {
+    --cover-shade-strength: 76%;
+    --cover-shade-stop: 40%;
+    --cover-shade-end: 68%;
+  }
+}
 @media (max-width: 600px) {
   .chrome-control { gap: 8px; }
   .index-foot nav { column-gap: 1rem; }
-  .index-navigation { margin-top: clamp(20px, 10svh - 20px, 60px); }
   .index-navigation h2 { font-size: clamp(42px, 11vw, 64px); }
-  .index-item { padding: 18px 0; }
+  .index-item { padding: clamp(7px, 5svh - 22px, 18px) 0; }
 }
 @media (max-width: 360px) {
   .masthead { padding-inline: 12px; gap: 6px; }
@@ -965,9 +999,6 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
 @media (max-width: 600px) and (max-height: 660px) and (max-aspect-ratio: 1/1) {
   .index-inner { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
   .index-navigation { margin-top: 0; }
-  .index-navigation h2 { margin-bottom: 16px; }
-  .index-item { padding: 10px 0; }
-  .index-return { margin-top: 10px; }
 }
 /* Use the phone arrangement for narrow portraits and when enlarged
    captions leave too little room for the three objects side by side. */
@@ -1039,6 +1070,7 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
   .objects { gap: 16px; }
   .object-caption { max-width: 60%; }
   .object { --size: min(22vw, 92px); gap: 12px; }
+  .object-name { font-size: clamp(25px, 1.125rem, 10vw); }
   .index-item { grid-template-columns: 38px minmax(0, 1fr) auto; gap: 10px; }
   .index-num { display: none; }
   .index-item small { overflow-wrap: anywhere; }
@@ -1049,6 +1081,11 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
     border-inline-start: 0; border-block-start: 1px dashed #9a8163;
   }
   body[data-app='aura'] .cover-stores::after { inset: 50% 8% auto; height: 1px; width: auto; background: #a6865b; }
+}
+/* Preserve the full-size navigation labels when enlarged text crowds the mark. */
+@container studio-viewport (max-width: 11rem) {
+  .masthead .signature-type { display: none; }
+  .masthead .signature-symbol { width: 44px; }
 }
 @media (max-height: 620px) and (min-aspect-ratio: 1/1) {
   .story-cover { padding-block: calc(var(--masthead-height) + 10px) 8px; }
@@ -1075,30 +1112,32 @@ body[data-app='lumen'] .cover-stores :is(.store-platform, .store-medallion, .sto
 @media (min-aspect-ratio: 1/1) and (max-height: 500px) and (max-width: 1000px) {
   .collection-foot .sound-switch { display: none; }
   .index-inner { padding-bottom: 4px; }
-  .index-navigation {
-    display: grid;
-    flex: 1;
-    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-    align-content: center;
-    column-gap: clamp(16px, 4vw, 40px);
-    margin: 8px auto;
+  @container studio-viewport (width > 30rem) {
+    .index-navigation {
+      display: grid;
+      flex: 1;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+      align-content: center;
+      column-gap: clamp(16px, 4vw, 40px);
+      margin: 5px auto;
+    }
+    .index-navigation h2 {
+      grid-area: 1 / 1 / 3 / 2;
+      align-self: center;
+      max-width: 9ch;
+      margin: 0;
+      font-size: clamp(38px, 6vw, 56px);
+    }
+    .index-item {
+      grid-column: 2;
+      grid-template-columns: 1.875rem 34px 1fr auto;
+      gap: 10px;
+      padding: clamp(3px, 6.5svh - 18px, 7px) 0;
+    }
+    .index-item > span:nth-last-child(2) { font-size: clamp(21px, 6.65svh, 26px); }
+    .index-item small { margin-top: 1px; }
+    .index-return { grid-area: 3 / 1; justify-self: start; align-self: end; margin: 0; gap: 8px; }
   }
-  .index-navigation h2 {
-    grid-area: 1 / 1 / 3 / 2;
-    align-self: center;
-    max-width: 9ch;
-    margin: 0;
-    font-size: clamp(38px, 6vw, 56px);
-  }
-  .index-item {
-    grid-column: 2;
-    grid-template-columns: auto 34px 1fr auto;
-    gap: 10px;
-    padding: 7px 0;
-  }
-  .index-item > span:nth-last-child(2) { font-size: 26px; }
-  .index-item small { margin-top: 1px; }
-  .index-return { grid-area: 3 / 1; justify-self: start; align-self: end; margin: 0; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }

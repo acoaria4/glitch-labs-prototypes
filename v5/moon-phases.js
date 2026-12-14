@@ -159,6 +159,37 @@ export function mountMoonPhases(section) {
     pinClass: 'lunar-scroll',
     onPinChange: pinned => { legend.textContent = pinned ? 'Scroll or choose a phase' : 'Choose a phase'; },
   });
+
+  // The pin handles keyboard entry itself. Without it, Tab can centre a day
+  // button and leave the Moon behind the masthead. Frame the atlas once.
+  function frameKeyboardFocus({ target, relatedTarget }) {
+    // Restoring history can return focus from the collection at a saved scroll position.
+    if (section.classList.contains('lunar-scroll') || target.tabIndex < 0 ||
+        !relatedTarget?.closest('.story-view')) return;
+    const changingPhase = picker.contains(target) && picker.contains(relatedTarget);
+    if (!changingPhase && !target.matches(':focus-visible')) return;
+    const header = document.querySelector('.masthead').offsetHeight;
+    const available = innerHeight - header;
+    if (!section.contains(relatedTarget) || relatedTarget.tabIndex < 0) {
+      const atlas = section.querySelector('.lunar-atlas').getBoundingClientRect();
+      // A short laptop may fit the instrument and phase strip without the links.
+      const bottom = atlas.height > available && picker.offsetHeight && !target.matches('a')
+        ? picker.getBoundingClientRect().bottom : atlas.bottom;
+      const spare = available - (bottom - atlas.top);
+      if (spare >= 0 && (atlas.top < header || bottom > innerHeight)) {
+        window.scrollBy({ top: atlas.top - header - spare / 2, behavior: 'instant' });
+        return;
+      }
+    }
+    // The radio itself is just one pixel. Keep the visible label and its
+    // outline in view on short screens, moving only as far as necessary.
+    const control = target.closest('.lunar-choice') ?? target;
+    const { top, bottom } = control.getBoundingClientRect();
+    const shift = top < header + 8 ? top - header - 8 : Math.max(0, bottom + 8 - innerHeight);
+    if (shift) window.scrollBy({ top: shift, behavior: 'instant' });
+  }
+  section.addEventListener('focusin', frameKeyboardFocus);
+
   function choose(progress, duration = 0) {
     if (!navigation.seek(progress, duration)) draw(progress);
     // Announce the chosen reading once, without speaking every scroll frame.
@@ -175,6 +206,8 @@ export function mountMoonPhases(section) {
   // Click also fires for keyboard activation and for an already-selected phase.
   picker.addEventListener('click', event => {
     if (!event.target.matches('input')) return;
+    // WebKit drops :focus-visible as the arrow keys move between radios.
+    picker.toggleAttribute('data-keyboard', event.detail === 0);
     const destination = Number(event.target.value) / phases.length;
     // A click checks the target radio before the animated seek even starts.
     // Let draw() advance the selection alongside the Moon during the journey.
@@ -187,6 +220,7 @@ export function mountMoonPhases(section) {
   return {
     ...navigation,
     destroy() {
+      section.removeEventListener('focusin', frameKeyboardFocus);
       navigation.destroy();
       disc.destroy();
     },

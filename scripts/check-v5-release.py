@@ -97,7 +97,7 @@ class Page(HTMLParser):
         elif tag == 'a' and 'href' in a:
             self.links.append(a['href'])
             if a['href'] == 'https://velvett.studio/':
-                self.velvett_links.append(a.get('class'))
+                self.velvett_links.append(set(a.get('class', '').split()))
             if self.in_article and not self.in_details:
                 self.article_links.append(a['href'])
         elif tag == 'noscript':
@@ -262,7 +262,7 @@ def main():
     if args.production:
         check_sitemap(root, pages)
     for path in ['index.html', 'about.html', *(f'{app}/index.html' for app in RESOURCES)]:
-        expected = ['studio-velvett'] if path == 'about.html' else ['collection-velvett', 'index-velvett']
+        expected = [{'studio-velvett'}] if path == 'about.html' else [{'collection-velvett'}, {'index-item', 'index-velvett'}]
         require(pages[path].velvett_links == expected, f'{path}: Velvett links')
     for path in DOCUMENTS:
         require(pages[path].article_text and 'content' in pages[path].ids, f'{path}: public article')

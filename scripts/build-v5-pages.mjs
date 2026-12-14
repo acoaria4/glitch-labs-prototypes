@@ -3,7 +3,7 @@ import { cp, mkdir, mkdtemp, readdir, readFile, writeFile } from 'node:fs/promis
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { coverAsset, pageMetadata, PHONE_COVER_MEDIA, products } from '../v5/page-meta.js';
 import { appWordmark, productDetails, storeLinks } from '../v5/stories.js';
-import { html, metadataHead, publicBase, rehearsal, shell, studioSignature, velvettLink } from './v5-shell.mjs';
+import { html, metadataHead, publicBase, rehearsal, shell, studioSignature, velvettLink, velvettUrl } from './v5-shell.mjs';
 import { downloadPages } from './v5-downloads.mjs';
 import { documentPages } from './v5-documents.mjs';
 import { studioPages } from './v5-studio.mjs';
@@ -88,13 +88,18 @@ function indexDialog(active, rootPrefix) {
       <nav class="index-navigation" aria-labelledby="index-heading">
         <h2 id="index-heading">Collection index</h2>
         ${links.join('\n        ')}
-        <a class="index-return" href="${rootPrefix}">View the collection <span aria-hidden="true">→</span></a>
+        <a class="index-item index-velvett" href="${velvettUrl}" rel="external" tabindex="0">
+          <span class="index-num">Web</span>
+          <img data-src="${rootPrefix}assets/velvett-initial.svg" width="64" height="64" alt="">
+          <span><span class="velvett-signature"><span class="velvett-mark">Velvett</span></span> <small>Invitations &amp; personal wishes</small></span>
+          <i aria-hidden="true">↗</i>
+        </a>
+        <a class="index-return" href="${rootPrefix}">Back to the collection <span aria-hidden="true">↩</span></a>
       </nav>
       <div class="index-foot">
         <nav aria-label="Studio">
           <a href="${rootPrefix}about.html">About</a>
           <a href="${rootPrefix}contact.html">Contact</a>
-          ${velvettLink('index-velvett')}
         </nav>
         ${soundSwitch('index-sound')}
       </div>

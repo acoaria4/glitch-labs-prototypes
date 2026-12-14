@@ -11,12 +11,34 @@ def exercise(page, base, mobile):
         else:
             control.press('Space' if control.get_attribute('type') == 'radio' else 'Enter')
 
+    def check_lunar_focus(entry):
+        # Tab directly from the cover, bypassing the button's scroll action.
+        page.evaluate('document.fonts.ready')
+        entry.press('Tab')
+        expect(page.get_by_role('button', name='Previous lunar day')).to_be_focused()
+        page.keyboard.press('Tab')
+        page.keyboard.press('Tab')
+        expect(page.get_by_role('radio', name='New moon')).to_be_focused()
+        assert page.locator('.lunar-atlas').evaluate("""atlas => {
+            const {top, bottom} = atlas.getBoundingClientRect();
+            return top >= document.querySelector('.masthead').getBoundingClientRect().bottom && bottom <= innerHeight;
+        }"""), 'The lunar panel is clipped on keyboard entry'
+        position = page.evaluate('scrollY')
+        page.keyboard.press('ArrowRight')
+        expect(page.get_by_role('radio', name='Waxing crescent')).to_be_focused()
+        expect(page.locator('.lunar-choice input:focus + .lunar-key')).to_have_css('outline-width', '2px')
+        assert page.evaluate('scrollY') == position, 'Changing phase moved the lunar panel'
+        page.keyboard.press('ArrowLeft')
+
     def open_story(app, action):
         page.goto(f'{base}/{app}/')
         page.locator('.study-material').wait_for()
+        entry = page.get_by_role('button', name=action)
         if mobile:
             page.wait_for_function("window.ScrollTrigger?.getAll().some(t => t.pin)")
-        activate(page.get_by_role('button', name=action))
+        elif app == 'aura':
+            check_lunar_focus(entry)
+        activate(entry)
         # Wait for the native scroll to finish before tapping. Otherwise Playwright
         # may centre the next control itself, advancing the scroll-driven story.
         page.wait_for_function("""() => {
@@ -28,6 +50,18 @@ def exercise(page, base, mobile):
         activate(page.locator('.close-story'))
         page.locator('#collection').wait_for()
         page.go_back()
+
+    page.goto(f'{base}/')
+    activate(page.locator('.index-toggle'))
+    index = page.locator('.index-navigation')
+    velvett = index.locator('.index-velvett')
+    expect(velvett).to_be_in_viewport()
+    expect(velvett).to_have_attribute('href', 'https://velvett.studio/')
+    expect(velvett).to_have_attribute('rel', 'external')
+    expect(velvett.locator('img')).to_have_js_property('complete', True)
+    assert velvett.locator('img').evaluate('img => img.naturalWidth > 0'), 'Missing Velvett mark'
+    activate(index.get_by_role('link', name='Back to the collection'))
+    expect(page.locator('.index-sheet')).to_be_hidden()
 
     open_story('expenses', 'Print a receipt')
     feed = page.locator('.expense-feed')

@@ -78,9 +78,21 @@ export function shell({ path, title, description, appId, body, preloadImage, sty
     ...pageMetadata(appId, publicBase), title, description,
     url: new URL(path.replace(/index\.html$/, ''), publicBase).href,
   };
-  const footer = app && footerResources
-    ? `<nav aria-label="${app.name} resources">${installPage ? '' : activeLink(appId + '/', app.name + '.') + ' ' + activeLink(appId + '/get/', 'Get the app') + ' '}${app.product.resources.map(r => activeLink(r.href, r.label)).join(' ')}</nav>`
+  const resources = app && footerResources ? app.product.resources.map(r => activeLink(r.href, r.label)).join(' ') : '';
+  const productNav = resources && !installPage
+    ? `<nav aria-label="${app.name} resources">${activeLink(appId + '/', app.name + '.')} ${activeLink(appId + '/get/', 'Get the app')} ${resources}</nav>\n    `
     : '';
+  const github = '<a href="https://github.com/acoaria4/gLitCh-Labs-Releases">GitHub <span aria-hidden="true">↗</span></a>';
+  const footer = installPage
+    ? `<a href="${root}">Collection <span aria-hidden="true">↩</span></a>
+    <button type="button" class="install-help" popovertarget="install-resources">Help &amp; policies <span aria-hidden="true">+</span></button>
+    <nav aria-label="${app.name} resources" id="install-resources" popover>
+      <button type="button" class="install-dismiss" popovertarget="install-resources" popovertargetaction="hide" aria-label="Close resources">×</button>
+      <h2 class="install-help-title">Help &amp; policies</h2>
+      ${resources} ${github}
+    </nav>`
+    : `${productNav}<div><a href="${root}">Back to the collection <span aria-hidden="true">↩</span></a>
+    <nav aria-label="Studio links">${activeLink('about.html', 'About')} ${activeLink('contact.html', 'Contact')} ${github}${backToTop ? ' <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>' : ''}</nav></div>`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -95,9 +107,8 @@ export function shell({ path, title, description, appId, body, preloadImage, sty
     <nav aria-label="Studio navigation">${installPage ? '' : activeLink('', 'Apps') + ' '}${activeLink('about.html', 'About')} ${activeLink('contact.html', 'Contact')}</nav>
   </header>
   ${body}
-  <footer class="page-footer">${footer ? '\n    ' + footer : ''}
-    <div><a href="${root}">Back to the collection <span aria-hidden="true">↩</span></a>
-    <nav aria-label="Studio links">${activeLink('about.html', 'About')} ${activeLink('contact.html', 'Contact')} <a href="https://github.com/acoaria4/gLitCh-Labs-Releases">GitHub <span aria-hidden="true">↗</span></a>${backToTop ? ' <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>' : ''}</nav></div>
+  <footer class="page-footer">
+    ${footer}
   </footer>
 </body>
 </html>

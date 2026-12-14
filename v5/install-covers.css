@@ -42,25 +42,18 @@
 }
 .install-expenses .cover-caption .name-dot { color: #d9b793; }
 
-/* The still life is framed in a brass recess, like a plate in a lunar atlas. */
-.install-aura .install-cover {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background: radial-gradient(ellipse at 64% 21%, #663744, #41212e 52%, #2c1822 95%);
+/* Keep the gold orbit above the wordmark and blend the velvet into the caption. */
+.install-aura .install-cover { background: linear-gradient(120deg, #150915, #361325); }
+.install-aura .cover-illustration { inset: 0; }
+.install-aura .cover-illustration img {
+  height: auto;
+  aspect-ratio: 4 / 5;
+  max-height: 92%;
+  object-position: 74% 38%;
+  mask-image: linear-gradient(#000 58%, transparent 100%),
+              radial-gradient(ellipse 80% 65% at bottom left, transparent 59%, #000 100%);
+  mask-composite: intersect;
 }
-.install-aura .cover-illustration {
-  position: relative;
-  flex: none;
-  align-self: flex-end;
-  margin: clamp(2rem, 3.2vw, 3rem) 10% 0 0;
-  width: min(64%, 21.5rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px solid #c79c64;
-  box-shadow: 0 0 0 4px #472632, 0 0 0 5px #b8936166, 0 0 0 19px #6e485329, 0 0 0 20px #b58a5b54;
-}
-.install-aura .cover-illustration img { border-radius: inherit; object-position: 72% 52%; }
 .install-aura .cover-caption .name-dot { color: #da9d66; }
 
 /* A cloth spine catches the light along the edge of Lumen's jacket. */
@@ -86,7 +79,7 @@
 }
 .install-lumen .cover-caption .name-dot { color: #f0c56f; }
 
-@media (max-width: 780px) {
+@media (max-width: 780px), (max-height: 560px) {
   .install-cover .cover-caption p { max-width: 24ch; }
   .install-expenses .cover-illustration img {
     inset-inline-start: auto;
@@ -97,26 +90,16 @@
     mask-composite: intersect;
   }
   .install-expenses .install-cover::after { inset: .42rem; outline-offset: 2px; }
-  .install-aura .install-cover {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(5.1rem, 33%);
-    grid-template-rows: 1fr auto;
-    align-items: end;
-    align-content: stretch;
-    gap: .9rem .5rem;
-    padding: 1.25rem 1.6rem 1.5rem;
+  .install-aura .cover-illustration img {
+    inset-inline-start: auto;
+    width: 76%;
+    max-height: 88%;
+    object-position: 57% 38%;
+    mask-image: linear-gradient(90deg, transparent, #000 42%),
+                linear-gradient(50deg, transparent 40%, #0003 53%, #000 66%),
+                linear-gradient(#000 47%, transparent 100%);
   }
-  .install-aura .cover-illustration {
-    grid-area: 1 / 2;
-    justify-self: end;
-    align-self: center;
-    width: min(100%, 9.75rem);
-    margin: 0 .3rem 0 0;
-    box-shadow: 0 0 0 3px #472632, 0 0 0 4px #b8936199, 0 0 0 9px #6e485329, 0 0 0 10px #b58a5b54;
-  }
-  .install-aura .cover-caption { display: contents; }
-  .install-aura .cover-caption h1 { grid-area: 1 / 1; }
-  .install-aura .cover-caption p { grid-area: 2 / 1 / 3 / -1; margin: 0; max-width: 35ch; }
+  .install-aura .cover-caption p { text-wrap: balance; }
   .install-lumen .cover-illustration img {
     inset-inline-start: auto;
     width: 74%;
@@ -128,17 +111,12 @@
   .install-lumen .install-cover::before { width: 7px; }
 }
 
-@media (max-width: 360px) {
-  .install-aura .cover-caption h1 { font-size: min(3.2rem, 17vw); }
+@container studio-viewport (max-width: 24rem) {
+  .install-aura .cover-caption h1 { font-size: min(3.75rem, 16vw); }
 }
 @container studio-viewport (max-width: 18rem) {
-  /* Large text can reach into the brightest part of these two photographs. */
-  :is(.install-expenses, .install-lumen) .cover-illustration { opacity: .35; }
-  .install-aura .install-cover {
-    grid-template-columns: minmax(0, 1fr) 23%;
-    padding-inline: min(1.6rem, 6vw);
-  }
-  .install-aura .cover-caption h1 { font-size: min(3.75rem, 16vw); }
+  /* Large text can reach into the brightest part of the photographs. */
+  .install-cover .cover-illustration { opacity: .35; }
 }
 
 @media (forced-colors: active) {

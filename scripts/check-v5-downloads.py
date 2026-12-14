@@ -25,6 +25,51 @@ def stores(page):
     return [(link.get_attribute('href'), ' '.join(link.text_content().split())) for link in links.all()]
 
 
+def check_install_layout(page, width, height, large_text=False):
+    page.set_viewport_size({'width': width, 'height': height})
+    if large_text:
+        page.evaluate("document.documentElement.style.fontSize = '200%'")
+    page.evaluate('document.fonts.ready')
+    layout = f'{page.url} at {width}x{height}' + (' with 200% text' if large_text else '')
+    root = page.locator('html')
+    assert root.evaluate('el => el.scrollWidth <= el.clientWidth'), f'Horizontal overflow on {layout}'
+    if not large_text:
+        assert root.evaluate('el => el.scrollHeight <= el.clientHeight'), f'Vertical overflow on {layout}'
+
+    footer = page.locator('footer')
+    expect(footer, layout).to_be_visible()
+    for link in page.locator('#download a').all():
+        # Hit-test each destination without leaving the page.
+        assert link.evaluate("""(a, largeText) => {
+            if (largeText) a.scrollIntoView({block: 'center'});
+            const {x, y, width, height} = a.getBoundingClientRect();
+            return width >= 44 && height >= 44 &&
+                a.scrollWidth <= a.clientWidth && a.scrollHeight <= a.clientHeight &&
+                a.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+        }""", large_text), f'Small, clipped or obscured store link on {layout}'
+        expect(link, layout).to_be_in_viewport(ratio=0.99)
+    if large_text:
+        footer.evaluate("el => el.scrollIntoView({block: 'end'})")
+    expect(footer, layout).to_be_in_viewport(ratio=0.99)
+
+
+def check_popover(page, trigger, content):
+    button = page.locator(trigger)
+    panel = page.locator(content)
+    expect(button).to_be_in_viewport(ratio=0.99)
+    stores_before = page.locator('#download').bounding_box()
+    button.press('Enter')
+    expect(panel).to_be_visible()
+    expect(panel).to_be_in_viewport(ratio=0.99)
+    assert page.locator('#download').bounding_box() == stores_before
+    for link in panel.locator('a').all():
+        expect(link).to_be_in_viewport(ratio=0.99)
+    page.keyboard.press('Escape')
+    expect(panel).not_to_be_visible()
+    expect(button).to_be_focused()
+    assert page.locator('#download').bounding_box() == stores_before
+
+
 def check_downloads(browser, root):
     errors = []
     desktop = browser.new_page(viewport={'width': 1440, 'height': 900})
@@ -83,9 +128,21 @@ def check_downloads(browser, root):
         assert stores(phone) == expected
         static.goto(url + 'get/')
         assert stores(static) == expected
-        static.locator('.install-handoff summary').press('Enter')
-        expect(static.locator('.handoff-codes')).to_be_visible()
+        check_install_layout(static, 1366, 768)
+        resources = static.locator('#install-resources a').all()
+        assert resources, f'Missing footer resources for {app}'
+        for link in resources:
+            expect(link).to_be_visible()
+            expect(link).to_be_in_viewport(ratio=0.99)
+        check_popover(static, 'button.install-handoff', '#install-qr')
+        assert [link.get_attribute('href') for link in static.locator('.handoff-codes a').all()] == [
+            href for href, _ in expected
+        ]
         assert static.locator('.handoff-codes img').evaluate_all('images => images.map(i => i.src)') == images
+        for width, height in [(667, 375), (568, 320), (390, 844), (320, 568), (320, 480)]:
+            check_install_layout(static, width, height)
+        check_popover(static, 'button.install-help', '#install-resources')
+        check_install_layout(static, 320, 568, large_text=True)
 
     desktop.goto(url)
     toggle.click()

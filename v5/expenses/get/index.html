@@ -83,26 +83,48 @@
           </nav>
           <p class="install-availability">You can start a personal ledger on your device without an account.</p>
           <div class="install-tools">
-            <details class="install-handoff">
-    <summary>Scan with your phone</summary>
-    <div class="handoff-codes"><figure>
-        <img src="../../assets/install-codes/expenses-android.svg" alt="" width="164" height="164" loading="lazy">
-        <figcaption>Android · Google Play</figcaption>
-      </figure>
-      <figure>
-        <img src="../../assets/install-codes/expenses-ios.svg" alt="" width="164" height="164" loading="lazy">
-        <figcaption>iOS · App Store</figcaption>
-      </figure></div>
-  </details>
+            <button type="button" class="install-handoff" popovertarget="install-qr">Scan with your phone</button>
+            <section id="install-qr" popover aria-labelledby="handoff-title" aria-describedby="handoff-note">
+              <button type="button" class="install-dismiss" popovertarget="install-qr" popovertargetaction="hide" aria-label="Close QR codes">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M3 3l12 12M3 15 15 3" stroke="currentColor" stroke-width="1.5"/></svg>
+              </button>
+              <header class="handoff-cover">
+                <img src="../../assets/expenses-288.webp" width="64" height="64" alt="">
+                <h3 id="handoff-title"><span data-wordmark="expenses">Expenses<span class="name-dot" aria-hidden="true">.</span></span></h3>
+                <p id="handoff-note">Scan with your phone’s camera.</p>
+              </header>
+              <div class="handoff-codes">
+                  <a href="https://play.google.com/store/apps/details?id=com.glitchlabs.expenses" tabindex="0">
+                    <span class="handoff-frame"><img src="../../assets/install-codes/expenses-android.svg" alt="QR code" width="196" height="196" loading="lazy"></span>
+                    <span class="handoff-store">
+                      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="../../assets/store-marks.svg#android"></use></svg>
+                      Google Play <span aria-hidden="true">↗</span>
+                    </span>
+                    <span class="handoff-platform">Android</span>
+                  </a>
+                  <a href="https://apps.apple.com/us/app/expenses-gl/id6795235758" tabindex="0">
+                    <span class="handoff-frame"><img src="../../assets/install-codes/expenses-ios.svg" alt="QR code" width="196" height="196" loading="lazy"></span>
+                    <span class="handoff-store">
+                      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="../../assets/store-marks.svg#ios"></use></svg>
+                      App Store <span aria-hidden="true">↗</span>
+                    </span>
+                    <span class="handoff-platform">iOS</span>
+                  </a>
+              </div>
+            </section>
             <a class="install-story" href="../">Explore <span data-wordmark="expenses">Expenses<span class="name-dot" aria-hidden="true">.</span></span> <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>
     </main>
   <footer class="page-footer">
-    <nav aria-label="Expenses resources"><a href="../../expenses/support.html">Support</a> <a href="../../expenses/privacy.html">Privacy</a> <a href="../../expenses/delete-account.html">Delete account</a></nav>
-    <div><a href="../../">Back to the collection <span aria-hidden="true">↩</span></a>
-    <nav aria-label="Studio links"><a href="../../about.html">About</a> <a href="../../contact.html">Contact</a> <a href="https://github.com/acoaria4/gLitCh-Labs-Releases">GitHub <span aria-hidden="true">↗</span></a></nav></div>
+    <a href="../../">Collection <span aria-hidden="true">↩</span></a>
+    <button type="button" class="install-help" popovertarget="install-resources">Help &amp; policies <span aria-hidden="true">+</span></button>
+    <nav aria-label="Expenses resources" id="install-resources" popover>
+      <button type="button" class="install-dismiss" popovertarget="install-resources" popovertargetaction="hide" aria-label="Close resources">×</button>
+      <h2 class="install-help-title">Help &amp; policies</h2>
+      <a href="../../expenses/support.html">Support</a> <a href="../../expenses/privacy.html">Privacy</a> <a href="../../expenses/delete-account.html">Delete account</a> <a href="https://github.com/acoaria4/gLitCh-Labs-Releases">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
   </footer>
 </body>
 </html>

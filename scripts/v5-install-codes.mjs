@@ -8,21 +8,22 @@ import { html } from './v5-shell.mjs';
 const site = new URL('../v5/', import.meta.url);
 
 export function installCodes(id, stores) {
-  const figures = stores.map(store => {
+  return stores.map(store => {
     const path = installCodeAsset(id, store);
     const asset = readFileSync(new URL(path, site), 'utf8');
     if (!asset.includes(`data-destination="${html(store.href)}"`)) {
       throw new Error(`Stale QR code for ${id} on ${store.platform}. Run node scripts/v5-install-codes.mjs.`);
     }
-    return `<figure>
-        <img src="../../${path}" alt="" width="164" height="164" loading="lazy">
-        <figcaption>${[store.platform, store.label, store.status].filter(Boolean).map(html).join(' · ')}</figcaption>
-      </figure>`;
-  });
-  return `<details class="install-handoff">
-    <summary>Scan with your phone</summary>
-    <div class="handoff-codes">${figures.join('\n      ')}</div>
-  </details>`;
+    return `
+                  <a href="${html(store.href)}" tabindex="0">
+                    <span class="handoff-frame"><img src="../../${path}" alt="QR code" width="196" height="196" loading="lazy"></span>
+                    <span class="handoff-store">
+                      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="../../assets/store-marks.svg#${store.platform.toLowerCase()}"></use></svg>
+                      ${html(store.label)} <span aria-hidden="true">↗</span>
+                    </span>
+                    <span class="handoff-platform">${[store.platform, store.status].filter(Boolean).map(html).join(' · ')}</span>
+                  </a>`;
+  }).join('');
 }
 
 // Regenerate after changing a store URL: node scripts/v5-install-codes.mjs

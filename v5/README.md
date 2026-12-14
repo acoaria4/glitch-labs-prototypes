@@ -52,7 +52,9 @@ Lumen’s optics plate combines matching unlit and illuminated views of the same
 
 Each product hero and its dedicated download page share the same store destinations and availability labels. Expenses is public, AURA is in beta, and Lumen’s Android beta requires an invitation. The product footer links to the install page, support and policies. [Get Expenses](expenses/get/) · [Get AURA](aura/get/) · [Get Lumen](lumen/get/)
 
-On desktops with a fine pointer and at least 960 CSS pixels of width, **Scan with your phone** appears beside the product’s store links. The dialog pairs the app’s installation notes with two labelled QR codes loaded on demand. The page locks at the root so the hero keeps its width and scroll position. Phones keep the direct links. The dedicated download pages also offer the same QR codes on larger screens through a native disclosure that works without JavaScript.
+On desktops with a fine pointer and at least 960 CSS pixels of width, **Scan with your phone** appears beside the product’s store links. The dialog pairs the app’s installation notes with two labelled QR codes loaded on demand. The page locks at the root so the hero keeps its width and scroll position. Phones keep the direct links.
+
+The `/get/` pages keep both store links and availability notes on one screen at standard text sizes. Short landscape screens place the cover beside the links. Larger text and unusually small windows can scroll. **Help & policies** on narrow screens and **Scan with your phone** on larger screens use native popovers that work without JavaScript.
 
 After changing a store URL, run `node scripts/v5-install-codes.mjs` to regenerate the local codes, then rebuild the pages. The build checks each code’s recorded destination. With the preview running, use `python -X utf8 scripts/check-v5-downloads.py` to verify the store links, modal navigation and no-script fallback. Add `--webkit` to test in Playwright WebKit. [QR generator](../scripts/v5-install-codes.mjs)
 

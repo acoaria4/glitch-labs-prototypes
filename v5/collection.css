@@ -60,6 +60,14 @@ body:not([data-app]) .masthead::before {
 }
 /* Reserve the width of a conventional scrollbar while a dialog locks the page. */
 :root:has(body[data-app]) { scrollbar-gutter: stable; }
+/* Only tint the viewport. Touch, contrast modes and nested panels keep native defaults. */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) and (prefers-contrast: no-preference) {
+  :root:has(> body[data-app]) { scrollbar-width: thin; }
+  :root:has(> body[data-app='expenses']) { scrollbar-color: #ac9379 #191719; }
+  :root:has(> body[data-app='aura']) { scrollbar-color: #c89960 #271820; }
+  :root:has(> body[data-app='lumen']) { scrollbar-color: #ce7a96 #360c20; }
+  body[data-app] { scrollbar-color: auto; }
+}
 /* Product fields and metallic controls from the studio's product-themes.css. */
 body[data-app='expenses'] {
   --cover-photo: url('assets/expenses-world.webp');

@@ -14,6 +14,7 @@
   --edge: clamp(1rem, 4.8vw, 6rem);
   display: flex;
   flex-direction: column;
+  row-gap: clamp(12px, 2svh, 24px);
   color: var(--desk-text);
   background: var(--desk);
 }
@@ -28,7 +29,25 @@
   --key: #571734; --key-hover: #742044; --key-accent: #ffda9f;
 }
 .page-masthead, .page-footer { border-color: var(--desk-line); }
-.page-footer { margin-block-start: auto; }
+.page-masthead { min-height: min(var(--masthead-height), 11.5svh); padding-block: clamp(4px, 4svh - 20px, 13px); }
+.page-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-block: clamp(2px, 3svh - 16px, 16px);
+}
+.page-footer > nav {
+  position: static;
+  overflow: visible;
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  color: inherit;
+  background: transparent;
+}
 .page-masthead nav, .page-footer { color: var(--desk-muted); }
 .studio-shell .page-skip { background: var(--paper); color: var(--print); }
 
@@ -36,22 +55,22 @@
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
   width: min(calc(100% - 2 * var(--edge)), 86rem);
-  margin: clamp(1.5rem, 4.8svh, 4rem) auto clamp(2.2rem, 6svh, 5rem);
+  margin: auto;
   box-shadow: 0 1.1rem 2rem -.9rem #0006;
 }
 .install-cover {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  min-height: clamp(33rem, 70svh, 44rem);
+  min-height: min(70svh, 44rem);
 }
-.cover-caption { padding: clamp(1.8rem, 3.5vw, 4rem); }
+.cover-caption { padding: clamp(1.5rem, min(3.5vw, 4.5svh), 4rem); }
 .cover-caption h1 {
   margin: 0;
-  font: 500 clamp(5.25rem, 8.4vw, 9.5rem)/.88 var(--display);
+  font: 500 clamp(min(5.25rem, 10vw), min(8.4vw, 13svh), 9.5rem)/.88 var(--display);
   letter-spacing: -.058em;
 }
 .install-expenses .cover-caption h1 {
-  font: 600 clamp(3.75rem, 6.75vw, 7.5rem)/.98 Manrope, var(--body);
+  font: 600 clamp(min(3.75rem, 7.5vw), min(6.75vw, 11svh), 7.5rem)/.98 Manrope, var(--body);
   letter-spacing: -.083em;
 }
 .cover-caption p {
@@ -66,7 +85,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: center;
-  padding: clamp(2rem, 4.5vw, 5rem);
+  padding: clamp(2rem, 8svh - 1.6rem, 5rem) clamp(2rem, 4.5vw, 5rem);
   color: var(--print);
   background: var(--paper);
   border-inline-start: 1px solid rgb(70 45 30 / .34);
@@ -74,12 +93,12 @@
 .install-leaf-inner { width: min(100%, 31rem); margin-inline: auto; }
 .install-heading {
   display: flex; align-items: center; gap: clamp(.8rem, 1.3vw, 1.35rem);
-  margin-bottom: clamp(1.55rem, 3vw, 2.9rem);
+  margin-bottom: clamp(1rem, min(3vw, 8svh - 2rem), 2.9rem);
 }
 .install-seal img { display: block; width: clamp(2.8rem, 4vw, 4.1rem); height: auto; }
 .install-heading h2 {
   margin: 0;
-  font: 500 clamp(3.25rem, 5.3vw, 6.2rem)/.98 var(--display);
+  font: 500 clamp(3.25rem, min(5.3vw, 9svh), 6.2rem)/.98 var(--display);
   letter-spacing: -.055em;
 }
 .install-heading h2 em { font-weight: inherit; }
@@ -177,7 +196,7 @@
 .install-lumen :is(.store-medallion, .store-platform) { color: var(--key-accent); }
 .install-lumen .store-name { font-family: Outfit, var(--body); }
 .install-availability {
-  margin: 1.25rem 0 clamp(1.5rem, 3.2vw, 2.8rem);
+  margin: clamp(.8rem, 2.2svh, 1.25rem) 0 clamp(1rem, 8svh - 2rem, 2.8rem);
   font-size: .94rem; line-height: 1.55; color: var(--secondary); max-width: 43ch; text-wrap: balance;
 }
 .install-tools {
@@ -185,27 +204,158 @@
   padding-block-start: .45rem; border-top: 1px solid var(--rule);
   font-size: .88rem; line-height: 1.5;
 }
-.install-tools a, .install-handoff summary {
+.studio-shell button {
+  background: none; border: 0; color: inherit; font: inherit; cursor: pointer; padding: 0;
+}
+.install-tools a, .install-handoff, .install-help {
   display: inline-flex; gap: .5rem; align-items: center; min-height: 44px;
   cursor: pointer; text-underline-offset: .25em;
 }
-.install-handoff summary { list-style: none; }
-.install-handoff summary::-webkit-details-marker { display: none; }
-.install-handoff summary::before { content: '+'; font: 400 1.25rem/1 var(--body); }
-.install-handoff[open] { width: 100%; }
-.install-handoff[open] summary::before { content: '−'; }
-.handoff-codes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr)); gap: 1rem; padding: .65rem 0; }
-.handoff-codes figure { margin: 0; }
-.handoff-codes img { display: block; width: min(100%, 164px); height: auto; }
-.handoff-codes figcaption { font-size: .8rem; margin-top: .35rem; }
+.install-handoff::before { content: '+'; }
+.install-handoff::before, .install-help span { font: 400 1.25rem/1 var(--body); }
+.install-help, .install-dismiss, .install-help-title { display: none; }
+/* Keep direct download links in place while viewing the codes or policies.
+   Browsers without popovers keep the full resource list in the document. */
+@supports selector(:popover-open) {
+  @container studio-viewport (width < 56rem) {
+    .install-help { display: inline-flex; }
+    #install-resources:not(:popover-open) { display: none; }
+  }
+  .studio-shell [popover]:popover-open {
+    position: fixed;
+    inset: 0;
+    width: min(29rem, 92vw);
+    max-height: 92dvh;
+    overflow: auto;
+    margin: auto;
+    padding: 1.5rem;
+    border: 1px solid var(--rule);
+    outline: 1px solid var(--rule);
+    outline-offset: -7px;
+    border-radius: .5rem;
+    background: var(--paper);
+    color: var(--print);
+    box-shadow: 0 1.5rem 5rem #0006;
+  }
+  [popover]::backdrop { background: rgb(12 7 9 / .68); }
+  .studio-shell :popover-open > .install-dismiss {
+    display: grid; place-items: center; position: absolute; top: .65rem; right: .65rem;
+    width: 44px; height: 44px; font-size: 1.5rem;
+  }
+  #install-resources:popover-open { display: block; width: min(22rem, 92vw); padding-block: 1rem; }
+  #install-resources:popover-open .install-help-title { display: block; font: 500 1.7rem/1.25 var(--display); margin: 0 2rem .6rem 0; }
+  #install-resources:popover-open a { display: flex; border-top: 1px solid var(--rule); }
+  @media (max-height: 380px) {
+    #install-resources:popover-open { display: grid; width: min(28rem, 92vw); grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+    #install-resources:popover-open .install-help-title { grid-column: 1 / -1; }
+  }
+}
+@supports not selector(:popover-open) {
+  .install-handoff { display: none; }
+  #install-qr { width: 100%; }
+}
+/* Pair the app icon and wordmark above the two store codes. */
+#install-qr {
+  container: scanner / inline-size;
+  --scan-accent: var(--key-accent);
+  --scan-padding: clamp(16px, 3.6svh, 2rem);
+}
+.install-lumen #install-qr { --scan-accent: #923351; }
+#install-qr:popover-open {
+  width: min(36rem, 92vw);
+  padding: 0;
+  border: 0;
+  outline: 0;
+  border-radius: 1.4rem;
+  overscroll-behavior: contain;
+  box-shadow: 0 2rem 6rem #09030570, 0 .25rem 1.25rem #09030538;
+}
+#install-qr::backdrop { background: rgb(15 7 12 / .62); backdrop-filter: blur(6px); }
+#install-qr .install-dismiss {
+  z-index: 1;
+  border: 4px solid transparent;
+  border-radius: 50%;
+  background: #170f14bd padding-box;
+  color: #fff9f0;
+  outline-offset: -2px;
+}
+#install-qr .install-dismiss:is(:hover, :focus-visible) { background-color: #170f14; }
+.handoff-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32%;
+  background: radial-gradient(ellipse 38% 110% at 76% 50%, color-mix(in srgb, var(--desk-muted) 20%, transparent), transparent), var(--desk);
+  color: var(--desk-text);
+  padding: var(--scan-padding) 3.5rem var(--scan-padding) 2.25rem;
+}
+.handoff-cover img {
+  grid-area: 1 / 2 / 3;
+  place-self: center;
+  width: min(100%, clamp(52px, 12svh, 100px));
+  height: auto;
+  filter: drop-shadow(0 7px 9px #09030566);
+}
+.install-expenses .handoff-cover img { transform: scale(1.1); }
+#handoff-title { align-self: end; margin: 0; font-size: 2.8rem; line-height: 1.1; }
+.install-aura #handoff-title { font-size: 3.25rem; }
+.install-aura #handoff-title .name-dot { color: #da9d66; }
+#handoff-note { margin: .55rem 0 0; font-size: .95rem; text-wrap: balance; }
+.handoff-codes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: var(--scan-padding) 1rem;
+  text-align: center;
+}
+.handoff-codes a {
+  flex-direction: column;
+  gap: .25rem;
+  padding-inline: 1rem;
+  text-decoration: none;
+}
+.handoff-codes a + a { border-inline-start: 1px solid var(--rule); }
+.handoff-codes a:focus-visible { outline-color: var(--scan-accent); outline-offset: 0; }
+/* Leave the white margin inside each QR image clear of the viewfinder marks. */
+.handoff-frame { position: relative; width: min(100%, clamp(154px, 32svh, 196px)); margin-bottom: .8rem; }
+.handoff-frame img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.handoff-frame::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 1.5px solid var(--scan-accent);
+  border-radius: .85rem;
+  mask-image: linear-gradient(90deg, #000 11%, transparent 11% 89%, #000 89%),
+              linear-gradient(#000 11%, transparent 11% 89%, #000 89%);
+  mask-composite: intersect;
+}
+.handoff-store { display: flex; align-items: center; gap: .45rem; font: 500 1.15rem/1.3 var(--body); letter-spacing: -.03em; }
+.handoff-store svg { fill: currentColor; flex-shrink: 0; }
+.handoff-store span { color: var(--scan-accent); font-weight: 400; }
+.handoff-platform { color: var(--secondary); font-size: .87rem; }
+.handoff-codes a:is(:hover, :focus-visible) .handoff-store { color: var(--scan-accent); }
+@container scanner (width < 28rem) {
+  .handoff-cover { grid-template-columns: minmax(0, 1fr) 24%; padding-inline: 5cqi 64px; }
+  #handoff-title, .install-aura #handoff-title { font-size: min(2.5rem, 12cqi); }
+}
+@container scanner (width < 24rem) {
+  .handoff-codes { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .handoff-codes a + a { border: 0; }
+}
+@media (max-height: 520px) {
+  #install-qr { --scan-padding: .8rem; }
+  #handoff-title, .install-aura #handoff-title { font-size: 1.75rem; }
+  #handoff-note { margin-top: .2rem; font-size: .85rem; }
+  .handoff-frame { margin-bottom: .4rem; }
+}
 .install-story { margin-inline-start: auto; text-decoration: none; }
-.install-tools :is(summary, .install-story):is(:focus-visible, :active) { text-decoration: underline; }
-.page-footer > nav { border-color: var(--desk-line); }
+.install-tools :is(button, .install-story):is(:focus-visible, :active) { text-decoration: underline; }
 @media (hover: hover) and (pointer: fine) {
-  .install-tools summary:hover, .install-story:hover { text-decoration: underline; }
+  .install-handoff:hover, .install-help:hover, .install-story:hover { text-decoration: underline; }
   .install-stores a:hover { background: var(--key-hover); }
 }
 @media (prefers-reduced-motion: no-preference) {
+  #install-qr:popover-open { transition: opacity 160ms, transform 220ms var(--ease); }
+  @starting-style { #install-qr:popover-open { opacity: 0; transform: translateY(10px); } }
+  .handoff-store span { transition: transform 180ms var(--ease); }
+  .handoff-codes a:hover .handoff-store span { transform: translate(2px, -2px); }
   .install-stores a { transition: transform 160ms ease-out, background-color 160ms; }
   .install-stores a:active { transform: translateY(2px); }
 }
@@ -216,15 +366,15 @@
 .install-stores a:active .store-name { text-decoration: underline; text-underline-offset: .2em; }
 @media (max-width: 960px) and (min-width: 781px) {
   .install-page { grid-template-columns: 1fr 1fr; }
-  .install-leaf { padding: 3rem 1.85rem; }
+  .install-leaf { padding: min(3rem, 5svh) 1.85rem; }
   .install-lumen .install-leaf::before { inset: .8rem; }
   .install-lumen .store-platform { font-size: .76rem; }
   .cover-caption { padding: 2rem; }
 }
-@media (max-width: 780px) {
-  .install-page { grid-template-columns: minmax(0, 1fr); max-width: 36rem; margin-block: 1rem 2rem; }
-  .install-cover { min-height: clamp(12rem, 48vw, 17rem); }
-  .cover-caption { padding: 1.5rem 1.6rem; }
+@media (max-width: 780px), (max-height: 560px) {
+  .install-page { grid-template-columns: minmax(0, 1fr); max-width: 36rem; }
+  .install-cover { min-height: min(25svh, 17rem); }
+  .cover-caption { padding: clamp(.95rem, 6svh - 20px, 1.5rem) clamp(1rem, 5.5vw, 1.6rem); }
   .cover-caption h1 { font-size: clamp(3.75rem, 12vw, 5.5rem); }
   .install-expenses .cover-caption h1 { font-size: clamp(2.8rem, 10vw, 4.5rem); }
   .cover-caption p { font-size: .95rem; max-width: 29ch; margin-top: .7rem; }
@@ -246,13 +396,78 @@
   .install-lumen .install-leaf::before { inset: .6rem; }
   .install-lumen .install-leaf::after { height: 1.8rem; width: .95rem; right: 1.5rem; }
 }
-@media (max-width: 600px), (max-height: 550px) and (pointer: coarse) {
+@media (max-width: 600px), (max-height: 560px) and (max-width: 660px), (max-height: 560px) and (pointer: coarse) {
   .install-handoff { display: none; }
+  @supports not selector(:popover-open) {
+    #install-qr { display: none; }
+  }
   .install-story { margin-inline-start: 0; }
 }
 @media (max-width: 360px) {
-  .install-page { width: calc(100% - 1rem); margin-top: .5rem; }
+  .install-page { width: calc(100% - 1rem); }
   .install-tools { gap: .6rem; font-size: .82rem; }
+}
+/* On short screens take space from the margins and ornaments first. */
+@media (max-height: 720px) {
+  .page-masthead { min-height: min(var(--masthead-height), 10svh); padding-block: 4px; }
+  .install-heading { gap: .5rem; margin-bottom: clamp(.5rem, 4svh - 14px, 1rem); }
+  .install-availability { margin-block: clamp(.5rem, 4svh - 14px, 1rem); line-height: 1.4; }
+  .install-tools { padding-block-start: 0; }
+  .install-stores .store-option { padding-block: clamp(.5rem, 4svh - 14px, .95rem); }
+}
+@media (max-width: 780px) and (max-height: 830px), (max-height: 620px) {
+  .install-leaf { padding-block: clamp(.75rem, 6svh - 22px, 1.3rem) .4rem; }
+  .install-lumen .install-leaf { padding-block: 1.05rem .9rem; }
+  .install-seal img { width: 2rem; }
+  .install-heading h2 { font-size: clamp(2rem, 5.4svh, 2.35rem); }
+  .install-aura .install-heading { flex-direction: row; justify-content: center; }
+  .install-aura .install-seal { width: auto; }
+  .install-phases { display: none; }
+  .cover-caption p { font-size: .9rem; line-height: 1.35; margin-top: .5rem; }
+  .install-stores .store-option { gap: .35rem; }
+  .install-expenses .store-option { gap: .8rem; padding-block: .45rem; }
+}
+@media (max-height: 600px) {
+  .studio-shell[data-app] { row-gap: 8px; }
+  .page-masthead { min-height: 0; padding-block: 2px; }
+  .install-cover { min-height: min(22svh, 8rem); }
+  .install-stores .store-option { padding-block: .4rem; }
+  .install-availability { margin-block: .45rem; }
+}
+/* Use the long edge of a phone in landscape for the two halves of the spread. */
+@media (min-width: 540px) and (max-height: 560px) {
+  .install-page {
+    grid-template-columns: minmax(0, 1fr) max(55%, 296px);
+    width: min(calc(100% - 2rem), 66rem);
+    max-width: none;
+  }
+  .install-cover { min-height: calc(100svh - 126px); }
+  .cover-caption { padding: 1rem; }
+  .cover-caption h1 { font-size: clamp(2.35rem, 7vw, 3.5rem); }
+  .install-expenses .cover-caption h1 { font-size: clamp(2rem, 6vw, 3.25rem); }
+  .install-leaf { padding: .75rem 1.2rem .25rem; }
+  .install-lumen .install-leaf { padding: 1rem 1.2rem .7rem; }
+  .install-heading { margin-bottom: .4rem; }
+  .install-seal img { width: 1.65rem; }
+  .install-heading h2, .install-expenses .install-heading h2 { font-size: 1.65rem; }
+  .install-availability, .cover-caption p { font-size: .84rem; line-height: 1.3; }
+  .install-tools { font-size: .82rem; }
+  .install-lumen .store-option { padding-inline: .65rem .35rem; }
+  .install-stores .store-name { font-size: 1rem; }
+}
+/* On the shortest screens keep the install title for assistive technology. */
+@media (max-height: 380px), (max-width: 539px) and (max-height: 540px) {
+  .install-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .install-lumen .install-leaf::after { display: none; }
+}
+@media (max-height: 350px), (max-width: 539px) and (max-height: 515px) {
+  :is(.install-aura, .install-lumen) :is(.store-medallion, .store-arrow) { display: none; }
+  .install-expenses .store-option { padding-block: .2rem; min-height: 44px; }
+  .install-availability { margin-block: .35rem; }
+}
+/* Stack the spread for large text even if the physical screen is wide. */
+@container studio-viewport (width < 33rem) {
+  .install-page { grid-template-columns: minmax(0, 1fr); }
 }
 @container studio-viewport (min-width: 20rem) and (max-width: 24rem) {
   .install-lumen .store-option { padding-inline: .65rem .35rem; }
@@ -265,6 +480,7 @@
   .install-expenses .cover-caption h1 { font-size: min(2.8rem, 15vw); }
   .install-leaf { padding-inline: min(1.05rem, 5vw); }
   .install-heading { flex-wrap: wrap; }
+  .install-story { gap: .25rem; flex-wrap: wrap; }
   .install-expenses .install-leaf { background: var(--paper); }
   .install-lumen .install-leaf::before { display: none; }
   .install-heading h2 { font-size: clamp(1.6rem, 12vw, 2.4rem); }
@@ -272,5 +488,6 @@
 @media (forced-colors: active) {
   .install-stores .store-option { border: 2px solid LinkText; color: LinkText; }
   .install-stores .store-medallion svg { fill: LinkText; }
-  .handoff-codes img { forced-color-adjust: none; }
+  #install-qr:popover-open { border: 1px solid CanvasText; }
+  .handoff-codes img { forced-color-adjust: none; mix-blend-mode: normal; }
 }

@@ -1,9 +1,9 @@
 // Run with Node 22+ after changing the collection shell or shared product content.
 import { cp, mkdir, mkdtemp, readdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { coverAsset, pageMetadata, PHONE_COVER_MEDIA, products } from '../v5/page-meta.js';
+import { coverAsset, pageMetadata, PHONE_COVER_MEDIA, products, PUBLIC_BASE } from '../v5/page-meta.js';
 import { appWordmark, productDetails, storeLinks } from '../v5/stories.js';
-import { html, metadataHead, publicBase, rehearsal, shell, studioSignature, velvettLink, velvettUrl } from './v5-shell.mjs';
+import { html, metadataHead, rehearsal, shell, studioSignature, velvettLink, velvettUrl } from './v5-shell.mjs';
 import { downloadPages } from './v5-downloads.mjs';
 import { documentPages } from './v5-documents.mjs';
 import { studioPages } from './v5-studio.mjs';
@@ -119,7 +119,7 @@ function studioIdentity(meta) {
 
 function documentFor(id) {
   const app = products[id];
-  const meta = pageMetadata(id, publicBase);
+  const meta = pageMetadata(id);
   const heading = app ? 'h1' : 'h2';
   const rootPrefix = app ? '../' : './';
   // Fragments aren't sent to a static host. Resolve the old bookmarks before
@@ -211,14 +211,14 @@ if (rehearsal) {
   output = new URL(pathToFileURL(dir).href + '/');
   const locations = [...pages]
     .filter(([, content]) => content.includes('<meta name="robots" content="index,follow">'))
-    .map(([path]) => new URL(path.replace(/index\.html$/, ''), publicBase).href);
+    .map(([path]) => new URL(path.replace(/index\.html$/, ''), PUBLIC_BASE).href);
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${locations.map(url => `  <url><loc>${html(url)}</loc></url>`).join('\n')}
 </urlset>
 `;
   await writeFile(new URL('sitemap.xml', output), sitemap);
-  await writeFile(new URL('robots.txt', output), `User-agent: *\nAllow: /\nSitemap: ${publicBase}sitemap.xml\n`);
+  await writeFile(new URL('robots.txt', output), `User-agent: *\nAllow: /\nSitemap: ${PUBLIC_BASE}sitemap.xml\n`);
   for (const entry of await readdir(source, { withFileTypes: true })) {
     if (['assets', 'products', 'vendor', 'CNAME', '.nojekyll', 'googleb368479d645c4aab.html'].includes(entry.name)
         || /\.(js|css)$/.test(entry.name)) {

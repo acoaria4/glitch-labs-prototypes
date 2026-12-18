@@ -1,126 +1,78 @@
 <h1>Privacy Policy</h1>
-        <p class="meta">
-          <strong>Expenses</strong> by gLitCh Labs<br />
-          App ID: <code>com.glitchlabs.expenses</code><br />
-          Last updated: 8 August 2026
-        </p>
+<p class="meta">
+  <strong>Expenses</strong> by gLitCh Labs<br />
+  App ID: <code>com.glitchlabs.expenses</code>
+</p>
 
-        <p>
-          Expenses is a <strong>local-first</strong> personal and shared expense tracker. You can use
-          it entirely on your device. Optional sign-in unlocks cloud sync and shared groups across
-          devices. This policy explains what stays on-device, what is stored when you opt into cloud
-          features, and how to leave.
-        </p>
+<p>You can use Expenses without an account. Signing in turns on Personal sync and lets you join online groups. In versions with Business, <a href="#business-sync">Business sync</a> is on by default for each signed-in account on each device. You can pause it for one business or all of them.</p>
+<p>gLitCh Labs uses these records to run Expenses, restore your data and support the features you choose. We do not sell your personal or financial data or use it to target ads.</p>
 
-        <h2>1. Local-only use (no sign-in)</h2>
-        <p>
-          Without signing in, Expenses stores data only on your device (Capacitor Preferences on
-          Android/iOS; IndexedDB on the web), including:
-        </p>
-        <ul>
-          <li>Profile details you enter (such as display name)</li>
-          <li>Personal expenses, categories, budgets, and settings</li>
-          <li>Local shared groups, members, shared expenses, and settlements</li>
-          <li>Activity history generated from your actions in the app</li>
-          <li>Theme, currency, and backup preferences</li>
-        </ul>
-        <p>
-          In this mode, that data is not uploaded to gLitCh Labs servers. Optional JSON backups you
-          export stay under your control (device storage or wherever you save/share the file).
-        </p>
+<h2>1. Using Expenses without signing in</h2>
+<p>Expenses stores your entries on this device. They can include your name, expenses, income, budgets, categories, people, private groups, splits, settlements, activity, preferences and reminders. If your version includes Business, you can also keep separate records for your businesses.</p>
+<p>If you sign in later, Personal data and private groups can sync to your account. <strong>Businesses created while signed out stay separate on this device.</strong> Signing in does not automatically upload those businesses.</p>
+<p>Keep your own backup of anything stored only on the device. Uninstalling the app, erasing its data or losing the device can remove your only copy.</p>
 
-        <h2>2. Optional cloud sync (sign-in)</h2>
-        <p>
-          If you choose to sign in, Expenses uses a cloud account so you can sync a personal vault
-          and collaborate in shared groups. Cloud is optional; signing out returns you to local-only
-          use on that device (local data remains unless you reset the app).
-        </p>
-        <p>When signed in, we process:</p>
-        <ul>
-          <li>
-            <strong>Account identity</strong> — Google Sign-In provides identifiers such as email and
-            user id so we can authenticate you. (Apple Sign-In may be offered on iOS where required.)
-          </li>
-          <li>
-            <strong>Phone number</strong> — an E.164 phone you add for matching members when joining
-            shared groups. Verification may use a one-time code sent by SMS through our SMS provider
-            (for example Twilio) via our backend.
-          </li>
-          <li>
-            <strong>Personal vault</strong> — expenses, activity, categories, people, settings,
-            reminders, and related app data you sync.
-          </li>
-          <li>
-            <strong>Shared cloud groups</strong> — membership, shared expenses, settlements, and
-            contact names/phones you add for splits.
-          </li>
-          <li>
-            <strong>Display name</strong> — the name you set in the app (not overwritten by
-            Google/Apple full name once you have set one).
-          </li>
-        </ul>
-        <p>
-          Cloud data is hosted by our processor <strong>Supabase</strong>. When SMS OTP is enabled,
-          the SMS provider is a subprocessor for delivering verification codes. We do not sell your
-          personal or financial data. We do not use advertising SDKs. We do not currently include
-          third-party analytics or crash-reporting SDKs.
-        </p>
+<h2>2. Signing in and syncing</h2>
+<p>Supabase processes account and sync data on our behalf to authenticate users and store and restore records. The app connects to Supabase over HTTPS. Account and group access rules limit who can read and update records.</p>
+<ul>
+  <li><strong>Account.</strong> We use your Google or Apple account identifier, email when supplied, and display name to recognise your account. Sign in with Apple is available on supported iOS devices. An installation identifier helps us keep one device active for your account at a time. Signing in on a new phone can sign you out and clear local Personal data on the previous phone. <a href="support.html#changing-phones">Back up before switching devices</a>.</li>
+  <li><strong>Personal.</strong> Your private cloud backup can include expenses and income, amounts, dates, notes, categories, budgets, people, activity, settings, reminders and private group records. Private group member names and entries can sync without inviting the people you list.</li>
+  <li><strong>Online groups.</strong> Members can access the group roster, shared bills, splits, payments and settlements. The group can contain member names, phone numbers and, when linked to an account, an email address. Group access does not give members access to your private Personal or Business records.</li>
+</ul>
+<p>You enter and confirm your own phone number for group invitations. We match it to the number added by the group owner. We also update linked group details when you change your name or number. There is no SMS or WhatsApp verification. See <a href="#contacts">how adding people works</a>.</p>
 
-        <h2>3. Backups you choose to make</h2>
-        <p>
-          You may export a JSON backup or enable optional automatic local backups. Those files are
-          created on your device (or downloaded by you). We do not receive them unless
-          <em>you</em> choose to send a file to someone (for example by email or a cloud drive of your
-          own). Cloud sync is separate from file backup.
-        </p>
+<h3 id="business-sync" tabindex="-1">Business sync</h3>
+<p>Business sync saves existing records, new entries and unfinished drafts to your signed-in account so you can restore them. Each business has separate books. The information we save depends on what you enter.</p>
+<ul>
+  <li>Business names, currencies, invoice colours, resized logos and contact details.</li>
+  <li>Clients’ names and any email addresses, phone numbers or postal addresses you provide.</li>
+  <li>Drafts, invoice numbers, issue dates, services, amounts and the business and client details shown when each invoice was issued.</li>
+  <li>Payment instructions, which may include bank details or a payment address. These instructions also appear on invoices you share.</li>
+  <li>Payments received, outstanding balances, write-offs, reversals, other income, expenses, dates, descriptions and optional project or client references.</li>
+</ul>
+<p>Expenses records the payments you enter. It does not collect or transfer money. Only include details you have permission to store and sync. Never enter banking passwords, PINs or security codes.</p>
+<ul>
+  <li><strong>When creating a business,</strong> Cloud sync starts on if Business sync is enabled. You can turn it off on the currency screen before you create the business.</li>
+  <li><strong>For one business,</strong> open it and go to <strong>Home → Business settings → Cloud sync</strong>.</li>
+  <li><strong>For all businesses in this account on this device,</strong> choose <strong>Settings → Business sync → Turn off business sync</strong>. Personal sync and online groups continue independently.</li>
+  <li><strong>After an update,</strong> previous opt-outs stay in effect. If an older version saved businesses under your account without a sync choice, they stay local until you choose <strong>Enable sync for this account</strong>. Choose <strong>Keep on this device</strong> to leave sync off.</li>
+</ul>
+<p>While a business is paused, new edits stay on this device and changes from the cloud are not applied to that business here. Its existing cloud copy remains. When other businesses sync, the app may read and send back that existing copy unchanged. Resuming sync can upload edits made while sync was paused. If both copies changed, the app may report a <a href="support.html#sync-conflicts">sync conflict</a>. Turning account sync back on preserves individual business pauses. See <a href="#account-deletion">how to delete cloud data</a>.</p>
 
-        <h2>4. Permissions and device features</h2>
-        <p>Depending on platform and features you use, Expenses may request:</p>
-        <ul>
-          <li>
-            <strong>Internet</strong> — for optional sign-in, sync, and invites
-          </li>
-          <li>
-            <strong>Contacts</strong> — only when you pick people from your address book for
-            shared-group splits (on-device picker; we do not upload your full address book)
-          </li>
-          <li>Storage / preferences for on-device app data</li>
-          <li>Local notifications if you enable reminders</li>
-        </ul>
-        <p>
-          Core personal expense tracking does not require microphone, camera, or location. Camera or
-          photo library may be used later only for optional features you choose (for example receipt
-          capture) when those ship.
-        </p>
+<h2>3. Backups and files you share</h2>
+<p>Cloud sync and files you export are separate. JSON backups are readable and can include personal details, group member information and transaction history. Keep them somewhere private.</p>
+<ul>
+  <li><strong>Personal backups</strong> exclude businesses. Restoring an older Personal backup while signed in can remove synced expenses and income missing from that file. Save a current backup first. Online groups reload from the server.</li>
+  <li><strong>Business backups</strong> can include one or all businesses, including paused books. They exclude sync preferences. Restoring adds new businesses. If account sync is on, <strong>Sync restored businesses</strong> starts on for the entire import. Turn it off before confirming to keep those copies local.</li>
+  <li><strong>Activity PDFs, invoice PDFs and CSVs</strong> can contain financial records and other people’s details. Expenses prepares files on your device. Review the file and destination before saving or sharing it. Recipients and storage services you choose may keep their own copies.</li>
+</ul>
 
-        <h2 id="account-deletion">5. Sign out and account / cloud data</h2>
-        <p>
-          You can sign out in Settings. That disconnects cloud sync on that device. To request
-          deletion of your cloud account and associated cloud data, follow the steps on our
-          <a href="delete-account.html">Delete account</a>
-          page (email
-          <a href="mailto:glitchlabsio@gmail.com">glitchlabsio@gmail.com</a>
-          from the address used to sign in). We will process deletion requests within a reasonable
-          time. Local data can also be cleared with the in-app Reset option.
-        </p>
+<h2>4. Contacts and device features</h2>
+<h3 id="contacts" tabindex="-1">Adding people to groups</h3>
+<p><strong>Contacts permission is optional.</strong> If you choose Add from Contacts, Expenses reads accessible names and phone numbers on your device so you can choose people. Opening the picker does not upload your address book. You can enter details manually and share an invitation link without granting access.</p>
+<p>Before you add people to an online group, Expenses shows the names and phone numbers you selected or typed. When you choose <strong>Agree and add</strong>, Expenses saves that batch for upload to our server hosted by Supabase to identify members, match them when they join and sync the group. Group members can access those details. Cancelling leaves that batch unsaved and unsent. A different batch requires a new confirmation. Your entire address book is not uploaded.</p>
+<p>For a private group, you review names before adding them. They can be included in your private backup when you sign in. Adding those names does not send invitations.</p>
+<p>You can turn off Contacts access in your phone’s settings. This stops future access to your address book. Details already saved in a group remain there. To ask about correcting or removing them, <a href="#topic-8">contact us</a>.</p>
+<h3>Other features</h3>
+<ul>
+  <li><strong>Business logo.</strong> The app resizes the image you choose on your device. The resized logo can appear in synced records, backups and invoices. The rest of your photo library is not uploaded.</li>
+  <li><strong>Notifications.</strong> If enabled, reminders run on your device. A business reminder prompts you to review your books. It does not message clients.</li>
+  <li><strong>Connectivity.</strong> Sign-in, sync and online invitations use the internet. The app can also check the App Store or Google Play for updates while signed out. Recording a personal expense requires no microphone, camera or location access.</li>
+</ul>
 
-        <h2>6. Children</h2>
-        <p>
-          Expenses is not directed at children under 13. Do not use the app to store information about
-          children if you do not have authority to do so.
-        </p>
+<h2 id="account-deletion">5. Retention and deletion</h2>
+<p>We keep the records you sync while your account is active so you can use and restore them. Shared records can remain in other members’ groups after you leave. Deleting an individual entry can leave activity history or a record of the deletion for sync. Signing out manually stops sync on this device. Your account, local expenses and groups remain. <strong>Settings → Erase local data</strong> clears local data for the current account or signed-out workspace and leaves cloud copies in place.</p>
+<p>If your version offers in-app deletion, choose <strong>Settings → Delete account → Permanently delete account</strong> to remove your login, profile, device sessions, personal expenses and income, private cloud backup and all synced businesses, including paused cloud copies. <strong>Every group you own is deleted for all members.</strong> This also removes linked copies of those group bills from synced Personal records. After the server confirms deletion, the app clears this account’s data on the device, including unsynced business changes.</p>
+<p>In other people’s groups, shared amounts and splits remain under “Deleted member”. We remove the linked name, phone and email from the member record and corresponding copies in synced Personal backups. Free-text notes and files already shared can still identify someone.</p>
+<p>We keep limited internal identifiers and deletion confirmations to handle retries and help prevent older devices from restoring deleted groups or identities. These records contain no names, contact details or financial entries. Restricted recovery backups may retain earlier copies until those backups are replaced or removed.</p>
+<p>See <a href="delete-account.html">Delete your Expenses account</a> for the steps and what stays on other devices. You can also <a href="delete-account.html#without-app">request deletion by email</a>.</p>
 
-        <h2>7. Changes</h2>
-        <p>
-          If we change this policy in a material way, we will update this page and the “Last updated”
-          date. Store privacy questionnaires (Apple App Privacy / Google Play Data safety) are kept
-          aligned with this policy for the build you install.
-        </p>
+<h2>6. Children</h2>
+<p>Expenses is not directed at children under 13. Only enter information about a child if you have authority to do so.</p>
 
-        <h2>8. Contact</h2>
-        <p>
-          Privacy questions:
-          <a href="mailto:glitchlabsio@gmail.com">glitchlabsio@gmail.com</a>. Account deletion:
-          <a href="delete-account.html">Delete account</a>. Product issues:
-          <a href="mailto:glitchlabsio@gmail.com?subject=Expenses%20support">Email Expenses support</a>.
-        </p>
+<h2>7. Policy changes</h2>
+<p>We update this page when we make material changes to this policy.</p>
+
+<h2>8. Contact and website</h2>
+<p>For privacy questions or to ask about details someone added about you, contact gLitCh Labs at <a href="mailto:hello@theglitchlabs.com">hello@theglitchlabs.com</a>. For app help, visit <a href="support.html">Expenses support</a>. If you contact us, we use the email address, message and attachments you send to handle your request. Please remove sensitive information from screenshots.</p>
+<p>This site uses <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages</a>, which logs visitor IP addresses for security. When you open a group invitation, the website receives a URL containing the invitation token. The page uses the token to open the invitation in Expenses. Share that link only with the intended recipient.</p>

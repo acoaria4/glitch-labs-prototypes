@@ -1,8 +1,7 @@
 import { pageMetadata, products, PUBLIC_BASE } from '../v5/page-meta.js';
 
-// Production metadata is available only in the separate, local rehearsal build.
+// The root-mounted production rehearsal enables indexing for public routes.
 export const rehearsal = process.argv.includes('--stage-production');
-export const publicBase = rehearsal ? 'https://theglitchlabs.com/' : PUBLIC_BASE;
 
 export function html(value) {
   return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
@@ -75,8 +74,8 @@ export function shell({ path, title, description, appId, body, preloadImage, sty
   const activeLink = (href, label) =>
     `<a href="${root}${href}"${href === path.replace(/index\.html$/, '') ? ' aria-current="page"' : ''}>${label}</a>`;
   const meta = {
-    ...pageMetadata(appId, publicBase), title, description,
-    url: new URL(path.replace(/index\.html$/, ''), publicBase).href,
+    ...pageMetadata(appId), title, description,
+    url: new URL(path.replace(/index\.html$/, ''), PUBLIC_BASE).href,
   };
   const resources = app && footerResources ? app.product.resources.map(r => activeLink(r.href, r.label)).join(' ') : '';
   const productNav = resources && !installPage

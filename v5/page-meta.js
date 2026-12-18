@@ -2,7 +2,7 @@ import { expensesProduct } from './products/expenses.js';
 import { auraProduct } from './products/aura.js';
 import { lumenProduct } from './products/lumen.js';
 
-export const PUBLIC_BASE = 'https://acoaria4.github.io/glitch-labs-prototypes/v5/';
+export const PUBLIC_BASE = 'https://theglitchlabs.com/';
 export const PHONE_COVER_MEDIA = '(max-width: 600px) and (max-aspect-ratio: 1/1)';
 
 export function coverAsset(id, phone) {

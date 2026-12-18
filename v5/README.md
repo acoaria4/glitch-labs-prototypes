@@ -69,11 +69,11 @@ python -X utf8 scripts/check-site.py
 python -X utf8 scripts/check-v5-release.py
 ```
 
-Add `--reference v1` to compare routes, document text, links, anchors, store URLs and hosting files with the archived studio. The checker allows the reviewed changes from private issue trackers to support email. The build and default checks are self-contained. [Page generator](../scripts/build-v5-pages.mjs) · [Release checks](../scripts/check-v5-release.py)
+Add `--reference v1` to compare routes, document text, links, anchors, store URLs and hosting files with the archived studio. The checker retains the support email edits and pins the four replacement Expenses articles in `EXPENSES_ARTICLES`. If an article changes, review the wording and link destinations in its source and rendered page before replacing just its digest with the value printed by the check. Keep the archived files unchanged. The build and default checks are self-contained. [Page generator](../scripts/build-v5-pages.mjs) · [Release checks](../scripts/check-v5-release.py)
 
 ## Rehearse promotion locally
 
-The versioned pages use the tester URLs and `noindex,nofollow`. Run `node scripts/build-v5-pages.mjs --stage-production` to generate a standalone copy in a fresh, ignored `.cache/v5-rehearsal-*` directory. Its root contains the production canonical and social URLs, browser modules, assets, policies, invitation handler, original Google ownership file, `CNAME` and `.nojekyll`. The invitation and 404 retain `noindex`.
+Both builds use `https://theglitchlabs.com/` for canonical and social URLs. The tester pages use `noindex,nofollow`. Run `node scripts/build-v5-pages.mjs --stage-production` to generate a standalone copy in a fresh, ignored `.cache/v5-rehearsal-*` directory. Its root contains the browser modules, assets, policies, invitation handler, original Google ownership file, `CNAME` and `.nojekyll`. The invitation and 404 use `noindex` in production as well.
 
 Pass the printed directory to `python scripts/check-v5-release.py --production --root <directory>` or `python scripts/serve-v5.py --directory <directory> --port 8096` to test the root-mounted build. Publishing that directory to the live domain is a separate release step.
 

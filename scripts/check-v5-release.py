@@ -1,5 +1,6 @@
 """Check the studio's public routes, downloads, documents and hosting identity."""
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -10,7 +11,7 @@ from xml.etree import ElementTree
 
 
 REPO = Path(__file__).resolve().parents[1]
-PREVIEW = 'https://acoaria4.github.io/glitch-labs-prototypes/v5/'
+TESTER_URL = 'https://acoaria4.github.io/glitch-labs-prototypes/v5/'
 PRODUCTION = 'https://theglitchlabs.com/'
 GOOGLE = 'googleb368479d645c4aab.html'
 IDENTITY = {
@@ -30,17 +31,18 @@ ROUTES = {'index.html', 'about.html', 'contact.html'} | DOCUMENTS | {
 }
 STORE_HOSTS = {'play.google.com', 'apps.apple.com', 'testflight.apple.com'}
 
-# The archived studio used private issue trackers. Keep the reference comparison
-# exact everywhere except these approved contact changes.
+# v1 remains immutable. Pin the replacement Expenses articles independently of
+# the build inputs, including the order and destinations of links. Review each
+# changed article before updating a digest. Keep checking all archived anchors.
+EXPENSES_ARTICLES = {
+    'expenses/delete-account.html': '5d069b3e6b38497cedd66235bdc210d8bb81d028e072cbc1170dc92a7b51b040',
+    'expenses/invite.html': '6df8f1f37aa0f4081369cc9f539fd64995b9a6bec0d2eccab0d5723a22697730',
+    'expenses/privacy.html': 'eb1eefc949818d05dd75be8d7f54ae4d55a5155dc05dde45f14f2f634738b1cd',
+    'expenses/support.html': 'd656fc831812b3329c4e10178b2daeeaceaf2fc5c647270a602132c5a3ddefdd',
+}
+
+# Other archived articles retain their original text with the support edits below.
 SUPPORT_EDITS = {
-    'expenses/support.html': [
-        ('Last updated: 8 August 2026', 'Last updated: 13 December 2026'),
-        ('Open an issue on GitHub (preferred): github.com/acoaria4/expenses-by-glitchlabs/issues',
-         'Email Expenses support ↗'),
-    ],
-    'expenses/privacy.html': [
-        ('Product issues: github.com/acoaria4/expenses-by-glitchlabs/issues', 'Product issues: Email Expenses support'),
-    ],
     'aura/support.html': [
         ('You can also report an issue on GitHub . Keep personal information out of public reports.', ''),
     ],
@@ -51,7 +53,7 @@ SUPPORT_EDITS = {
     ],
 }
 RETIRED_TRACKERS = {
-    'https://github.com/acoaria4/expenses-by-glitchlabs/issues': 'mailto:glitchlabsio@gmail.com?subject=Expenses%20support',
+    'https://github.com/acoaria4/expenses-by-glitchlabs/issues': None,
     'https://github.com/acoaria4/aura/issues': None,
     'https://github.com/acoaria4/lumen/issues': None,
 }
@@ -167,9 +169,10 @@ def check_product(app, pages, base):
             require(urljoin(base, f'{app}/{name}.html') in links, f'{path}: missing local {name} link')
     deletion = 'data-controls' if app == 'aura' else 'delete-account'
     label = 'AURA' if app == 'aura' else app.title()
-    support = f'mailto:glitchlabsio@gmail.com?subject={label}%20support'
+    contact = 'hello@theglitchlabs.com' if app == 'expenses' else 'glitchlabsio@gmail.com'
+    support = f'mailto:{contact}?subject={label}%20support'
     require(support in pages[f'{app}/support.html'].article_links, f'{app}: support email')
-    email = f'mailto:glitchlabsio@gmail.com?subject={label}%20account%20deletion%20request'
+    email = f'mailto:{contact}?subject={label}%20account%20deletion%20request'
     require(email in pages[f'{app}/{deletion}.html'].links, f'{app}: private deletion request link')
 
 
@@ -197,7 +200,12 @@ def compare_reference(reference, root, pages):
         old, new = Page(reference / path), pages[path]
         if path in DOCUMENTS or path in ('about.html', 'contact.html'):
             require(old.ids.keys() <= new.ids.keys(), f'{path}: missing release IDs {old.ids.keys() - new.ids.keys()}')
-        if path in DOCUMENTS:
+        if path in EXPENSES_ARTICLES:
+            article = json.dumps([new.article_text, new.article_links]).encode()
+            digest = hashlib.sha256(article).hexdigest()
+            require(digest == EXPENSES_ARTICLES[path],
+                    f'{path}: review changed wording or links before updating the article digest ({digest})')
+        elif path in DOCUMENTS:
             wording = ' '.join(old.article_text)
             links = old.article_links
             if path in SUPPORT_EDITS:
@@ -240,7 +248,7 @@ def report_source_revisions():
     with Path(summary).open('a', encoding='utf-8') as output:
         print('### Studio revisions\n', file=output)
         print(f'- Production build source `{source}`', file=output)
-        print(f'- [Tester branch]({PREVIEW}) (`main`) `{tester}`', file=output)
+        print(f'- [Tester branch]({TESTER_URL}) (`main`) `{tester}`', file=output)
         if source != tester:
             print('\nVerify the preview revision before comparing the two sites.', file=output)
 
@@ -252,12 +260,11 @@ def main():
     parser.add_argument('--reference', type=Path, help='Also compare published pages to this release checkout')
     args = parser.parse_args()
     root = args.root.resolve()
-    base = PRODUCTION if args.production else PREVIEW
     for name, expected in IDENTITY.items():
         require((root / name).read_bytes() == expected, f'{name}: incorrect public hosting file')
     pages = {path: Page(root / path) for path in sorted(ROUTES | {'404.html'})}
     for path, page in pages.items():
-        check_metadata(page, path, base, args.production, root)
+        check_metadata(page, path, PRODUCTION, args.production, root)
     check_studio_identity(pages['index.html'])
     if args.production:
         check_sitemap(root, pages)
@@ -270,7 +277,7 @@ def main():
     require('account-deletion' in pages['expenses/privacy.html'].ids, 'Expenses: privacy deletion bookmark')
     require({'studio', 'home', *RESOURCES} <= pages['index.html'].ids.keys(), 'Collection: legacy bookmarks')
     for app in RESOURCES:
-        check_product(app, pages, base)
+        check_product(app, pages, PRODUCTION)
     check_invite(pages[INVITE], root)
     if args.reference:
         compare_reference(args.reference.resolve(), root, pages)

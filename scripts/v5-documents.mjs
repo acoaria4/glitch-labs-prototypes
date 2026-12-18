@@ -5,10 +5,10 @@ import { shell } from './v5-shell.mjs';
 
 // Keep search and share summaries separate from the published document text.
 const descriptions = {
-  'expenses/support.html': 'Get help restoring an Expenses backup, syncing across devices or reporting a problem to the studio.',
-  'expenses/privacy.html': 'See what Expenses stores on your device, how optional cloud sync works and how to request deletion of your data.',
-  'expenses/delete-account.html': 'Request deletion of your Expenses account and cloud data. Check what may remain and how to sign out without deleting your account.',
-  'expenses/invite.html': 'Open your invitation to join a shared group in Expenses, download the app or get help with the invitation link.',
+  'expenses/support.html': 'Get help with Expenses backups, group invitations, business sync, invoices, payments and moving to a new phone.',
+  'expenses/privacy.html': 'Learn what Expenses stores on your device and in Supabase, who can see group details, how Business sync works and how to delete your data.',
+  'expenses/delete-account.html': 'Delete your Expenses account in Settings or request deletion without the app. See what happens to your businesses, groups and saved files.',
+  'expenses/invite.html': 'Join a shared group in Expenses with the invited phone number, install the app or get help with your invitation.',
   'aura/support.html': 'Check the birth details and location used in an AURA chart, manage saved profiles or ask for help with a purchased report.',
   'aura/privacy.html': 'Learn how AURA uses birth details to calculate charts, where it stores profiles and how to control optional cloud backups.',
   'aura/data-controls.html': 'Export or import AURA horoscopes, manage cloud backups, clear the local cache or request account deletion.',

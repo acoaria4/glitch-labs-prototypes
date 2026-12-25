@@ -47,8 +47,9 @@ Open the [version directory](http://127.0.0.1:8089/). No build step or package i
 | [v3](v3/README.md) | Portal, Signal, Orbit, and Nocturne / Folio / Chroma studies | Six direction tabs, nineteen current styles; eight earlier logo treatments under Drafts |
 | [v4](v4/README.md) | The app collection | Local hero preview for Expenses, AURA, and Lumen |
 | [v5](v5/README.md) | The Everyday Collection | Scroll-led stories for Expenses, AURA, and Lumen |
+| [v6-c](v6-c/README.md) | The studio’s light | Three app icons on draped black satin; each opens a live-lit story in its own colours |
 
-Preview routes are `/v1/`, `/v2/`, `/v3/`, `/v4/`, and `/v5/`. After starting the server, open the [V4 hero](http://127.0.0.1:8089/v4/) or [The Everyday Collection](http://127.0.0.1:8089/v5/). Each version keeps its runtime resources in its own directory. The catalog uses v2's local fonts and favicon.
+Preview routes are `/v1/`, `/v2/`, `/v3/`, `/v4/`, `/v5/`, and `/v6-c/`. After starting the server, open the [V4 hero](http://127.0.0.1:8089/v4/) or [The Everyday Collection](http://127.0.0.1:8089/v5/). Each version keeps its runtime resources in its own directory. The catalog uses v2's local fonts and favicon.
 
 ## Structure
 
@@ -63,6 +64,7 @@ v2/                         Cinematic studio prototype and local dependencies
 v3/                         Spatial concepts, visual picker, and local assets
 v4/                         App collection hero and local assets
 v5/                         The Everyday Collection and local assets
+v6-c/                       Live-lit table, its renderer, and local assets
 drafts/round-01/            Archived Blue, Dark, and Color explorations
 ```
 

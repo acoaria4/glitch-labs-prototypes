@@ -40,7 +40,7 @@ const beat = {
         <label class="slider"><span>Lunar day <output id="day">1</output> of 30</span><input id="lunar" type="range" min="0" max="360" step="1" value="0"></label>
         <button type="button" class="quiet" id="tonight">Show tonight’s Moon</button></section>`,
   lumen: `
-      <section class="panel" data-beat="1"><h3 class="cast" id="question">Which colour bends least?</h3>
+      <section class="panel" data-beat="1"><h3 class="cast flat" id="question">Which colour bends least?</h3>
         <div class="choices" role="group" aria-labelledby="question"><button type="button" data-colour="red">Red</button><button type="button" data-colour="green">Green</button><button type="button" data-colour="violet">Violet</button></div>
         <p id="answer" aria-live="polite">White light goes in on one side. Look at where each colour comes out, then pick one.</p></section>
       <div class="rays" aria-hidden="true"><span>Red</span><span>Violet</span></div>`,
@@ -48,7 +48,7 @@ const beat = {
 const chapter = ([id, a]) => `
   <article class="chapter" id="${id}" data-route="${id}" aria-labelledby="${id}-name">
     <div class="track"><div class="stage">
-      <section class="panel" data-beat="0">${icon(id, 88)}<h2 class="cast${id === 'expenses' ? ' flat' : ''}" id="${id}-name" tabindex="-1">${a.name}${id === 'expenses' ? '<i>.</i>' : ''}</h2>
+      <section class="panel" data-beat="0">${icon(id, 88)}<h2 class="cast${id === 'aura' ? '' : ' flat'}" id="${id}-name" tabindex="-1">${a.name}${id === 'aura' ? '' : '<i>.</i>'}</h2>
         <p class="lead">${a.intro}</p>${stores(a)}${id === 'aura' ? '\n        <p class="tonight" hidden>Lit as it is right now: <span></span></p>' : ''}${id === 'expenses' ? '\n        <button type="button" class="quiet cue" data-cue="1.2">Split a ₹180 lunch</button>' : ''}</section>${beat[id]}
     </div></div>
     <section class="more"><h3>${a.title}</h3>

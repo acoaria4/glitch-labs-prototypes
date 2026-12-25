@@ -70,6 +70,14 @@ export function traceBeams(lamp, prism) {
       if (any) { faces.set([i, j], pairs * 2); exits.push({ i, j, out }); pairs++; }
     }
   }
+  if (prism.lock > .5 && pairs > 1) { // on the optics bench only the strongest way through counts, so there is always one clear spectrum
+    const weight = k => { let w = 0; for (let i = 0; i < WAVELENGTHS; i++) w += Math.hypot(beam[(k * WAVELENGTHS + i) * 4 + 2], beam[(k * WAVELENGTHS + i) * 4 + 3]); return w; };
+    const reach = k => { // how much of the glass the middle ray has to spare on the face it enters and the one it leaves by
+      const e = exits[k], o = e.out.find(Boolean), f = normals[e.i], g = normals[e.j], from = d0.map(v => v * prism.a / (d0[0] * f[0] + d0[1] * f[1]));
+      return Math.max(Math.abs(from[1] * f[0] - from[0] * f[1]), Math.abs(o.at[1] * g[0] - o.at[0] * g[1])) < prism.a * 1.74 ? 1 : 0; };
+    let best = 0; for (let k = 1; k < pairs; k++) if (reach(k) * 100 + weight(k) > reach(best) * 100 + weight(best)) best = k;
+    beam.copyWithin(0, best * WAVELENGTHS * 4, (best + 1) * WAVELENGTHS * 4); faces.copyWithin(0, best * 2, best * 2 + 2); exits.splice(0, exits.length, exits[best]); pairs = 1;
+  }
   const mid = glassIndex(560);
   return { normals, beam, faces, pairs, exits, dir: [d0[0], d0[1], tan, (sin / mid) / Math.sqrt(1 - (sin / mid) ** 2)] };
 }
@@ -279,10 +287,11 @@ export async function createEngine(canvas, { moon, icons, satin, maxScale = 1.6,
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, cast.w, cast.h, 0, gl.RED, gl.UNSIGNED_BYTE, cast.data); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
     },
     textAspect: () => text.h / text.w,
-    render(s, moving, name) {
+    render(s, moving, name, drifting) {
       const pScene = name === 'studio' && places.all || places[name] || places.all; if (!pScene) return; // the studio's story passes every object, but opens without them
       if (!targets || gl.isContextLost()) return;
-      still = moving ? 0 : still + 1; frame++;
+      still = moving ? 0 : drifting ? Math.min(still + 1, 6) : still + 1; frame++;
+      const hue = moving ? .5 : (frame * 5 % 8 + .5) / 8; // each frame looks through the glass in slightly different colours, so its fringes blend like real ones
       const { raw, sum, glow } = targets, cam = basis(s.eye, s.target), beams = traceBeams(s.lamp, s.prism);
       const face = basis(s.moon.pos, s.eye), right = face[0].map(v => -v); // the Moon keeps one side toward us
       const ty = s.coin.yaw, tx = s.coin.tip, cy = Math.cos(ty), sy = Math.sin(ty), cx = Math.cos(tx), sx = Math.sin(tx);
@@ -295,7 +304,7 @@ export async function createEngine(canvas, { moon, icons, satin, maxScale = 1.6,
         uCoinPos: s.coin.pos, uCoinRot: [cy, 0, -sy, sy * sx, cx, cy * sx, sy * cx, -sx, cy * cx], uCoinR: s.coin.r, uCoinH: s.coin.h, uCoinN: s.coin.shares, uCoinGap: s.coin.gap, uCoinTint: s.coin.tint, uCoinMirror: s.coin.mirror,
         uMoonPos: s.moon.pos, uMoonR: s.moon.r, uMoonRot: [...right, ...face[1], ...face[2]], uMoonGlow: s.moon.glow, uSunMix: s.moon.sun,
         uSun: [0, 1, 2].map(i => right[i] * Math.sin(s.moon.phase) - face[2][i] * Math.cos(s.moon.phase) + face[1][i] * .05),
-        uPrismPos: s.prism.pos, uPrismA: s.prism.a, uPrismH: s.prism.h, uBeamDir: beams.dir, uBeamGain: s.prism.gain, uSlit: s.slit, uIor: [640, 545, 450].map(glassIndex),
+        uPrismPos: s.prism.pos, uPrismA: s.prism.a, uPrismH: s.prism.h, uBeamDir: beams.dir, uBeamGain: s.prism.gain, uSlit: s.slit, uIor: [600 + 70 * hue, 510 + 70 * hue, 435 + 60 * hue].map(glassIndex), uTime: s.time || 0,
         uTextRect: s.text.rect, uTextH: s.text.h, uTextFoot: s.text.foot, uTextBound: s.text.bound, uTextRange: TEXT_RANGE * s.text.rect[2] * 2 / text.w, uTextColor: s.text.color,
         uSilk: s.silk.turn, uSilkAt: [...s.silk.at, s.silk.on], uSheen: s.sheen || [0, 0, 0],
         uDial: s.dial, uDialAt: s.moon.pos,

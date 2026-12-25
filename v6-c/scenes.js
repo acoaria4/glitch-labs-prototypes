@@ -101,11 +101,12 @@ export function compose(aspect, height) {
   const moonDial = put({ ...night, ...camera([mx, .55, mz], pick(7.9, 13), pick(.62, .74)), shift: pick([aspect * .36, .05], [0, small ? .50 : .40]), moon: { pos: moonAt, r: .95, sun: 1, glow: 1 }, dial: [pick(1.85, 1.42), 1, 0, 0] }, { ...hero, y: hero.y - pick(.05, 0), w: hero.w * pick(.94, 1) });
   const moonEnd = put({ ...night, ...camera([mx, .9, mz], pick(9.4, 14), .5), shift: pick([aspect * .66, .42], [.25, .98]), moon: { pos: moonAt, r: .95, sun: 1, glow: .55 } }, null);
 
-  // Lumen: blush paper, so the spectrum stays true, and enamel lettering.
-  const day = { ...plain, ground: [.74, .60, .60], ambient: [.295, .272, .275], sky: [.37, .35, .36], lampPower: 17, lampColor: [1, .93, .84], mark: [0, 1.75, 2.7], grain: .8, coin: { pos: offL(.92) }, moon: { pos: offR(1.05) }, text: { h: .07, color: [.70, .006, .115], metal: .10, dotColor: GOLD }, lampGlow: .4 };
-  const prismHero = put({ ...day, ...camera([px, .62, pz], pick(7.3, 9.8), pick(.56, .60)), shift: sideways, lamp: [px + 1.9, 2.5, pz - 2.9], reach: [px - 4, px + 3.6, pz - 3.2, pz + 4], slit: [.2, 0], prism: { gain: 5 } }, hero, beside(2));
-  const prismAsk = put({ ...day, ...camera([px, 0, pz], pick(8.4, 14), pick(1.20, 1.24)), shift: pick([aspect * .36, -.02], [.17, .33]), lamp: [px + 3.65, 2.35, pz - 1.0], follow: 0, orbit: 1, lampGlow: .15, mark: [0, 1.75, 2.7], ground: [.70, .60, .602], ambient: [.575, .555, .56], slit: [.055, 1], prism: { gain: 12, lock: 1 } }, { ...hero });
-  const prismEnd = put({ ...day, ...camera([px, 0, pz], pick(9.6, 14), 1.0), shift: pick([aspect * .62, .30], [.1, .98]), lamp: [px + 2.4, 3.2, pz - 2.6], follow: .4, lampPower: 13, lampGlow: 0, mark: [0, 1.75, 2.7], ambient: [.50, .49, .50], reach: [px - 4, px + 3, pz - 3, pz + 3], slit: [.2, 0], prism: { gain: 5 } }, null);
+  // Lumen: a dark stage, so the only colour is the light itself. A thin white beam meets cut glass and leaves as a spectrum.
+  const from = pick([-6.2, 2.1, -1.5], [3.65, 1.75, -1.0]), beam = [px + from[0], from[1], pz + from[2]]; // it comes in behind the words, and the colours leave away from them
+  const stage = { ...plain, ground: [.024, .0125, .020], ambient: [.150, .112, .138], sky: [.20, .150, .185], lampPower: pick(62, 26), lampColor: [1, .97, .94], lampSize: .10, mark: [0, 1.75, 2.7], grain: .7, lamp: beam, follow: 0, orbit: 1, lampGlow: 0, bloom: .34, slit: [.075, 1], coin: { pos: offL(.92) }, moon: { pos: offR(1.05) }, prism: { a: .47, h: 1.15, gain: 46, lock: 1 } };
+  const prismHero = put({ ...stage, ...camera([px, .35, pz], pick(7.0, 10.4), pick(.74, .86)), shift: pick([aspect * .30, .10], [.02, .46]), lamp: [beam[0], beam[1], beam[2] - pick(short ? 2.7 : 1.5, 0)] }, null, pick(beside(2), { i: 2, x: .055 + .105 * narrow, y: .535, w: .21 * narrow, turn: .14 }));
+  const prismAsk = put({ ...stage, ...camera([px, 0, pz], pick(7.6, 13), pick(1.16, 1.22)), shift: pick([aspect * .22, .16], [.17, .36]) }, null);
+  const prismEnd = put({ ...stage, ...camera([px, 0, pz], pick(9.6, 14), 1.0), shift: pick([aspect * .62, .30], [.1, .98]), lampPower: pick(1.8, .8) }, null); // turned down, so the words that follow stay easy to read
 
   // The studio's own story glides along the home table, from its icon to each of the three.
   const visit = (x, z, o = {}, title = {}) => {

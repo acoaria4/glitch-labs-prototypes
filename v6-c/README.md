@@ -1,12 +1,12 @@
 # The studio’s light
 
-The opening shows three app icons pressed into draped black satin, with the studio’s signature above and Velvett below. Reaching for an icon lifts it off the cloth. Choosing it carries the icon into its own page, where the app’s object appears. The scene is drawn live in WebGL2 with no libraries.
+The opening shows three app icons pressed into draped black satin, with the studio’s signature above and Velvett below. The cloth moves slowly and rises a little under the pointer; the icons weigh it down. Reaching for an icon lifts it off the cloth. Choosing it carries the icon into its own page, where the app’s object appears. The scene is drawn live in WebGL2 with no libraries.
 
 | App | Object | What it does |
 | --- | --- | --- |
 | Expenses | A leather ledger, then a brass coin | The app’s icon lands on the ledger’s cover and becomes its raised mark. Scroll to the coin beside it, then cut a ₹180 lunch between two to six people. |
 | AURA | The Moon | Opens at tonight’s phase and lights the table by itself. Scroll or drag through the 30 lunar days. |
-| Lumen | A glass prism | Splits the lamp into a spectrum. Pick which colour bends least and see the angles. |
+| Lumen | A cut-glass prism | A thin white beam enters the glass and leaves as a spectrum on a dark stage. Pick which colour bends least and see the angles. |
 
 The studio page crosses the same table and stops at each app with the question behind it. The pointer is a lamp there, and it casts the studio’s 33 dots. Every page shares one header: Menu, the studio’s signature, and Studio.
 
@@ -18,7 +18,7 @@ The studio page crosses the same table and stops at each app with the question b
 | Studio | Black leather | Cormorant Garamond, italic and capitals | DM Sans |
 | Expenses | Espresso, black leather, and gold | Manrope SemiBold | Manrope |
 | AURA | Bronze and ivory | Cormorant Garamond | DM Sans |
-| Lumen | Blush and magenta | Outfit | Manrope |
+| Lumen | Near-black plum; the light brings the colour, and buttons are magenta | Outfit | Manrope |
 
 Table and lamp colours are in `scenes.js`. Page colours and fonts are at the top of `style.css`.
 
@@ -43,8 +43,8 @@ python -m http.server 8097 --bind 127.0.0.1 --protocol HTTP/1.1
 
 ## Behaviour
 
-- Daylight comes in once as the opening loads, then holds still. It shifts slightly with the pointer. Each icon’s colour shows only inside its own shadow.
-- Rendering stops once the picture settles, and resolution drops on slower graphics hardware.
+- Daylight comes in once as the opening loads. Each icon’s colour shows only inside its own shadow.
+- Away from the two moving scenes, rendering stops once the picture settles. Resolution drops on slower graphics hardware.
 - With reduced motion, scenes change without a flight and nothing drifts.
 - Without JavaScript or WebGL2, the page becomes a plain document with every app, store link, and policy link. The lunar dial and colour question are left out.
 - Escape closes the menu or returns to the opening. Browser Back and direct links such as `#aura` work.
@@ -56,3 +56,7 @@ The Moon’s phase uses the main terms from Jean Meeus’s *Astronomical Algorit
 ## Sources
 
 The Moon’s surface and relief come from NASA’s Lunar Reconnaissance Orbiter (LROC and LOLA), baked by `scripts/v6-c-bake-moon.py`. The icon tiles use the supplied icon sheet, with a relief and metal map baked by `scripts/v6-c-bake-icons.py`. The black satin on the home page is the satin from v5, graded and smoothed by `scripts/v6-c-bake-satin.py`; run it again to change the cloth’s colour. Cormorant Garamond, DM Sans, Manrope, and Outfit are self-hosted with their Open Font Licences in `assets/fonts/`. Support, contact, and policy links open the production site.
+
+## Movement
+
+The satin on the home page and the beam in Lumen’s opening keep moving, at up to 60 frames a second. Everything else is drawn only while something changes. With reduced motion turned on, both hold still.

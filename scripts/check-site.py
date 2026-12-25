@@ -62,7 +62,7 @@ def site_files():
 files = list(site_files())
 assert not any(p.is_symlink() for p in files), 'Keep versions independent: symbolic links are not allowed'
 backup_count = check_v1_backup(files)
-proofs = {ROOT / version / 'googleb368479d645c4aab.html' for version in ('v1', 'v5')}
+proofs = {ROOT / version / 'googleb368479d645c4aab.html' for version in ('v1', 'v5', 'v6-c')}
 for proof in proofs:
     assert proof.read_bytes() == f'google-site-verification: {proof.name}'.encode('ascii'), proof
 # Studio content fragments are checked in the context of the public pages generated from them.

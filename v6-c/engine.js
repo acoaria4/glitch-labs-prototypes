@@ -102,34 +102,6 @@ function distance(mask, w, h) { // exact Euclidean distance transform (Felzenszw
 export const MARK = [[0, 0, .089], [.33, 0, .069], [.655, 0, .060], [.965, 0, .044], [0, .35, .066], [.33, .35, .047], [.655, .35, .031], [.965, .35, .0215], [0, .667, .053], [.33, .667, .027], [.655, .667, .022], [0, .945, .038]]
   .flatMap(([x, y, r]) => [[x, y, r], ...(x ? [[-x, y, r]] : []), ...(y ? [[x, -y, r]] : []), ...(x && y ? [[-x, -y, r]] : [])]);
 const studs = (c, x, y, size, grow = 1) => { for (const [a, b, r] of MARK) { c.beginPath(); c.arc(x + a * size, y + b * size, r * size * grow, 0, TAU); c.fill(); } };
-const TEXT_WIDTH = 1536, TEXT_RANGE = 40;
-export function castText(lines, { family = 'DM Sans', style = '', weight = 500, leading = .98, track = -.01, dot = false } = {}) {
-  const align = 'left';
-  const canvas = document.createElement('canvas'), pad = 34; let c = canvas.getContext('2d', { willReadFrequently: true });
-  const font = size => `${style} ${weight} ${size}px "${family}"`;
-  c.font = font(200); c.letterSpacing = `${200 * track}px`;
-  const boxes = lines.map(t => c.measureText(t)), widest = Math.max(...boxes.map(b => b.actualBoundingBoxRight + b.actualBoundingBoxLeft));
-  const size = Math.min(200 * (TEXT_WIDTH - pad * 2) / widest, 430), k = size / 200;
-  const up = boxes[0].actualBoundingBoxAscent * k, dip = boxes.at(-1).actualBoundingBoxDescent * k;
-  canvas.width = Math.ceil(widest * k + pad * 2); canvas.height = Math.ceil(up + dip + size * leading * (lines.length - 1) + pad * 2);
-  c = canvas.getContext('2d', { willReadFrequently: true }); c.font = font(size); c.letterSpacing = `${size * track}px`; c.fillStyle = '#fff';
-  lines.forEach((t, i) => {
-    const b = boxes[i], w = (b.actualBoundingBoxRight + b.actualBoundingBoxLeft) * k, room = canvas.width - pad * 2 - w;
-    c.fillText(t, pad + b.actualBoundingBoxLeft * k + (align === 'center' ? room / 2 : align === 'right' ? room : 0), pad + up + i * size * leading);
-  });
-  let box = null;
-  if (dot) { const m = c.measureText('.'), x = canvas.width - pad - (m.actualBoundingBoxRight + m.actualBoundingBoxLeft) - 5; box = [x, 0, canvas.width, canvas.height]; } // the app's full stop has its own metal
-  return field(canvas, c, size, box);
-}
-function field(canvas, c, size, box) { // how far every pixel is from an edge
-  const { width: w, height: h } = canvas, px = c.getImageData(0, 0, w, h).data, a = new Float64Array(w * h), b = new Float64Array(w * h);
-  for (let i = 0; i < w * h; i++) { const v = px[i * 4 + 3] / 255; a[i] = v >= 1 ? 0 : v <= 0 ? 1e12 : Math.max(0, .5 - v) ** 2; b[i] = v <= 0 ? 0 : v >= 1 ? 1e12 : Math.max(0, v - .5) ** 2; }
-  distance(a, w, h); distance(b, w, h);
-  const data = new Uint8Array(w * h);
-  for (let i = 0; i < w * h; i++) data[i] = clamp(.5 - (Math.sqrt(a[i]) - Math.sqrt(b[i])) / TEXT_RANGE) * 255 + .5;
-  return { data, w, h, size, dot: box ? [box[0] / w * 2 - 1, box[1] / h * 2 - 1, box[2] / w * 2 - 1, box[3] / h * 2 - 1] : [9, 9, 9, 9] };
-}
-
 function expensesMark(c) { // drawn in a 256-unit box
   c.fill(new Path2D('M211 31 199 48H95C70 48 50 69 50 94V114H185L173 132H50V174C50 197 68 214 91 214H172L160 232H91C58 232 31 208 31 174V94C31 58 59 31 95 31Z'));
   for (const [x, y] of [[197, 155], [197, 176], [197, 197], [197, 218], [220, 144.5], [220, 165.5], [220, 186.5], [220, 207.5], [220, 228.5]]) { c.beginPath(); c.arc(x, y, 6.4, 0, TAU); c.fill(); }
@@ -243,11 +215,11 @@ export async function createEngine(canvas, { moon, icons, satin, maxScale = 1.6,
   const emblemTex = texture({}), mark = emblemField(); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, mark.S, mark.S, 0, gl.RED, gl.FLOAT, mark.data);
   const billTex = texture({ mip: true }); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, sheetArt()); gl.generateMipmap(gl.TEXTURE_2D); sharpen();
   const satinTex = texture({ wrap: gl.MIRRORED_REPEAT, mip: true }); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, satin); gl.generateMipmap(gl.TEXTURE_2D); sharpen();
+  const drape = image => { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, satinTex); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image); gl.generateMipmap(gl.TEXTURE_2D); still = 0; };
   const lens = document.createElement('canvas'); lens.width = lens.height = 512; { const c = lens.getContext('2d'); c.fillStyle = '#000'; c.fillRect(0, 0, 512, 512); c.fillStyle = '#fff'; c.filter = 'blur(2px)'; studs(c, 256, 256, 235, 1.1); }
   const markTex = texture({ mip: true }); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, lens); gl.generateMipmap(gl.TEXTURE_2D);
-  const textTex = texture({}); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 1, 1, 0, gl.RED, gl.UNSIGNED_BYTE, new Uint8Array(1));
 
-  let width = 0, height = 0, scale = 1, targets = null, frame = 0, still = 0, front = 0, text = { w: 1, h: 1 };
+  let width = 0, height = 0, scale = 1, targets = null, frame = 0, still = 0, front = 0;
   const target = (w, h) => {
     const tex = texture({}); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null);
     const fbo = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
@@ -282,11 +254,7 @@ export async function createEngine(canvas, { moon, icons, satin, maxScale = 1.6,
     },
     get scale() { return scale; }, get still() { return still; },
     resize(w, h, k = scale) { k = Math.min(k, maxScale); if (w === width && h === height && k === scale && targets) return; width = w; height = h; scale = k; allocate(); },
-    setText(cast) {
-      text = cast; gl.bindTexture(gl.TEXTURE_2D, textTex); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, cast.w, cast.h, 0, gl.RED, gl.UNSIGNED_BYTE, cast.data); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
-    },
-    textAspect: () => text.h / text.w,
+    drape, // lay another photograph of the cloth, when the window turns from wide to tall
     render(s, moving, name, drifting) {
       const pScene = name === 'studio' && places.all || places[name] || places.all; if (!pScene) return; // the studio's story passes every object, but opens without them
       if (!targets || gl.isContextLost()) return;
@@ -305,10 +273,10 @@ export async function createEngine(canvas, { moon, icons, satin, maxScale = 1.6,
         uMoonPos: s.moon.pos, uMoonR: s.moon.r, uMoonRot: [...right, ...face[1], ...face[2]], uMoonGlow: s.moon.glow, uSunMix: s.moon.sun,
         uSun: [0, 1, 2].map(i => right[i] * Math.sin(s.moon.phase) - face[2][i] * Math.cos(s.moon.phase) + face[1][i] * .05),
         uPrismPos: s.prism.pos, uPrismA: s.prism.a, uPrismH: s.prism.h, uBeamDir: beams.dir, uBeamGain: s.prism.gain, uSlit: s.slit, uIor: [600 + 70 * hue, 510 + 70 * hue, 435 + 60 * hue].map(glassIndex), uTime: s.time || 0,
-        uTextRect: s.text.rect, uTextH: s.text.h, uTextFoot: s.text.foot, uTextBound: s.text.bound, uTextRange: TEXT_RANGE * s.text.rect[2] * 2 / text.w, uTextColor: s.text.color,
+
         uSilk: s.silk.turn, uSilkAt: [...s.silk.at, s.silk.on],
         uDial: s.dial, uDialAt: s.moon.pos,
-        uTextDot: s.text.dot, uTextDotColor: s.text.dotColor, uTextMetal: s.text.metal, uGloss: s.gloss, uMark: s.mark, uCamFoot: footOf(s),
+        uGloss: s.gloss, uMark: s.mark, uCamFoot: footOf(s),
         uMarkAt: [0, 2].map(i => s.eye[i] + (s.lamp[i] - s.eye[i]) * s.eye[1] / Math.max(.2, s.eye[1] - s.lamp[1])), // the middle stud lies behind the lamp itself
       });
       { const { pos, yaw } = s.book, a = Math.cos(yaw), b = Math.sin(yaw), t = yaw + .62, [x, z] = [-1.24, 1.10]; // the sheet keeps its place beside the ledger
@@ -318,7 +286,7 @@ export async function createEngine(canvas, { moon, icons, satin, maxScale = 1.6,
       gl.uniformMatrix3fv(pScene.at.uTileRot, false, s.tiles.flatMap(({ yaw, tip }) => { const a = Math.cos(yaw), b = Math.sin(yaw), c = Math.cos(tip), d = Math.sin(tip); return [a, 0, -b, -b * d, c, -a * d, b * c, d, a * c]; }));
       gl.uniform2fv(pScene.at.uPrismN, beams.normals.flat()); gl.uniform4fv(pScene.at.uBeam, beams.beam);
       gl.uniform2fv(pScene.at.uBeamFace, beams.faces); gl.uniform1i(pScene.at.uPairs, beams.pairs); gl.uniform3fv(pScene.at.uSpectrum, spectrum.flat());
-      bind(pScene, 0, 'uCoinTex', coinTex); bind(pScene, 1, 'uMoonTex', moonTex); bind(pScene, 2, 'uNoise', noiseTex); bind(pScene, 3, 'uTextTex', textTex); bind(pScene, 4, 'uIcons', iconTex); bind(pScene, 5, 'uMarkTex', markTex); bind(pScene, 6, 'uEmblem', emblemTex); bind(pScene, 7, 'uBill', billTex); bind(pScene, 8, 'uSatin', satinTex);
+      bind(pScene, 0, 'uCoinTex', coinTex); bind(pScene, 1, 'uMoonTex', moonTex); bind(pScene, 2, 'uNoise', noiseTex); bind(pScene, 4, 'uIcons', iconTex); bind(pScene, 5, 'uMarkTex', markTex); bind(pScene, 6, 'uEmblem', emblemTex); bind(pScene, 7, 'uBill', billTex); bind(pScene, 8, 'uSatin', satinTex);
       draw(raw);
       const back = 1 - front; gl.useProgram(pBlend.program); gl.uniform1f(pBlend.at.uAmount, frame === 1 ? 1 : moving ? .55 : 1 / Math.min(still + 1.6, 40));
       bind(pBlend, 0, 'uNew', raw.tex); bind(pBlend, 1, 'uOld', sum[front].tex); draw(sum[back]); front = back;

@@ -47,7 +47,7 @@ async function start() {
   const note = $('.tonight'); $('span', note).textContent = `${now.phase.toLowerCase()}, ${now.lit}% of the disc`; note.hidden = false;
 
   let W = 0, H = 0, aspect = 1, scenes, cur, flight = null, last = performance.now(), began = last, scale = 0, slow = [], idle = 0, drawn = 0;
-  let pointer = null, parked = null, lamp = [0, 3, 0], phase = 0, turn = 0, hover = -1, lifts = [0, 0, 0], gap = 1, sharesShown = app.shares, cutting = null, settled = [], sheen = [0, 0, 0];
+  let pointer = null, parked = null, lamp = [0, 3, 0], phase = 0, turn = 0, hover = -1, lifts = [0, 0, 0], gap = 1, sharesShown = app.shares, cutting = null, settled = [], look = [0, 0];
   const text = { key: null, h: 0, v: 0, foot: [0, 9, 0], bound: [0, 0, 1, 1], rect: [0, 0, 1, 1], color: [1, 1, 1], metal: 0, dot: [9, 9, 9, 9], dotColor: [1, 1, 1] };
 
   function layout() {
@@ -99,9 +99,11 @@ async function start() {
     if (pointer && goal.follow) {
       const at = rayAt(cur || goal, pointer[0], pointer[1], aspect, base[1]);
       to = mix(base, [clamp(at[0], limit[0], limit[1]), base[1], clamp(at[2], limit[2], limit[3])], goal.follow);
-    } else if (app.route === 'home') { // the daylight comes in once as the page opens, then holds still so the picture can resolve
+    } else if (app.route === 'home') { // the daylight comes in once as the page opens
       if (!calm.matches && !pointer) to[0] -= 9 * (1 - smooth(0, 3, (time - began) / 1000));
-    } else if (!pointer && goal.follow && !calm.matches && time - began < 24000) {
+    }
+    if (app.route === 'home') { if (!calm.matches) { const k = time / 1000; to[0] += 1.1 * Math.sin(k * .21); to[2] += 1.3 * Math.sin(k * .16 + 1); } } // the lamp drifts a little, and every shadow swings the other way
+    else if (!pointer && goal.follow && !calm.matches && time - began < 24000) {
       const k = (time - began) / 1000; to = [base[0] + (scenes.tall ? .16 : .5) * (1 - Math.cos(k * .42)), base[1], base[2] + Math.sin(k * .33) * .45];
     }
     if (goal.orbit) { // the optics bench: the pointer swings the beam a little
@@ -142,8 +144,8 @@ async function start() {
     if (!travelling) { const k = ease(6.5); lamp = lamp.map((v, i) => v + (to[i] - v) * k); }
     // Bringing the lamp nearer never makes it brighter: a hand would turn it down.
     const reachOf = (l, at) => (l[0] - at[0]) ** 2 + (l[1] - at[1]) ** 2 + (l[2] - at[2]) ** 2, subject = cur.target, lampPower = travelling ? cur.lampPower : cur.lampPower * min(1, reachOf(lamp, subject) / max(.1, reachOf(goal.lamp, goal.target)));
-    { const on = app.route === 'home' && pointer && !flight, at = on && rayAt(cur, pointer[0], pointer[1], aspect), k = ease(5); if (on) { if (sheen[2] < .02) sheen = [at[0], at[2], sheen[2]]; sheen[0] += (at[0] - sheen[0]) * k; sheen[1] += (at[2] - sheen[1]) * k; } sheen[2] += ((on ? 1 : 0) - sheen[2]) * k; }
-    const s = { ...cur, lamp, lampPower, sheen, coin: { ...cur.coin, pos: [...cur.coin.pos] }, book: cur.book, moon: { ...cur.moon, pos: [...cur.moon.pos] }, prism: { ...cur.prism, pos: [...cur.prism.pos] }, tiles: cur.tiles.map((t, i) => { const up = lifts[i] || 0; return { ...t, pos: [t.pos[0], t.pos[1] + up * .20, t.pos[2]], tip: t.tip - up * .20, shine: (t.shine || 0) * (1 + up * 1.4) }; }) };
+    { const on = app.route === 'home' && pointer && !flight && !calm.matches, k = ease(3.2); look = look.map((v, i) => v + ((on ? pointer[i] - .5 : 0) - v) * k); } // the icons shift a little against the pointer, which lifts them off the cloth
+    const s = { ...cur, lamp, lampPower, coin: { ...cur.coin, pos: [...cur.coin.pos] }, book: cur.book, moon: { ...cur.moon, pos: [...cur.moon.pos] }, prism: { ...cur.prism, pos: [...cur.prism.pos] }, tiles: cur.tiles.map((t, i) => { const up = lifts[i] || 0; return { ...t, pos: [t.pos[0] - look[0] * .08, t.pos[1] + up * .20, t.pos[2] - look[1] * .06], tip: t.tip - up * .20 - look[1] * .03, shine: (t.shine || 0) * (1 + up * 1.4) }; }) };
 
     // ---- the coin comes apart into shares
     if (cutting) { gap += (0 - gap) * ease(16); if (gap < .02) { sharesShown = app.shares; cutting = null; drawShares(); } } else gap += (1 - gap) * ease(8);
@@ -175,8 +177,8 @@ async function start() {
     s.text = { rect: text.rect, foot: text.foot, bound: text.bound, h: text.key ? text.h : 0, color: text.color, metal: text.metal, dot: text.dot, dotColor: text.dotColor };
 
     // ---- draw only while something changes; then let the picture resolve and rest
-    s.time = calm.matches ? 0 : time / 1000; const swaying = alive && app.route === 'lumen';
-    const flat = [...s.eye, ...s.target, ...s.shift, ...(swaying ? [0, 0, 0] : lamp), s.fov, s.exposure, ...s.ground, ...s.ambient, swaying ? 0 : s.lampPower, s.coin.yaw, s.coin.tip, s.coin.gap, s.coin.shares, ...s.coin.pos, s.coin.mirror, ...s.moon.pos, s.moon.phase, s.moon.glow, ...s.prism.pos, s.prism.gain, swaying ? 0 : turn, s.text.h, ...s.dial, s.slit[0], s.slit[1], ...s.tiles.flatMap(t => [...t.pos, t.size, t.yaw]), s.mark[0], s.gloss, s.silk.on, ...sheen, ...s.book.pos, ...lifts];
+    s.time = calm.matches ? 0 : time / 1000; const swaying = alive && app.route === 'lumen', adrift = alive && app.route === 'home' && !flight;
+    const flat = [...s.eye, ...s.target, ...s.shift, ...(swaying || adrift ? [0, 0, 0] : lamp), s.fov, s.exposure, ...s.ground, ...s.ambient, swaying || adrift ? 0 : s.lampPower, s.coin.yaw, s.coin.tip, s.coin.gap, s.coin.shares, ...s.coin.pos, s.coin.mirror, ...s.moon.pos, s.moon.phase, s.moon.glow, ...s.prism.pos, s.prism.gain, swaying ? 0 : turn, s.text.h, ...s.dial, s.slit[0], s.slit[1], ...s.tiles.flatMap(t => [...t.pos, t.size, t.yaw]), s.mark[0], s.gloss, s.silk.on, ...s.book.pos, ...lifts];
     const moving = travelling || flat.some((v, i) => abs(v - (settled[i] ?? 1e9)) > 4e-4); settled = moving ? flat : settled;
     if (moving || alive) idle = 0; else idle++;
     if (idle < 46 && (moving || !alive || time - drawn > 13)) { drawn = time; engine.render(s, moving, flight ? flight.place : app.route, alive); overlay(s, p, shown); } // 60 frames a second are plenty for a slow drift

@@ -1,6 +1,6 @@
 # The studio’s light
 
-The opening shows three app icons pressed into draped black satin, with the studio’s signature above and Velvett below. The cloth moves slowly and rises a little under the pointer; the icons weigh it down. Reaching for an icon lifts it off the cloth. Choosing it carries the icon into its own page, where the app’s object appears. The scene is drawn live in WebGL2 with no libraries.
+The opening shows three app icons pressed into draped black satin, with the studio’s signature above and Velvett below. One lamp, high on the upper left, lights the icons and the folds alike, so every shadow falls away from it. The cloth stays still while the lamp drifts a little and faint cloud passes in front of it. Reaching for an icon lifts it off the cloth. Choosing it carries the icon into its own page, where the app’s object appears. The scene is drawn live in WebGL2 with no libraries.
 
 | App | Object | What it does |
 | --- | --- | --- |
@@ -59,4 +59,4 @@ The Moon’s surface and relief come from NASA’s Lunar Reconnaissance Orbiter 
 
 ## Movement
 
-The satin on the home page and the beam in Lumen’s opening keep moving, at up to 60 frames a second. Everything else is drawn only while something changes. With reduced motion turned on, both hold still.
+The light on the home page’s satin and the beam in Lumen’s opening keep moving, at up to 60 frames a second. The cloth itself is never bent: that makes it look like water. Everything else is drawn only while something changes. With reduced motion turned on, both hold still.

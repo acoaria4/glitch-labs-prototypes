@@ -124,3 +124,4 @@ input[type=range]::-webkit-slider-thumb { appearance: none; width: 1.5rem; heigh
 @media (max-width: 22rem) { .stores a { padding-inline: .75rem; } }
 @media (max-height: 480px) and (min-aspect-ratio: 1/1) { .live .panel { gap: .55rem; } .slider { gap: 0; } .live .panel .quiet { position: absolute; right: 0; top: 0; } .live .panel .cue { display: none; } .lead { font-size: 1rem; } .stores a { min-height: 2.75rem; } .live .home > .velvett { flex-direction: row; bottom: .5rem; } .live .objects span { top: calc(100% + .1rem); gap: .1rem; } .live .objects em { font-size: .8125rem; } #menu[open] nav { grid-template-columns: auto auto; gap: 1rem 3rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; } }
+.live .home { --quiet: #faf8f3; } /* the light passes behind these captions, so they are set in a brighter white */

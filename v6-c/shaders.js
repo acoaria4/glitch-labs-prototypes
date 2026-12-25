@@ -36,7 +36,7 @@ uniform sampler2D uMarkTex; uniform vec2 uMarkAt, uCamFoot; uniform vec3 uMark; 
 uniform sampler2D uIcons; uniform vec4 uTile[4]; uniform mat3 uTileRot[4]; // xyz and half-width
 const vec3 TILE_SIDE[4] = vec3[4](vec3(.36, .215, .105), vec3(.36, .215, .105), vec3(.36, .215, .105), vec3(.018, .018, .019)) /* one bronze edge, so they read as a set */;
 
-uniform sampler2D uSatin; uniform vec4 uSilk; uniform vec3 uSilkAt, uSheen; uniform float uTime; // the opening's satin: how it lies on the table, its middle and whether it is out; and where the hand warms it
+uniform sampler2D uSatin; uniform vec4 uSilk; uniform vec3 uSilkAt; uniform float uTime; // the opening's satin: how it lies on the table, its middle and whether it is out; and where the hand warms it
 uniform vec4 uBook; uniform mat3 uBookRot; uniform sampler2D uEmblem, uBill; uniform vec4 uBillAt; // the ledger: its foot, and whether it is out; a loose sheet: place and turn
 
 float sat(float x){ return clamp(x, 0., 1.); }
@@ -316,38 +316,36 @@ vec3 environment(vec3 d){
 
 // The opening lies on draped satin. The folds are photographed; the light, the shadows and the
 // hollow each icon presses into the cloth are worked out here.
-// Slow swells cross the cloth. Returns how it leans at a point; the folds slide and catch the light with it.
-vec2 swell(vec2 q){
-  float t = uTime * 1.35; q += .55 * vec2(sin(q.y * .62 + t * .23), sin(q.x * .48 - t * .19));
-  vec2 a = vec2(.80, .52), b = vec2(-.46, 1.12), c = vec2(1.75, -1.05);
-  return a * cos(dot(a, q) - t * .62) * .62 + b * cos(dot(b, q) + t * .47 + 1.3) * .46 + c * cos(dot(c, q) - t * .83 + 4.) * .15;
-}
+// The cloth itself never moves. One lamp, high on the upper left, lights the icons and the folds alike, so every shadow falls away from it.
+// It drifts a little, and faint cloud passes in front of it.
+float band(vec2 q, float t){ return .5 + .5 * sin(dot(q, vec2(.26, .78)) + t + .9 * sin(dot(q, vec2(.40, -.22)) + t * .6)); }
+float daylight(vec2 q){ return band(q, uTime * .17 + .6) * band(q * vec2(1.2, 1.45) + vec2(2.6, -1.1), 2.1 - uTime * .13); }
+float relief(vec2 uv){ return texture(uSatin, uv).g; }
 vec3 shadeSatin(vec3 p){
-  vec2 q = p.xz - uSilkAt.xy, press = vec2(0.); float near = 1., loose = 1.;
-  vec3 weave = texture(uNoise, q * 4.3).rgb - .5;
+  vec2 q = p.xz - uSilkAt.xy, press = vec2(0.); float near = 1.;
+  float thread = texture(uNoise, vec2(dot(q, vec2(.94, .34)) * .55, dot(q, vec2(-.34, .94)) * 9.)).r - .5; // fine threads, all running one way
   for (int i = 0; i < 3; i++) {
     float s = uTile[i].w, down = 1. - smoothstep(.02, .20, uTile[i].y - s * .10); if (s < .01 || down < .01) continue;
     mat3 r = uTileRot[i]; vec2 a = p.xz - uTile[i].xz, l = (vec3(a.x, 0., a.y) * r).xy;
-    vec2 e = abs(l) - s * .52; float d = length(max(e, 0.)) + min(max(e.x, e.y), 0.) - s * .48; loose *= mix(1., mix(.10, 1., smoothstep(0., s * 1.5, d)), down); if (d > s * 1.6) continue; // the icons weigh the cloth down
+    vec2 e = abs(l) - s * .52; float d = length(max(e, 0.)) + min(max(e.x, e.y), 0.) - s * .48; if (d > s * 1.6) continue;
     vec2 g = normalize(e.x > 0. && e.y > 0. ? e * sign(l) : e.x > e.y ? vec2(sign(l.x), 0.) : vec2(0., sign(l.y))); g = (r * vec3(g, 0.)).xz; d = max(d, 0.) / s;
     float slope = 1.5 * exp(-d / .10) - .46 * exp(-d / .32); // it dips in at the icon and rises to a soft lip
     float turn = atan(a.y, a.x), crease = textureLod(uNoise, vec2(turn * .21 + float(i) * .37, .13 + d * .035), 3.).r - .5; // creases run out from the weight
     press += down * (g * slope + vec2(-g.y, g.x) * crease * 2.4 * exp(-d / .40) * smoothstep(0., .08, d));
     near *= mix(1., mix(.30, 1., smoothstep(-.01, .16, d)), down);
   }
-  vec2 stir = uTime > 0. ? swell(q) * loose : vec2(0.), hand = p.xz - uSheen.xy; // and it lifts a little over the pointer, as if a hand passed beneath
-  stir -= hand * exp(-dot(hand, hand) / .85) * uSheen.z * loose * .95;
-  vec2 uv = mat2(uSilk.xy, uSilk.zw) * (q - press * .05 - stir * .27) + .5;
-  vec3 y = pow(texture(uSatin, uv, -.4).rgb, vec3(2.2)), B = .59 * y - .03, A = 2.43 * y - 2.51; // undo the film curve, so the photograph keeps its own tones
+  vec2 uv = mat2(uSilk.xy, uSilk.zw) * (q - press * .05) + .5;
+  vec3 y = pow(texture(uSatin, uv, -.4).rrr, vec3(2.2)), B = .59 * y - .03, A = 2.43 * y - 2.51; // undo the film curve, so the photograph keeps its own tones
   vec3 c = max((-B - sqrt(max(B * B - .56 * A * y, 0.))) / (2. * A), 0.); c = min(c, 1.6); float lum = dot(c, vec3(.3, .59, .11));
   vec2 hem = abs(uv - .5) - .5; c = mix(c, vec3(.0062, .0063, .0066), smoothstep(-.02, .035, max(hem.x, hem.y))); // past the photograph the cloth falls into shadow
-  c *= 1. + (weave.r + weave.g) * .10; // fine threads keep the cloth crisp on large screens
-  c *= clamp(1. + dot(stir, vec2(-.62, -.48)) * .85, .45, 1.9);
-  float lean = dot(press, vec2(.80, .60));
+  c *= vec3(.985, 1., 1.02) * (1. + thread * .15) * (.58 + 1.1 * daylight(q));
+  vec2 to = normalize(uLamp.xz - p.xz), way = mat2(uSilk.xy, uSilk.zw) * to; float here = relief(uv), block = 0.;
+  float facing = relief(uv - way * .18) - relief(uv + way * .18); // slopes that rise away from the lamp face it
+  for (int i = 1; i < 7; i++) { float t = float(i) * .16; block += smoothstep(-.02, .34, textureLod(uSatin, uv + way * t, 4.).g - here - t * .16) * .30; } // a fold nearer the lamp stands in its way
+  c = mix(c, vec3(.030), .22) * clamp(1. + facing * 3.2, .30, 2.2) * mix(1., .34, 1. - exp(-block * 1.5));
+  float lean = dot(press, -to);
   c *= clamp(1. - lean * .85, .25, 2.6); c += vec3(.066, .066, .068) * pow(max(-lean, 0.), 1.4) * near * smoothstep(0., .35, lamplit);
   float open = 1. + clamp((uLamp.x + 13.) / 9., -1., 0.); c *= mix(.22, 1., smoothstep(0., .55, open * 1.6 - (p.x + 6.5) / 13.)); // daylight crosses the cloth once, as the page opens
-  vec2 w = p.xz - uSheen.xy; float pool = exp(-dot(w, w) / 2.6) * uSheen.z;
-  c += c * pool * 1.5 + vec3(.026, .026, .027) * pool * smoothstep(.001, .05, lum);
   vec2 sign = (gl_FragCoord.xy / uRes - vec2(.5, 1.)) / (uRes.x > uRes.y * .82 ? vec2(.27, .30) : vec2(.80, .20));
   c *= mix(.14, 1., smoothstep(.45, 1.05, length(sign))); // the cloth rests in shadow behind the studio's signature
   c *= mix(.26, 1., smoothstep(.05, .25, 1. - gl_FragCoord.y / uRes.y)); // and along the top, behind Menu and Studio
@@ -557,6 +555,9 @@ vec3 shadeTile(vec3 p, vec3 n, vec2 q, int i, vec3 rd){
   if (HAS_MOON && uMoonGlow > 0.) { vec3 m = uMoonPos - p; float dm = length(m); m /= dm; c += (base * (.35 + .65 * max(dot(n, m), 0.)) + base * metal * pow(max(dot(n, normalize(m - rd)), 0.), 30.) * 1.5) * uMoonGlow * vec3(1.02, .95, .88) / (1. + dm * dm * .16); }
 #ifndef HOME
   if (p.y < 1.1) c += (.02 + base * .5) * prismLight(p) * .5;
+#endif
+#ifdef HOME
+  if (face < .5) c *= mix(.42, 1., smoothstep(-.5, .35, dot(n, l))) * smoothstep(.0, .30, dot(n, -rd)); // the edges turned from the lamp are in their own shade
 #endif
   return c * mix(.55, 1., max(smoothstep(0., uTile[i].w * .5, p.y), smoothstep(.2, .8, n.y)));
 }

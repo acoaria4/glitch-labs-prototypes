@@ -306,7 +306,7 @@ export async function createEngine(canvas, { moon, icons, satin, maxScale = 1.6,
         uSun: [0, 1, 2].map(i => right[i] * Math.sin(s.moon.phase) - face[2][i] * Math.cos(s.moon.phase) + face[1][i] * .05),
         uPrismPos: s.prism.pos, uPrismA: s.prism.a, uPrismH: s.prism.h, uBeamDir: beams.dir, uBeamGain: s.prism.gain, uSlit: s.slit, uIor: [600 + 70 * hue, 510 + 70 * hue, 435 + 60 * hue].map(glassIndex), uTime: s.time || 0,
         uTextRect: s.text.rect, uTextH: s.text.h, uTextFoot: s.text.foot, uTextBound: s.text.bound, uTextRange: TEXT_RANGE * s.text.rect[2] * 2 / text.w, uTextColor: s.text.color,
-        uSilk: s.silk.turn, uSilkAt: [...s.silk.at, s.silk.on], uSheen: s.sheen || [0, 0, 0],
+        uSilk: s.silk.turn, uSilkAt: [...s.silk.at, s.silk.on],
         uDial: s.dial, uDialAt: s.moon.pos,
         uTextDot: s.text.dot, uTextDotColor: s.text.dotColor, uTextMetal: s.text.metal, uGloss: s.gloss, uMark: s.mark, uCamFoot: footOf(s),
         uMarkAt: [0, 2].map(i => s.eye[i] + (s.lamp[i] - s.eye[i]) * s.eye[1] / Math.max(.2, s.eye[1] - s.lamp[1])), // the middle stud lies behind the lamp itself

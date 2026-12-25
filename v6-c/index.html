@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>gLitCh Labs · Small by choice. Thoughtful by nature.</title>
+  <meta name="description" content="gLitCh Labs is a small studio. We make Expenses, AURA and Lumen, three apps that each began with an everyday question.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="gLitCh Labs · Small by choice. Thoughtful by nature.">
+  <meta property="og:description" content="gLitCh Labs is a small studio. We make Expenses, AURA and Lumen, three apps that each began with an everyday question.">
+  <link rel="icon" href="assets/studio-favicon.ico">
+  <link rel="preload" href="assets/fonts/dm-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="app.js"></script>
+</head>
+<body data-route="home">
+<a class="skip" href="#expenses">Skip to the apps</a>
+<canvas id="table" aria-hidden="true"></canvas>
+<header>
+  <button id="open-menu" type="button" aria-haspopup="dialog"><i aria-hidden="true"></i>Menu</button>
+  <a class="brand" href="#home" aria-label="gLitCh Labs, home"><svg class="mark" viewBox="-102 -102 204 204" aria-hidden="true"><circle cx="0" cy="0" r="9.4"/><circle cx="33" cy="0" r="7.3"/><circle cx="-33" cy="0" r="7.3"/><circle cx="65.5" cy="0" r="6.4"/><circle cx="-65.5" cy="0" r="6.4"/><circle cx="96.5" cy="0" r="4.7"/><circle cx="-96.5" cy="0" r="4.7"/><circle cx="0" cy="35" r="7"/><circle cx="0" cy="-35" r="7"/><circle cx="33" cy="35" r="5"/><circle cx="-33" cy="35" r="5"/><circle cx="33" cy="-35" r="5"/><circle cx="-33" cy="-35" r="5"/><circle cx="65.5" cy="35" r="3.3"/><circle cx="-65.5" cy="35" r="3.3"/><circle cx="65.5" cy="-35" r="3.3"/><circle cx="-65.5" cy="-35" r="3.3"/><circle cx="96.5" cy="35" r="2.3"/><circle cx="-96.5" cy="35" r="2.3"/><circle cx="96.5" cy="-35" r="2.3"/><circle cx="-96.5" cy="-35" r="2.3"/><circle cx="0" cy="66.7" r="5.6"/><circle cx="0" cy="-66.7" r="5.6"/><circle cx="33" cy="66.7" r="2.9"/><circle cx="-33" cy="66.7" r="2.9"/><circle cx="33" cy="-66.7" r="2.9"/><circle cx="-33" cy="-66.7" r="2.9"/><circle cx="65.5" cy="66.7" r="2.3"/><circle cx="-65.5" cy="66.7" r="2.3"/><circle cx="65.5" cy="-66.7" r="2.3"/><circle cx="-65.5" cy="-66.7" r="2.3"/><circle cx="0" cy="94.5" r="4"/><circle cx="0" cy="-94.5" r="4"/></svg><span aria-hidden="true">gLitCh<small>Labs</small></span></a>
+  <a class="aside" href="#studio">Studio</a>
+  <dialog id="menu" aria-label="Menu"><button id="close-menu" type="button">Close</button>
+    <nav aria-label="Main"><a href="#expenses"><img class="icon" src="assets/expenses.webp" width="56" height="56" alt=""><span data-type="expenses">Expenses</span></a><a href="#aura"><img class="icon" src="assets/aura.webp" width="56" height="56" alt=""><span data-type="aura">AURA</span></a><a href="#lumen"><img class="icon" src="assets/lumen.webp" width="56" height="56" alt=""><span data-type="lumen">Lumen</span></a><a href="#studio"><img class="icon" src="assets/studio.webp" width="56" height="56" alt=""><span data-type="studio">Studio</span></a></nav>
+    <p><a class="velvett" href="https://velvett.studio/"><img src="assets/velvett.svg" width="96" height="28" alt="Velvett"><span>Invitations and personal wishes</span></a><a class="mail" href="mailto:glitchlabsio@gmail.com">glitchlabsio@gmail.com</a></p></dialog>
+</header>
+<main>
+  <section class="home" id="home" data-route="home">
+    <h1>Small by choice. <i>Thoughtful by nature.</i></h1>
+    <ul class="objects"><li><a href="#expenses"><img class="icon" src="assets/expenses.webp" width="96" height="96" alt=""><span><b data-type="expenses">Expenses<i>.</i></b> <em>Spending and bill splits</em></span></a></li><li><a href="#aura"><img class="icon" src="assets/aura.webp" width="96" height="96" alt=""><span><b data-type="aura">AURA<i>.</i></b> <em>Birth charts and Tamil calendar</em></span></a></li><li><a href="#lumen"><img class="icon" src="assets/lumen.webp" width="96" height="96" alt=""><span><b data-type="lumen">Lumen<i>.</i></b> <em>Quizzes for Grades 9–12</em></span></a></li></ul>
+    <a class="velvett" href="https://velvett.studio/"><img src="assets/velvett.svg" width="96" height="28" alt="Velvett"><span>Create an invitation or send a wish</span></a>
+  </section>
+  <article class="chapter" id="expenses" data-route="expenses" aria-labelledby="expenses-name">
+    <div class="track"><div class="stage">
+      <section class="panel" data-beat="0"><img class="icon" src="assets/expenses.webp" width="88" height="88" alt=""><h2 class="cast flat" id="expenses-name" tabindex="-1">Expenses<i>.</i></h2>
+        <p class="lead">Keep track of your own spending and the costs you share.</p><ul class="stores"><li><a href="https://play.google.com/store/apps/details?id=com.glitchlabs.expenses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span>Google Play</span></a></li><li><a href="https://apps.apple.com/us/app/expenses-gl/id6795235758"><svg viewBox="2 2.5 20 20" aria-hidden="true"><path d="M16.4 12.9c0-2.2 1.8-3.3 1.9-3.3-1-1.5-2.6-1.7-3.2-1.8-1.3-.1-2.6.8-3.3.8s-1.7-.8-2.9-.7c-1.5 0-2.8.8-3.6 2.2-1.5 2.6-.4 6.5 1.1 8.7.7 1 1.6 2.2 2.7 2.2s1.5-.7 2.9-.7c1.3 0 1.7.7 2.8.7 1.2-.1 2-1.1 2.7-2.2.8-1.2 1.2-2.4 1.2-2.4s-2.3-.9-2.3-3.5ZM14.7 6.4c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.6.6-1.1 1.7-1 2.6 1 .1 2-.5 2.6-1.2Z"/></svg><span>App Store</span></a></li></ul>
+        <button type="button" class="quiet cue" data-cue="1.2">Split a ₹180 lunch</button></section>
+      <section class="panel" data-beat="1"><h3 class="cast flat">Lunch for the table</h3>
+        <p>You picked up the bill: <strong>₹180</strong>. That’s what you paid. It isn’t what lunch cost you.</p></section>
+      <section class="panel" data-beat="2"><h3 class="cast flat">Cut it fairly</h3>
+        <div class="stepper" role="group" aria-label="People sharing lunch"><button type="button" data-share="-1" aria-label="One fewer person">−</button><output id="people">3 people</output><button type="button" data-share="1" aria-label="One more person">+</button></div>
+        <p id="split" aria-live="polite">You spent <strong>₹60</strong>. Your friends owe you <strong>₹120</strong>, and Expenses keeps the two apart.</p></section>
+      <div class="shares" aria-hidden="true"></div>
+    </div></div>
+    <section class="more"><h3>Beyond lunch</h3>
+      <dl><div><dt>A private ledger</dt><dd>Your personal ledger works on your phone without an account. Sign in when you want to sync across devices or share a group.</dd></div><div><dt>A month at a glance</dt><dd>Give each purchase an amount and a category. Insights shows how much went on food, travel and everything else.</dd></div><div><dt>Shared balances</dt><dd>What friends owe you stays in the group balance, separate from what you spent.</dd></div></dl>
+      <div class="get"><img class="icon" src="assets/expenses.webp" width="96" height="96" alt=""><div><p>Available on Android and iOS.</p><ul class="stores"><li><a href="https://play.google.com/store/apps/details?id=com.glitchlabs.expenses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span>Google Play</span></a></li><li><a href="https://apps.apple.com/us/app/expenses-gl/id6795235758"><svg viewBox="2 2.5 20 20" aria-hidden="true"><path d="M16.4 12.9c0-2.2 1.8-3.3 1.9-3.3-1-1.5-2.6-1.7-3.2-1.8-1.3-.1-2.6.8-3.3.8s-1.7-.8-2.9-.7c-1.5 0-2.8.8-3.6 2.2-1.5 2.6-.4 6.5 1.1 8.7.7 1 1.6 2.2 2.7 2.2s1.5-.7 2.9-.7c1.3 0 1.7.7 2.8.7 1.2-.1 2-1.1 2.7-2.2.8-1.2 1.2-2.4 1.2-2.4s-2.3-.9-2.3-3.5ZM14.7 6.4c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.6.6-1.1 1.7-1 2.6 1 .1 2-.5 2.6-1.2Z"/></svg><span>App Store</span></a></li></ul></div></div>
+      <footer><nav aria-label="Expenses help and policies"><a href="https://theglitchlabs.com/expenses/support.html">Support</a><a href="https://theglitchlabs.com/expenses/privacy.html">Privacy</a><a href="https://theglitchlabs.com/expenses/delete-account.html">Delete account</a></nav>
+        <a class="next" href="#aura"><img class="icon" src="assets/aura.webp" width="56" height="56" alt=""><em>Pick up the Moon</em><span data-type="aura">AURA</span></a></footer>
+    </section>
+  </article>
+  <article class="chapter" id="aura" data-route="aura" aria-labelledby="aura-name">
+    <div class="track"><div class="stage">
+      <section class="panel" data-beat="0"><img class="icon" src="assets/aura.webp" width="88" height="88" alt=""><h2 class="cast" id="aura-name" tabindex="-1">AURA</h2>
+        <p class="lead">Vedic birth charts, traditional compatibility and the Tamil calendar in one app.</p><ul class="stores"><li><a href="https://play.google.com/store/apps/details?id=com.glitchlabs.aura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span>Google Play <small>Beta</small></span></a></li><li><a href="https://testflight.apple.com/join/xzZr5UCK"><svg viewBox="2 2.5 20 20" aria-hidden="true"><path d="M16.4 12.9c0-2.2 1.8-3.3 1.9-3.3-1-1.5-2.6-1.7-3.2-1.8-1.3-.1-2.6.8-3.3.8s-1.7-.8-2.9-.7c-1.5 0-2.8.8-3.6 2.2-1.5 2.6-.4 6.5 1.1 8.7.7 1 1.6 2.2 2.7 2.2s1.5-.7 2.9-.7c1.3 0 1.7.7 2.8.7 1.2-.1 2-1.1 2.7-2.2.8-1.2 1.2-2.4 1.2-2.4s-2.3-.9-2.3-3.5ZM14.7 6.4c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.6.6-1.1 1.7-1 2.6 1 .1 2-.5 2.6-1.2Z"/></svg><span>TestFlight <small>Beta</small></span></a></li></ul>
+        <p class="tonight" hidden>Lit as it is right now: <span></span></p></section>
+      <section class="panel" data-beat="1"><h3 class="cast">Thirty lunar days</h3>
+        <p class="reading"><strong id="tithi">Amavasya</strong><span id="phase">New moon, 0% lit</span></p>
+        <label class="slider"><span>Lunar day <output id="day">1</output> of 30</span><input id="lunar" type="range" min="0" max="360" step="1" value="0"></label>
+        <button type="button" class="quiet" id="tonight">Show tonight’s Moon</button></section>
+    </div></div>
+    <section class="more"><h3>By the same Moon</h3>
+      <dl><div><dt>Tamil calendar</dt><dd>Choose a date and place to find the tithi at sunrise.</dd></div><div><dt>Birth charts</dt><dd>Enter a birth date, time and place to read a Vedic chart. Save the profile and come back to it without entering those details again.</dd></div><div><dt>Porutham</dt><dd>Choose two birth charts to explore the Tamil tradition of reading compatibility between partners.</dd></div></dl>
+      <div class="get"><img class="icon" src="assets/aura.webp" width="96" height="96" alt=""><div><p>Free beta on Android and iOS. Detailed prediction reports are optional one-time purchases.</p><ul class="stores"><li><a href="https://play.google.com/store/apps/details?id=com.glitchlabs.aura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span>Google Play <small>Beta</small></span></a></li><li><a href="https://testflight.apple.com/join/xzZr5UCK"><svg viewBox="2 2.5 20 20" aria-hidden="true"><path d="M16.4 12.9c0-2.2 1.8-3.3 1.9-3.3-1-1.5-2.6-1.7-3.2-1.8-1.3-.1-2.6.8-3.3.8s-1.7-.8-2.9-.7c-1.5 0-2.8.8-3.6 2.2-1.5 2.6-.4 6.5 1.1 8.7.7 1 1.6 2.2 2.7 2.2s1.5-.7 2.9-.7c1.3 0 1.7.7 2.8.7 1.2-.1 2-1.1 2.7-2.2.8-1.2 1.2-2.4 1.2-2.4s-2.3-.9-2.3-3.5ZM14.7 6.4c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.6.6-1.1 1.7-1 2.6 1 .1 2-.5 2.6-1.2Z"/></svg><span>TestFlight <small>Beta</small></span></a></li></ul></div></div>
+      <footer><nav aria-label="AURA help and policies"><a href="https://theglitchlabs.com/aura/support.html">Support</a><a href="https://theglitchlabs.com/aura/privacy.html">Privacy</a><a href="https://theglitchlabs.com/aura/data-controls.html">Data controls</a><a href="https://theglitchlabs.com/aura/terms.html">Terms of service</a></nav>
+        <a class="next" href="#lumen"><img class="icon" src="assets/lumen.webp" width="56" height="56" alt=""><em>Pick up the prism</em><span data-type="lumen">Lumen</span></a></footer>
+    </section>
+  </article>
+  <article class="chapter" id="lumen" data-route="lumen" aria-labelledby="lumen-name">
+    <div class="track"><div class="stage">
+      <section class="panel" data-beat="0"><img class="icon" src="assets/lumen.webp" width="88" height="88" alt=""><h2 class="cast" id="lumen-name" tabindex="-1">Lumen</h2>
+        <p class="lead">Short NCERT-aligned quizzes for CBSE students in Grades 9–12.</p><ul class="stores"><li><a href="https://play.google.com/apps/testing/com.glitchlabs.lumen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span>Google Play <small>Invite only</small></span></a></li><li><a href="https://testflight.apple.com/join/hsANVXa9"><svg viewBox="2 2.5 20 20" aria-hidden="true"><path d="M16.4 12.9c0-2.2 1.8-3.3 1.9-3.3-1-1.5-2.6-1.7-3.2-1.8-1.3-.1-2.6.8-3.3.8s-1.7-.8-2.9-.7c-1.5 0-2.8.8-3.6 2.2-1.5 2.6-.4 6.5 1.1 8.7.7 1 1.6 2.2 2.7 2.2s1.5-.7 2.9-.7c1.3 0 1.7.7 2.8.7 1.2-.1 2-1.1 2.7-2.2.8-1.2 1.2-2.4 1.2-2.4s-2.3-.9-2.3-3.5ZM14.7 6.4c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.6.6-1.1 1.7-1 2.6 1 .1 2-.5 2.6-1.2Z"/></svg><span>TestFlight <small>Beta</small></span></a></li></ul></section>
+      <section class="panel" data-beat="1"><h3 class="cast" id="question">Which colour bends least?</h3>
+        <div class="choices" role="group" aria-labelledby="question"><button type="button" data-colour="red">Red</button><button type="button" data-colour="green">Green</button><button type="button" data-colour="violet">Violet</button></div>
+        <p id="answer" aria-live="polite">White light goes in on one side. Look at where each colour comes out, then pick one.</p></section>
+      <div class="rays" aria-hidden="true"><span>Red</span><span>Violet</span></div>
+    </div></div>
+    <section class="more"><h3>Ten questions, no timer</h3>
+      <dl><div><dt>Daily Spark</dt><dd>Ten free questions a day from across your grade. No sign-in, and every answer is explained.</dd></div><div><dt>Review your answers</dt><dd>Was that a lucky guess? Go back through the quiz and see which ideas you can explain in your own words.</dd></div><div><dt>Return to a chapter</dt><dd>With Lumen Pro, pick a subject and chapter from the available material for Grades 9–12. Quiz history, XP and streaks keep track of your practice.</dd></div></dl>
+      <div class="get"><img class="icon" src="assets/lumen.webp" width="96" height="96" alt=""><div><p>The Android closed beta is for invited testers. Join the iOS beta through TestFlight.</p><ul class="stores"><li><a href="https://play.google.com/apps/testing/com.glitchlabs.lumen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span>Google Play <small>Invite only</small></span></a></li><li><a href="https://testflight.apple.com/join/hsANVXa9"><svg viewBox="2 2.5 20 20" aria-hidden="true"><path d="M16.4 12.9c0-2.2 1.8-3.3 1.9-3.3-1-1.5-2.6-1.7-3.2-1.8-1.3-.1-2.6.8-3.3.8s-1.7-.8-2.9-.7c-1.5 0-2.8.8-3.6 2.2-1.5 2.6-.4 6.5 1.1 8.7.7 1 1.6 2.2 2.7 2.2s1.5-.7 2.9-.7c1.3 0 1.7.7 2.8.7 1.2-.1 2-1.1 2.7-2.2.8-1.2 1.2-2.4 1.2-2.4s-2.3-.9-2.3-3.5ZM14.7 6.4c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.6.6-1.1 1.7-1 2.6 1 .1 2-.5 2.6-1.2Z"/></svg><span>TestFlight <small>Beta</small></span></a></li></ul></div></div>
+      <footer><nav aria-label="Lumen help and policies"><a href="https://theglitchlabs.com/lumen/support.html">Support</a><a href="https://theglitchlabs.com/lumen/privacy.html">Privacy</a><a href="https://theglitchlabs.com/lumen/terms.html">Terms of use</a><a href="https://theglitchlabs.com/lumen/data-controls.html">Data controls</a><a href="https://theglitchlabs.com/lumen/delete-account.html">Delete account</a></nav>
+        <a class="next" href="#expenses"><img class="icon" src="assets/expenses.webp" width="56" height="56" alt=""><em>Pick up the ledger</em><span data-type="expenses">Expenses</span></a></footer>
+    </section>
+  </article>
+  <article class="chapter" id="studio" data-route="studio" aria-labelledby="studio-name">
+    <div class="track"><div class="stage">
+      <section class="panel" data-beat="0"><img class="icon" src="assets/studio.webp" width="88" height="88" alt=""><h2 class="cast flat" id="studio-name" tabindex="-1">We start with an everyday <b>question.</b></h2>
+        <p class="lead">A good answer gives us a reason to build.</p></section>
+      <section class="panel" data-beat="1" data-type="expenses"><img class="icon" src="assets/expenses.webp" width="88" height="88" alt=""><h3 class="cast flat">What did lunch cost me?</h3>
+        <p>You picked up the bill for the whole table. We keep your share separate from what your friends owe you.</p><p><a class="open" href="#expenses">Open Expenses</a></p></section>
+      <section class="panel" data-beat="2" data-type="aura"><img class="icon" src="assets/aura.webp" width="88" height="88" alt=""><h3 class="cast flat">Which day of the Moon is it?</h3>
+        <p>The Tamil calendar follows the Moon. Give AURA a date and a place, and it finds the lunar day at sunrise.</p><p><a class="open" href="#aura">Open AURA</a></p></section>
+      <section class="panel" data-beat="3" data-type="lumen"><img class="icon" src="assets/lumen.webp" width="88" height="88" alt=""><h3 class="cast flat">Was that a lucky guess?</h3>
+        <p>We explain every answer, even the ones you got right, so you can check your reasoning while the question is fresh.</p><p><a class="open" href="#lumen">Open Lumen</a></p></section>
+    </div></div>
+    <section class="more"><h3>What we leave out</h3>
+      <dl><div><dt>The timer</dt><dd>Lumen’s Daily Spark gives you time to think through a tricky question.</dd></div><div><dt>The sign-in screen</dt><dd>You can start a personal ledger in Expenses without an account.</dd></div><div><dt>The same form twice</dt><dd>Save a birth chart in AURA and come back to it without entering your details again.</dd></div></dl>
+      <div class="letter"><h4>What would I write by hand?</h4><p>We made room for a letter in a Velvett wish. Pair your words with a photo of a moment only the two of you remember.</p><a class="velvett" href="https://velvett.studio/"><img src="assets/velvett.svg" width="96" height="28" alt="Velvett"><span>Invitations and personal wishes</span></a></div>
+      <div class="letter"><h4>Say hello.</h4><p>Questions, feedback, or a collaboration in mind? Write to us and we’ll get back when we can.</p><a class="mail" href="mailto:glitchlabsio@gmail.com">glitchlabsio@gmail.com</a></div>
+      <footer><nav aria-label="Studio links"><a href="https://theglitchlabs.com/contact.html">Help with an app</a><a href="https://github.com/acoaria4/gLitCh-Labs-Releases">GitHub</a></nav><a class="next" href="#home"><img class="icon" src="assets/studio.webp" width="56" height="56" alt=""><em>Back to</em><span data-type="studio">the beginning</span></a></footer>
+    </section>
+  </article>
+</main>
+</body>
+</html>

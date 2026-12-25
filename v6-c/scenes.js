@@ -52,7 +52,8 @@ const sunk = t => ({ ...t, pos: [t.pos[0], -t.size * 1.6, t.pos[2]] });
 const BRASS = [1, .60, .27], COPPER = [.86, .34, .10], GOLD = [1, .58, .10], SILVER = [.56, .555, .54];
 const AWAY = 17, HALO = [[.80, .37, .12], [.78, .49, .24], [1, .02, .30]];
 
-export function compose(aspect, height) {
+// room: how much of a phone's screen each closing section leaves free above its heading. The object is sized and placed to sit there.
+export function compose(aspect, height, room = {}) {
   const small = height < 640, narrow = Math.min(1, .56 / aspect); // small phones, and titles held to a phone's proportion on tablets
   const tall = aspect < .82, short = !tall && aspect > 1.95, pick = (wide, narrow) => tall ? narrow : wide;
   // The studio is black leather by a window. Everything the chapters need stands on it; the opening shows only the three icons.
@@ -92,21 +93,23 @@ export function compose(aspect, height) {
   const flat = { pos: [cx, .076, cz], tip: 0, yaw: 0, mirror: 0 }, dim = { sky: [.062, .050, .040], ambient: [.135, .106, .086] };
   const coinDown = put({ ...espresso, ...dim, ...ledger, ...camera([cx, 0, cz], pick(8.4, 10.6), pick(1.06, 1.12)), shift: sideways, lamp: [cx + 3.4, 3.8, cz - 3.0], lampPower: 66, reach: [cx - 4, cx + 5, cz - 5, cz + 3], follow: .5, coin: flat }, null);
   const coinCut = put({ ...espresso, ...dim, ...ledger, ...camera([cx, 0, cz], pick(8.6, 13.2), pick(1.16, 1.2)), shift: sideways, lamp: [cx + 3.0, 3.6, cz - 3.0], lampPower: 62, reach: [cx - 4, cx + 5, cz - 5, cz + 3], follow: .5, coin: { ...flat, gap: .17 } }, null);
-  const coinEnd = put({ ...espresso, ...dim, ...ledger, ...camera([cx, 0, cz], pick(9.6, 13), 1.0), shift: pick([aspect * .62, .30], [.1, 1.3]), lamp: [cx + 3.4, 4.4, cz - 3.6], lampPower: 84, reach: [cx - 4, cx + 5, cz - 5, cz + 3], follow: .3, coin: flat }, null);
+  const above = (id, far, size, drop) => { const top = 76 / height, free = Math.max(.11, (room[id] || .4) - top - .015); return [far * Math.max(1, size / free), 1 - 2 * (top + free / 2 + drop)]; };
+  const coinFar = above('expenses', 12.4, .25, 0), moonFar = above('aura', 16.5, .215, .025), prismFar = above('lumen', 16, .23, .02);
+  const coinEnd = put({ ...espresso, ...dim, ...ledger, ...camera([cx, 0, cz], pick(9.6, coinFar[0]), 1.0), shift: pick([aspect * .60, .24], [.12, coinFar[1]]), lamp: [cx + 3.4, 4.4, cz - 3.6], lampPower: 84, reach: [cx - 4, cx + 5, cz - 5, cz + 3], follow: .3, coin: flat }, null);
 
   // AURA: bronze after dark. The Moon is the only light, so the studio's lamp is out.
   const night = { ...plain, lampPower: 0, lampGlow: 0, follow: 0, mark: [0, 1.75, 2.7], grain: 1, text: { h: .06, color: [.94, .89, .80], metal: .12, dotColor: COPPER }, ground: [.165, .092, .054], ambient: [.060, .044, .037], sky: [.030, .020, .014], coin: { pos: offL(.92) }, prism: { pos: offR(0) } };
   const moonAt = [mx, 1.2, mz];
   const moonHero = put({ ...night, ...camera([mx, .92, mz], pick(6.5, 10.8), pick(.54, .60)), shift: pick(sideways, [0, .36]), moon: { pos: moonAt, r: .95, sun: 1, glow: 1 } }, { ...hero, w: hero.w * pick(.80, .74) }, beside(1));
   const moonDial = put({ ...night, ...camera([mx, .55, mz], pick(7.9, 13), pick(.62, .74)), shift: pick([aspect * .36, .05], [0, small ? .50 : .40]), moon: { pos: moonAt, r: .95, sun: 1, glow: 1 }, dial: [pick(1.85, 1.42), 1, 0, 0] }, { ...hero, y: hero.y - pick(.05, 0), w: hero.w * pick(.94, 1) });
-  const moonEnd = put({ ...night, ...camera([mx, .9, mz], pick(9.4, 14), .5), shift: pick([aspect * .66, .42], [.25, .98]), moon: { pos: moonAt, r: .95, sun: 1, glow: .55 } }, null);
+  const moonEnd = put({ ...night, ...camera([mx, .9, mz], pick(9.8, moonFar[0]), .5), shift: pick([aspect * .58, .34], [.22, moonFar[1]]), moon: { pos: moonAt, r: .95, sun: 1, glow: .55 } }, null);
 
   // Lumen: a dark stage, so the only colour is the light itself. A thin white beam meets cut glass and leaves as a spectrum.
   const from = pick([-6.2, 2.1, -1.5], [3.65, 1.75, -1.0]), beam = [px + from[0], from[1], pz + from[2]]; // it comes in behind the words, and the colours leave away from them
   const stage = { ...plain, ground: [.024, .0125, .020], ambient: [.150, .112, .138], sky: [.20, .150, .185], lampPower: pick(62, 26), lampColor: [1, .97, .94], lampSize: .10, mark: [0, 1.75, 2.7], grain: .7, lamp: beam, follow: 0, orbit: 1, lampGlow: 0, bloom: .34, slit: [.075, 1], coin: { pos: offL(.92) }, moon: { pos: offR(1.05) }, prism: { a: .47, h: 1.15, gain: 46, lock: 1 } };
   const prismHero = put({ ...stage, ...camera([px, .35, pz], pick(7.0, 10.4), pick(.74, .86)), shift: pick([aspect * .30, .10], [.02, .46]), lamp: [beam[0], beam[1], beam[2] - pick(short ? 2.7 : 1.5, 0)] }, null, pick(beside(2), { i: 2, x: .055 + .105 * narrow, y: .535, w: .21 * narrow, turn: .14 }));
   const prismAsk = put({ ...stage, ...camera([px, 0, pz], pick(7.6, 13), pick(1.16, 1.22)), shift: pick([aspect * .22, .16], [.17, .36]) }, null);
-  const prismEnd = put({ ...stage, ...camera([px, 0, pz], pick(9.6, 14), 1.0), shift: pick([aspect * .62, .30], [.1, .98]), lampPower: pick(1.8, .8) }, null); // turned down, so the words that follow stay easy to read
+  const prismEnd = put({ ...stage, ...camera([px, 0, pz], pick(9.6, prismFar[0]), 1.0), shift: pick([aspect * .60, .27], [.1, prismFar[1]]), lampPower: pick(4, 1.6) }, null); // turned down, so the words below stay easy to read
 
   // The studio's own story glides along the home table, from its icon to each of the three.
   const visit = (x, z, o = {}, title = {}) => {

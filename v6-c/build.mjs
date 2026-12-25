@@ -7,20 +7,19 @@ const mark = {
   ios: '@@APPLE@@',
 };
 const apps = {
-  expenses: { name: 'Expenses', next: 'aura', object: 'ledger', tag: 'Spending and bill splits', intro: 'Keep track of your own spending and the costs you share.',
+  expenses: { name: 'Expenses', tag: 'Spending and bill splits', intro: 'Keep track of your own spending and the costs you share.',
     stores: [['android', 'Google Play', '', 'https://play.google.com/store/apps/details?id=com.glitchlabs.expenses'], ['ios', 'App Store', '', 'https://apps.apple.com/us/app/expenses-gl/id6795235758']],
-    note: 'Available on Android and iOS.',
-    title: 'Beyond lunch', features: [['A private ledger', 'Your personal ledger works on your phone without an account. Sign in when you want to sync across devices or share a group.'], ['A month at a glance', 'Give each purchase an amount and a category. Insights shows how much went on food, travel and everything else.'], ['Shared balances', 'What friends owe you stays in the group balance, separate from what you spent.']],
+    title: 'Beyond lunch', features: [['A private ledger', 'Works on your phone without an account. Sign in only to sync or share a group.'], ['A month at a glance', 'See how much went on food, travel and everything else.'], ['Shared balances', 'What friends owe you stays separate from what you spent.']],
     links: [['Support', 'support'], ['Privacy', 'privacy'], ['Delete account', 'delete-account']] },
-  aura: { name: 'AURA', next: 'lumen', object: 'Moon', tag: 'Birth charts and Tamil calendar', intro: 'Vedic birth charts, traditional compatibility and the Tamil calendar in one app.',
+  aura: { name: 'AURA', tag: 'Birth charts and Tamil calendar', intro: 'Vedic birth charts, traditional compatibility and the Tamil calendar in one app.',
     stores: [['android', 'Google Play', 'Beta', 'https://play.google.com/store/apps/details?id=com.glitchlabs.aura'], ['ios', 'TestFlight', 'Beta', 'https://testflight.apple.com/join/xzZr5UCK']],
-    note: 'Free beta on Android and iOS. Detailed prediction reports are optional one-time purchases.',
-    title: 'By the same Moon', features: [['Tamil calendar', 'Choose a date and place to find the tithi at sunrise.'], ['Birth charts', 'Enter a birth date, time and place to read a Vedic chart. Save the profile and come back to it without entering those details again.'], ['Porutham', 'Choose two birth charts to explore the Tamil tradition of reading compatibility between partners.']],
+    note: 'Free beta. Detailed prediction reports are optional one-time purchases.',
+    title: 'By the same Moon', features: [['Tamil calendar', 'Choose a date and place to find the tithi at sunrise.'], ['Birth charts', 'Read a Vedic chart from a birth date, time and place, and save it for later.'], ['Porutham', 'Explore the Tamil tradition of compatibility between two birth charts.']],
     links: [['Support', 'support'], ['Privacy', 'privacy'], ['Data controls', 'data-controls'], ['Terms of service', 'terms']] },
-  lumen: { name: 'Lumen', next: 'expenses', object: 'prism', tag: 'Quizzes for Grades 9–12', intro: 'Short NCERT-aligned quizzes for CBSE students in Grades 9–12.',
+  lumen: { name: 'Lumen', tag: 'Quizzes for Grades 9–12', intro: 'Short NCERT-aligned quizzes for CBSE students in Grades 9–12.',
     stores: [['android', 'Google Play', 'Invite only', 'https://play.google.com/apps/testing/com.glitchlabs.lumen'], ['ios', 'TestFlight', 'Beta', 'https://testflight.apple.com/join/hsANVXa9']],
-    note: 'The Android closed beta is for invited testers. Join the iOS beta through TestFlight.',
-    title: 'Ten questions, no timer', features: [['Daily Spark', 'Ten free questions a day from across your grade. No sign-in, and every answer is explained.'], ['Review your answers', 'Was that a lucky guess? Go back through the quiz and see which ideas you can explain in your own words.'], ['Return to a chapter', 'With Lumen Pro, pick a subject and chapter from the available material for Grades 9–12. Quiz history, XP and streaks keep track of your practice.']],
+    note: 'The Android beta is for invited testers. The iOS beta is open on TestFlight.',
+    title: 'Ten questions, no timer', features: [['Daily Spark', 'Ten free questions a day, with every answer explained. No sign-in.'], ['Review your answers', 'Go back through a quiz and see which ideas you can explain yourself.'], ['Return to a chapter', 'With Lumen Pro, practise the available chapters for Grades 9–12.']],
     links: [['Support', 'support'], ['Privacy', 'privacy'], ['Terms of use', 'terms'], ['Data controls', 'data-controls'], ['Delete account', 'delete-account']] },
 };
 const dots = `<svg class="mark" viewBox="-102 -102 204 204" aria-hidden="true">${MARK.map(([x, y, r]) => `<circle cx="${+(x * 100).toFixed(1)}" cy="${+(y * 100).toFixed(1)}" r="${+(r * 106).toFixed(1)}"/>`).join('')}</svg>`;
@@ -53,9 +52,8 @@ const chapter = ([id, a]) => `
     </div></div>
     <section class="more"><h3>${a.title}</h3>
       <dl>${a.features.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
-      <div class="get">${icon(id, 96)}<div><p>${a.note}</p>${stores(a)}</div></div>
-      <footer><nav aria-label="${a.name} help and policies">${a.links.map(([t, f]) => `<a href="${site}${id}/${f}.html">${t}</a>`).join('')}</nav>
-        <a class="next" href="#${a.next}">${icon(a.next, 56)}<em>Pick up the ${apps[a.next].object}</em><span data-type="${a.next}">${apps[a.next].name}</span></a></footer>
+      <div class="get">${stores(a)}${a.note ? `<p>${a.note}</p>` : ''}</div>
+      <footer><nav aria-label="${a.name} help and policies">${a.links.map(([t, f]) => `<a href="${site}${id}/${f}.html">${t}</a>`).join('')}</nav><a class="all" href="#home">All apps</a></footer>
     </section>
   </article>`;
 // The studio's story: one everyday question for each app.
@@ -98,7 +96,7 @@ await writeFile(new URL('index.html', import.meta.url), `<!doctype html>
   <section class="home" id="home" data-route="home">
     <h1>Small by choice. <i>Thoughtful by nature.</i></h1>
     <ul class="objects">${Object.entries(apps).map(([id, a]) => `<li><a href="#${id}">${icon(id, 96)}<span><b data-type="${id}">${a.name}<i>.</i></b> <em>${a.tag}</em></span></a></li>`).join('')}</ul>
-    <a class="velvett" href="https://velvett.studio/"><img src="assets/velvett.svg" width="96" height="28" alt="Velvett"><span>Create an invitation or send a wish</span></a>
+    <a class="velvett" href="https://velvett.studio/"><i class="nap"><img src="assets/velvett.svg" width="96" height="28" alt="Velvett"></i><span>Create an invitation or send a wish</span></a>
   </section>${Object.entries(apps).map(chapter).join('')}
   <article class="chapter" id="studio" data-route="studio" aria-labelledby="studio-name">
     <div class="track"><div class="stage">
@@ -109,9 +107,9 @@ await writeFile(new URL('index.html', import.meta.url), `<!doctype html>
     </div></div>
     <section class="more"><h3>What we leave out</h3>
       <dl><div><dt>The timer</dt><dd>Lumen’s Daily Spark gives you time to think through a tricky question.</dd></div><div><dt>The sign-in screen</dt><dd>You can start a personal ledger in Expenses without an account.</dd></div><div><dt>The same form twice</dt><dd>Save a birth chart in AURA and come back to it without entering your details again.</dd></div></dl>
-      <div class="letter"><h4>What would I write by hand?</h4><p>We made room for a letter in a Velvett wish. Pair your words with a photo of a moment only the two of you remember.</p><a class="velvett" href="https://velvett.studio/"><img src="assets/velvett.svg" width="96" height="28" alt="Velvett"><span>Invitations and personal wishes</span></a></div>
-      <div class="letter"><h4>Say hello.</h4><p>Questions, feedback, or a collaboration in mind? Write to us and we’ll get back when we can.</p><a class="mail" href="mailto:glitchlabsio@gmail.com">glitchlabsio@gmail.com</a></div>
-      <footer><nav aria-label="Studio links"><a href="${site}contact.html">Help with an app</a><a href="https://github.com/acoaria4/gLitCh-Labs-Releases">GitHub</a></nav><a class="next" href="#home">${icon('studio', 56)}<em>Back to</em><span data-type="studio">the beginning</span></a></footer>
+      <div class="letters"><div class="letter"><h4>What would I write by hand?</h4><p>We made room for a letter in a Velvett wish. Pair your words with a photo of a moment only the two of you remember.</p><a class="velvett" href="https://velvett.studio/"><img src="assets/velvett.svg" width="96" height="28" alt="Velvett"><span>Invitations and personal wishes</span></a></div>
+      <div class="letter"><h4>Say hello.</h4><p>Questions, feedback, or a collaboration in mind? Write to us and we’ll get back when we can.</p><a class="mail" href="mailto:glitchlabsio@gmail.com">glitchlabsio@gmail.com</a></div></div>
+      <footer><nav aria-label="Studio links"><a href="${site}contact.html">Help with an app</a><a href="https://github.com/acoaria4/gLitCh-Labs-Releases">GitHub</a></nav><a class="all" href="#home">All apps</a></footer>
     </section>
   </article>
 </main>

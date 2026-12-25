@@ -36,7 +36,7 @@ uniform sampler2D uMarkTex; uniform vec2 uMarkAt, uCamFoot; uniform vec3 uMark; 
 uniform sampler2D uIcons; uniform vec4 uTile[4]; uniform mat3 uTileRot[4]; // xyz and half-width
 const vec3 TILE_SIDE[4] = vec3[4](vec3(.36, .215, .105), vec3(.36, .215, .105), vec3(.36, .215, .105), vec3(.018, .018, .019)) /* one bronze edge, so they read as a set */;
 
-uniform sampler2D uSatin; uniform vec4 uSilk; uniform vec3 uSilkAt, uSheen; // the opening's satin: how it lies on the table, its middle and whether it is out; and where the hand warms it
+uniform sampler2D uSatin; uniform vec4 uSilk; uniform vec3 uSilkAt, uSheen; uniform float uTime; // the opening's satin: how it lies on the table, its middle and whether it is out; and where the hand warms it
 uniform vec4 uBook; uniform mat3 uBookRot; uniform sampler2D uEmblem, uBill; uniform vec4 uBillAt; // the ledger: its foot, and whether it is out; a loose sheet: place and turn
 
 float sat(float x){ return clamp(x, 0., 1.); }
@@ -227,6 +227,10 @@ vec3 prismLight(vec3 p){
   for (int k = 0; k < uPairs; k++) {
     vec2 ni = uPrismN[int(uBeamFace[k].x)], nj = uPrismN[int(uBeamFace[k].y)];
     float top = dot(nj, q) - uPrismA;
+    if (max(max(dot(q, uPrismN[0]), dot(q, uPrismN[1])), dot(q, uPrismN[2])) < uPrismA) { // under the glass: the beam is already coming apart
+      for (int i = 0; i < WL; i++) { vec4 b = uBeam[k * WL + i]; float T = length(b.zw); if (T <= .001) continue; vec2 a = q - b.xy * (dot(ni, q) - uPrismA) / dot(ni, b.xy); sum += uSpectrum[i] * T * .45 * (1. - smoothstep(uSlit.x - .008, uSlit.x + .008, abs(dot(a, across)))); }
+      continue;
+    }
     if (top <= 0.) continue;
     for (int i = 0; i < WL; i++) {
       vec4 b = uBeam[k * WL + i]; // xy: bearing inside the glass, zw: bearing outside, scaled by how much gets through
@@ -247,6 +251,30 @@ vec3 prismLight(vec3 p){
   }
   vec3 d = uLamp - uPrismPos;
   return sum * uLampColor * uBeamGain * (d.y / length(d)) / dot(d, d);
+}
+
+// The beam seen from the side, as it crosses the glass.
+float beamInside(vec3 o, vec3 d, float t, int ch){
+  float g = 0.; int i = ch == 0 ? 2 : ch == 1 ? 8 : 14;
+  for (int k = 0; k < uPairs; k++) {
+    vec4 b = uBeam[k * WL + i]; float T = length(b.zw); if (T <= .001) continue;
+    vec2 ni = uPrismN[int(uBeamFace[k].x)], a = uBeamDir.xy * uPrismA / dot(uBeamDir.xy, ni), m = vec2(-b.y, b.x);
+    float dn = dot(d.xz, m), s = -dot(o.xz - a, m) / (abs(dn) < 1e-3 ? 1e-3 : dn); if (s < 0. || s > t) continue;
+    g += T * min(uSlit.x * 2. / max(abs(dn), .12), .5) * .55 * exp(-max(o.y + d.y * s, 0.) / uPrismH * 6.);
+  }
+  return g;
+}
+// What the glass sees: a dark studio with a few strip lights, so its edges are drawn in light and its body stays clear.
+float strip(vec3 d, vec3 at, vec2 size){
+  vec3 r = normalize(cross(vec3(0., 1., 0.), at)), u = cross(at, r); float f = dot(d, at); if (f <= 0.) return 0.;
+  vec2 q = abs(vec2(dot(d, r), dot(d, u)) / f); return (1. - smoothstep(size.x * .82, size.x, q.x)) * (1. - smoothstep(size.y * .82, size.y, q.y));
+}
+vec3 glassRoom(vec3 d){
+  vec3 c = mix(uAmbient * .10, uSky * .55, smoothstep(-.1, 1., d.y));
+  c += vec3(.92, .97, 1.08) * strip(d, normalize(vec3(-.80, .42, -.50)), vec2(.13, .85)) * 1.9;
+  c += vec3(1.1, .42, .66) * strip(d, normalize(vec3(.93, .30, -.18)), vec2(.09, .80)) * 1.5;
+  c += vec3(1., .95, .90) * strip(d, normalize(vec3(.25, .95, .30)), vec2(.34, .10)) * .9;
+  return c;
 }
 
 // ---------- the table ----------
@@ -288,29 +316,41 @@ vec3 environment(vec3 d){
 
 // The opening lies on draped satin. The folds are photographed; the light, the shadows and the
 // hollow each icon presses into the cloth are worked out here.
+// Slow swells cross the cloth. Returns how it leans at a point; the folds slide and catch the light with it.
+vec2 swell(vec2 q){
+  float t = uTime * 1.35; q += .55 * vec2(sin(q.y * .62 + t * .23), sin(q.x * .48 - t * .19));
+  vec2 a = vec2(.80, .52), b = vec2(-.46, 1.12), c = vec2(1.75, -1.05);
+  return a * cos(dot(a, q) - t * .62) * .62 + b * cos(dot(b, q) + t * .47 + 1.3) * .46 + c * cos(dot(c, q) - t * .83 + 4.) * .15;
+}
 vec3 shadeSatin(vec3 p){
-  vec2 q = p.xz - uSilkAt.xy, press = vec2(0.); float near = 1.;
+  vec2 q = p.xz - uSilkAt.xy, press = vec2(0.); float near = 1., loose = 1.;
   vec3 weave = texture(uNoise, q * 4.3).rgb - .5;
   for (int i = 0; i < 3; i++) {
     float s = uTile[i].w, down = 1. - smoothstep(.02, .20, uTile[i].y - s * .10); if (s < .01 || down < .01) continue;
     mat3 r = uTileRot[i]; vec2 a = p.xz - uTile[i].xz, l = (vec3(a.x, 0., a.y) * r).xy;
-    vec2 e = abs(l) - s * .52; float d = length(max(e, 0.)) + min(max(e.x, e.y), 0.) - s * .48; if (d > s * 1.6) continue;
+    vec2 e = abs(l) - s * .52; float d = length(max(e, 0.)) + min(max(e.x, e.y), 0.) - s * .48; loose *= mix(1., mix(.10, 1., smoothstep(0., s * 1.5, d)), down); if (d > s * 1.6) continue; // the icons weigh the cloth down
     vec2 g = normalize(e.x > 0. && e.y > 0. ? e * sign(l) : e.x > e.y ? vec2(sign(l.x), 0.) : vec2(0., sign(l.y))); g = (r * vec3(g, 0.)).xz; d = max(d, 0.) / s;
     float slope = 1.5 * exp(-d / .10) - .46 * exp(-d / .32); // it dips in at the icon and rises to a soft lip
     float turn = atan(a.y, a.x), crease = textureLod(uNoise, vec2(turn * .21 + float(i) * .37, .13 + d * .035), 3.).r - .5; // creases run out from the weight
     press += down * (g * slope + vec2(-g.y, g.x) * crease * 2.4 * exp(-d / .40) * smoothstep(0., .08, d));
     near *= mix(1., mix(.30, 1., smoothstep(-.01, .16, d)), down);
   }
-  vec2 uv = mat2(uSilk.xy, uSilk.zw) * (q - press * .05) + .5;
+  vec2 stir = uTime > 0. ? swell(q) * loose : vec2(0.), hand = p.xz - uSheen.xy; // and it lifts a little over the pointer, as if a hand passed beneath
+  stir -= hand * exp(-dot(hand, hand) / .85) * uSheen.z * loose * .95;
+  vec2 uv = mat2(uSilk.xy, uSilk.zw) * (q - press * .05 - stir * .27) + .5;
   vec3 y = pow(texture(uSatin, uv, -.4).rgb, vec3(2.2)), B = .59 * y - .03, A = 2.43 * y - 2.51; // undo the film curve, so the photograph keeps its own tones
   vec3 c = max((-B - sqrt(max(B * B - .56 * A * y, 0.))) / (2. * A), 0.); c = min(c, 1.6); float lum = dot(c, vec3(.3, .59, .11));
   vec2 hem = abs(uv - .5) - .5; c = mix(c, vec3(.0062, .0063, .0066), smoothstep(-.02, .035, max(hem.x, hem.y))); // past the photograph the cloth falls into shadow
   c *= 1. + (weave.r + weave.g) * .10; // fine threads keep the cloth crisp on large screens
+  c *= clamp(1. + dot(stir, vec2(-.62, -.48)) * .85, .45, 1.9);
   float lean = dot(press, vec2(.80, .60));
   c *= clamp(1. - lean * .85, .25, 2.6); c += vec3(.066, .066, .068) * pow(max(-lean, 0.), 1.4) * near * smoothstep(0., .35, lamplit);
   float open = 1. + clamp((uLamp.x + 13.) / 9., -1., 0.); c *= mix(.22, 1., smoothstep(0., .55, open * 1.6 - (p.x + 6.5) / 13.)); // daylight crosses the cloth once, as the page opens
   vec2 w = p.xz - uSheen.xy; float pool = exp(-dot(w, w) / 2.6) * uSheen.z;
   c += c * pool * 1.5 + vec3(.026, .026, .027) * pool * smoothstep(.001, .05, lum);
+  vec2 sign = (gl_FragCoord.xy / uRes - vec2(.5, 1.)) / (uRes.x > uRes.y * .82 ? vec2(.27, .30) : vec2(.80, .20));
+  c *= mix(.14, 1., smoothstep(.45, 1.05, length(sign))); // the cloth rests in shadow behind the studio's signature
+  c *= mix(.26, 1., smoothstep(.05, .25, 1. - gl_FragCoord.y / uRes.y)); // and along the top, behind Menu and Studio
   return c * near * mix(.20, 1., lamplit);
 }
 vec3 shadeTable(vec3 p, vec3 n, float letter, vec3 rd){
@@ -325,7 +365,7 @@ vec3 shadeTable(vec3 p, vec3 n, float letter, vec3 rd){
     else alb *= mix(.35, 1., smoothstep(0., .07, edge));
   }
   vec3 d = uLamp - p; float dl = length(d); vec3 l = d / dl;
-  float nl = max(dot(n, l), 0.), direct = 0.;
+  float nl = max(dot(n, l), 0.), direct = 0.; vec3 rays = vec3(0.); // rays: the narrow beam, before and after the glass
   if (nl > 0. && l.y > 0.) {
     direct = nl / (dl * dl);
     direct *= lamplit; if (letter < .5 && uGloss > .3) direct *= mix(1., window(p.xz), smoothstep(.3, 1., uGloss));
@@ -337,19 +377,20 @@ vec3 shadeTable(vec3 p, vec3 n, float letter, vec3 rd){
     if (HAS_PRISM && uSlit.y > 0.) {
       vec2 q = p.xz - uPrismPos.xz;
       float lane = 1. - smoothstep(uSlit.x - .005, uSlit.x + .008, abs(dot(q, vec2(-uBeamDir.y, uBeamDir.x))));
-      direct *= mix(1., .035 + 1.25 * lane, uSlit.y);
+      rays = uLampColor * uBeamGain * .036 / (dl * dl) * lane * max(lamplit * 1.09 - .09, 0.) * uSlit.y; direct *= mix(1., .10, uSlit.y);
     }
   }
-  float ao = ambientOcclusion(p);
+  float ao = ambientOcclusion(p); if (HAS_PRISM) { vec2 q = p.xz - uPrismPos.xz; ao *= 1. + uSlit.y * 2.6 * exp(-dot(q, q) * .075); } // a soft pool of light where the glass stands
   vec3 e = uLampColor * direct / (1. + (letter > .5 ? .42 : .16) * direct * uLampColor.r) + uAmbient * ao * (.75 + .25 * n.y) * (letter > .5 ? 1.7 : 1.);
-  if (p.y < .5) e += (coinLight(p) * max(n.y, 0.) + prismLight(p)) * (letter > .5 ? min(1., .16 / max(dot(ink, vec3(.33)), .02)) : 1.);
+  vec3 fan = p.y < .5 ? prismLight(p) : vec3(0.); rays += fan * uSlit.y;
+  if (p.y < .5) e += (coinLight(p) * max(n.y, 0.) + fan * (1. - uSlit.y)) * (letter > .5 ? min(1., .16 / max(dot(ink, vec3(.33)), .02)) : 1.);
   if (HAS_MOON && uMoonGlow > 0.) {
     vec3 m = uMoonPos - p; float dm = length(m); m /= dm;
     float g = uMoonGlow * max(dot(n, m) * .8 + .2, 0.) / (1. + dm * dm * .16);
     if (HAS_TEXT && uTextH > .002 && letter < .5) g *= mix(1., textShadow(p, m, .004), .85);
     e += vec3(1.02, .95, .88) * g;
   }
-  vec3 c = alb * e;
+  vec3 c = alb * e + rays * .15 * (.55 + .45 * alb.r / max(uGround.r, .001)); // coloured light needs a neutral ground to stay true
   if (gloss > .001) {
     float nh = max(dot(n, normalize(l - rd)), 0.);
     c += (letter > .5 ? ink * (environment(reflect(rd, n)) * 1.5 + uLampColor * direct / (1. + .3 * direct * uLampColor.r) * pow(nh, 48.) * 1.5) : uLampColor * direct * (pow(nh, 18.) * .011 + pow(nh, 120.) * .010) + environment(reflect(rd, n)) * .0008) * gloss;
@@ -510,7 +551,7 @@ vec3 shadeTile(vec3 p, vec3 n, vec2 q, int i, vec3 rd){
   vec3 hv = normalize(l - rd), lamp = uLampColor * light / (1. + .42 * light * uLampColor.r), env = environment(reflect(rd, n));
   float nh = max(dot(n, hv), 0.), fr = .04 + .5 * pow(1. - max(dot(n, -rd), 0.), 5.);
   // the paintings already carry some of their own shading, so they need less fall-off than bare material
-  vec3 c = base * mix(1., .80, metal * face) * (lamp * mix(nl, .5 + .5 * nl, .35) * 1.05 + uAmbient * (1.25 + .25 * n.y) + .04);
+  vec3 c = base * mix(1., .80, metal * face) * (lamp * mix(nl, .5 + .5 * nl, .35) * 1.05 + uAmbient * (1.25 + .25 * n.y) + .04 + uSlit.y * (HAS_PRISM ? .34 : 0.));
   vec3 sheen = mix(base, vec3(dot(base, vec3(.3, .59, .11))), .30); // polished metal is paler where it shines
   c += mix(vec3(fr * .5), sheen * mix(1.25, .34, face), metal) * (lamp * nl * mix(pow(nh, 220.) * 5., pow(nh, 36.) * 1.5, metal) + env * mix(.35, .55, metal));
   if (HAS_MOON && uMoonGlow > 0.) { vec3 m = uMoonPos - p; float dm = length(m); m /= dm; c += (base * (.35 + .65 * max(dot(n, m), 0.)) + base * metal * pow(max(dot(n, normalize(m - rd)), 0.), 30.) * 1.5) * uMoonGlow * vec3(1.02, .95, .88) / (1. + dm * dm * .16); }
@@ -587,8 +628,8 @@ vec3 trace(vec3 o, vec3 d){
       Hit h = Hit(1e4, 0, vec3(0., 1., 0.), vec2(0.));
       hitPrism(ro, rd, inside, h);
       if (!inside) { hitMoon(ro, rd, h); hitCoin(ro, rd, h); hitTiles(ro, rd, h); hitBook(ro, rd, h); hitTable(ro, rd, h); col += thr * lampGlow(ro, rd, h.t); }
-      vec3 p = ro + rd * h.t;
-      if (h.id == 0) { col += thr * environment(rd); break; }
+      vec3 p = ro + rd * h.t; if (HAS_PRISM && inside && uSlit.y > 0.) col[ch] += thr[ch] * beamInside(ro - uPrismPos, rd, h.t, ch) * uSlit.y * 1.1;
+      if (h.id == 0) { col += thr * (glass ? glassRoom(rd) : environment(rd)); break; }
       if (h.id != 5) {
         vec3 l = uLamp - p; float dl = length(l); l /= dl; lamplit = dot(h.n, l) > -.05 ? 1. : 0.;
         if (lamplit > 0. && h.id != 4) lamplit = moonShadow(p, l, dl) * prismShadow(p, l, dl);
@@ -625,13 +666,13 @@ vec3 trace(vec3 o, vec3 d){
       float r0 = pow((ior - 1.) / (ior + 1.), 2.), fr = k < 0. ? 1. : r0 + (1. - r0) * pow(1. - (inside ? sqrt(max(k, 0.)) : cs), 5.);
       if (!inside) {
         vec3 l = normalize(uLamp - p), rf = reflect(rd, n);
-        col += thr * fr * environment(rf);
+        col += thr * fr * glassRoom(rf); if (rf.y < -.02) col += thr * fr * prismLight(p - rf * p.y / rf.y) * uSlit.y * .15;
         col += thr * uLampColor * .016 * pow(max(dot(rf, l), 0.), 900.) * 6.;
         col += thr * lampGlow(p, rf, 1e4) * fr;
       }
       if (k < 0.) { rd = reflect(rd, n); ro = p + n * .0008; thr *= .97; }
       else { rd = normalize(eta * rd + (eta * cs - sqrt(k)) * n); ro = p - n * .0008; inside = !inside; thr *= (1. - fr) * vec3(.985, .995, .99); }
-      if (b == 7) col += thr * environment(rd);
+      if (b == 7) col += thr * glassRoom(rd);
     }
     if (!HAS_PRISM || !glass) return col;
     result[ch] = col[ch];
@@ -648,7 +689,7 @@ void main(){
 }`;
 
 // One table, several programs. Each place compiles only the objects that can appear there, so it is ready sooner.
-const HOLDS = { home: [], studio: [], expenses: ['COIN', 'BOOK'], aura: ['MOON', 'TEXT'], lumen: ['PRISM', 'TEXT'], all: ['COIN', 'MOON', 'PRISM', 'BOOK', 'TEXT'] };
+const HOLDS = { home: [], studio: [], expenses: ['COIN', 'BOOK'], aura: ['MOON', 'TEXT'], lumen: ['PRISM'], all: ['COIN', 'MOON', 'PRISM', 'BOOK', 'TEXT'] };
 export const programFor = place => scene.replace('precision highp float;', `${place === 'home' ? '#define HOME\n' : ''}${HOLDS.all.map(o => `#define HAS_${o} ${HOLDS[place].includes(o)}\n`).join('')}precision highp float;`);
 
 export const blend = `#version 300 es

@@ -10,7 +10,7 @@
 :root, [data-type=studio] { --display: 'Cormorant Garamond', Georgia, serif; --slant: italic; --weight: 500; --track: -.015em; --swell: 1.16; }
 [data-route=expenses], html:not(.live) #expenses { --table: #150e09; --ink: #f8efe2; --quiet: #e2cfb6; --solid: #e6c398; --on-solid: #1b120a; --rule: #e6c39852; --body: Manrope, system-ui, sans-serif; }
 [data-route=aura], html:not(.live) #aura { --table: #1c1009; --ink: #f6eee1; --quiet: #dccbb4; --solid: #f3ece1; --on-solid: #33200f; --rule: #e7bb8557; }
-[data-route=lumen], html:not(.live) #lumen { --table: #d3c3c7; --ink: #2c0a1b; --quiet: #56233c; --solid: #c90f52; --on-solid: #fff; --rule: #2c0a1b4d; --body: Manrope, system-ui, sans-serif; color-scheme: light; }
+[data-route=lumen], html:not(.live) #lumen { --table: #0d070c; --ink: #fbf1f5; --quiet: #e3ccd7; --solid: #d3125a; --on-solid: #fff; --rule: #f3c4d83d; --body: Manrope, system-ui, sans-serif; }
 [data-route=expenses], html:not(.live) #expenses, [data-type=expenses] { --display: Manrope, system-ui, sans-serif; --slant: normal; --weight: 600; --track: -.05em; --swell: .92; }
 [data-route=aura], html:not(.live) #aura, [data-type=aura] { --display: 'Cormorant Garamond', Georgia, serif; --slant: normal; --weight: 500; --track: -.02em; --swell: 1.16; }
 [data-route=lumen], html:not(.live) #lumen, [data-type=lumen] { --display: Outfit, system-ui, sans-serif; --slant: normal; --weight: 500; --track: -.035em; --swell: .98; }
@@ -26,7 +26,7 @@ a { color: inherit; } strong { font-weight: 600; } button { font: inherit; color
 .live #table { opacity: 1; }
 
 header { color: var(--ink); position: fixed; z-index: 4; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: max(1.1rem, env(safe-area-inset-top)) var(--edge) 0; pointer-events: none; }
-header::before { content: ''; position: absolute; z-index: -1; inset: 0 0 -2.5rem; background: linear-gradient(var(--table) 45%, transparent); opacity: 0; transition: opacity .4s; } .live body[data-route=lumen] header::before { opacity: .62; transition-delay: .95s; } .tall.live .home::before { content: ''; position: absolute; inset: 0 0 auto; height: 9rem; background: linear-gradient(#0a0a0bc8 35%, transparent); } .live body.reading[data-route] header::before { opacity: .94; transition-delay: 0s; }
+header::before { content: ''; position: absolute; z-index: -1; inset: 0 0 -2.5rem; background: linear-gradient(var(--table) 45%, transparent); opacity: 0; transition: opacity .4s; } .tall.live .home::before { content: ''; position: absolute; inset: 0 0 auto; height: 9rem; background: linear-gradient(#0a0a0bc8 35%, transparent); } .live body.reading[data-route] header::before { opacity: .94; transition-delay: 0s; }
 header a { pointer-events: auto; text-decoration: none; }
 header > * { flex: 1; } header > .aside { text-align: right; } header button, header > .aside { font-size: .9375rem; }
 header button { pointer-events: auto; display: flex; align-items: center; gap: .7rem; min-height: 2.75rem; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; }
@@ -67,7 +67,7 @@ html:not(.live) .home { min-height: 100svh; background: var(--table) url(assets/
 .booting main { opacity: 0; } .js main { transition: opacity .8s; }
 .live .cast { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .live .cast.flat { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; max-width: 9.4em; margin-bottom: .22em; font-size: calc(clamp(2.3rem, min(4.5vw, 8.4vh), 5rem) * var(--swell)); line-height: 1; } .cast.flat b { font-weight: 500; font-style: normal; text-transform: uppercase; letter-spacing: 0; }
-#expenses-name i { font-style: normal; color: #d99a5b; } .live #expenses-name { font-size: clamp(3.6rem, min(9.4vw, 17vh), 11rem); line-height: .95; letter-spacing: -.062em; white-space: nowrap; margin-bottom: .1em; margin-left: -.05em; }
+#expenses-name i { font-style: normal; color: #d99a5b; } #lumen-name i { font-style: normal; color: #ff3d86; } .live :is(#expenses-name, #lumen-name) { font-size: clamp(3.6rem, min(9.4vw, 17vh), 11rem); line-height: .95; letter-spacing: -.062em; white-space: nowrap; margin-bottom: .1em; margin-left: -.05em; }
 .live #expenses .panel[data-beat='1'] .cast { max-width: 6em; }
 .cue::after { content: '↓'; display: inline-block; margin-left: .5em; } html:not(.live) .cue { display: none; }
 .live #studio .panel { width: min(40rem, 100vw - 2 * var(--x)); } .live #studio .panel p { max-width: 27rem; }
@@ -99,7 +99,7 @@ html:not(.live) .home { min-height: 100svh; background: var(--table) url(assets/
 input[type=range] { appearance: none; width: 100%; height: 2.75rem; margin: 0; background: linear-gradient(var(--rule), var(--rule)) center / 100% 2px no-repeat; cursor: grab; } input[type=range]:active { cursor: grabbing; }
 input[type=range]::-webkit-slider-thumb { appearance: none; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #ffd9a3; box-shadow: 0 0 18px #ffb65c99; } input[type=range]::-moz-range-thumb { width: 1.5rem; height: 1.5rem; border: 0; border-radius: 50%; background: #ffd9a3; box-shadow: 0 0 18px #ffb65c99; }
 .quiet { justify-self: start; min-height: 2.75rem; padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; cursor: pointer; }
-.choices { display: flex; flex-wrap: wrap; gap: .5rem; } .choices button { min-height: 3.25rem; padding: 0 1.3rem; border: 1px solid var(--solid); border-radius: 4px; background: #f4f0e8b8; font-weight: 600; cursor: pointer; transition: background-color .2s, color .2s; } .choices button:hover { background: #fffaf2; } .choices button[aria-pressed=true] { background: var(--solid); color: var(--on-solid); }
+.choices { display: flex; flex-wrap: wrap; gap: .5rem; } .choices button { min-height: 3.25rem; padding: 0 1.3rem; border: 1px solid #f3c4d880; border-radius: 4px; background: #1d0f19cc; font-weight: 600; cursor: pointer; transition: background-color .2s, color .2s; } .choices button:hover { background: #3a1a2d; } .choices button[aria-pressed=true] { background: var(--solid); color: var(--on-solid); }
 
 .more { position: relative; min-height: 100vh; padding: 16vh var(--edge) 3rem; display: grid; align-content: end; gap: 3.5rem; } html:not(.live) .more { padding-inline: 0; min-height: 0; }
 .more h3 { font-size: calc(clamp(2.4rem, 5.4vw, 4.8rem) * var(--swell)); max-width: 13ch; }

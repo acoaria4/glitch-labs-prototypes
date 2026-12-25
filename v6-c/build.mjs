@@ -1,118 +1,101 @@
-// Writes index.html from the copy below. Run: node v6-c/build.mjs
-import { writeFile } from 'node:fs/promises';
-import { MARK } from './engine.js';
-const site = 'https://theglitchlabs.com/';
-const mark = {
-  android: '<path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/>',
-  ios: '@@APPLE@@',
-};
-const apps = {
-  expenses: { name: 'Expenses', tag: 'Spending and bill splits', intro: 'Keep track of your own spending and the costs you share.',
-    stores: [['android', 'Google Play', '', 'https://play.google.com/store/apps/details?id=com.glitchlabs.expenses'], ['ios', 'App Store', '', 'https://apps.apple.com/us/app/expenses-gl/id6795235758']],
-    title: 'Beyond lunch', features: [['A private ledger', 'Works on your phone without an account. Sign in only to sync or share a group.'], ['A month at a glance', 'See how much went on food, travel and everything else.'], ['Shared balances', 'What friends owe you stays separate from what you spent.']],
-    links: [['Support', 'support'], ['Privacy', 'privacy'], ['Delete account', 'delete-account']] },
-  aura: { name: 'AURA', tag: 'Birth charts and Tamil calendar', intro: 'Vedic birth charts, traditional compatibility and the Tamil calendar in one app.',
-    stores: [['android', 'Google Play', 'Beta', 'https://play.google.com/store/apps/details?id=com.glitchlabs.aura'], ['ios', 'TestFlight', 'Beta', 'https://testflight.apple.com/join/xzZr5UCK']],
-    note: 'Free beta. Detailed prediction reports are optional one-time purchases.',
-    title: 'By the same Moon', features: [['Tamil calendar', 'Choose a date and place to find the tithi at sunrise.'], ['Birth charts', 'Read a Vedic chart from a birth date, time and place, and save it for later.'], ['Porutham', 'Explore the Tamil tradition of compatibility between two birth charts.']],
-    links: [['Support', 'support'], ['Privacy', 'privacy'], ['Data controls', 'data-controls'], ['Terms of service', 'terms']] },
-  lumen: { name: 'Lumen', tag: 'Quizzes for Grades 9–12', intro: 'Short NCERT-aligned quizzes for CBSE students in Grades 9–12.',
-    stores: [['android', 'Google Play', 'Invite only', 'https://play.google.com/apps/testing/com.glitchlabs.lumen'], ['ios', 'TestFlight', 'Beta', 'https://testflight.apple.com/join/hsANVXa9']],
-    note: 'The Android beta is for invited testers. The iOS beta is open on TestFlight.',
-    title: 'Ten questions, no timer', features: [['Daily Spark', 'Ten free questions a day, with every answer explained. No sign-in.'], ['Review your answers', 'Go back through a quiz and see which ideas you can explain yourself.'], ['Return to a chapter', 'With Lumen Pro, practise the available chapters for Grades 9–12.']],
-    links: [['Support', 'support'], ['Privacy', 'privacy'], ['Terms of use', 'terms'], ['Data controls', 'data-controls'], ['Delete account', 'delete-account']] },
-};
-const dots = `<svg class="mark" viewBox="-102 -102 204 204" aria-hidden="true">${MARK.map(([x, y, r]) => `<circle cx="${+(x * 100).toFixed(1)}" cy="${+(y * 100).toFixed(1)}" r="${+(r * 106).toFixed(1)}"/>`).join('')}</svg>`;
-const icon = (id, size = 64) => `<img class="icon" src="assets/${id}.webp" width="${size}" height="${size}" alt="">`;
-const stores = a => `<ul class="stores">${a.stores.map(([p, label, status, href]) => `<li><a href="${href}"><svg viewBox="${p === 'ios' ? '2 2.5 20 20' : '0 0 24 24'}" aria-hidden="true">${mark[p]}</svg><span>${label}${status ? ` <small>${status}</small>` : ''}</span></a></li>`).join('')}</ul>`;
+// Writes every page of the site from the copy here, in shell.mjs and in documents.mjs.
+//   node v6-c/build.mjs                      refresh the preview pages in place
+//   node v6-c/build.mjs --check              fail if a page is out of date
+//   node v6-c/build.mjs --stage-production   write the live site to a new folder in .cache
+import { cp, mkdir, mkdtemp, readFile, readdir, writeFile } from 'node:fs/promises';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { apps, email, icon, named, page, production, PUBLIC, stores, velvett } from './shell.mjs';
+import { documents } from './documents.mjs';
+
+const root = '@root/'; // each page swaps this for its own way back to the top folder
 const beat = {
   expenses: `
-      <section class="panel" data-beat="1"><h3 class="cast flat">Lunch for the table</h3>
+      <section class="panel" data-beat="1">@sign@<h2 class="cast">Lunch for the table</h2>
         <p>You picked up the bill: <strong>₹180</strong>. That’s what you paid. It isn’t what lunch cost you.</p></section>
-      <section class="panel" data-beat="2"><h3 class="cast flat">Cut it fairly</h3>
+      <section class="panel" data-beat="2">@sign@<h2 class="cast">Cut it fairly</h2>
         <div class="stepper" role="group" aria-label="People sharing lunch"><button type="button" data-share="-1" aria-label="One fewer person">−</button><output id="people">3 people</output><button type="button" data-share="1" aria-label="One more person">+</button></div>
         <p id="split" aria-live="polite">You spent <strong>₹60</strong>. Your friends owe you <strong>₹120</strong>, and Expenses keeps the two apart.</p></section>
       <div class="shares" aria-hidden="true"></div>`,
   aura: `
-      <section class="panel" data-beat="1"><h3 class="cast">Thirty lunar days</h3>
+      <section class="panel" data-beat="1">@sign@<h2 class="cast">Thirty lunar days</h2>
         <p class="reading"><strong id="tithi">Amavasya</strong><span id="phase">New moon, 0% lit</span></p>
         <label class="slider"><span>Lunar day <output id="day">1</output> of 30</span><input id="lunar" type="range" min="0" max="360" step="1" value="0"></label>
         <button type="button" class="quiet" id="tonight">Show tonight’s Moon</button></section>`,
   lumen: `
-      <section class="panel" data-beat="1"><h3 class="cast flat" id="question">Which colour bends least?</h3>
+      <section class="panel" data-beat="1">@sign@<h2 class="cast" id="question">Which colour bends least?</h2>
         <div class="choices" role="group" aria-labelledby="question"><button type="button" data-colour="red">Red</button><button type="button" data-colour="green">Green</button><button type="button" data-colour="violet">Violet</button></div>
         <p id="answer" aria-live="polite">White light goes in on one side. Look at where each colour comes out, then pick one.</p></section>
       <div class="rays" aria-hidden="true"><span>Red</span><span>Violet</span></div>`,
 };
-const chapter = ([id, a]) => `
+// In every step of a story the app's name stays in view.
+const sign = id => `<p class="sign">${icon(root, id, 32)}${named(id)}</p>`;
+const chapter = id => { const a = apps[id]; return `<main id="main" tabindex="-1">
   <article class="chapter" id="${id}" data-route="${id}" aria-labelledby="${id}-name">
     <div class="track"><div class="stage">
-      <section class="panel" data-beat="0">${icon(id, 88)}<h2 class="cast${id === 'aura' ? '' : ' flat'}" id="${id}-name" tabindex="-1">${a.name}${id === 'aura' ? '' : '<i>.</i>'}</h2>
-        <p class="lead">${a.intro}</p>${stores(a)}${id === 'aura' ? '\n        <p class="tonight" hidden>Lit as it is right now: <span></span></p>' : ''}${id === 'expenses' ? '\n        <button type="button" class="quiet cue" data-cue="1.2">Split a ₹180 lunch</button>' : ''}</section>${beat[id]}
+      <section class="panel" data-beat="0" id="product-title" data-mark>${icon(root, id, 88)}<h1 class="cast" id="${id}-name" tabindex="-1">${a.name}<i>.</i></h1>
+        <p class="lead">${a.intro}</p>${stores(a)}${id === 'aura' ? '\n        <p class="tonight" hidden>Lit as it is right now: <span></span></p>' : ''}${id === 'expenses' ? '\n        <button type="button" class="quiet cue" data-cue="1">Split a ₹180 lunch</button>' : ''}</section>${beat[id].replaceAll('@sign@', sign(id))}
     </div></div>
-    <section class="more"><h3>${a.title}</h3>
-      <dl>${a.features.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
-      <div class="get">${stores(a)}${a.note ? `<p>${a.note}</p>` : ''}</div>
-      <footer><nav aria-label="${a.name} help and policies">${a.links.map(([t, f]) => `<a href="${site}${id}/${f}.html">${t}</a>`).join('')}</nav><a class="all" href="#home">All apps</a></footer>
-    </section>
-  </article>`;
-// The studio's story: one everyday question for each app.
-const questions = [
-  ['expenses', 'What did lunch cost me?', 'You picked up the bill for the whole table. We keep your share separate from what your friends owe you.'],
-  ['aura', 'Which day of the Moon is it?', 'The Tamil calendar follows the Moon. Give AURA a date and a place, and it finds the lunar day at sunrise.'],
-  ['lumen', 'Was that a lucky guess?', 'We explain every answer, even the ones you got right, so you can check your reasoning while the question is fresh.'],
-];
-const description = 'gLitCh Labs is a small studio. We make Expenses, AURA and Lumen, three apps that each began with an everyday question.';
-await writeFile(new URL('index.html', import.meta.url), `<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>gLitCh Labs · Small by choice. Thoughtful by nature.</title>
-  <meta name="description" content="${description}">
-  <meta name="robots" content="noindex,nofollow">
-  <meta name="theme-color" content="#0a0a0b">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="gLitCh Labs · Small by choice. Thoughtful by nature.">
-  <meta property="og:description" content="${description}">
-  <link rel="icon" href="assets/studio-favicon.ico">
-  <link rel="preload" href="assets/fonts/dm-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.add('js')</script>
-  <script type="module" src="app.js"></script>
-</head>
-<body data-route="home">
-<a class="skip" href="#expenses">Skip to the apps</a>
-<canvas id="table" aria-hidden="true"></canvas>
-<header>
-  <button id="open-menu" type="button" aria-haspopup="dialog"><i aria-hidden="true"></i>Menu</button>
-  <a class="brand" href="#home" aria-label="gLitCh Labs, home">${dots}<span aria-hidden="true">gLitCh<small>Labs</small></span></a>
-  <a class="aside" href="#studio">Studio</a>
-  <dialog id="menu" aria-label="Menu"><button id="close-menu" type="button">Close</button>
-    <nav aria-label="Main">${Object.entries(apps).map(([id, a]) => `<a href="#${id}">${icon(id, 56)}<span data-type="${id}">${a.name}</span></a>`).join('')}<a href="#studio">${icon('studio', 56)}<span data-type="studio">Studio</span></a></nav>
-    <p><a class="velvett" href="https://velvett.studio/"><img src="assets/velvett.svg" width="96" height="28" alt="Velvett"><span>Invitations and personal wishes</span></a><a class="mail" href="mailto:glitchlabsio@gmail.com">glitchlabsio@gmail.com</a></p></dialog>
-</header>
-<main>
-  <section class="home" id="home" data-route="home">
-    <h1>Small by choice. <i>Thoughtful by nature.</i></h1>
-    <ul class="objects">${Object.entries(apps).map(([id, a]) => `<li><a href="#${id}">${icon(id, 96)}<span><b data-type="${id}">${a.name}<i>.</i></b> <em>${a.tag}</em></span></a></li>`).join('')}</ul>
-    <a class="velvett" href="https://velvett.studio/"><i class="nap"><img src="assets/velvett.svg" width="96" height="28" alt="Velvett"></i><span>Create an invitation or send a wish</span></a>
-  </section>${Object.entries(apps).map(chapter).join('')}
-  <article class="chapter" id="studio" data-route="studio" aria-labelledby="studio-name">
-    <div class="track"><div class="stage">
-      <section class="panel" data-beat="0">${icon('studio', 88)}<h2 class="cast flat" id="studio-name" tabindex="-1">We start with an everyday <b>question.</b></h2>
-        <p class="lead">A good answer gives us a reason to build.</p></section>${questions.map(([id, q, text], i) => `
-      <section class="panel" data-beat="${i + 1}" data-type="${id}">${icon(id, 88)}<h3 class="cast flat">${q}</h3>
-        <p>${text}</p><p><a class="open" href="#${id}">Open ${apps[id].name}</a></p></section>`).join('')}
-    </div></div>
-    <section class="more"><h3>What we leave out</h3>
-      <dl><div><dt>The timer</dt><dd>Lumen’s Daily Spark gives you time to think through a tricky question.</dd></div><div><dt>The sign-in screen</dt><dd>You can start a personal ledger in Expenses without an account.</dd></div><div><dt>The same form twice</dt><dd>Save a birth chart in AURA and come back to it without entering your details again.</dd></div></dl>
-      <div class="letters"><div class="letter"><h4>What would I write by hand?</h4><p>We made room for a letter in a Velvett wish. Pair your words with a photo of a moment only the two of you remember.</p><a class="velvett" href="https://velvett.studio/"><img src="assets/velvett.svg" width="96" height="28" alt="Velvett"><span>Invitations and personal wishes</span></a></div>
-      <div class="letter"><h4>Say hello.</h4><p>Questions, feedback, or a collaboration in mind? Write to us and we’ll get back when we can.</p><a class="mail" href="mailto:glitchlabsio@gmail.com">glitchlabsio@gmail.com</a></div></div>
-      <footer><nav aria-label="Studio links"><a href="${site}contact.html">Help with an app</a><a href="https://github.com/acoaria4/gLitCh-Labs-Releases">GitHub</a></nav><a class="all" href="#home">All apps</a></footer>
+    <section class="more"><h2>${a.title}</h2>
+      <dl id="details" data-mark>${a.features.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
+      <div class="get" id="download" data-mark>${stores(a)}${a.note ? `<p>${a.note}</p>` : ''}</div>
+      <footer><nav aria-label="${a.name} help and policies">${a.links.map(([t, f]) => `<a href="${root}${id}/${f}.html">${t}</a>`).join('')}</nav><a class="all" href="${root}">All apps</a></footer>
     </section>
   </article>
-</main>
-</body>
-</html>
-`.replaceAll('@@APPLE@@', (await import('node:fs')).readFileSync(new URL('assets/apple.path', import.meta.url), 'utf8').trim()));
+</main>`; };
+// The studio's story: one everyday question for each app. The numbered marks are bookmarks from the earlier site.
+const questions = [
+  ['expenses', 'topic-2', 'What did lunch cost me?', 'You picked up the bill for the whole table. We keep your share separate from what your friends owe you.'],
+  ['aura', 'month', 'Which day of the Moon is it?', 'The Tamil calendar follows the Moon. Give AURA a date and a place, and it finds the lunar day at sunrise.'],
+  ['lumen', 'topic-3', 'Was that a lucky guess?', 'We explain every answer, even the ones you got right, so you can check your reasoning while the question is fresh.'],
+];
+const studio = `<main id="main" tabindex="-1">
+  <article class="chapter" id="studio" data-route="studio" aria-labelledby="studio-name">
+    <div class="track"><div class="stage">
+      <section class="panel" data-beat="0" id="content" data-mark>${icon(root, 'studio', 88)}<h1 class="cast" id="studio-name" tabindex="-1">We start with an everyday <b>question.</b></h1>
+        <p class="lead">A good answer gives us a reason to build.</p></section>${questions.map(([id, bookmark, q, text], i) => `
+      <section class="panel" data-beat="${i + 1}" data-type="${id}" id="${bookmark}" data-mark>${icon(root, id, 88)}<h2 class="cast">${q}</h2>
+        <p>${text}</p><p><a class="open" href="${root}${id}/">Open ${apps[id].name}</a></p></section>`).join('')}
+    </div></div>
+    <section class="more"><h2>What we leave out</h2>
+      <dl id="topic-7" data-mark><div id="topic-1" data-mark><dt>The timer</dt><dd>Lumen’s Daily Spark gives you time to think through a tricky question.</dd></div><div id="topic-4" data-mark><dt>The sign-in screen</dt><dd>You can start a personal ledger in Expenses without an account.</dd></div><div id="topic-5" data-mark><dt>The same form twice</dt><dd>Save a birth chart in AURA and come back to it without entering your details again.</dd></div></dl>
+      <div class="letters"><div class="letter" id="topic-6" data-mark><h3>What would I write by hand?</h3><p>We made room for a letter in a Velvett wish. Pair your words with a photo of a moment only the two of you remember.</p>${velvett(root, 'Invitations and personal wishes')}</div>
+      <div class="letter"><h3>Say hello.</h3><p>Questions, feedback, or a collaboration in mind? Write to us and we’ll get back when we can.</p><a class="mail" href="mailto:${email}">${email}</a></div></div>
+      <footer><nav aria-label="Studio links"><a href="${root}contact.html">Contact and help</a><a href="https://github.com/acoaria4/gLitCh-Labs-Releases">GitHub</a></nav><a class="all" href="${root}">All apps</a></footer>
+    </section>
+  </article>
+</main>`;
+// On the opening, the old one-page addresses (#aura and the rest) still have something to point at.
+const home = `<main id="main" tabindex="-1">
+  <section class="home" id="home" data-route="home">
+    <h1>Small by choice. <i>Thoughtful by nature.</i></h1>
+    <ul class="objects">${Object.entries(apps).map(([id, a]) => `<li id="${id}" data-mark><a href="${root}${id}/">${icon(root, id, 96)}<span><b data-type="${id}">${a.name}<i>.</i></b> <em>${a.tag}</em></span></a></li>`).join('')}</ul>
+    ${velvett(root, 'Create an invitation or send a wish', mark => `<i class="nap" id="studio" data-mark>${mark}</i>`)}
+  </section>
+</main>`;
+const about = 'gLitCh Labs is a small studio. We make Expenses, AURA and Lumen, three apps that each began with an everyday question.';
+const identity = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+  { '@type': 'Organization', '@id': PUBLIC + '#organization', name: 'gLitCh Labs', url: PUBLIC },
+  { '@type': 'WebSite', '@id': PUBLIC + '#website', name: 'gLitCh Labs', url: PUBLIC, description: about, inLanguage: 'en', publisher: { '@id': PUBLIC + '#organization' } }] });
+const files = new Map([
+  ['index.html', page({ path: 'index.html', place: 'home', live: true, title: 'gLitCh Labs · Small by choice. Thoughtful by nature.', description: about, main: home, skip: ['#main', 'Skip to the apps'],
+    head: `\n  <link rel="preload" href="@root/assets/satin.webp" as="image" media="(min-aspect-ratio: 82/100)">\n  <link rel="preload" href="@root/assets/satin-tall.webp" as="image" media="(max-aspect-ratio: 81.99/100)">\n  <script type="application/ld+json">${identity}</script>` })],
+  ...Object.entries(apps).map(([id, a]) => [`${id}/index.html`, page({ path: `${id}/index.html`, place: id, live: true, title: `${a.name} · ${a.tag} · gLitCh Labs`, description: a.intro, main: chapter(id) })]),
+  ['about.html', page({ path: 'about.html', place: 'studio', live: true, title: 'The studio · gLitCh Labs', description: 'Meet gLitCh Labs and see how everyday questions shape Expenses, AURA, Lumen and Velvett.', main: studio })],
+  ...await documents(),
+]);
+
+const here = new URL('./', import.meta.url), check = process.argv.includes('--check'); let out = here;
+if (production) {
+  const cache = new URL('../.cache/', here); await mkdir(cache, { recursive: true });
+  out = new URL(pathToFileURL(await mkdtemp(fileURLToPath(new URL('v6-rehearsal-', cache)))).href + '/');
+  for (const entry of await readdir(here, { withFileTypes: true })) if (entry.name === 'assets' || /\.(js|css)$/.test(entry.name) || ['CNAME', '.nojekyll', 'googleb368479d645c4aab.html'].includes(entry.name)) await cp(new URL(entry.name, here), new URL(entry.name, out), { recursive: entry.isDirectory() });
+  const listed = [...files].filter(([, html]) => html.includes('content="index,follow"')).map(([path]) => PUBLIC + path.replace(/index\.html$/, ''));
+  files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map(url => `  <url><loc>${url}</loc></url>`).join('\n')}\n</urlset>\n`);
+  files.set('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${PUBLIC}sitemap.xml\n`);
+}
+for (const [path, html] of files) {
+  const file = new URL(path, out);
+  if (check) { if ((await readFile(file, 'utf8').catch(() => '')).replaceAll('\r\n', '\n') !== html) throw new Error(`Run node v6-c/build.mjs: ${path} is out of date`); }
+  else { await mkdir(new URL('./', file), { recursive: true }); await writeFile(file, html); }
+}
+console.log(`${check ? 'Checked' : 'Wrote'} ${files.size} files in ${fileURLToPath(out)}`);

@@ -1,5 +1,5 @@
-import { createEngine, castText, facing, traceBeams } from './engine.js';
-import { compose, mix, placeText, rayAt, toScreen } from './scenes.js';
+import { createEngine, facing, traceBeams } from './engine.js';
+import { compose, mix, rayAt, toScreen } from './scenes.js';
 import { elongation, lunarDay } from './moon.js';
 
 const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
@@ -9,62 +9,70 @@ const { PI, min, max, abs, exp, hypot, round } = Math, TAU = PI * 2;
 const clamp = (x, a = 0, b = 1) => min(b, max(a, x)), smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 const turnTo = (a, b, period) => a + ((b - a) % period + period * 1.5) % period - period / 2; // nearest equivalent angle
 
-// How far each story scrolls (in screens), when the camera moves, and when each panel shows.
+// Each story is a few resting places, one screen apart, and a single scroll carries you from one to the next.
+// length: how many screens it scrolls before the closing section. moves: when the camera travels. panels: when each shows. rests: where the page may stop.
+const steps = n => ({ length: n - 1, moves: Array.from({ length: n }, (_, i) => [i + .05, i + .95]), panels: Array.from({ length: n }, (_, i) => [i ? i - .3 : -1, i + .3]), rests: Array.from({ length: n }, (_, i) => [i, i]) });
 const plans = {
-  expenses: { length: 2.3, moves: [[.2, 1], [1.45, 2.15], [2.3, 3.1]], panels: [[-1, .32], [.8, 1.62], [2.0, 2.42]] },
-  aura: { length: 3.3, moves: [[.2, 1], [3.3, 4.1]], panels: [[-1, .32], [.8, 3.42]], scrub: [1.1, 3.1] },
-  lumen: { length: 1.35, moves: [[.2, 1], [1.35, 2.15]], panels: [[-1, .32], [.8, 1.47]] },
-  studio: { length: 3.75, moves: [[.2, 1], [1.5, 2.3], [2.75, 3.55], [3.75, 4.55]], panels: [[-1, .32], [.8, 1.65], [2.1, 2.9], [3.35, 3.87]] },
+  expenses: steps(3), lumen: steps(2), studio: steps(4),
+  aura: { length: 3, moves: [[.05, .95], [3.05, 3.95]], panels: [[-1, .3], [.7, 3.3]], rests: [[0, 0], [1, 3]], scrub: [1, 3] }, // the lunar month is scrubbed by scrolling
 };
-const titles = { home: 'gLitCh Labs · Small by choice. Thoughtful by nature.', expenses: 'Expenses · gLitCh Labs', aura: 'AURA · gLitCh Labs', lumen: 'Lumen · gLitCh Labs', studio: 'The studio · gLitCh Labs' };
-// Each app speaks in its own lettering, and its full stop has its own metal.
-const type = {
-  aura: { family: 'Cormorant Garamond', weight: 500, track: -.025, leading: .86 },
-};
-const words = {
-  aura0: ['AURA.'], aura1: ['Thirty', 'lunar days'],
-};
-const casts = new Map(), cast = key => { if (!casts.has(key)) casts.set(key, castText(words[key], { ...type[key.replace(/([A-Z]|\d).*$/, '')], dot: /^(expenses|aura|lumen)0$/.test(key) })); return casts.get(key); };
-const routes = Object.keys(titles), app = { route: 'home', shares: 3, answer: null };
-const read = () => { const r = location.hash.slice(1); return routes.includes(r) ? r : 'home'; };
+// Every place has an address of its own. The page it was opened on brings the others in, so moving between them never leaves the table.
+const base = new URL('./', import.meta.url), places = { home: '', expenses: 'expenses/', aura: 'aura/', lumen: 'lumen/', studio: 'about.html' }, routes = Object.keys(places);
+const addressOf = route => new URL(places[route], base).href, asset = name => new URL(`assets/${name}`, base).href;
+const routeOf = href => { const url = new URL(href, location.href); if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname)) return null; const tail = url.pathname.slice(base.pathname.length).replace(/index\.html$/, ''); return routes.find(r => places[r] === tail) ?? null; };
+const read = () => routeOf(location.href) || 'home';
+const legacy = () => { const r = location.hash.slice(1); if (routes.includes(r)) history.replaceState(null, '', addressOf(r)); }; // addresses from before each place had its own
+const own = body.dataset.route, heads = {}, app = { route: own, shares: 3, answer: null };
 
-root.classList.add('booting');
-const menu = $('#menu'); $('#open-menu').addEventListener('click', () => menu.showModal()); $('#close-menu').addEventListener('click', () => menu.close());
-menu.addEventListener('click', event => { if (event.target.closest('a')) menu.close(); });
+const menu = $('#menu');
 start().catch(error => { console.error(error); plain(); });
-function plain() { // no live table: show the whole page as a document
-  app.plain = true; $$('.panel').forEach(p => { p.inert = false; }); root.classList.remove('booting', 'live'); $$('[data-route][hidden]', $('main')).forEach(s => { s.hidden = false; }); body.dataset.route = 'home'; }
+function plain() { // no live table: show this page as a document, with ordinary links
+  app.plain = true; root.classList.remove('booting', 'live'); if (own !== read() && app.route === own) return location.reload();
+  $$('main > [data-route]').forEach(s => { if (s.dataset.route === app.route) s.hidden = false; else s.remove(); }); $$('.panel').forEach(p => { p.inert = false; });
+}
+async function gather() { // bring in the other places
+  const settle = (doc, route, from) => {
+    $$('a[href], img[src], link[rel=icon]', doc).forEach(el => { const name = el.matches('img') ? 'src' : 'href', value = el.getAttribute(name); if (value[0] !== '#') el.setAttribute(name, new URL(value, from).href); });
+    heads[route] = { title: doc.title, about: $('meta[name=description]', doc).content, canonical: $('link[rel=canonical]', doc).href }; return $('main > [data-route]', doc);
+  };
+  settle(document, own, location.href); legacy(); // only now that every link on this page is written out in full
+  const others = routes.filter(r => r !== own), found = await Promise.all(others.map(async r => { const reply = await fetch(addressOf(r)); if (!reply.ok) throw new Error(`${r}: ${reply.status}`); return settle(new DOMParser().parseFromString(await reply.text(), 'text/html'), r, addressOf(r)); }));
+  const mark = location.hash.slice(1); $$('[data-mark]', $('main')).forEach(el => { if (el.id !== mark) el.removeAttribute('id'); });
+  found.forEach(section => { section.hidden = true; $$('[data-mark]', section).forEach(el => el.removeAttribute('id')); $('main').append(section); });
+}
 
 const between = (a, b) => a === b || a === 'home' ? b : b === 'home' ? a : 'all'; // which of the engine's programs a journey needs
 async function start() {
-  const [moon, icons, satin] = ['moon', 'icons', 'satin'].map(name => Object.assign(new Image(), { src: `assets/${name}.webp` }));
+  let cloth = innerWidth / innerHeight < .82; const clothOf = tall => tall ? 'satin-tall' : 'satin'; // a phone's satin hangs lengthwise
+  const [moon, icons, satin] = ['moon', 'icons', clothOf(cloth)].map(name => Object.assign(new Image(), { src: asset(name + '.webp') }));
   const stalled = new Promise((_, no) => setTimeout(no, 15000, new Error('The table took too long to load')));
-  await Promise.race([stalled, Promise.all([moon.decode(), icons.decode(), satin.decode(), ...['400 99px "DM Sans"', '500 16px "DM Sans"', '600 99px Manrope', '500 99px "Cormorant Garamond"', 'italic 500 99px "Cormorant Garamond"', '500 99px Outfit'].map(face => document.fonts.load(face, 'gLitCh ₹1'))])]);
+  await Promise.race([stalled, Promise.all([gather(), moon.decode(), icons.decode(), satin.decode(), ...['400 99px "DM Sans"', '500 16px "DM Sans"', '600 99px Manrope', '500 99px "Cormorant Garamond"', 'italic 500 99px "Cormorant Garamond"', '500 99px Outfit'].map(face => document.fonts.load(face, 'gLitCh ₹1'))])]);
   const engine = await createEngine(canvas, { moon, icons, satin, onLost: plain, place: read() });
   if (!engine) return plain();
-  if (words[read() + '0']) cast(read() + '0');
   const tonight = elongation(), now = lunarDay(tonight);
   const note = $('.tonight'); $('span', note).textContent = `${now.phase.toLowerCase()}, ${now.lit}% of the disc`; note.hidden = false;
 
   let W = 0, H = 0, aspect = 1, scenes, cur, flight = null, last = performance.now(), began = last, scale = 0, slow = [], idle = 0, drawn = 0;
   let pointer = null, parked = null, lamp = [0, 3, 0], phase = 0, turn = 0, hover = -1, lifts = [0, 0, 0], gap = 1, sharesShown = app.shares, cutting = null, settled = [], look = [0, 0], sought = null, warmed = false;
-  const text = { key: null, h: 0, v: 0, foot: [0, 9, 0], bound: [0, 0, 1, 1], rect: [0, 0, 1, 1], color: [1, 1, 1], metal: 0, dot: [9, 9, 9, 9], dotColor: [1, 1, 1] };
 
+  const chapterOf = route => $(`main > article[data-route=${route}]`);
   function layout() {
     const w = root.clientWidth, h = canvas.clientHeight || innerHeight;
     if (w === W && h === H) return;
-    W = w; H = h; aspect = W / H; scenes = compose(aspect, H, spare()); root.classList.toggle('tall', scenes.tall); text.key && (text.key = '');
+    W = w; H = h; aspect = W / H; scenes = compose(aspect, H, spare()); root.classList.toggle('tall', scenes.tall);
+    if (scenes.tall !== cloth) { const tall = cloth = scenes.tall, image = Object.assign(new Image(), { src: asset(clothOf(tall) + '.webp') }); image.decode().then(() => { if (cloth === tall && !app.plain) { engine.drape(image); settled = []; } }); }
     scale = scale ? min(scale, sharpness()) : sharpness(); engine.resize(W, H, scale);
     for (const [id, plan] of Object.entries(plans)) {
-      const article = document.getElementById(id); article.style.setProperty('--length', plan.length);
-      $$('.panel', article).forEach((p, i) => { const t = scenes[id][i].title, flat = id === 'studio' ? (scenes.tall ? .43 : .36) : id === 'expenses' ? (scenes.tall ? [.56, .50, .50] : [.45, .33, .36])[i] : id === 'lumen' ? (scenes.tall ? [.56, .52] : [.47, .36])[i] : 0; p.style.setProperty('--x', (t ? t.x * W : W * (scenes.tall ? .055 : .065)) + 'px'); p.style.setProperty('--y', flat ? H * flat + 'px' : t.y * H + max(12, H * .026) + 'px'); });
+      const article = chapterOf(id); article.style.setProperty('--length', plan.length); article.style.setProperty('--x', W * (scenes.tall ? .055 : .065) + 'px');
+      const at = { studio: [[.36], [.43]], expenses: [[.45, .33, .36], [.56, .50, .50]], lumen: [[.47, .38], [.56, .52]], aura: [[.45, .33], H < 600 ? [.46, .42] : H < 700 ? [.53, .48] : [.575, .51]] }[id][+scenes.tall];
+      $$('.panel', article).forEach((p, i) => p.style.setProperty('--y', H * (at[i] ?? at[0]) + 'px'));
     }
   }
   function spare() { // the space each closing section leaves for its object; where there is hardly any, the section gets a plain ground instead
     const room = {};
     if (root.classList.contains('live')) for (const id of Object.keys(plans)) {
-      const article = document.getElementById(id), more = $('.more', article), was = article.hidden; article.hidden = false;
-      const tall = aspect < .82, top = $(tall ? 'h3' : 'dl', more).offsetTop / H; room[id] = top; more.classList.toggle('tight', top < (tall ? .22 : .42) || !tall && H < 480); article.hidden = was;
+      const article = chapterOf(id), more = $('.more', article), was = article.hidden; article.hidden = false;
+      const tall = aspect < .82, top = $(tall ? 'h2' : 'dl', more).offsetTop / H; room[id] = top; more.classList.toggle('tight', top < (tall ? .22 : .42) || !tall && H < 480); article.hidden = was;
     }
     return room;
   }
@@ -76,21 +84,17 @@ async function start() {
     if (app.route === 'home') return scenes.home;
     const list = scenes[app.route], { moves } = plans[app.route]; let s = list[0];
     moves.forEach(([a, b], i) => { if (p > a) s = calm.matches ? (p > (a + b) / 2 ? list[i + 1] : s) : mix(s, list[i + 1], smooth(a, b, p)); });
+    if (p > 0 && p < 1 && (app.route === 'aura' || app.route === 'lumen')) { // the icon goes with the words it belongs to: at once, and where it stands
+      const here = 1 - smooth(.04, .26, p); s = { ...s, tiles: s.tiles.map((t, i) => { const a = list[0].tiles[i]; return a.pos[1] < 0 ? t : { ...a, pos: [a.pos[0], a.pos[1] * here, a.pos[2]], size: a.size * here }; }) };
+    }
     return s;
   }
   const beatAt = p => plans[app.route]?.panels.findIndex(([a, b]) => p >= a && p < b) ?? -1;
-  function heading(p) {
-    if (['home', 'studio', 'expenses', 'lumen'].includes(app.route)) return null; // these are set in type, not cast
-    if (p > plans[app.route].length + .15) return null;
-    const { moves } = plans[app.route]; let i = 0; moves.forEach(([a, b], k) => { if (p > a + (b - a) * .45 && scenes[app.route][k + 1].title) i = k + 1; });
-    return app.route + i;
-  }
-  const sceneOf = key => scenes[key.slice(0, -1)][+key.at(-1)];
 
   function lunar(p) { // elongation in degrees, following the scroll
     if (sought && abs(scrollY - sought[1]) < 1) return sought[0]; // a day chosen on the slider is exact, whatever a pixel of scrolling is worth
     const [a, b] = plans.aura.scrub, start = tonight > 180 ? tonight - 360 : tonight;
-    if (p < a) return start * (1 - smooth(.2, a, p));
+    if (p < a) return start * (1 - smooth(.1, a, p));
     if (p <= b) return (p - a) / (b - a) * 360;
     return 360 + 128 * smooth(plans.aura.length, plans.aura.length + .8, p);
   }
@@ -171,28 +175,14 @@ async function start() {
     const auto = facing(lamp, s.prism.pos, s.prism.h, s.prism.side), fixed = facing(goal.lamp, s.prism.pos, s.prism.h, s.prism.side);
     turn = turnTo(turn, auto, TAU / 3); turn = mix(auto, turnTo(auto, fixed, TAU / 3), cur.prism.lock); s.prism.turn = turn;
 
-    // ---- headings rise out of the table
-    let key = heading(p); if (flight && time - flight.at < flight.time * .62) key = null;
-    if (key !== text.key) {
-      text.v = 0; text.h += (-.004 - text.h) * ease(14);
-      if (text.h < .004) {
-        text.h = 0; text.key = key;
-        if (key) { const c = cast(key), at = sceneOf(key), t = { ...at.title }; t.w *= c.w / 1536; engine.setText(c); Object.assign(text, placeText(at, t, c, aspect)); Object.assign(text, at.text, { h: 0, v: 0, rect: text.rect, foot: text.foot, bound: text.bound, dot: c.dot, color: at.text.color }); }
-      }
-    } else if (key) {
-      const full = cur.text.h * clamp(text.rect[2] / 2.2, .5, 1);
-      if (calm.matches) text.h = full; else { text.v += ((full - text.h) * 95 - text.v * 13) * dt; text.h = max(0, text.h + text.v * dt); }
-    }
-    s.text = { rect: text.rect, foot: text.foot, bound: text.bound, h: text.key ? text.h : 0, color: text.color, metal: text.metal, dot: text.dot, dotColor: text.dotColor };
-
     // ---- draw only while something changes; then let the picture resolve and rest
     s.time = calm.matches ? 0 : time / 1000; const swaying = alive && app.route === 'lumen', adrift = alive && app.route === 'home' && !flight;
-    const flat = [...s.eye, ...s.target, ...s.shift, ...(swaying || adrift ? [0, 0, 0] : lamp), s.fov, s.exposure, ...s.ground, ...s.ambient, swaying || adrift ? 0 : s.lampPower, s.coin.yaw, s.coin.tip, s.coin.gap, s.coin.shares, ...s.coin.pos, s.coin.mirror, ...s.moon.pos, s.moon.phase, s.moon.glow, ...s.prism.pos, s.prism.gain, swaying ? 0 : turn, s.text.h, ...s.dial, s.slit[0], s.slit[1], ...s.tiles.flatMap(t => [...t.pos, t.size, t.yaw]), s.mark[0], s.gloss, s.silk.on, ...s.book.pos, ...lifts];
+    const flat = [...s.eye, ...s.target, ...s.shift, ...(swaying || adrift ? [0, 0, 0] : lamp), s.fov, s.exposure, ...s.ground, ...s.ambient, swaying || adrift ? 0 : s.lampPower, s.coin.yaw, s.coin.tip, s.coin.gap, s.coin.shares, ...s.coin.pos, s.coin.mirror, ...s.moon.pos, s.moon.phase, s.moon.glow, ...s.prism.pos, s.prism.gain, swaying ? 0 : turn, ...s.dial, s.slit[0], s.slit[1], ...s.tiles.flatMap(t => [...t.pos, t.size, t.yaw]), s.mark[0], s.gloss, s.silk.on, ...s.book.pos, ...lifts];
     const moving = travelling || flat.some((v, i) => abs(v - (settled[i] ?? 1e9)) > 4e-4); settled = moving ? flat : settled;
     if (moving || alive) idle = 0; else idle++;
     if (idle < 46 && (moving || !alive || time - drawn > 13)) { drawn = time; engine.render(s, moving, flight ? flight.place : app.route, alive); overlay(s, p, shown); } // 60 frames a second are plenty for a slow drift
     if ((moving || alive) && gapMs < 120) { slow.push(gapMs); if (slow.length > 36) { const mean = slow.sort((a, b) => a - b)[22]; slow = []; if (mean > (warmed ? 21 : 45) && scale > .42) { scale *= .82; engine.resize(W, H, scale); settled = []; } } }
-    if (!root.classList.contains('live')) { root.classList.add('live'); root.classList.remove('booting'); scenes = compose(aspect, H, spare()); if (app.route !== 'home') scrollTo(0, 0); }
+    if (!root.classList.contains('live')) { root.classList.add('live'); root.classList.remove('booting'); scenes = compose(aspect, H, spare()); if (app.route !== 'home') land(location.hash.slice(1)); }
   }
 
   // ---- HTML that sits on the picture
@@ -207,7 +197,7 @@ async function start() {
       });
     }
     if (app.route === 'expenses') {
-      const on = p > 1.95 && p < plans.expenses.length + .1 && !flight && !cutting; shares.classList.toggle('on', on);
+      const on = p > 1.7 && p < plans.expenses.length + .1 && !flight && !cutting; shares.classList.toggle('on', on);
       $$('span', shares).forEach((el, i) => { const a = (i + .5) / sharesShown * TAU, r = s.coin.r + .17 + (scenes.tall ? .24 : .30), [x, y] = toScreen(s, [s.coin.pos[0] + Math.cos(a) * r, 0, s.coin.pos[2] + Math.sin(a) * r], aspect); put(el, clamp(x * W, 34, W - 34), y * H); });
     }
     if (app.route === 'aura') {
@@ -216,7 +206,7 @@ async function start() {
       slider.setAttribute('aria-valuetext', `Lunar day ${shown.day}, ${shown.name}, ${shown.phase}`);
     }
     if (app.route === 'lumen') {
-      const on = !!app.answer && p > .9 && p < plans.lumen.length + .1; rays.classList.toggle('on', on);
+      const on = !!app.answer && p > .7 && p < plans.lumen.length + .1; rays.classList.toggle('on', on);
       if (on) {
         const beams = traceBeams(s.lamp, s.prism), exit = beams.exits.find(x => x.out[0] && x.out[17]) || beams.exits[0];
         if (exit) {
@@ -229,9 +219,9 @@ async function start() {
       }
     }
     body.classList.toggle('reading', app.route !== 'home' && p > plans[app.route].length + 1.04); // only a closing section taller than the screen passes under the header
-    if (app.route !== 'home') $('.more', document.getElementById(app.route)).classList.toggle('here', p > plans[app.route].length + .28);
+    if (app.route !== 'home') $('.more', chapterOf(app.route)).classList.toggle('here', p > plans[app.route].length + .28);
     const beat = flight && performance.now() - flight.at < flight.time * .66 ? -1 : beatAt(p);
-    if (app.route !== 'home') $$('.panel', document.getElementById(app.route)).forEach((el, i) => { el.classList.toggle('on', i === beat); el.inert = i !== beat; });
+    if (app.route !== 'home') $$('.panel', chapterOf(app.route)).forEach((el, i) => { el.classList.toggle('on', i === beat); el.inert = i !== beat; });
     if (app.focus && beat === 0) { app.focus = false; $(`#${app.route}-name`).focus({ preventScroll: true }); }
   }
   function drawShares() {
@@ -243,8 +233,8 @@ async function start() {
   function go(route, instant) {
     const from = app.route; app.route = route; app.answer = null; answer(null, true); hover = -1;
     $$('[data-route]', $('main')).forEach(s => { s.hidden = s.dataset.route !== route; });
-    body.dataset.route = root.dataset.route = route; document.title = titles[route];
-    $$('#menu a, header > a').forEach(a => { if (a.hash === '#' + route) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    body.dataset.route = root.dataset.route = route; document.title = heads[route].title; $('link[rel=canonical]').href = heads[route].canonical; $('meta[name=description]').content = heads[route].about;
+    $$('#menu a, header > a').forEach(a => { if (routeOf(a.href) === route) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     $('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--table').trim();
     scrollTo(0, 0); began = performance.now(); pointer = null;
     if (route === 'aura') sought = null, phase = turnTo(tonight > 180 ? tonight - 360 : tonight, phase, 1e9) && (tonight > 180 ? tonight - 360 : tonight);
@@ -260,31 +250,48 @@ async function start() {
     if (flies || app.route !== 'home' && engine.has(to)) { body.classList.remove('waiting'); if (!flies) cur = null; return go(to, !flies); }
     hover = ['expenses', 'aura', 'lumen'].indexOf(to); body.classList.add('waiting');
   };
-  addEventListener('hashchange', follow);
-  // ---- one scroll past the interactive piece brings the whole closing section in, and one scroll up takes it back
-  let glide = null, before = 0, touching = false, settle = 0, wheeled = 0;
-  const span = () => { const from = plans[app.route].length * H; return [from, min($('.more', document.getElementById(app.route)).offsetTop, root.scrollHeight - innerHeight)]; };
-  function glideTo(top) {
-    const from = scrollY, at = performance.now(), time = 1000, run = glide = { top };
+  const visit = route => { history.pushState(null, '', addressOf(route)); follow(); };
+  addEventListener('popstate', follow); addEventListener('hashchange', () => { legacy(); follow(); }); history.scrollRestoration = 'manual';
+  addEventListener('click', event => { // links between places move across the table; everything else is an ordinary link
+    const a = event.target.closest?.('a[href]'), to = a && !a.target && !a.hash && routeOf(a.href); if (!to || app.plain || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault(); if (to !== app.route) visit(to); else if (scrollY) glideTo(0);
+  });
+  function land(id) { // an address can point at one part of a page
+    const el = id ? document.getElementById(id) : null, i = el ? $$('.panel', chapterOf(app.route)).indexOf(el.closest('.panel')) : 0; scrollTo(0, i < 0 ? marks().at(-1)[0] : i * H); el?.removeAttribute('id');
+  }
+  // ---- one scroll carries the page from one resting place to the next, and one scroll back returns it
+  let glide = null, before = 0, touching = false, settle = 0, wheeled = 0, ended = 0, reached = 0;
+  const marks = () => [...plans[app.route].rests.map(r => r.map(v => v * H)), [min($('.more', chapterOf(app.route)).offsetTop, root.scrollHeight - innerHeight), 1e9]];
+  const gapAt = y => { const m = marks(), i = m.findIndex(([, end], k) => m[k + 1] && y > end + 5 && y < m[k + 1][0] - 5); return i < 0 ? null : [m[i][1], m[i + 1][0]]; };
+  function glideTo(top, gap) {
+    if (calm.matches) return scrollTo({ top, behavior: 'instant' });
+    const from = scrollY, at = performance.now(), run = glide = { top, gap };
     (function go(now) {
-      if (glide !== run) return; const t = clamp((now - at) / time), e = t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+      if (glide !== run) return; const t = clamp((now - at) / 1000), e = t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
       scrollTo({ top: from + (top - from) * e, behavior: 'instant' }); before = scrollY;
-      if (t < 1) requestAnimationFrame(go); else { glide = null; wheeled = now; }
+      if (t < 1) requestAnimationFrame(go); else { glide = null; ended = now; }
     })(at);
   }
   function bridge() {
     if (app.route === 'home' || calm.matches || glide || flight) { before = scrollY; return; }
-    const [a, b] = span(), y = scrollY, down = y > before; if (y === before) return; before = y;
-    if (y > a + 6 && y < b - 6) { if (touching) return; glideTo(down ? b : a); }
+    const y = scrollY, down = y > before; if (y === before) return; before = y;
+    if (touching || !coarse.matches && performance.now() - reached > 500) return; // someone dragging the scroll bar goes where they like
+    const gap = gapAt(y); if (gap) glideTo(gap[+down], gap);
   }
   addEventListener('scroll', () => { clearTimeout(settle); if (coarse.matches) settle = setTimeout(bridge, 90); else bridge(); }, { passive: true }); // a finger's own momentum is never fought: the page finishes the move once it slows
+  addEventListener('scrollend', () => { if (app.route === 'home' || calm.matches || glide || flight || touching || coarse.matches) return; const y = scrollY, gap = gapAt(y); if (gap) glideTo(gap[+(y - gap[0] > gap[1] - y)], gap); }); // but nothing is left standing between two places
   addEventListener('touchstart', () => { touching = true; glide = null; }, { passive: true });
   for (const end of ['touchend', 'touchcancel']) addEventListener(end, () => { touching = false; clearTimeout(settle); settle = setTimeout(bridge, 90); }, { passive: true });
-  addEventListener('wheel', event => { // the tail of the same flick must not carry the page further
-    if (glide) { event.preventDefault(); const [a, b] = span(); if (event.deltaY < -30 && glide.top === b) glideTo(a); else if (event.deltaY > 30 && glide.top === a) glideTo(b); return; }
-    if (event.timeStamp - wheeled < 140 && !event.ctrlKey) { wheeled = event.timeStamp; event.preventDefault(); }
+  addEventListener('wheel', event => {
+    if (event.ctrlKey) return; const now = performance.now(), running = now - wheeled < 140; wheeled = reached = now;
+    if (glide) { event.preventDefault(); if (glide.gap && abs(event.deltaY) > 30) { const to = glide.gap[+(event.deltaY > 0)]; if (to !== glide.top) glideTo(to, glide.gap); } }
+    else if (now - ended < 160 || running && now - ended < 1500 && abs(event.deltaY) < 60) event.preventDefault(); // the tail of the same flick must not carry the page further
   }, { passive: false });
-  addEventListener('keydown', event => { if (event.key === 'Escape' && !menu.open && app.route !== 'home') location.hash = 'home'; });
+  addEventListener('keydown', event => {
+    reached = performance.now(); if (app.route === 'home' || menu.open || event.target.matches?.('input') || !['Home', 'End'].includes(event.key)) return;
+    event.preventDefault(); glideTo(event.key === 'Home' ? 0 : marks().at(-1)[0]);
+  });
+  addEventListener('keydown', event => { if (event.key === 'Escape' && !menu.open && app.route !== 'home') visit('home'); });
   addEventListener('pointermove', event => {
     const { clientX: x, clientY: y } = event;
     if (!pointer && parked && hypot(x - parked[0], y - parked[1]) < 24) return; // each chapter opens in its own light until the pointer really moves
@@ -297,7 +304,7 @@ async function start() {
     el.addEventListener('focus', () => { if (el.matches(':focus-visible')) hover = i; }); el.addEventListener('blur', () => { hover = -1; });
   });
 
-  $$('[data-cue]').forEach(b => b.addEventListener('click', () => scrollTo({ top: +b.dataset.cue * H, behavior: calm.matches ? 'instant' : 'smooth' })));
+  $$('[data-cue]').forEach(b => b.addEventListener('click', () => glideTo(+b.dataset.cue * H)));
   // ---- lunch
   $$('[data-share]').forEach(button => button.addEventListener('click', () => {
     app.shares = clamp(app.shares + +button.dataset.share, 2, 6); if (app.shares !== sharesShown) cutting = true;
@@ -327,6 +334,5 @@ async function start() {
   const ready = names => Promise.all(names.map(name => engine.ready(name).then(ok => { if (!ok) return app.plain || engine.has(name) || plain(); settled = []; follow(); })));
   // behind the first view, what a visitor is likeliest to open next
   setTimeout(() => ready(['studio', 'aura', 'expenses', 'lumen']).then(() => ready(['home', 'all'])).then(() => { warmed = true; slow = []; scale = sharpness(); engine.resize(W, H, scale); settled = []; }), 250); // preparing the other pages slows this one for a while, so its sharpness is judged again afterwards
-  const warm = Object.keys(words); (function next() { const k = warm.shift(); if (k) (window.requestIdleCallback || setTimeout)(() => { cast(k); next(); }); })();
   window.table = { app, get scenes() { return scenes; }, get ready() { return ['home', 'studio', 'expenses', 'aura', 'lumen', 'all'].map(engine.has); }, get state() { return cur; }, get scale() { return scale; }, get idle() { return idle; }, engine };
 }

@@ -28,9 +28,9 @@ uniform vec3 uPrismPos; uniform float uPrismA, uPrismH; uniform vec2 uPrismN[3];
 uniform vec4 uBeam[WL * 4]; uniform vec2 uBeamFace[4]; uniform int uPairs;
 uniform vec4 uBeamDir; uniform vec3 uSpectrum[WL]; uniform float uBeamGain; uniform vec2 uSlit; uniform vec3 uIor;
 
-uniform sampler2D uTextTex, uNoise; uniform vec4 uTextRect; uniform float uTextH, uTextRange; uniform vec3 uTextFoot; uniform vec4 uTextBound; uniform vec3 uTextColor;
+uniform sampler2D uNoise;
 uniform vec4 uDial; uniform vec3 uDialAt;
-uniform vec4 uTextDot; uniform vec3 uTextDotColor; uniform float uTextMetal, uGloss;
+uniform float uGloss;
 uniform vec4 uHalo[4];                                          // the colour each icon throws on the cloth
 uniform sampler2D uMarkTex; uniform vec2 uMarkAt, uCamFoot; uniform vec3 uMark; // the studio's dots, cast by the lamp: strength, radius, stretch
 uniform sampler2D uIcons; uniform vec4 uTile[4]; uniform mat3 uTileRot[4]; // xyz and half-width
@@ -124,17 +124,6 @@ float bookShadow(vec3 p, vec3 l, float dl){
   return smoothstep(-1., 1., res);
 }
 
-// ---------- text ----------
-// Letters look upright when their stems point at the spot below the camera.
-vec2 textPlace(vec2 p){ p.x = uTextFoot.x + (p.x - uTextFoot.x) * (uTextFoot.z - uTextFoot.y) / min(p.y - uTextFoot.y, -.4); return (p - uTextRect.xy) / uTextRect.zw; }
-bool letters = true; // a coin mirrors the table but not the words on it
-float textDist(vec2 p, float lod){
-  vec2 q = textPlace(p); // -1..1
-  vec2 o = max(abs(q) - 1., 0.) * uTextRect.zw;
-  float d = (.5 - textureLod(uTextTex, vec2(q.x * .5 + .5, q.y * .5 + .5), lod).r) * uTextRange;
-  return (d + length(o)) / (1. + .45 * abs((p.x - uTextFoot.x) / min(p.y - uTextFoot.y, -.4)));
-}
-
 // ---------- shadows from the lamp ----------
 float softEdge(float d, float w){ return smoothstep(-w, w, d); }
 
@@ -178,24 +167,6 @@ float prismShadow(vec3 p, vec3 l, float dl){
   return 1. - side * (1. - smoothstep(uPrismH - w - .02, uPrismH + w + .02, y)) * .94;
 }
 float lamplit = 1.; // how much of the lamp reaches the point being shaded; worked out once per hit
-float textShadow(vec3 p, vec3 l, float bias){
-  if (!letters) return 1.;
-  if (!HAS_TEXT || uTextH < .002) return 1.;
-  vec2 q = abs(p.xz - uTextBound.xy) - uTextBound.zw;
-  float reach = uTextH * length(l.xz) / max(l.y, .05);
-  if (max(q.x, q.y) > reach || p.y > uTextH - .001) return 1.;
-  float t = bias, res = 1., dn = max(length(l.xz), .02);
-  for (int i = 0; i < 14; i++) {
-    vec3 s = p + l * t;
-    if (s.y > uTextH) break;
-    float h = textDist(s.xz, 0.);
-    res = min(res, .5 + h / (.004 + t * .045));
-    if (res < 0.) break;
-    t += max(h, .004) / dn;
-  }
-  return smoothstep(0., 1., sat(res));
-}
-
 // ---------- light thrown by the objects ----------
 // A coin is a small mirror. The patch it throws carries its engraving, as old
 // bronze "magic mirrors" do.
@@ -351,12 +322,11 @@ vec3 shadeSatin(vec3 p){
   c *= mix(.26, 1., smoothstep(.05, .25, 1. - gl_FragCoord.y / uRes.y)); // and along the top, behind Menu and Studio
   return c * near * mix(.20, 1., lamplit);
 }
-vec3 shadeTable(vec3 p, vec3 n, float letter, vec3 rd){
+vec3 shadeMoon(vec3 p, vec3 n, vec3 rd);
+vec3 shadeTable(vec3 p, vec3 n, vec3 rd){
   vec3 bump, alb = paper(p.xz, bump);
-  vec3 ink = uTextColor; float gloss = letter > .5 ? uTextMetal : uGloss;
-  if (letter > .5) { vec2 q = textPlace(p.xz); if (all(greaterThan(q, uTextDot.xy)) && all(lessThan(q, uTextDot.zw))) { ink = uTextDotColor; gloss = 1.; } }
-  if (letter > .5) alb = ink * (.96 + .08 * (alb.r / max(uGround.r, .001) - 1.)); else n = bump;
-  if (HAS_BOOK && uBook.w > .5 && letter < .5) { // a loose sheet, tucked under the ledger
+  float gloss = uGloss; n = bump;
+  if (HAS_BOOK && uBook.w > .5) { // a loose sheet, tucked under the ledger
     vec2 q = p.xz - uBillAt.xy; q = vec2(q.x * uBillAt.z - q.y * uBillAt.w, q.x * uBillAt.w + q.y * uBillAt.z) / vec2(.56, 1.12);
     vec2 w = abs(q) * vec2(.56, 1.12) - vec2(.56, 1.12); float edge = max(w.x, w.y + .012 * abs(fract(q.x * 14.) - .5));
     if (edge < 0.) { alb = pow(texture(uBill, q * .5 + .5).rgb, vec3(2.2)) * .22; n = normalize(vec3(bump.x * .35 + .05 * sin(q.y * 2.6), 1., bump.z * .35 + .05 * cos(q.y * 3.1))); gloss = 0.; }
@@ -366,12 +336,11 @@ vec3 shadeTable(vec3 p, vec3 n, float letter, vec3 rd){
   float nl = max(dot(n, l), 0.), direct = 0.; vec3 rays = vec3(0.); // rays: the narrow beam, before and after the glass
   if (nl > 0. && l.y > 0.) {
     direct = nl / (dl * dl);
-    direct *= lamplit; if (letter < .5 && uGloss > .3) direct *= mix(1., window(p.xz), smoothstep(.3, 1., uGloss));
-    if (direct > 1e-4 && letter < .5 && uMark.x > 0.) {
+    direct *= lamplit; if (uGloss > .3) direct *= mix(1., window(p.xz), smoothstep(.3, 1., uGloss));
+    if (direct > 1e-4 && uMark.x > 0.) {
       vec2 q = p.xz; q.x = uCamFoot.x + (q.x - uCamFoot.x) * (uMarkAt.y - uCamFoot.y) / min(q.y - uCamFoot.y, -.4); q = (q - uMarkAt) / uMark.yz; float r = length(q);
       if (r < 1.1) direct *= 1. + uMark.x * (textureLod(uMarkTex, q * .46 + .5, .6).r * 6.5 - .42 * (1. - smoothstep(.8, 1.1, r)));
     }
-    if (direct > 1e-4) direct *= textShadow(p + n * .002, l, letter > .5 ? .012 : .004);
     if (HAS_PRISM && uSlit.y > 0.) {
       vec2 q = p.xz - uPrismPos.xz;
       float lane = 1. - smoothstep(uSlit.x - .005, uSlit.x + .008, abs(dot(q, vec2(-uBeamDir.y, uBeamDir.x))));
@@ -379,25 +348,35 @@ vec3 shadeTable(vec3 p, vec3 n, float letter, vec3 rd){
     }
   }
   float ao = ambientOcclusion(p); if (HAS_PRISM) { vec2 q = p.xz - uPrismPos.xz; ao *= 1. + uSlit.y * 2.6 * exp(-dot(q, q) * .075); } // a soft pool of light where the glass stands
-  vec3 e = uLampColor * direct / (1. + (letter > .5 ? .42 : .16) * direct * uLampColor.r) + uAmbient * ao * (.75 + .25 * n.y) * (letter > .5 ? 1.7 : 1.);
+  vec3 e = uLampColor * direct / (1. + .16 * direct * uLampColor.r) + uAmbient * ao * (.75 + .25 * n.y);
   vec3 fan = p.y < .5 ? prismLight(p) : vec3(0.); rays += fan * uSlit.y;
-  if (p.y < .5) e += (coinLight(p) * max(n.y, 0.) + fan * (1. - uSlit.y)) * (letter > .5 ? min(1., .16 / max(dot(ink, vec3(.33)), .02)) : 1.);
+  if (p.y < .5) e += (coinLight(p) * max(n.y, 0.) + fan * (1. - uSlit.y));
   if (HAS_MOON && uMoonGlow > 0.) {
     vec3 m = uMoonPos - p; float dm = length(m); m /= dm;
     float g = uMoonGlow * max(dot(n, m) * .8 + .2, 0.) / (1. + dm * dm * .16);
-    if (HAS_TEXT && uTextH > .002 && letter < .5) g *= mix(1., textShadow(p, m, .004), .85);
     e += vec3(1.02, .95, .88) * g;
   }
   vec3 c = alb * e + rays * .15 * (.55 + .45 * alb.r / max(uGround.r, .001)); // coloured light needs a neutral ground to stay true
   if (gloss > .001) {
     float nh = max(dot(n, normalize(l - rd)), 0.);
-    c += (letter > .5 ? ink * (environment(reflect(rd, n)) * 1.5 + uLampColor * direct / (1. + .3 * direct * uLampColor.r) * pow(nh, 48.) * 1.5) : uLampColor * direct * (pow(nh, 18.) * .011 + pow(nh, 120.) * .010) + environment(reflect(rd, n)) * .0008) * gloss;
+    c += (uLampColor * direct * (pow(nh, 18.) * .011 + pow(nh, 120.) * .010) + environment(reflect(rd, n)) * .0008) * gloss;
   }
-  if (letter < .5 && uGloss > .3) for (int i = 0; i < 3; i++) if (uHalo[i].a > .001) { // colour lives only inside an icon's own shadow
+  if (uGloss > .3) for (int i = 0; i < 3; i++) if (uHalo[i].a > .001) { // colour lives only inside an icon's own shadow
     vec2 q = abs(p.xz - uTile[i].xz) - uTile[i].w * .5; float d = length(max(q, 0.)) / uTile[i].w - .5;
     c += uHalo[i].rgb * uHalo[i].a * (1. - lamplit) * exp(-max(d, 0.) * 2.6) * (.7 + .6 * alb.r / max(uGround.r, .001) * .5);
   }
+  if (HAS_MOON && uMoonGlow > 0.) { // the lacquer is polished, so the Moon hangs in it too
+    vec3 r = reflect(rd, normalize(n + vec3(bump.x, 0., bump.z) * .25)), o = p - uMoonPos; vec2 b = sphereHit(o, r, uMoonR);
+    if (b.x > 0.) { vec3 at = p + r * b.x; c += shadeMoon(at, (at - uMoonPos) / uMoonR, r) * (.030 + .55 * pow(1. - max(dot(n, -rd), 0.), 4.)); }
+  }
   if (HAS_MOON && uDial.y > .001) { // thirty lunar days, set into the table around the Moon
+    { // the dial's gold lines, let into the lacquer: brushed round the ring, so the light slides along them
+      vec2 q = p.xz - uDialAt.xz; float r = length(q), a = atan(q.x, -q.y) / (2. * PI) + 1., w = max(.0045, length(p - uEye) * .00062), f = fract(a * 30.), g = min(f, 1. - f) * 2. * PI * r / 30., R = uDial.x;
+      float ring = 1. - smoothstep(w, w * 2., min(abs(r - R - .17) - .007, min(abs(r - R + .17) - .004, abs(r - R - .215) - .001)));
+      ring = max(ring, (1. - smoothstep(w, w * 2., g)) * step(abs(r - R), .17) * .8);
+      vec3 m = normalize(uMoonPos + vec3(0., .4, 0.) - p), h = normalize(m - rd); float along = dot(h, vec3(-q.y, 0., q.x) / max(r, .01)), glow = uMoonGlow / (1. + r * r * .10);
+      c = mix(c, vec3(1., .60, .235) * (.035 + glow * (.10 + 1.15 * pow(max(1. - along * along, 0.), 26.))), ring * uDial.y);
+    }
     vec2 q = p.xz - uDialAt.xz; float r = length(q), a = atan(q.x, -q.y) / (2. * PI); a = fract(a + 1.);
     float id = floor(a * 30.), f = fract(a * 30.) - .5;
     vec2 k = vec2(f * 2. * PI * r / 30., r - uDial.x);
@@ -424,30 +403,7 @@ vec3 lampGlow(vec3 o, vec3 d, float far){
 struct Hit { float t; int id; vec3 n; vec2 q; };
 void hitTable(vec3 o, vec3 d, inout Hit h){
   if (d.y > -1e-4) return;
-  float t0 = (uTextH - o.y) / d.y, t1 = -o.y / d.y;
-  if (t1 <= 0. || t1 > h.t && t0 > h.t) return;
-  t0 = max(t0, 0.);
-  if (HAS_TEXT && letters && uTextH > .002) {
-    vec2 a = o.xz + d.xz * t0, b = o.xz + d.xz * t1, lo = min(a, b), hi = max(a, b);
-    if (all(lessThan(lo, uTextBound.xy + uTextBound.zw)) && all(greaterThan(hi, uTextBound.xy - uTextBound.zw))) {
-      float t = t0, dn = max(length(d.xz), .02);
-      for (int i = 0; i < 18; i++) {
-        vec3 p = o + d * t; float s = textDist(p.xz, 0.);
-        if (s < .0008) {
-          if (t < h.t) {
-            vec2 e = vec2(uTextRange * .035, 0.);
-            vec2 g = vec2(textDist(p.xz + e, 0.) - textDist(p.xz - e, 0.), textDist(p.xz + e.yx, 0.) - textDist(p.xz - e.yx, 0.));
-            g = length(g) > 1e-5 ? normalize(g) : vec2(0.);
-            vec3 n = t <= t0 + 1e-4 ? normalize(vec3(g.x, 0., g.y) * smoothstep(-.022, 0., s) * 1.1 + vec3(0., 1., 0.)) : normalize(vec3(g.x, .12, g.y));
-            h = Hit(t, 2, n, vec2(0.));
-          }
-          return;
-        }
-        t += max(s, .003) / dn;
-        if (t > t1) break;
-      }
-    }
-  }
+  float t1 = -o.y / d.y;
   if (t1 > 0. && t1 < h.t) h = Hit(t1, 1, vec3(0., 1., 0.), vec2(0.));
 }
 void hitCoin(vec3 o, vec3 d, inout Hit h){
@@ -624,7 +580,6 @@ vec3 trace(vec3 o, vec3 d){
   vec3 result = vec3(0.);
   for (int ch = 0; ch < 3; ch++) {
     vec3 ro = o, rd = d, thr = vec3(1.), col = vec3(0.); bool inside = false, glass = false;
-    letters = true;
     for (int b = 0; b < (HAS_PRISM ? 8 : 4); b++) {
       Hit h = Hit(1e4, 0, vec3(0., 1., 0.), vec2(0.));
       hitPrism(ro, rd, inside, h);
@@ -639,7 +594,7 @@ vec3 trace(vec3 o, vec3 d){
         if (lamplit > 1e-4) lamplit *= tileShadow(p + h.n * (h.id < 6 ? .004 : .02), l, dl);
       }
       if (h.id <= 2) { 
-        vec3 c = uSilkAt.z < .999 ? shadeTable(p, h.n, h.id == 2 ? 1. : 0., rd) : vec3(0.); if (uSilkAt.z > .001) c = mix(c, shadeSatin(p), uSilkAt.z);
+        vec3 c = uSilkAt.z < .999 ? shadeTable(p, h.n, rd) : vec3(0.); if (uSilkAt.z > .001) c = mix(c, shadeSatin(p), uSilkAt.z);
         col += thr * mix(mix(uAmbient * .35, uSky, .04) * .4, c, exp(-max(h.t - max(11., o.y * 1.3), 0.) * .06)); break;
       }
       if (h.id >= 10) { col += thr * shadeBook(p, h.n, h.id, rd); break; }
@@ -656,7 +611,7 @@ vec3 trace(vec3 o, vec3 d){
         col += thr * f * uLampColor * nl / (dl * dl) * sh * (spec * mix(.26, .46, metal) + mix(.03, .26, metal)) * relief / (1. + .35 * uLampColor.r * nl / (dl * dl));
         col += thr * f * uAmbient * .25 * relief;
         thr *= f * mix(.62, .82, relief);
-        letters = false; ro = p + h.n * .006; rd = reflect(rd, h.n); if (rd.y < 0. && ro.y < .02) { rd.y = -rd.y; }
+        ro = p + h.n * .006; rd = reflect(rd, h.n); if (rd.y < 0. && ro.y < .02) { rd.y = -rd.y; }
         if (b > 2) { col += thr * environment(rd) * .5; break; }
         continue;
       }
@@ -690,7 +645,7 @@ void main(){
 }`;
 
 // One table, several programs. Each place compiles only the objects that can appear there, so it is ready sooner.
-const HOLDS = { home: [], studio: [], expenses: ['COIN', 'BOOK'], aura: ['MOON', 'TEXT'], lumen: ['PRISM'], all: ['COIN', 'MOON', 'PRISM', 'BOOK', 'TEXT'] };
+const HOLDS = { home: [], studio: [], expenses: ['COIN', 'BOOK'], aura: ['MOON'], lumen: ['PRISM'], all: ['COIN', 'MOON', 'PRISM', 'BOOK'] };
 export const programFor = place => scene.replace('precision highp float;', `${place === 'home' ? '#define HOME\n' : ''}${HOLDS.all.map(o => `#define HAS_${o} ${HOLDS[place].includes(o)}\n`).join('')}precision highp float;`);
 
 export const blend = `#version 300 es

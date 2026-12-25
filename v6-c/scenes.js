@@ -28,18 +28,9 @@ export function rayAt(s, u, v, aspect, height = 0) { // viewport fraction to a p
   const t = (height - s.eye[1]) / d[1];
   return s.eye.map((v, i) => v + d[i] * t);
 }
-// Lay a heading on the table so that it lands at a chosen place on screen.
 // Lines on the table that run straight up the screen all meet at one spot: where the
 // camera's own upright, followed down, reaches the table.
 export const footOf = s => [s.eye[0], s.eye[2] + s.eye[1] * (s.eye[1] - s.target[1]) / max(.2, s.eye[2] - s.target[2])];
-export function placeText(s, title, cast, aspect) {
-  const a = rayAt(s, title.x, title.y, aspect), b = rayAt(s, title.x + title.w, title.y, aspect), half = (b[0] - a[0]) / 2;
-  // Seen at a slant, letters look squat. Cast them a little long, as road markings are.
-  const slant = (s.eye[1] - s.target[1]) / Math.hypot(...s.eye.map((v, i) => v - s.target[i])), deep = half * cast.h / cast.w * min(1.75, .88 / slant);
-  const x = a[0] + half, [fx, fz] = footOf(s), far = (a[2] - deep * 2 - fz) / (a[2] - fz), spread = v => fx + (v - fx) * far;
-  const left = min(a[0], spread(a[0])), right = max(a[0] + half * 2, spread(a[0] + half * 2));
-  return { rect: [x, a[2] - deep, half, deep], foot: [fx, fz, a[2]], bound: [(left + right) / 2, a[2] - deep, (right - left) / 2, deep] };
-}
 
 // Stand an icon on the table so it shows at a chosen place on screen: x is its middle and y its foot.
 function stand(s, aspect, { x, y, w, turn = 0 }) {
@@ -49,7 +40,7 @@ function stand(s, aspect, { x, y, w, turn = 0 }) {
 const tile = (x, z, size, yaw = 0) => ({ pos: [x, size, z], size, yaw, tip: 0 });
 const sunk = t => ({ ...t, pos: [t.pos[0], -t.size * 1.6, t.pos[2]] });
 
-const BRASS = [1, .60, .27], COPPER = [.86, .34, .10], GOLD = [1, .58, .10], SILVER = [.56, .555, .54];
+const BRASS = [1, .60, .27];
 const AWAY = 17, HALO = [[.80, .37, .12], [.78, .49, .24], [1, .02, .30]];
 
 // room: how much of a phone's screen each closing section leaves free above its heading. The object is sized and placed to sit there.
@@ -70,11 +61,11 @@ export function compose(aspect, height, room = {}) {
       ? [tile(.78, Z[0] - .9, .46, -.12), tile(-.88, Z[1] - .95, .44, .12), tile(.80, Z[2] - .75, .42, -.12), tile(-14, 0, .9, .3)]
       : [tile(X[0] + .85, .55, .56, .12), tile(X[1] + .85, .5, .56, -.02), tile(X[2] + .72, .6, .56, -.22), tile(-14, .2, .95, -.25)],
     book: { pos: [X[0] + pick(.4, .9), -1.4, Z[0] - 8], yaw: pick(.27, .22) },
-    slit: [.16, 0], text: { rect: [0, 3, 3, 1], h: .034, foot: [0, 9, 0], bound: [0, 3, 3, 1], color: SILVER, metal: .5, dotColor: [1, .72, .38] }, dial: [1.75, 0, 0, 0],
+    slit: [.16, 0], dial: [1.75, 0, 0, 0],
   };
   { const at = pick([.615, .60], [.62, .60]), p = rayAt(base, at[0], at[1], aspect, 2.4); base.lamp = [p[0], 2.4, p[2]]; } // the light opens on clear leather, where the whole mark shows
-  const put = (o, title, icon) => { // icon: which tile stands in this view, and where on screen
-    const s = { ...merge(base, o), title };
+  const put = (o, icon) => { // icon: which tile stands in this view, and where on screen
+    const s = merge(base, o);
     if (!o.tiles) s.tiles = base.tiles.map((t, i) => icon && icon.i === i ? stand(s, aspect, icon) : sunk(t));
     return s;
   };
@@ -89,42 +80,42 @@ export function compose(aspect, height, room = {}) {
   const [bx, , bz] = base.book.pos, turn = base.book.yaw, mark = [-.017, -.12], [ix, iz] = [bx + mark[0] * cos(turn) + mark[1] * sin(turn), bz - mark[0] * sin(turn) + mark[1] * cos(turn)], ledger = { book: { pos: [bx, 0, bz] } };
   // The chosen icon lies inside the cover, its mark directly under the ledger's own.
   const espresso = { ground: [.034, .0205, .0128], ambient: [.150, .118, .096], sky: [.20, .165, .135], grain: .9, gloss: 1, mark: [0, 1.75, 2.7], lampColor: [1, .80, .57], lampSize: .42, lampGlow: 0, bloom: .16, moon: { pos: offR(1.05) }, prism: { pos: offR(0), gain: 0 }, tiles: base.tiles.map((t, i) => i ? sunk(t) : { pos: [ix, .25, iz], size: 1.086, yaw: turn, tip: PI / 2 }) };
-  const ledgerHero = put({ ...espresso, ...ledger, ...camera([bx, .3, bz], pick(6.9, 10.6), pick(.98, 1.04)), shift: pick([aspect * .43, .20], [.10, .47]), lamp: [bx + 4.4, 4.3, bz - 3.6], lampPower: 150, reach: [bx - 4, bx + 6, bz - 6, bz + 4], follow: .45 }, null);
+  const ledgerHero = put({ ...espresso, ...ledger, ...camera([bx, .3, bz], pick(6.9, 10.6), pick(.98, 1.04)), shift: pick([aspect * .43, .20], [.10, .47]), lamp: [bx + 4.4, 4.3, bz - 3.6], lampPower: 150, reach: [bx - 4, bx + 6, bz - 6, bz + 4], follow: .45 });
   const flat = { pos: [cx, .076, cz], tip: 0, yaw: 0, mirror: 0 }, dim = { sky: [.062, .050, .040], ambient: [.135, .106, .086] };
-  const coinDown = put({ ...espresso, ...dim, ...ledger, ...camera([cx, 0, cz], pick(8.4, 10.6), pick(1.06, 1.12)), shift: sideways, lamp: [cx + 3.4, 3.8, cz - 3.0], lampPower: 66, reach: [cx - 4, cx + 5, cz - 5, cz + 3], follow: .5, coin: flat }, null);
-  const coinCut = put({ ...espresso, ...dim, ...ledger, ...camera([cx, 0, cz], pick(8.6, 13.2), pick(1.16, 1.2)), shift: sideways, lamp: [cx + 3.0, 3.6, cz - 3.0], lampPower: 62, reach: [cx - 4, cx + 5, cz - 5, cz + 3], follow: .5, coin: { ...flat, gap: .17 } }, null);
+  const coinDown = put({ ...espresso, ...dim, ...ledger, ...camera([cx, 0, cz], pick(8.4, 10.6), pick(1.06, 1.12)), shift: sideways, lamp: [cx + 3.4, 3.8, cz - 3.0], lampPower: 66, reach: [cx - 4, cx + 5, cz - 5, cz + 3], follow: .5, coin: flat });
+  const coinCut = put({ ...espresso, ...dim, ...ledger, ...camera([cx, 0, cz], pick(8.6, 13.2), pick(1.16, 1.2)), shift: sideways, lamp: [cx + 3.0, 3.6, cz - 3.0], lampPower: 62, reach: [cx - 4, cx + 5, cz - 5, cz + 3], follow: .5, coin: { ...flat, gap: .17 } });
   const above = (id, far, size, drop) => { const top = 76 / height, free = Math.max(.11, (room[id] || .4) - top - .015); return [far * Math.max(1, size / free), 1 - 2 * (top + free / 2 + drop)]; };
   const coinFar = above('expenses', 12.4, .25, 0), moonFar = above('aura', 16.5, .215, .025), prismFar = above('lumen', 16, .23, .02);
-  const coinEnd = put({ ...espresso, ...dim, ...ledger, ...camera([cx, 0, cz], pick(9.6, coinFar[0]), 1.0), shift: pick([aspect * .60, .24], [.12, coinFar[1]]), lamp: [cx + 3.4, 4.4, cz - 3.6], lampPower: 84, reach: [cx - 4, cx + 5, cz - 5, cz + 3], follow: .3, coin: flat }, null);
+  const coinEnd = put({ ...espresso, ...dim, ...ledger, ...camera([cx, 0, cz], pick(9.6, coinFar[0]), 1.0), shift: pick([aspect * .60, .24], [.12, coinFar[1]]), lamp: [cx + 3.4, 4.4, cz - 3.6], lampPower: 84, reach: [cx - 4, cx + 5, cz - 5, cz + 3], follow: .3, coin: flat });
 
-  // AURA: bronze after dark. The Moon is the only light, so the studio's lamp is out.
-  const night = { ...plain, lampPower: 0, lampGlow: 0, follow: 0, mark: [0, 1.75, 2.7], grain: 1, text: { h: .06, color: [.94, .89, .80], metal: .12, dotColor: COPPER }, ground: [.165, .092, .054], ambient: [.060, .044, .037], sky: [.030, .020, .014], coin: { pos: offL(.92) }, prism: { pos: offR(0) } };
+  // AURA: the Moon over a table of deep plum lacquer, inlaid with a gold dial of thirty days. The Moon is the only light, so the studio's lamp is out.
+  const night = { ...plain, lampPower: 0, lampGlow: 0, follow: 0, mark: [0, 1.75, 2.7], grain: .10, ground: [.064, .0215, .036], ambient: [.060, .044, .050], sky: [.030, .018, .022], coin: { pos: offL(.92) }, prism: { pos: offR(0) } };
   const moonAt = [mx, 1.2, mz];
-  const moonHero = put({ ...night, ...camera([mx, .92, mz], pick(6.5, 10.8), pick(.54, .60)), shift: pick(sideways, [0, .36]), moon: { pos: moonAt, r: .95, sun: 1, glow: 1 } }, { ...hero, w: hero.w * pick(.80, .74) }, beside(1));
-  const moonDial = put({ ...night, ...camera([mx, .55, mz], pick(7.9, 13), pick(.62, .74)), shift: pick([aspect * .36, .05], [0, small ? .50 : .40]), moon: { pos: moonAt, r: .95, sun: 1, glow: 1 }, dial: [pick(1.85, 1.42), 1, 0, 0] }, { ...hero, y: hero.y - pick(.05, 0), w: hero.w * pick(.94, 1) });
-  const moonEnd = put({ ...night, ...camera([mx, .9, mz], pick(9.8, moonFar[0]), .5), shift: pick([aspect * .58, .34], [.22, moonFar[1]]), moon: { pos: moonAt, r: .95, sun: 1, glow: .55 } }, null);
+  const moonHero = put({ ...night, ...camera([mx, .92, mz], pick(6.5, 11.4), pick(.54, .56)), shift: pick(sideways, [0, small ? .62 : height < 700 ? .50 : .42]), moon: { pos: moonAt, r: .95, sun: 1, glow: 1 }, dial: [pick(1.85, 1.42), 1, 0, 0] }, beside(1));
+  const moonDial = put({ ...night, ...camera([mx, .55, mz], pick(7.9, 13), pick(.62, .70)), shift: pick([aspect * .36, .05], [0, small ? .64 : height < 700 ? .51 : .45]), moon: { pos: moonAt, r: .95, sun: 1, glow: 1 }, dial: [pick(1.85, 1.42), 1, 0, 0] });
+  const moonEnd = put({ ...night, ...camera([mx, .9, mz], pick(9.8, moonFar[0]), .5), shift: pick([aspect * .58, .34], [.22, moonFar[1]]), moon: { pos: moonAt, r: .95, sun: 1, glow: .55 }, dial: [pick(1.85, 1.42), 0, 0, 0] }); // the dial steps back when there is more to read
 
   // Lumen: a dark stage, so the only colour is the light itself. A thin white beam meets cut glass and leaves as a spectrum.
   const from = pick([-6.2, 2.1, -1.5], [3.65, 1.75, -1.0]), beam = [px + from[0], from[1], pz + from[2]]; // it comes in behind the words, and the colours leave away from them
   const stage = { ...plain, ground: [.024, .0125, .020], ambient: [.150, .112, .138], sky: [.20, .150, .185], lampPower: pick(62, 26), lampColor: [1, .97, .94], lampSize: .10, mark: [0, 1.75, 2.7], grain: .7, lamp: beam, follow: 0, orbit: 1, lampGlow: 0, bloom: .34, slit: [.075, 1], coin: { pos: offL(.92) }, moon: { pos: offR(1.05) }, prism: { a: .47, h: 1.15, gain: 46, lock: 1 } };
-  const prismHero = put({ ...stage, ...camera([px, .35, pz], pick(7.0, 10.4), pick(.74, .86)), shift: pick([aspect * .30, .10], [.02, .46]), lamp: [beam[0], beam[1], beam[2] - pick(short ? 2.7 : 1.5, 0)] }, null, pick(beside(2), { i: 2, x: .055 + .105 * narrow, y: .535, w: .21 * narrow, turn: .14 }));
-  const prismAsk = put({ ...stage, ...camera([px, 0, pz], pick(7.6, 13), pick(1.16, 1.22)), shift: pick([aspect * .22, .16], [.17, .36]) }, null);
-  const prismEnd = put({ ...stage, ...camera([px, 0, pz], pick(9.6, prismFar[0]), 1.0), shift: pick([aspect * .60, .27], [.1, prismFar[1]]), lampPower: pick(4, 1.6) }, null); // turned down, so the words below stay easy to read
+  const prismHero = put({ ...stage, ...camera([px, .35, pz], pick(7.0, 10.4), pick(.74, .86)), shift: pick([aspect * .30, .10], [.02, .46]), lamp: [beam[0], beam[1], beam[2] - pick(short ? 2.7 : 1.5, 0)] }, pick(beside(2), { i: 2, x: .055 + .105 * narrow, y: .535, w: .21 * narrow, turn: .14 }));
+  const prismAsk = put({ ...stage, ...camera([px, 0, pz], pick(7.6, 13), pick(1.16, 1.22)), shift: pick([aspect * .22, .16], [.17, .36]) });
+  const prismEnd = put({ ...stage, ...camera([px, 0, pz], pick(9.6, prismFar[0]), 1.0), shift: pick([aspect * .60, .27], [.1, prismFar[1]]), lampPower: pick(4, 1.6) }); // turned down, so the words below stay easy to read
 
   // The studio's own story glides along the home table, from its icon to each of the three.
-  const visit = (x, z, o = {}, title = {}) => {
-    const s = put({ ...camera([x, .62, z], pick(8.6, 15.4), pick(.52, .58)), shift: pick([aspect * .46, .04], [0, .40]), lamp: [x - 1.5, 2.6, z + 3.0], reach: [x - 4.5, x + 3, z - 2.5, z + 4], lampGlow: 0, bloom: .2, mark: [pick(.9, .7), 1.4, 2.3], tiles: base.tiles, ...o }, { ...hero, y: hero.y - pick(.02, 0), w: hero.w * pick(1.02, 1), ...title });
+  const visit = (x, z, o = {}) => {
+    const s = put({ ...camera([x, .62, z], pick(8.6, 15.4), pick(.52, .58)), shift: pick([aspect * .46, .04], [0, .40]), lamp: [x - 1.5, 2.6, z + 3.0], reach: [x - 4.5, x + 3, z - 2.5, z + 4], lampGlow: 0, bloom: .2, mark: [pick(.9, .7), 1.4, 2.3], tiles: base.tiles, ...o });
     const at = pick([.47, .69], [.62, .74]), p = rayAt(s, at[0], at[1], aspect, 2.3); if (!o.lamp) s.lamp = [p[0], 2.3, p[2]]; // clear of the words
     return s;
   };
   const T = base.tiles.map(t => t.pos);
   const studio = [
-    visit(T[3][0], T[3][2], { mark: [pick(1.2, .7), 1.6, 2.6], moon: { pos: [mx, 1.05, mz] } }, { w: hero.w * pick(.92, .92), y: hero.y + pick(.03, 0) }),
+    visit(T[3][0], T[3][2], { mark: [pick(1.2, .7), 1.6, 2.6], moon: { pos: [mx, 1.05, mz] } }),
     ...[0, 1, 2].map(i => { // the neighbours step aside
       const away = (at, j) => j > 2 || j === i ? at : pick([at[0] + Math.sign(j - i) * 5, at[1], at[2]], [at[0], at[1], at[2] + Math.sign(j - i) * 13]);
       return visit(pick((X[i] + T[i][0]) / 2 - .1, 0), pick(.1, Z[i]), { coin: { pos: away(base.coin.pos, 0) }, moon: { pos: away(base.moon.pos, 1) }, prism: { pos: away(base.prism.pos, 2) }, tiles: base.tiles.map((t, j) => ({ ...t, pos: away(t.pos, j) })) });
     }),
-    { ...visit(T[3][0], T[3][2], { ...camera([T[3][0], .6, T[3][2]], pick(10, 15), .62), shift: pick([aspect * .70, .36], [.1, 1.5]), lampGlow: 0, lampPower: pick(22, 10), gloss: pick(1, .74), mark: [0, 1.5, 2.2] }), title: null },
+    visit(T[3][0], T[3][2], { ...camera([T[3][0], .6, T[3][2]], pick(10, 15), .62), shift: pick([aspect * .70, .36], [.1, 1.5]), lampGlow: 0, lampPower: pick(22, 10), gloss: pick(1, .74), mark: [0, 1.5, 2.2] }),
   ];
   // The opening: three icons pressed into draped satin, set down by hand rather than lined up. Their objects stay out of sight until one is chosen.
   // On a phone they step down the page, each with its name beside it.
@@ -134,11 +125,11 @@ export function compose(aspect, height, room = {}) {
     ...camera([0, 0, 0], pick(max(short ? 9 : 9.6, 6.42 / (.5735 * aspect * .72)), max(14.1, 3.72 / (.5735 * aspect))) * 2.33, 1.27, 14), shift: [0, pick(short ? .06 : .10, -.02)], sky: [.172, .170, .172], ambient: [.140, .137, .136],
     lamp: [-12, 9.6, -8.6], lampPower: 700, lampColor: [1, .95, .89], lampSize: 1.7, lampGlow: 0, mark: [0, 1.5, 2.3], reach: [-6, 6, -5, 5], follow: .16,
     coin: { pos: offL(.92), mirror: 0 }, moon: { pos: offR(1.05) }, prism: { pos: offR(0), gain: 0 }, tiles: [...places, sunk(base.tiles[3])],
-  }, null);
-  { // spread the cloth to fill the view; on a phone it hangs lengthwise
-    const a = rayAt(home, 0, .5, aspect), b = rayAt(home, 1, .5, aspect), c = rayAt(home, .5, 0, aspect), d = rayAt(home, .5, 1, aspect), w = b[0] - a[0], h = d[2] - c[2], ratio = 1672 / 941;
-    const long = (tall ? max(h, w * ratio) : max(w, h * ratio)) * 1.04, u = 1 / long, v = ratio / long, at = [0, (c[2] + d[2]) / 2];
-    for (const s of [home, ledgerHero, coinDown, coinCut, coinEnd, moonHero, moonDial, moonEnd, prismHero, prismAsk, prismEnd, ...studio]) s.silk = { at, turn: tall ? [0, -v, u, 0] : [u, 0, 0, v], on: s === home ? 1 : 0 };
+  });
+  { // spread the cloth to fill the view; a phone has a photograph of its own, hanging lengthwise
+    const a = rayAt(home, 0, .5, aspect), b = rayAt(home, 1, .5, aspect), c = rayAt(home, .5, 0, aspect), d = rayAt(home, .5, 1, aspect), w = b[0] - a[0], h = d[2] - c[2], ratio = tall ? 9 / 16 : 16 / 9;
+    const long = max(w, h * ratio) * 1.3, u = 1 / long, v = ratio / long, [x, y] = pick([.105, -.06], [.015, -.105]), at = [-x / u, (c[2] + d[2]) / 2 - y / v]; // laid so that its dark folds fall behind the words
+    for (const s of [home, ledgerHero, coinDown, coinCut, coinEnd, moonHero, moonDial, moonEnd, prismHero, prismAsk, prismEnd, ...studio]) s.silk = { at, turn: [u, 0, 0, v], on: s === home ? 1 : 0 };
   }
   return {
     tall, home,

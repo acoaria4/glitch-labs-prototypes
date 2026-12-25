@@ -47,6 +47,8 @@ python -m http.server 8097 --bind 127.0.0.1 --protocol HTTP/1.1
 - Away from the two moving scenes, rendering stops once the picture settles. Resolution drops on slower graphics hardware.
 - With reduced motion, scenes change without a flight and nothing drifts.
 - Without JavaScript or WebGL2, the page becomes a plain document with every app, store link, and policy link. The lunar dial and colour question are left out.
+- Each page ends with one section that fills a single screen: what else the app does, its store links, and its policies. One scroll past the interactive piece brings the whole section in, and one scroll up takes it back. The object above it is sized to the space the text leaves; on very small screens the section grows and gets a plain ground.
+- Velvett’s name on the opening is velvet, in the violet, lilac and petal pink of velvett.studio. Its sheen follows the same lamp, and a lighter stroke crosses the name once when you reach for it.
 - Escape closes the menu or returns to the opening. Browser Back and direct links such as `#aura` work.
 
 ## Accuracy

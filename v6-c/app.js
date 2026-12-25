@@ -4,17 +4,17 @@ import { elongation, lunarDay } from './moon.js';
 
 const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
 const root = document.documentElement, body = document.body, canvas = $('#table');
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const calm = matchMedia('(prefers-reduced-motion: reduce)'), coarse = matchMedia('(pointer: coarse)');
 const { PI, min, max, abs, exp, hypot, round } = Math, TAU = PI * 2;
 const clamp = (x, a = 0, b = 1) => min(b, max(a, x)), smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 const turnTo = (a, b, period) => a + ((b - a) % period + period * 1.5) % period - period / 2; // nearest equivalent angle
 
 // How far each story scrolls (in screens), when the camera moves, and when each panel shows.
 const plans = {
-  expenses: { length: 3.2, moves: [[.2, 1], [1.45, 2.15], [3.15, 3.95]], panels: [[-1, .32], [.8, 1.62], [2.0, 9]] },
-  aura: { length: 4.7, moves: [[.2, 1], [4.65, 5.45]], panels: [[-1, .32], [.8, 9]], scrub: [1.15, 4.45] },
-  lumen: { length: 2.3, moves: [[.2, 1], [2.25, 3.05]], panels: [[-1, .32], [.8, 9]] },
-  studio: { length: 4.05, moves: [[.2, 1], [1.5, 2.3], [2.75, 3.55], [4.0, 4.8]], panels: [[-1, .32], [.8, 1.65], [2.1, 2.9], [3.35, 9]] },
+  expenses: { length: 2.3, moves: [[.2, 1], [1.45, 2.15], [2.3, 3.1]], panels: [[-1, .32], [.8, 1.62], [2.0, 2.42]] },
+  aura: { length: 3.3, moves: [[.2, 1], [3.3, 4.1]], panels: [[-1, .32], [.8, 3.42]], scrub: [1.1, 3.1] },
+  lumen: { length: 1.35, moves: [[.2, 1], [1.35, 2.15]], panels: [[-1, .32], [.8, 1.47]] },
+  studio: { length: 3.75, moves: [[.2, 1], [1.5, 2.3], [2.75, 3.55], [3.75, 4.55]], panels: [[-1, .32], [.8, 1.65], [2.1, 2.9], [3.35, 3.87]] },
 };
 const titles = { home: 'gLitCh Labs · Small by choice. Thoughtful by nature.', expenses: 'Expenses · gLitCh Labs', aura: 'AURA · gLitCh Labs', lumen: 'Lumen · gLitCh Labs', studio: 'The studio · gLitCh Labs' };
 // Each app speaks in its own lettering, and its full stop has its own metal.
@@ -47,18 +47,26 @@ async function start() {
   const note = $('.tonight'); $('span', note).textContent = `${now.phase.toLowerCase()}, ${now.lit}% of the disc`; note.hidden = false;
 
   let W = 0, H = 0, aspect = 1, scenes, cur, flight = null, last = performance.now(), began = last, scale = 0, slow = [], idle = 0, drawn = 0;
-  let pointer = null, parked = null, lamp = [0, 3, 0], phase = 0, turn = 0, hover = -1, lifts = [0, 0, 0], gap = 1, sharesShown = app.shares, cutting = null, settled = [], look = [0, 0];
+  let pointer = null, parked = null, lamp = [0, 3, 0], phase = 0, turn = 0, hover = -1, lifts = [0, 0, 0], gap = 1, sharesShown = app.shares, cutting = null, settled = [], look = [0, 0], sought = null, warmed = false;
   const text = { key: null, h: 0, v: 0, foot: [0, 9, 0], bound: [0, 0, 1, 1], rect: [0, 0, 1, 1], color: [1, 1, 1], metal: 0, dot: [9, 9, 9, 9], dotColor: [1, 1, 1] };
 
   function layout() {
     const w = root.clientWidth, h = canvas.clientHeight || innerHeight;
     if (w === W && h === H) return;
-    W = w; H = h; aspect = W / H; scenes = compose(aspect, H); root.classList.toggle('tall', scenes.tall); text.key && (text.key = '');
+    W = w; H = h; aspect = W / H; scenes = compose(aspect, H, spare()); root.classList.toggle('tall', scenes.tall); text.key && (text.key = '');
     scale = scale ? min(scale, sharpness()) : sharpness(); engine.resize(W, H, scale);
     for (const [id, plan] of Object.entries(plans)) {
       const article = document.getElementById(id); article.style.setProperty('--length', plan.length);
       $$('.panel', article).forEach((p, i) => { const t = scenes[id][i].title, flat = id === 'studio' ? (scenes.tall ? .43 : .36) : id === 'expenses' ? (scenes.tall ? [.56, .50, .50] : [.45, .33, .36])[i] : id === 'lumen' ? (scenes.tall ? [.56, .52] : [.47, .36])[i] : 0; p.style.setProperty('--x', (t ? t.x * W : W * (scenes.tall ? .055 : .065)) + 'px'); p.style.setProperty('--y', flat ? H * flat + 'px' : t.y * H + max(12, H * .026) + 'px'); });
     }
+  }
+  function spare() { // the space each closing section leaves for its object; where there is hardly any, the section gets a plain ground instead
+    const room = {};
+    if (root.classList.contains('live')) for (const id of Object.keys(plans)) {
+      const article = document.getElementById(id), more = $('.more', article), was = article.hidden; article.hidden = false;
+      const tall = aspect < .82, top = $(tall ? 'h3' : 'dl', more).offsetTop / H; room[id] = top; more.classList.toggle('tight', top < (tall ? .22 : .42) || !tall && H < 480); article.hidden = was;
+    }
+    return room;
   }
   const sharpness = () => min(max(devicePixelRatio || 1, 1.35), 1.6, Math.sqrt(3.4e6 / (W * H)));
   const progress = () => app.route === 'home' ? 0 : scrollY / H;
@@ -80,10 +88,11 @@ async function start() {
   const sceneOf = key => scenes[key.slice(0, -1)][+key.at(-1)];
 
   function lunar(p) { // elongation in degrees, following the scroll
+    if (sought && abs(scrollY - sought[1]) < 1) return sought[0]; // a day chosen on the slider is exact, whatever a pixel of scrolling is worth
     const [a, b] = plans.aura.scrub, start = tonight > 180 ? tonight - 360 : tonight;
     if (p < a) return start * (1 - smooth(.2, a, p));
     if (p <= b) return (p - a) / (b - a) * 360;
-    return 360 + 128 * smooth(4.65, 5.45, p);
+    return 360 + 128 * smooth(plans.aura.length, plans.aura.length + .8, p);
   }
 
   function step(time) {
@@ -182,15 +191,16 @@ async function start() {
     const moving = travelling || flat.some((v, i) => abs(v - (settled[i] ?? 1e9)) > 4e-4); settled = moving ? flat : settled;
     if (moving || alive) idle = 0; else idle++;
     if (idle < 46 && (moving || !alive || time - drawn > 13)) { drawn = time; engine.render(s, moving, flight ? flight.place : app.route, alive); overlay(s, p, shown); } // 60 frames a second are plenty for a slow drift
-    if ((moving || alive) && gapMs < 120) { slow.push(gapMs); if (slow.length > 36) { const mean = slow.sort((a, b) => a - b)[22]; slow = []; if (mean > 21 && scale > .42) { scale *= .82; engine.resize(W, H, scale); settled = []; } } }
-    if (!root.classList.contains('live')) { root.classList.add('live'); root.classList.remove('booting'); if (app.route !== 'home') scrollTo(0, 0); }
+    if ((moving || alive) && gapMs < 120) { slow.push(gapMs); if (slow.length > 36) { const mean = slow.sort((a, b) => a - b)[22]; slow = []; if (mean > (warmed ? 21 : 45) && scale > .42) { scale *= .82; engine.resize(W, H, scale); settled = []; } } }
+    if (!root.classList.contains('live')) { root.classList.add('live'); root.classList.remove('booting'); scenes = compose(aspect, H, spare()); if (app.route !== 'home') scrollTo(0, 0); }
   }
 
   // ---- HTML that sits on the picture
-  const objects = $$('.objects a'), shares = $('.shares'), rays = $('.rays'), slider = $('#lunar');
+  const objects = $$('.objects a'), shares = $('.shares'), rays = $('.rays'), nap = $('.nap'), slider = $('#lunar');
   const put = (el, x, y) => { el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; };
   function overlay(s, p, shown) {
     if (app.route === 'home') {
+      nap.style.setProperty('--sheen', 57 - 10 * (s.lamp[0] + 12) + '%'); // the velvet catches the same lamp as the satin
       scenes.home.tiles.slice(0, 3).forEach(({ pos: [x, y, z], size: r }, i) => {
         const [x0, y0] = toScreen(s, [x - r * 1.15, y, z - r * 1.15], aspect), [x1, y1] = toScreen(s, [x + r * 1.15, y, z + r * 1.15], aspect), el = objects[i].style;
         el.setProperty('--x', x0 * W + 'px'); el.setProperty('--y', y0 * H + 'px'); el.setProperty('--w', (x1 - x0) * W + 'px'); el.setProperty('--h', (y1 - y0) * H + 'px');
@@ -218,7 +228,8 @@ async function start() {
         }
       }
     }
-    body.classList.toggle('reading', app.route !== 'home' && p > plans[app.route].length + .72);
+    body.classList.toggle('reading', app.route !== 'home' && p > plans[app.route].length + 1.04); // only a closing section taller than the screen passes under the header
+    if (app.route !== 'home') $('.more', document.getElementById(app.route)).classList.toggle('here', p > plans[app.route].length + .28);
     const beat = flight && performance.now() - flight.at < flight.time * .66 ? -1 : beatAt(p);
     if (app.route !== 'home') $$('.panel', document.getElementById(app.route)).forEach((el, i) => { el.classList.toggle('on', i === beat); el.inert = i !== beat; });
     if (app.focus && beat === 0) { app.focus = false; $(`#${app.route}-name`).focus({ preventScroll: true }); }
@@ -236,7 +247,7 @@ async function start() {
     $$('#menu a, header > a').forEach(a => { if (a.hash === '#' + route) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     $('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--table').trim();
     scrollTo(0, 0); began = performance.now(); pointer = null;
-    if (route === 'aura') phase = turnTo(tonight > 180 ? tonight - 360 : tonight, phase, 1e9) && (tonight > 180 ? tonight - 360 : tonight);
+    if (route === 'aura') sought = null, phase = turnTo(tonight > 180 ? tonight - 360 : tonight, phase, 1e9) && (tonight > 180 ? tonight - 360 : tonight);
     if (instant || !cur) { flight = null; app.focus = !!instant && from !== route; return; }
     if (calm.matches) { cur = null; }
     else { const object = { expenses: 'book', aura: 'moon', lumen: 'prism' }[route]; flight = { place: between(from, route), from: cur, at: performance.now(), time: object ? 2500 : 1900, dive: from === 'home' && object ? .66 : .12, object: object || 'moon', home: from === 'home' }; }
@@ -250,6 +261,29 @@ async function start() {
     hover = ['expenses', 'aura', 'lumen'].indexOf(to); body.classList.add('waiting');
   };
   addEventListener('hashchange', follow);
+  // ---- one scroll past the interactive piece brings the whole closing section in, and one scroll up takes it back
+  let glide = null, before = 0, touching = false, settle = 0, wheeled = 0;
+  const span = () => { const from = plans[app.route].length * H; return [from, min($('.more', document.getElementById(app.route)).offsetTop, root.scrollHeight - innerHeight)]; };
+  function glideTo(top) {
+    const from = scrollY, at = performance.now(), time = 1000, run = glide = { top };
+    (function go(now) {
+      if (glide !== run) return; const t = clamp((now - at) / time), e = t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+      scrollTo({ top: from + (top - from) * e, behavior: 'instant' }); before = scrollY;
+      if (t < 1) requestAnimationFrame(go); else { glide = null; wheeled = now; }
+    })(at);
+  }
+  function bridge() {
+    if (app.route === 'home' || calm.matches || glide || flight) { before = scrollY; return; }
+    const [a, b] = span(), y = scrollY, down = y > before; if (y === before) return; before = y;
+    if (y > a + 6 && y < b - 6) { if (touching) return; glideTo(down ? b : a); }
+  }
+  addEventListener('scroll', () => { clearTimeout(settle); if (coarse.matches) settle = setTimeout(bridge, 90); else bridge(); }, { passive: true }); // a finger's own momentum is never fought: the page finishes the move once it slows
+  addEventListener('touchstart', () => { touching = true; glide = null; }, { passive: true });
+  for (const end of ['touchend', 'touchcancel']) addEventListener(end, () => { touching = false; clearTimeout(settle); settle = setTimeout(bridge, 90); }, { passive: true });
+  addEventListener('wheel', event => { // the tail of the same flick must not carry the page further
+    if (glide) { event.preventDefault(); const [a, b] = span(); if (event.deltaY < -30 && glide.top === b) glideTo(a); else if (event.deltaY > 30 && glide.top === a) glideTo(b); return; }
+    if (event.timeStamp - wheeled < 140 && !event.ctrlKey) { wheeled = event.timeStamp; event.preventDefault(); }
+  }, { passive: false });
   addEventListener('keydown', event => { if (event.key === 'Escape' && !menu.open && app.route !== 'home') location.hash = 'home'; });
   addEventListener('pointermove', event => {
     const { clientX: x, clientY: y } = event;
@@ -272,7 +306,7 @@ async function start() {
     $('#split').innerHTML = `You spent <strong>₹${mine}</strong>. Your ${app.shares === 2 ? 'friend owes' : 'friends owe'} you <strong>₹${180 - mine}</strong>, and Expenses keeps the two apart.`;
   }));
   // ---- the lunar month
-  const seek = degrees => { const [a, b] = plans.aura.scrub; scrollTo({ top: (a + (b - a) * degrees / 360) * H, behavior: 'instant' }); };
+  const seek = degrees => { const [a, b] = plans.aura.scrub; scrollTo({ top: (a + (b - a) * degrees / 360) * H, behavior: 'instant' }); sought = [degrees, scrollY]; };
   slider.addEventListener('input', () => seek(+slider.value)); $('#tonight').addEventListener('click', () => seek(tonight));
   // ---- the optics question
   const replies = {
@@ -291,7 +325,8 @@ async function start() {
 
   layout(); drawShares(); go(read(), true); requestAnimationFrame(step);
   const ready = names => Promise.all(names.map(name => engine.ready(name).then(ok => { if (!ok) return app.plain || engine.has(name) || plain(); settled = []; follow(); })));
-  setTimeout(() => ready(['studio', 'aura', 'expenses', 'lumen']).then(() => ready(['home', 'all'])), 250); // behind the first view, what a visitor is likeliest to open next
+  // behind the first view, what a visitor is likeliest to open next
+  setTimeout(() => ready(['studio', 'aura', 'expenses', 'lumen']).then(() => ready(['home', 'all'])).then(() => { warmed = true; slow = []; scale = sharpness(); engine.resize(W, H, scale); settled = []; }), 250); // preparing the other pages slows this one for a while, so its sharpness is judged again afterwards
   const warm = Object.keys(words); (function next() { const k = warm.shift(); if (k) (window.requestIdleCallback || setTimeout)(() => { cast(k); next(); }); })();
   window.table = { app, get scenes() { return scenes; }, get ready() { return ['home', 'studio', 'expenses', 'aura', 'lumen', 'all'].map(engine.has); }, get state() { return cur; }, get scale() { return scale; }, get idle() { return idle; }, engine };
 }

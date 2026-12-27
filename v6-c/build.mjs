@@ -4,7 +4,7 @@
 //   node v6-c/build.mjs --stage-production   write the live site to a new folder in .cache
 import { cp, mkdir, mkdtemp, readFile, readdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { apps, email, icon, named, page, production, PUBLIC, stores, velvett } from './shell.mjs';
+import { apps, dawn, email, icon, named, page, production, PUBLIC, stores, velvett } from './shell.mjs';
 import { documents } from './documents.mjs';
 
 const root = '@root/'; // each page swaps this for its own way back to the top folder
@@ -65,7 +65,8 @@ const studio = `<main id="main" tabindex="-1">
   </article>
 </main>`;
 // On the opening, the old one-page addresses (#aura and the rest) still have something to point at.
-const home = `<main id="main" tabindex="-1">
+const home = `${dawn}
+<main id="main" tabindex="-1">
   <section class="home" id="home" data-route="home">
     <h1>Small by choice. <i>Thoughtful by nature.</i></h1>
     <ul class="objects">${Object.entries(apps).map(([id, a]) => `<li id="${id}" data-mark><a href="${root}${id}/">${icon(root, id, 96)}<span><b data-type="${id}">${a.name}<i>.</i></b> <em>${a.tag}</em></span></a></li>`).join('')}</ul>
@@ -78,7 +79,7 @@ const identity = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
   { '@type': 'WebSite', '@id': PUBLIC + '#website', name: 'gLitCh Labs', url: PUBLIC, description: about, inLanguage: 'en', publisher: { '@id': PUBLIC + '#organization' } }] });
 const files = new Map([
   ['index.html', page({ path: 'index.html', place: 'home', live: true, title: 'gLitCh Labs · Small by choice. Thoughtful by nature.', description: about, main: home, skip: ['#main', 'Skip to the apps'],
-    head: `\n  <link rel="preload" href="@root/assets/satin.webp" as="image" media="(min-aspect-ratio: 82/100)">\n  <link rel="preload" href="@root/assets/satin-tall.webp" as="image" media="(max-aspect-ratio: 81.99/100)">\n  <script type="application/ld+json">${identity}</script>` })],
+    head: `\n  <script type="application/ld+json">${identity}</script>` })],
   ...Object.entries(apps).map(([id, a]) => [`${id}/index.html`, page({ path: `${id}/index.html`, place: id, live: true, title: `${a.name} · ${a.tag} · gLitCh Labs`, description: a.intro, main: chapter(id) })]),
   ['about.html', page({ path: 'about.html', place: 'studio', live: true, title: 'The studio · gLitCh Labs', description: 'Meet gLitCh Labs and see how everyday questions shape Expenses, AURA, Lumen and Velvett.', main: studio })],
   ...await documents(),

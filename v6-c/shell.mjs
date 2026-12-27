@@ -28,6 +28,8 @@ export const apps = {
     install: 'Google Play requires an invitation. Use the Google account we invited. On iPhone, join the beta through TestFlight.' },
 };
 const dots = `<svg class="mark" viewBox="-102 -102 204 204" aria-hidden="true">${MARK.map(([x, y, r]) => `<circle cx="${+(x * 100).toFixed(1)}" cy="${+(y * 100).toFixed(1)}" r="${+(r * 106).toFixed(1)}"/>`).join('')}</svg>`;
+// The logo again, large, for the first moment of the home page. Each dot is an element of its own, so the browser can keep it moving while the table is being prepared.
+export const dawn = `<div class="dawn" aria-hidden="true"><div class="lamp">${MARK.map(([x, y, r]) => { const X = x / 1.02, Y = y / 1.02, R = r * 1.06 / 1.02; return `<i data-x="${X.toFixed(3)}" data-y="${Y.toFixed(3)}" style="left:${(50 + X * 50 - R * 50).toFixed(2)}%;top:${(50 + Y * 50 - R * 50).toFixed(2)}%;width:${(R * 100).toFixed(2)}%;--far:${Math.hypot(x, y).toFixed(2)}"></i>`; }).join('')}</div><span class="word">gLitCh<small>Labs</small></span></div>`;
 export const icon = (root, id, size = 64) => `<img class="icon" src="${root}assets/${id}.webp" width="${size}" height="${size}" alt="">`;
 export const store = ([platform, label, status, href]) => `<a href="${href}"><svg viewBox="${platform === 'ios' ? '2 2.5 20 20' : '0 0 24 24'}" aria-hidden="true">${mark[platform]}</svg><span>${label}${status ? ` <small>${status}</small>` : ''}</span></a>`;
 export const stores = a => `<ul class="stores">${a.stores.map(s => `<li>${store(s)}</li>`).join('')}</ul>`;
@@ -42,8 +44,11 @@ const shares = {
   lumen: ['Lumen by gLitCh Labs. A glass prism spreads a beam of white light across the pages of an open book.'],
 };
 // What a page needs for its first moment: the letters of its name and the still picture of its table.
-const letters = { expenses: ['manrope-semibold', 'manrope-medium'], aura: ['cormorant-garamond-medium-latin'], lumen: ['outfit-medium', 'manrope-medium'], studio: ['cormorant-garamond-medium-italic-latin'] };
-const first = (root, place) => letters[place].map(f => `\n  <link rel="preload" href="${root}assets/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join('') + [['', 'min-aspect-ratio: 82/100'], ['-tall', 'max-aspect-ratio: 8199/10000']].map(([size, media]) => `\n  <link rel="preload" href="${root}assets/first/${place}${size}.webp" as="image" media="(${media})">`).join('');
+const letters = { home: ['cormorant-garamond-medium-latin'], expenses: ['manrope-semibold', 'manrope-medium'], aura: ['cormorant-garamond-medium-latin'], lumen: ['outfit-medium', 'manrope-medium'], studio: ['cormorant-garamond-medium-italic-latin'] };
+const sizes = [['', 'min-aspect-ratio: 82/100'], ['-tall', 'max-aspect-ratio: 8199/10000']];
+const first = (root, place) => letters[place].map(f => `\n  <link rel="preload" href="${root}assets/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join('')
+  + ['first/' + place, ...place === 'home' ? ['satin'] : []].flatMap(name => sizes.map(([size, media]) => `\n  <link rel="preload" href="${root}assets/${name}${size}.webp" as="image" media="(${media})">`)).join('')
+  + ['engine', 'shaders', 'scenes', 'moon'].map(f => `\n  <link rel="modulepreload" href="${root}${f}.js">`).join(''); // the table's own files, asked for together rather than one after another
 // place: whose colours the page wears. live: whether it opens on the table.
 export function page({ path, place, title, description, main, live = false, head = '', skip = ['#main', 'Skip to content'] }) {
   // A host serves 404.html at whatever address was asked for, so on the live site its links start from the root.
@@ -76,10 +81,10 @@ export function page({ path, place, title, description, main, live = false, head
   <meta name="twitter:image" content="${image}">
   <meta name="twitter:image:alt" content="${text(shares[share][0])}">
   <link rel="icon" href="${root}assets/studio-favicon.ico">
-  <link rel="preload" href="${root}assets/fonts/dm-sans-regular.woff2" as="font" type="font/woff2" crossorigin>${live && place !== 'home' ? first(root, place) : ''}
+  <link rel="preload" href="${root}assets/fonts/dm-sans-regular.woff2" as="font" type="font/woff2" crossorigin>${live ? first(root, place) : ''}
   <link rel="stylesheet" href="${root}style.css">${live ? '' : `\n  <link rel="stylesheet" href="${root}pages.css">`}
-  <script>${live ? `{ const page = document.documentElement; page.classList.add('js', 'booting'${place === 'home' ? '' : ", 'live'"}); history.scrollRestoration = 'manual'; addEventListener('error', event => { if (page.classList.contains('booting') && !['IMG', 'LINK'].includes(event.target.tagName)) page.classList.remove('booting', 'live'); }, true); }` : `document.documentElement.classList.add('js')`}</script>
-  <script defer src="${root}menu.js"></script>${live ? `\n  <script type="module" src="${root}app.js"></script>` : ''}${head.replaceAll('@root/', root)}
+  <script>${live ? `{ const page = document.documentElement; page.classList.add('js', 'booting'${place === 'home' ? '' : ", 'live'"}); history.scrollRestoration = 'manual';${place === 'home' ? " { let seen; try { seen = sessionStorage.getItem('opened') && performance.getEntriesByType('navigation')[0]?.type !== 'reload'; } catch {} if (!seen && !location.hash) page.classList.add('opening'); }" : ''} addEventListener('error', event => { if (page.classList.contains('booting') && !['IMG', 'LINK'].includes(event.target.tagName) && !/opening\.js/.test(event.target.src)) page.classList.remove('booting', 'live', 'opening'); }, true); }` : `document.documentElement.classList.add('js')`}</script>
+  ${place === 'home' ? `<script defer src="${root}opening.js"></script>\n  ` : ''}<script defer src="${root}menu.js"></script>${live ? `\n  <script type="module" src="${root}app.js"></script>` : ''}${head.replaceAll('@root/', root)}
 </head>
 <body data-route="${place}">
 <a class="skip" href="${skip[0]}">${skip[1]}</a>${live ? '\n<canvas id="table" aria-hidden="true"></canvas>' : ''}

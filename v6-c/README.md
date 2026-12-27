@@ -43,12 +43,14 @@ python -m http.server 8097 --bind 127.0.0.1 --protocol HTTP/1.1
 | `scenes.js` | Camera, objects, icon tiles, table colour, and lamp for each scene, wide and tall |
 | `app.js` | Routes, scrolling, camera flights, and controls |
 | `engine.js` | WebGL setup, the studio’s mark, and the path of light through the prism |
+| `opening.js` | The home page's first moment. The page works without it. |
 | `shaders.js` | The renderer. Each page gets its own smaller version, so the first page opens quickly while the others get ready in the background. |
 | `moon.js` | Phase and lunar day from the date |
 
 ## Behaviour
 
-- Daylight comes in once as the opening loads. Each icon’s colour shows only inside its own shadow.
+- While the home page gets ready, the studio's logo is the lamp being switched on (`opening.js`). Its dots light from the middle outwards as the page's pieces arrive, and answer a pointer or a finger. Then the logo and the app names go to their places and the light spreads over the satin. It plays once a visit, never holds the page back, and leaves the menu and app links working throughout. With reduced motion it is a still logo.
+- Otherwise daylight comes in once as the opening loads. Each icon’s colour shows only inside its own shadow.
 - Away from the two moving scenes, rendering stops once the picture settles. Resolution drops on slower graphics hardware.
 - With reduced motion, scenes change without a flight and nothing drifts.
 - Without JavaScript or WebGL2, the page becomes a plain document with every app, store link, and policy link. The lunar dial and colour question are left out.

@@ -187,7 +187,7 @@ function paperNoise() {
 }
 
 // ---------- renderer ----------
-export async function createEngine(canvas, { moon, icons, satin, tall = false, maxScale = 1.6, onLost, place = 'all' } = {}) {
+export async function createEngine(canvas, { moon, risen, icons, satin, tall = false, maxScale = 1.6, onLost, place = 'all', pictures } = {}) { // pictures: a promise that they and the letters have arrived; the programs are prepared meanwhile. risen: the Moon's own promise, if it is to be hung later
   const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
   if (!gl || !(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'))) return null;
   gl.getExtension('OES_texture_float_linear');
@@ -212,8 +212,10 @@ export async function createEngine(canvas, { moon, icons, satin, tall = false, m
     });
   };
   // Where a visitor starts is prepared first; the other places are readied behind it.
-  if (!parallel) place = 'all';
-  const first = await prepare([programFor(place), blend, down, finish]);
+  if (!parallel) { // preparing them stops the page here, so let everything arrive and be painted first; every place is then ready at once, and the Moon must be there too
+    place = 'all'; await pictures; await risen; risen = null; await new Promise(r => setTimeout(r, 60));
+  }
+  const [first] = await Promise.all([prepare([programFor(place), blend, down, finish]), pictures]);
   if (!first) return null;
   const [pFirst, pBlend, pDown, pFinish] = first, places = { [place]: pFirst };
   const quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad);
@@ -232,7 +234,8 @@ export async function createEngine(canvas, { moon, icons, satin, tall = false, m
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, noise.S, noise.S, 0, gl.RGBA, gl.UNSIGNED_BYTE, noise.px); gl.generateMipmap(gl.TEXTURE_2D); sharpen();
   const moonTex = texture({ wrap: gl.REPEAT, wrapT: gl.CLAMP_TO_EDGE, mip: true });
   gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, moon); gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, risen ? new ImageData(1, 1) : moon); gl.generateMipmap(gl.TEXTURE_2D);
+  const hang = image => { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, moonTex); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image); gl.generateMipmap(gl.TEXTURE_2D); still = 0; };
   const iconTex = texture({ mip: true }); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, icons); gl.generateMipmap(gl.TEXTURE_2D); sharpen();
   const emblemTex = texture({}), mark = emblemField(); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, mark.S, mark.S, 0, gl.RED, gl.FLOAT, mark.data);
   const billTex = texture({ mip: true }); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, sheetArt()); gl.generateMipmap(gl.TEXTURE_2D); sharpen();
@@ -278,7 +281,7 @@ export async function createEngine(canvas, { moon, icons, satin, tall = false, m
     },
     get scale() { return scale; }, get still() { return still; },
     resize(w, h, k = scale) { k = Math.min(k, maxScale); if (w === width && h === height && k === scale && targets) return; width = w; height = h; scale = k; allocate(); },
-    print, drape, // lay another photograph of the cloth, when the window turns from wide to tall
+    print, hang, drape, // lay another photograph of the cloth, when the window turns from wide to tall
     render(s, moving, name, drifting, cut) { // cut: with reduced motion a view changes at once, so nothing of the last one is kept
       const pScene = name === 'studio' && places.all || places[name] || places.all; if (!pScene) return; // the studio's story passes every object, but opens without them
       if (!targets || gl.isContextLost()) return;

@@ -27,7 +27,7 @@ const own = body.dataset.route, heads = {}, app = { route: own, shares: 3, answe
 const menu = $('#menu');
 start().catch(error => { console.error(error); plain(); });
 function plain() { // no live table: show this page as a document, with ordinary links
-  app.plain = true; root.classList.remove('booting', 'live'); if (own !== read() && app.route === own) return location.reload();
+  app.plain = true; root.classList.remove('booting', 'live', 'opening'); if (own !== read() && app.route === own) return location.reload();
   $$('main > [data-route]').forEach(s => { if (s.dataset.route === app.route) s.hidden = false; else s.remove(); }); $$('.panel').forEach(p => { p.inert = false; });
 }
 async function gather() { // bring in the other places
@@ -47,14 +47,18 @@ async function start() {
   let cloth = innerWidth / innerHeight < .82; const clothOf = tall => tall ? 'satin-tall' : 'satin'; // a phone's satin hangs lengthwise
   const [moon, icons, satin] = ['moon', 'icons', clothOf(cloth)].map(name => Object.assign(new Image(), { src: asset(name + '.webp') }));
   const stalled = new Promise((_, no) => setTimeout(no, 15000, new Error('The table took too long to load')));
-  await Promise.race([stalled, Promise.all([gather(), moon.decode(), icons.decode(), satin.decode(), ...['400 99px "DM Sans"', '500 16px "DM Sans"', '600 99px Manrope', '500 99px Manrope', '500 99px "Cormorant Garamond"', 'italic 500 99px "Cormorant Garamond"', '500 99px Outfit'].map(face => document.fonts.load(face, 'gLitCh ₹1'))])]);
-  const engine = await createEngine(canvas, { moon, icons, satin, tall: cloth, onLost: plain, place: read() });
-  if (!engine) return plain();
+  const lit = window.opening?.step ?? (() => {}), came = thing => thing.then(() => lit()); lit(); // each piece that arrives lights a little more of the logo
+  const pages = gather(), early = read() === 'aura', risen = moon.decode(); risen.catch(() => {}); // only AURA opens on the Moon; everywhere else it is hung behind the first view
+  const letters = Promise.all(['400 99px "DM Sans"', '500 16px "DM Sans"', '600 99px Manrope', '500 99px Manrope', '500 99px "Cormorant Garamond"', 'italic 500 99px "Cormorant Garamond"', '500 99px Outfit'].map(face => document.fonts.load(face, 'gLitCh ₹1')));
+  const pictures = Promise.race([stalled, Promise.all([came(pages), came(letters), came(icons.decode()), came(satin.decode()), early && risen])]);
+  const engine = await createEngine(canvas, { moon, risen: early ? null : risen, icons, satin, tall: cloth, onLost: plain, place: read(), pictures });
+  if (!engine) { await pictures; return plain(); }
+  lit(); const hung = early ? Promise.resolve(true) : risen.then(() => { engine.hang(moon); return true; }, () => false);
   const tonight = elongation(), now = lunarDay(tonight);
   const note = $('.tonight'); $('span', note).textContent = `${now.phase.toLowerCase()}, ${now.lit}% of the disc`; note.hidden = false;
 
   let W = 0, H = 0, aspect = 1, scenes, cur, flight = null, last = performance.now(), began = last, scale = 0, slow = [], idle = 0, drawn = 0;
-  let pointer = null, parked = null, lamp = [0, 3, 0], phase = 0, turn = 0, hover = -1, lifts = [0, 0, 0], gap = 1, sharesShown = app.shares, cutting = null, settled = [], look = [0, 0], sought = null, warmed = false, dawnAt = 0, waxed = 0;
+  let pointer = null, parked = null, lamp = [0, 3, 0], phase = 0, turn = 0, hover = -1, lifts = [0, 0, 0], gap = 1, sharesShown = app.shares, cutting = null, settled = [], look = [0, 0], sought = null, warmed = false, dawnAt = 0, waxed = 0, lampAt = 0;
 
   const chapterOf = route => $(`main > article[data-route=${route}]`);
   const ruler = body.appendChild(Object.assign(document.createElement('i'), { ariaHidden: 'true' })); ruler.style.cssText = 'position:fixed;visibility:hidden;height:var(--short)'; // what is left of the screen while a phone's browser shows its bars
@@ -117,12 +121,15 @@ async function start() {
       const at = rayAt(cur || goal, pointer[0], pointer[1], aspect, base[1]);
       to = mix(base, [clamp(at[0], limit[0], limit[1]), base[1], clamp(at[2], limit[2], limit[3])], goal.follow);
     } else if (app.route === 'home') { // the daylight comes in once as the page opens
-      if (!calm.matches && !pointer) to[0] -= 9 * (1 - smooth(0, 3, (time - began) / 1000));
+      if (!calm.matches && !pointer && !lampAt) to[0] -= 9 * (1 - smooth(0, 3, (time - began) / 1000));
     }
     if (app.route === 'home') { if (!calm.matches) { const k = time / 1000; to[0] += 1.1 * Math.sin(k * .21); to[2] += 1.3 * Math.sin(k * .16 + 1); } } // the lamp drifts a little, and every shadow swings the other way
     else if (!pointer && goal.follow && !calm.matches && time - began < 24000) {
       const k = (time - began) / 1000; to = [base[0] + (scenes.tall ? .16 : .5) * (1 - Math.cos(k * .42)), base[1], base[2] + Math.sin(k * .33) * .45];
     }
+    // After the logo's opening the light starts where the logo stood, low over the middle, and climbs to its own place while the icons are set down.
+    const up = !root.classList.contains('opening') || app.route !== 'home' || calm.matches ? 1 : root.classList.contains('booting') ? 0 : 1, rise = lampAt ? clamp((time - lampAt - 400) / 1400) : up, climb = smooth(0, 1, rise);
+    if (app.route === 'home' && climb < 1) to = mix([0, 5.4, -1.2], to, climb);
     if (goal.orbit) { // the optics bench: the pointer swings the beam a little
       const c = goal.prism.pos, dx = base[0] - c[0], dz = base[2] - c[2], a = Math.atan2(dz, dx) + ((pointer ? (pointer[0] - .5) * -.10 : 0) + (alive ? Math.sin(time * .00042) * .03 : 0)) * goal.orbit, r = hypot(dx, dz);
       to = mix(to, [c[0] + Math.cos(a) * r, base[1], c[2] + Math.sin(a) * r], goal.orbit);
@@ -185,16 +192,22 @@ async function start() {
     const shone = app.route !== 'lumen' || calm.matches ? 1 : clamp((time - dawnAt) / 1700); s.dawn = shone < 1 ? mix(-7.4, 5.4, shone * shone * (3 - 2 * shone)) : Math.hypot(s.pages.pos[0] - s.prism.pos[0], s.pages.pos[2] - s.prism.pos[2]) + 1.6; // the colours end where they land
     if (shone < 1) { const k = .42 + .58 * smooth(.5, 1, shone); s.ambient = s.ambient.map(v => v * mix(1, k, travelling ? along : 1)); }
 
+    if (app.route === 'home' && climb < 1) {
+      s.lampPower *= .03 + .97 * climb; s.exposure *= .28 + .72 * climb; for (const k of ['ambient', 'sky']) s[k] = s[k].map(v => v * (.25 + .75 * climb));
+      s.tiles = s.tiles.map((t, i) => { const down = 1 - smooth(.06 + i * .11, .52 + i * .11, rise); return i > 2 || !down ? t : { ...t, pos: [t.pos[0], t.pos[1] + down * 1.1, t.pos[2]], yaw: t.yaw + down * .22 }; });
+    }
     // ---- draw only while something changes; then let the picture resolve and rest
     s.time = calm.matches ? 0 : time / 1000; const swaying = alive && app.route === 'lumen', adrift = alive && app.route === 'home' && !flight;
-    const flat = [...s.eye, ...s.target, ...s.shift, ...(swaying || adrift ? [0, 0, 0] : lamp), s.fov, s.exposure, ...s.ground, ...s.ambient, swaying || adrift ? 0 : s.lampPower, s.coin.yaw, s.coin.tip, s.coin.gap, s.coin.shares, ...s.coin.pos, s.coin.mirror, ...s.moon.pos, s.moon.phase, s.moon.glow, ...s.prism.pos, s.prism.gain, swaying ? 0 : turn, ...s.dial, s.slit[0], s.slit[1], s.dawn, ...s.pages.pos, ...s.tiles.flatMap(t => [...t.pos, t.size, t.yaw]), s.mark[0], s.gloss, s.silk.on, ...s.book.pos, ...lifts];
+    const flat = [...s.eye, ...s.target, ...s.shift, ...(swaying || adrift ? [0, 0, 0] : lamp), s.fov, s.exposure, ...s.ground, ...s.ambient, swaying || adrift ? 0 : s.lampPower, s.coin.yaw, s.coin.tip, s.coin.gap, s.coin.shares, ...s.coin.pos, s.coin.mirror, ...s.moon.pos, s.moon.phase, s.moon.glow, ...s.prism.pos, s.prism.gain, swaying ? 0 : turn, ...s.dial, s.slit[0], s.slit[1], s.dawn, ...s.pages.pos, ...s.tiles.flatMap(t => [...t.pos, t.size, t.yaw]), s.mark[0], s.gloss, s.silk.on, climb, ...s.book.pos, ...lifts];
     if (!flat.every(Number.isFinite)) { cur = flight = pointer = null; look = [0, 0]; phase = turn = 0; settled = []; return; } // one bad number would otherwise stay in the light for good: begin again from the scene itself
     const moving = travelling || flat.some((v, i) => abs(v - (settled[i] ?? 1e9)) > 4e-4); settled = moving ? flat : settled;
     if (moving || alive) idle = 0; else idle++;
     if (idle < 46 && (moving || !alive || time - drawn > 13)) { drawn = time; engine.render(s, moving, flight ? flight.place : app.route, alive, calm.matches); overlay(s, p, shown); } // 60 frames a second are plenty for a slow drift
     if ((moving || alive) && gapMs < 120) { slow.push(gapMs); if (slow.length > 36) { const mean = slow.sort((a, b) => a - b)[22]; slow = []; if (mean > (warmed ? 21 : 45) && scale > .42) { scale *= .82; engine.resize(W, H, scale); settled = []; } } }
     if (root.classList.contains('booting')) { // the first picture is ready: it fades in over the still one
-      const read = scrollY > H * .5; root.classList.add('live'); root.classList.remove('booting'); began = time; if (dawnAt > 0) dawnAt = time + 700; waxed = app.route === 'aura' && !calm.matches ? time + 500 : 0;
+      const read = scrollY > H * .5, show = () => { root.classList.add('live'); root.classList.remove('booting'); };
+      if (app.route === 'home' && root.classList.contains('opening') && window.opening) { if (opening.arrive(show)) lampAt = time; } else { root.classList.remove('opening'); show(); }
+      began = time; if (dawnAt > 0) dawnAt = time + 700; waxed = app.route === 'aura' && !calm.matches ? time + 500 : 0;
       scenes = compose(aspect, H, spare()); if (app.route !== 'home') { land(location.hash.slice(1)); if (read && !location.hash) scrollTo(0, marks().at(-1)[0]); } // someone already reading below stays there
       setTimeout(() => root.classList.add('opened'), 1700);
     }
@@ -349,7 +362,7 @@ async function start() {
   $$('[data-colour]').forEach(b => b.addEventListener('click', () => answer(b.dataset.colour)));
 
   layout(); drawShares(); go(read(), true); requestAnimationFrame(step);
-  const ready = names => Promise.all(names.map(name => engine.ready(name).then(ok => { if (!ok) return app.plain || engine.has(name) || plain(); settled = []; follow(); })));
+  const ready = names => Promise.all(names.map(name => (['aura', 'all'].includes(name) ? hung : Promise.resolve(true)).then(ok => ok && engine.ready(name)).then(ok => { if (!ok) return app.plain || engine.has(name) || plain(); settled = []; follow(); })));
   // behind the first view, what a visitor is likeliest to open next
   setTimeout(() => ready(['studio', 'aura', 'expenses', 'lumen']).then(() => ready(['home', 'all'])).then(() => { warmed = true; slow = []; scale = sharpness(); engine.resize(W, H, scale); settled = []; }), 250); // preparing the other pages slows this one for a while, so its sharpness is judged again afterwards
   window.table = { app, get scenes() { return scenes; }, get ready() { return ['home', 'studio', 'expenses', 'aura', 'lumen', 'all'].map(engine.has); }, get state() { return cur; }, get scale() { return scale; }, get idle() { return idle; }, engine };

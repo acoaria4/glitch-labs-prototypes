@@ -29,8 +29,12 @@
   <link rel="preload" href="../assets/fonts/manrope-medium.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/first/expenses.webp" as="image" media="(min-aspect-ratio: 82/100)">
   <link rel="preload" href="../assets/first/expenses-tall.webp" as="image" media="(max-aspect-ratio: 8199/10000)">
+  <link rel="modulepreload" href="../engine.js">
+  <link rel="modulepreload" href="../shaders.js">
+  <link rel="modulepreload" href="../scenes.js">
+  <link rel="modulepreload" href="../moon.js">
   <link rel="stylesheet" href="../style.css">
-  <script>{ const page = document.documentElement; page.classList.add('js', 'booting', 'live'); history.scrollRestoration = 'manual'; addEventListener('error', event => { if (page.classList.contains('booting') && !['IMG', 'LINK'].includes(event.target.tagName)) page.classList.remove('booting', 'live'); }, true); }</script>
+  <script>{ const page = document.documentElement; page.classList.add('js', 'booting', 'live'); history.scrollRestoration = 'manual'; addEventListener('error', event => { if (page.classList.contains('booting') && !['IMG', 'LINK'].includes(event.target.tagName) && !/opening.js/.test(event.target.src)) page.classList.remove('booting', 'live', 'opening'); }, true); }</script>
   <script defer src="../menu.js"></script>
   <script type="module" src="../app.js"></script>
 </head>

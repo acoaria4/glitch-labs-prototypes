@@ -38,6 +38,18 @@ function stand(s, aspect, { x, y, w, turn = 0 }) {
   return tile(at[0], at[2], size, Math.atan2(s.eye[0] - at[0], s.eye[2] - at[2]) * .85 + turn);
 }
 const tile = (x, z, size, yaw = 0) => ({ pos: [x, size, z], size, yaw, tip: 0 });
+// The same, but leaning back to face the camera and set straight on screen: x and y are its middle.
+function prop(s, aspect, { x, y, w }) {
+  let size = .3, tip = .8, at; for (let i = 0; i < 4; i++) { at = rayAt(s, x, y, aspect, size * (cos(tip) + .17 * sin(tip))); size = (rayAt(s, x + w / 2, y, aspect, at[1])[0] - rayAt(s, x - w / 2, y, aspect, at[1])[0]) / 2; tip = Math.atan2(s.eye[1] - at[1], Math.hypot(s.eye[0] - at[0], s.eye[2] - at[2])); }
+  let a = -.9, b = .9; for (let i = 0; i < 24; i++) { const yaw = (a + b) / 2; if (toScreen(s, [at[0] + cos(yaw) * size, at[1], at[2] - sin(yaw) * size], aspect)[1] > toScreen(s, at, aspect)[1]) a = yaw; else b = yaw; }
+  return { pos: at, size, yaw: (a + b) / 2, tip };
+}
+// Zoom and slide a view, without moving the camera, so that chosen points sit between two heights on screen (as fractions) and inside its sides.
+function fit(s, points, aspect, top, bottom, sides = .95) {
+  const seen = points.map(p => toScreen({ ...s, shift: [0, 0] }, p, aspect)), xs = seen.map(p => (p[0] * 2 - 1) * aspect), ys = seen.map(p => 1 - p[1] * 2), x = [min(...xs), max(...xs)], y = [min(...ys), max(...ys)];
+  const z = min((bottom - top) * 2 / (y[1] - y[0]), sides * 2 * aspect / (x[1] - x[0]));
+  return { ...s, fov: 2 * Math.atan(tan(s.fov * PI / 360) / z) * 180 / PI, shift: [-(x[0] + x[1]) / 2 * z, 1 - top - bottom - (y[0] + y[1]) / 2 * z] };
+}
 const sunk = t => ({ ...t, pos: [t.pos[0], -t.size * 1.6, t.pos[2]] });
 
 const BRASS = [1, .60, .27];
@@ -61,6 +73,7 @@ export function compose(aspect, height, room = {}) {
       ? [tile(.78, Z[0] - .9, .46, -.12), tile(-.88, Z[1] - .95, .44, .12), tile(.80, Z[2] - .75, .42, -.12), tile(-14, 0, .9, .3)]
       : [tile(X[0] + .85, .55, .56, .12), tile(X[1] + .85, .5, .56, -.02), tile(X[2] + .72, .6, .56, -.22), tile(-14, .2, .95, -.25)],
     book: { pos: [X[0] + pick(.4, .9), -1.4, Z[0] - 8], yaw: pick(.27, .22) },
+    pages: { pos: [26, 0, 0], yaw: -.10 }, // Lumen's open book waits off to the side
     slit: [.16, 0], dial: [1.75, 0, 0, 0],
   };
   { const at = pick([.615, .60], [.62, .60]), p = rayAt(base, at[0], at[1], aspect, 2.4); base.lamp = [p[0], 2.4, p[2]]; } // the light opens on clear leather, where the whole mark shows
@@ -85,22 +98,30 @@ export function compose(aspect, height, room = {}) {
   const coinDown = put({ ...espresso, ...dim, ...ledger, ...camera([cx, 0, cz], pick(8.4, 10.6), pick(1.06, 1.12)), shift: sideways, lamp: [cx + 3.4, 3.8, cz - 3.0], lampPower: 66, reach: [cx - 4, cx + 5, cz - 5, cz + 3], follow: .5, coin: flat });
   const coinCut = put({ ...espresso, ...dim, ...ledger, ...camera([cx, 0, cz], pick(8.6, 13.2), pick(1.16, 1.2)), shift: sideways, lamp: [cx + 3.0, 3.6, cz - 3.0], lampPower: 62, reach: [cx - 4, cx + 5, cz - 5, cz + 3], follow: .5, coin: { ...flat, gap: .17 } });
   const above = (id, far, size, drop) => { const top = 76 / height, free = Math.max(.11, (room[id] || .4) - top - .015); return [far * Math.max(1, size / free), 1 - 2 * (top + free / 2 + drop)]; };
-  const coinFar = above('expenses', 12.4, .25, 0), moonFar = above('aura', 16.5, .215, .025), prismFar = above('lumen', 16, .23, .02);
+  const coinFar = above('expenses', 12.4, .25, 0), moonFar = above('aura', 16.5, .215, .025), prismFar = above('lumen', 17.5, .215, .01);
   const coinEnd = put({ ...espresso, ...dim, ...ledger, ...camera([cx, 0, cz], pick(9.6, coinFar[0]), 1.0), shift: pick([aspect * .60, .24], [.12, coinFar[1]]), lamp: [cx + 3.4, 4.4, cz - 3.6], lampPower: 84, reach: [cx - 4, cx + 5, cz - 5, cz + 3], follow: .3, coin: flat });
 
   // AURA: the Moon over a table of deep plum lacquer, inlaid with a gold dial of thirty days. The Moon is the only light, so the studio's lamp is out.
   const night = { ...plain, lampPower: 0, lampGlow: 0, follow: 0, mark: [0, 1.75, 2.7], grain: .10, ground: [.064, .0215, .036], ambient: [.060, .044, .050], sky: [.030, .018, .022], coin: { pos: offL(.92) }, prism: { pos: offR(0) } };
   const moonAt = [mx, 1.2, mz];
-  const moonHero = put({ ...night, ...camera([mx, .92, mz], pick(6.5, 11.4), pick(.54, .56)), shift: pick(sideways, [0, small ? .62 : height < 700 ? .50 : .42]), moon: { pos: moonAt, r: .95, sun: 1, glow: 1 }, dial: [pick(1.85, 1.42), 1, 0, 0] }, beside(1));
-  const moonDial = put({ ...night, ...camera([mx, .55, mz], pick(7.9, 13), pick(.62, .70)), shift: pick([aspect * .36, .05], [0, small ? .64 : height < 700 ? .51 : .45]), moon: { pos: moonAt, r: .95, sun: 1, glow: 1 }, dial: [pick(1.85, 1.42), 1, 0, 0] });
+  // AURA's and Lumen's icons stand straight, facing us: above the name on a wide screen, beside it on a phone. from: where the words begin; em: the name's own size; mid and size: the icon's middle and width, in ems.
+  const wide = height * aspect, words = room.words || .6, name = min(max(57.6, min(.094 * wide, .17 * height)), 176), title = min(max(64, min(.108 * wide, .20 * height)), 201.6), k = min(1, 1.6 / aspect);
+  const named = (s, which, from, em, mid, size) => base.tiles.map((t, i) => i === which ? prop(s, aspect, pick({ x: .065 + .046 * k, y: hero.y - .29 * hero.w * aspect - .046 * k * aspect, w: .088 * k }, { x: .055 + em * size * .5 / wide, y: from + em * mid / height, w: em * size / wide })) : sunk(t));
+  const moonHero = put({ ...night, ...camera([mx, .92, mz], pick(6.5, small ? 15.5 : 11.4), pick(.54, .56)), shift: pick(sideways, [0, small ? .476 : .42]), moon: { pos: moonAt, r: .95, sun: 1, glow: 1 }, dial: [pick(1.85, 1.42), 1, 0, 0] }); moonHero.tiles = named(moonHero, 1, room.title || .575, title, .4, .9); moonHero.tiles[1].shine = .55;
+  const moonDial = put({ ...night, ...camera([mx, .55, mz], pick(7.9, small ? 16.4 : height < 700 ? 14.5 : 13), pick(.62, .70)), shift: pick([aspect * .36, .05], [0, small ? .50 : .45]), moon: { pos: moonAt, r: .95, sun: 1, glow: 1 }, dial: [pick(1.85, 1.42), 1, 0, 0] });
   const moonEnd = put({ ...night, ...camera([mx, .9, mz], pick(9.8, moonFar[0]), .5), shift: pick([aspect * .58, .34], [.22, moonFar[1]]), moon: { pos: moonAt, r: .95, sun: 1, glow: .55 }, dial: [pick(1.85, 1.42), 0, 0, 0] }); // the dial steps back when there is more to read
 
-  // Lumen: a dark stage, so the only colour is the light itself. A thin white beam meets cut glass and leaves as a spectrum.
-  const from = pick([-6.2, 2.1, -1.5], [3.65, 1.75, -1.0]), beam = [px + from[0], from[1], pz + from[2]]; // it comes in behind the words, and the colours leave away from them
-  const stage = { ...plain, ground: [.024, .0125, .020], ambient: [.150, .112, .138], sky: [.20, .150, .185], lampPower: pick(62, 26), lampColor: [1, .97, .94], lampSize: .10, mark: [0, 1.75, 2.7], grain: .7, lamp: beam, follow: 0, orbit: 1, lampGlow: 0, bloom: .34, slit: [.075, 1], coin: { pos: offL(.92) }, moon: { pos: offR(1.05) }, prism: { a: .47, h: 1.15, gain: 46, lock: 1 } };
-  const prismHero = put({ ...stage, ...camera([px, .35, pz], pick(7.0, 10.4), pick(.74, .86)), shift: pick([aspect * .30, .10], [.02, .46]), lamp: [beam[0], beam[1], beam[2] - pick(short ? 2.7 : 1.5, 0)] }, pick(beside(2), { i: 2, x: .055 + .105 * narrow, y: .535, w: .21 * narrow, turn: .14 }));
-  const prismAsk = put({ ...stage, ...camera([px, 0, pz], pick(7.6, 13), pick(1.16, 1.22)), shift: pick([aspect * .22, .16], [.17, .36]) });
-  const prismEnd = put({ ...stage, ...camera([px, 0, pz], pick(9.6, prismFar[0]), 1.0), shift: pick([aspect * .60, .27], [.1, prismFar[1]]), lampPower: pick(4, 1.6) }); // turned down, so the words below stay easy to read
+  // Lumen: a thin white beam meets cut glass and falls as a spectrum across an open book, the one bright thing on a deep plum table.
+  const ox = px + pick(1.0, -.28), oz = pz + pick(2.55, 2.25), from = pick([-6.2, 1.8, -2.2], [-4.9, 1.8, -4.4]), beam = [px + from[0], from[1], pz + from[2]]; // it comes in behind the words, and the colours leave away from them
+  const stage = { ...plain, ground: [.066, .0135, .038], ambient: [.150, .112, .138], sky: [.20, .150, .185], lampPower: pick(62, 56), lampColor: [1, .97, .94], lampSize: .10, mark: [0, 1.75, 2.7], grain: .7, lamp: beam, follow: 0, orbit: 1, lampGlow: 0, bloom: .34, slit: [.075, 1], coin: { pos: offL(.92) }, moon: { pos: offR(1.05) }, prism: { a: .47, h: 1.15, gain: 46, lock: 1 }, pages: { pos: [ox, 0, oz] } };
+  const half = t => [px + (ox - px) * t, 0, pz + (oz - pz) * t], after = half(pick(1.42, 1.72)); after[0] += pick(0, .62); // somewhere between the glass and the book; at the end the book lies further along, where the colours have opened wider
+  // On a phone the glass and the book fill whatever the words leave free.
+  const turned = base.pages.yaw, things = [...[0, 1, 2, 3, 4, 5].flatMap(i => [0, 1.15].map(y => [px + .85 * cos(i * PI / 3), y, pz + .85 * sin(i * PI / 3)])), ...[[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, z]) => [ox + 1.44 * x * cos(turned) + 1.04 * z * sin(turned), .05, oz - 1.44 * x * sin(turned) + 1.04 * z * cos(turned)])];
+  const bench = put({ ...stage, ...camera(half(pick(.56, .5)), pick(9.7, 13), pick(.80, .94)), shift: pick([aspect * .36, -.05], [0, 0]) });
+  const prismHero = tall ? fit(bench, things, aspect, 84 / height, words - 20 / height) : bench;
+  prismHero.tiles = named(prismHero, 2, words, name, .47, 1);
+  const prismAsk = tall ? fit(put({ ...stage, ...camera(half(.5), 13, 1.0) }), things, aspect, 84 / height, .52 - 16 / height) : put({ ...stage, ...camera(half(.52), 9.6, .90), shift: [aspect * .34, -.05] });
+  const prismEnd = put({ ...stage, ...camera(after, pick(10.8, prismFar[0]), 1.0), shift: pick([aspect * .50, .38], [.04, prismFar[1]]), pages: { pos: after }, lampPower: pick(26, 24) }); // the book alone, above the words, with the colours still falling on it
 
   // The studio's own story glides along the home table, from its icon to each of the three.
   const visit = (x, z, o = {}) => {
@@ -132,7 +153,7 @@ export function compose(aspect, height, room = {}) {
     for (const s of [home, ledgerHero, coinDown, coinCut, coinEnd, moonHero, moonDial, moonEnd, prismHero, prismAsk, prismEnd, ...studio]) s.silk = { at, turn: [u, 0, 0, v], on: s === home ? 1 : 0 };
   }
   return {
-    tall, home,
+    tall, home, bench: tall ? fit(bench, things, aspect, .15, .45, 9) : bench, // bench: the framing Lumen's still picture is taken in
     expenses: [ledgerHero, coinDown, coinCut, coinEnd], aura: [moonHero, moonDial, moonEnd], lumen: [prismHero, prismAsk, prismEnd], studio,
   };
 }

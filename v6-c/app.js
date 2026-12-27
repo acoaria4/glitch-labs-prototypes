@@ -41,43 +41,46 @@ async function gather() { // bring in the other places
   found.forEach(section => { section.hidden = true; $$('[data-mark]', section).forEach(el => el.removeAttribute('id')); $('main').append(section); });
 }
 
+const CRESCENT = 48; // degrees past new
 const between = (a, b) => a === b || a === 'home' ? b : b === 'home' ? a : 'all'; // which of the engine's programs a journey needs
 async function start() {
   let cloth = innerWidth / innerHeight < .82; const clothOf = tall => tall ? 'satin-tall' : 'satin'; // a phone's satin hangs lengthwise
   const [moon, icons, satin] = ['moon', 'icons', clothOf(cloth)].map(name => Object.assign(new Image(), { src: asset(name + '.webp') }));
   const stalled = new Promise((_, no) => setTimeout(no, 15000, new Error('The table took too long to load')));
-  await Promise.race([stalled, Promise.all([gather(), moon.decode(), icons.decode(), satin.decode(), ...['400 99px "DM Sans"', '500 16px "DM Sans"', '600 99px Manrope', '500 99px "Cormorant Garamond"', 'italic 500 99px "Cormorant Garamond"', '500 99px Outfit'].map(face => document.fonts.load(face, 'gLitCh ₹1'))])]);
-  const engine = await createEngine(canvas, { moon, icons, satin, onLost: plain, place: read() });
+  await Promise.race([stalled, Promise.all([gather(), moon.decode(), icons.decode(), satin.decode(), ...['400 99px "DM Sans"', '500 16px "DM Sans"', '600 99px Manrope', '500 99px Manrope', '500 99px "Cormorant Garamond"', 'italic 500 99px "Cormorant Garamond"', '500 99px Outfit'].map(face => document.fonts.load(face, 'gLitCh ₹1'))])]);
+  const engine = await createEngine(canvas, { moon, icons, satin, tall: cloth, onLost: plain, place: read() });
   if (!engine) return plain();
   const tonight = elongation(), now = lunarDay(tonight);
   const note = $('.tonight'); $('span', note).textContent = `${now.phase.toLowerCase()}, ${now.lit}% of the disc`; note.hidden = false;
 
   let W = 0, H = 0, aspect = 1, scenes, cur, flight = null, last = performance.now(), began = last, scale = 0, slow = [], idle = 0, drawn = 0;
-  let pointer = null, parked = null, lamp = [0, 3, 0], phase = 0, turn = 0, hover = -1, lifts = [0, 0, 0], gap = 1, sharesShown = app.shares, cutting = null, settled = [], look = [0, 0], sought = null, warmed = false;
+  let pointer = null, parked = null, lamp = [0, 3, 0], phase = 0, turn = 0, hover = -1, lifts = [0, 0, 0], gap = 1, sharesShown = app.shares, cutting = null, settled = [], look = [0, 0], sought = null, warmed = false, dawnAt = 0, waxed = 0;
 
   const chapterOf = route => $(`main > article[data-route=${route}]`);
+  const ruler = body.appendChild(Object.assign(document.createElement('i'), { ariaHidden: 'true' })); ruler.style.cssText = 'position:fixed;visibility:hidden;height:var(--short)'; // what is left of the screen while a phone's browser shows its bars
   function layout() {
     const w = root.clientWidth, h = canvas.clientHeight || innerHeight;
-    if (w === W && h === H) return;
-    W = w; H = h; aspect = W / H; scenes = compose(aspect, H, spare()); root.classList.toggle('tall', scenes.tall);
-    if (scenes.tall !== cloth) { const tall = cloth = scenes.tall, image = Object.assign(new Image(), { src: asset(clothOf(tall) + '.webp') }); image.decode().then(() => { if (cloth === tall && !app.plain) { engine.drape(image); settled = []; } }); }
-    scale = scale ? min(scale, sharpness()) : sharpness(); engine.resize(W, H, scale);
+    if (w < 40 || h < 40 || w === W && h === H) return; // a tab opened behind, or tools docking beside it, can leave the page without any size for a moment
+    W = w; H = h; aspect = W / H; root.classList.toggle('tall', aspect < .82);
+    if (aspect < .82 !== cloth) { const tall = cloth = !cloth, image = Object.assign(new Image(), { src: asset(clothOf(tall) + '.webp') }); image.decode().then(() => { if (cloth === tall && !app.plain) { engine.drape(image); settled = []; } }); engine.print(tall); }
+    scale = scale ? min(scale, sharpness()) : sharpness(); engine.resize(W, H, scale); settled = []; idle = 0; // a new size always needs a new picture
     for (const [id, plan] of Object.entries(plans)) {
-      const article = chapterOf(id); article.style.setProperty('--length', plan.length); article.style.setProperty('--x', W * (scenes.tall ? .055 : .065) + 'px');
-      const at = { studio: [[.36], [.43]], expenses: [[.45, .33, .36], [.56, .50, .50]], lumen: [[.47, .38], [.56, .52]], aura: [[.45, .33], H < 600 ? [.46, .42] : H < 700 ? [.53, .48] : [.575, .51]] }[id][+scenes.tall];
-      $$('.panel', article).forEach((p, i) => p.style.setProperty('--y', H * (at[i] ?? at[0]) + 'px'));
+      const article = chapterOf(id); article.style.setProperty('--length', plan.length); article.style.setProperty('--x', W * (cloth ? .055 : .065) + 'px');
+      const at = { studio: [.36, .43], expenses: [.34, .50], lumen: [.38, .52], aura: [.33, H < 600 ? .42 : H < 700 ? .48 : .51] }[id][+cloth];
+      $$('.panel', article).slice(1).forEach((p, i) => p.style.setProperty('--y', H * (id === 'expenses' && !cloth && i ? .36 : at) + 'px')); // the first panel stands where the style sheet puts it, so it never moves as the table arrives
     }
+    scenes = compose(aspect, H, spare());
   }
   function spare() { // the space each closing section leaves for its object; where there is hardly any, the section gets a plain ground instead
-    const room = {};
-    if (root.classList.contains('live')) for (const id of Object.keys(plans)) {
+    const room = {}; if (!root.classList.contains('live')) return room;
+    for (const id of Object.keys(plans)) {
       const article = chapterOf(id), more = $('.more', article), was = article.hidden; article.hidden = false;
-      const tall = aspect < .82, top = $(tall ? 'h2' : 'dl', more).offsetTop / H; room[id] = top; more.classList.toggle('tight', top < (tall ? .22 : .42) || !tall && H < 480); article.hidden = was;
+      const tall = aspect < .82, top = $(tall ? 'h2' : 'dl', more).offsetTop / H; room[id] = top; more.classList.toggle('tight', top < (tall ? .22 : .42) || !tall && H < 480); if (id === 'lumen' || id === 'aura') room[id === 'aura' ? 'title' : 'words'] = $('.panel', article).offsetTop / H; article.hidden = was;
     }
     return room;
   }
   const sharpness = () => min(max(devicePixelRatio || 1, 1.35), 1.6, Math.sqrt(3.4e6 / (W * H)));
-  const progress = () => app.route === 'home' ? 0 : scrollY / H;
+  const progress = () => app.route === 'home' || root.classList.contains('booting') ? 0 : scrollY / H;
 
   // The scene the current route and scroll position ask for.
   function wanted(p) {
@@ -102,7 +105,8 @@ async function start() {
   function step(time) {
     if (app.plain) return;
     requestAnimationFrame(step);
-    const gapMs = time - last; last = time; if (document.hidden) return;
+    const gapMs = time - last; last = time; if (document.hidden) return; if (!scenes) { layout(); if (!scenes) return; }
+    if (root.classList.contains('booting')) began = time; // the lamp starts from where the still picture has it
     const dt = clamp(gapMs / 1000, 0, .05), p = progress(), ease = rate => calm.matches ? 1 : 1 - exp(-dt * rate);
     let goal = wanted(p);
     const alive = !calm.matches && (app.route === 'home' || app.route === 'lumen' && p < .9); // the satin and the beam never quite hold still
@@ -165,7 +169,9 @@ async function start() {
     s.coin.gap *= gap; s.coin.shares = s.coin.gap > .0015 ? sharesShown : 1;
 
     // ---- the Moon
-    const degrees = app.route === 'aura' ? lunar(p) : phase; phase += (degrees - phase) * ease(12);
+    let degrees = app.route === 'aura' ? lunar(p) : phase; // opened directly, AURA begins with the crescent in its still picture, and the month runs on to tonight
+    if (app.route === 'aura' && !calm.matches && (waxed || root.classList.contains('booting'))) { const k = waxed ? smooth(0, 1, (time - waxed) / 2400) : 0; if (k < 1 && p < .1) degrees = phase = mix(CRESCENT, tonight, k); else { waxed = 0; phase = turnTo(degrees, phase, 360); } }
+    phase += (degrees - phase) * ease(12);
     s.moon.phase = phase * PI / 180; const lit = (1 - Math.cos(s.moon.phase)) / 2;
     s.moon.glow = cur.moon.glow * (.05 + 1.75 * lit ** .8);
     const e = degrees < 0 && degrees > -.05 ? 0 : ((degrees % 360) + 360) % 360, shown = lunarDay(degrees > 359.5 && degrees < 361 ? 359.99 : Math.abs(degrees - 180) < .02 ? 179.99 : e); // the exact full Moon closes Purnima
@@ -175,14 +181,23 @@ async function start() {
     const auto = facing(lamp, s.prism.pos, s.prism.h, s.prism.side), fixed = facing(goal.lamp, s.prism.pos, s.prism.h, s.prism.side);
     turn = turnTo(turn, auto, TAU / 3); turn = mix(auto, turnTo(auto, fixed, TAU / 3), cur.prism.lock); s.prism.turn = turn;
 
+    // ---- Lumen's light comes on once: the beam crosses the table, the glass lights, and the colours open over the book
+    const shone = app.route !== 'lumen' || calm.matches ? 1 : clamp((time - dawnAt) / 1700); s.dawn = shone < 1 ? mix(-7.4, 5.4, shone * shone * (3 - 2 * shone)) : Math.hypot(s.pages.pos[0] - s.prism.pos[0], s.pages.pos[2] - s.prism.pos[2]) + 1.6; // the colours end where they land
+    if (shone < 1) { const k = .42 + .58 * smooth(.5, 1, shone); s.ambient = s.ambient.map(v => v * mix(1, k, travelling ? along : 1)); }
+
     // ---- draw only while something changes; then let the picture resolve and rest
     s.time = calm.matches ? 0 : time / 1000; const swaying = alive && app.route === 'lumen', adrift = alive && app.route === 'home' && !flight;
-    const flat = [...s.eye, ...s.target, ...s.shift, ...(swaying || adrift ? [0, 0, 0] : lamp), s.fov, s.exposure, ...s.ground, ...s.ambient, swaying || adrift ? 0 : s.lampPower, s.coin.yaw, s.coin.tip, s.coin.gap, s.coin.shares, ...s.coin.pos, s.coin.mirror, ...s.moon.pos, s.moon.phase, s.moon.glow, ...s.prism.pos, s.prism.gain, swaying ? 0 : turn, ...s.dial, s.slit[0], s.slit[1], ...s.tiles.flatMap(t => [...t.pos, t.size, t.yaw]), s.mark[0], s.gloss, s.silk.on, ...s.book.pos, ...lifts];
+    const flat = [...s.eye, ...s.target, ...s.shift, ...(swaying || adrift ? [0, 0, 0] : lamp), s.fov, s.exposure, ...s.ground, ...s.ambient, swaying || adrift ? 0 : s.lampPower, s.coin.yaw, s.coin.tip, s.coin.gap, s.coin.shares, ...s.coin.pos, s.coin.mirror, ...s.moon.pos, s.moon.phase, s.moon.glow, ...s.prism.pos, s.prism.gain, swaying ? 0 : turn, ...s.dial, s.slit[0], s.slit[1], s.dawn, ...s.pages.pos, ...s.tiles.flatMap(t => [...t.pos, t.size, t.yaw]), s.mark[0], s.gloss, s.silk.on, ...s.book.pos, ...lifts];
+    if (!flat.every(Number.isFinite)) { cur = flight = pointer = null; look = [0, 0]; phase = turn = 0; settled = []; return; } // one bad number would otherwise stay in the light for good: begin again from the scene itself
     const moving = travelling || flat.some((v, i) => abs(v - (settled[i] ?? 1e9)) > 4e-4); settled = moving ? flat : settled;
     if (moving || alive) idle = 0; else idle++;
-    if (idle < 46 && (moving || !alive || time - drawn > 13)) { drawn = time; engine.render(s, moving, flight ? flight.place : app.route, alive); overlay(s, p, shown); } // 60 frames a second are plenty for a slow drift
+    if (idle < 46 && (moving || !alive || time - drawn > 13)) { drawn = time; engine.render(s, moving, flight ? flight.place : app.route, alive, calm.matches); overlay(s, p, shown); } // 60 frames a second are plenty for a slow drift
     if ((moving || alive) && gapMs < 120) { slow.push(gapMs); if (slow.length > 36) { const mean = slow.sort((a, b) => a - b)[22]; slow = []; if (mean > (warmed ? 21 : 45) && scale > .42) { scale *= .82; engine.resize(W, H, scale); settled = []; } } }
-    if (!root.classList.contains('live')) { root.classList.add('live'); root.classList.remove('booting'); scenes = compose(aspect, H, spare()); if (app.route !== 'home') land(location.hash.slice(1)); }
+    if (root.classList.contains('booting')) { // the first picture is ready: it fades in over the still one
+      const read = scrollY > H * .5; root.classList.add('live'); root.classList.remove('booting'); began = time; if (dawnAt > 0) dawnAt = time + 700; waxed = app.route === 'aura' && !calm.matches ? time + 500 : 0;
+      scenes = compose(aspect, H, spare()); if (app.route !== 'home') { land(location.hash.slice(1)); if (read && !location.hash) scrollTo(0, marks().at(-1)[0]); } // someone already reading below stays there
+      setTimeout(() => root.classList.add('opened'), 1700);
+    }
   }
 
   // ---- HTML that sits on the picture
@@ -211,9 +226,10 @@ async function start() {
         const beams = traceBeams(s.lamp, s.prism), exit = beams.exits.find(x => x.out[0] && x.out[17]) || beams.exits[0];
         if (exit) {
           const a = exit.out[0], b = exit.out[17], sweep = Math.sign(a.d[0] * b.d[1] - a.d[1] * b.d[0]);
-          [[a, -sweep], [b, sweep]].forEach(([ray, side], i) => { // just outside the edges of the fan
-            const reach = scenes.tall ? 1.15 : 1, off = side * (i ? .30 : .22), [x, y] = toScreen(s, [s.prism.pos[0] + ray.at[0] + ray.d[0] * reach - ray.d[1] * off, 0, s.prism.pos[2] + ray.at[1] + ray.d[1] * reach + ray.d[0] * off], aspect);
-            put($$('span', rays)[i], clamp(x * W, 30, W - 30), clamp(y * H, 74, H - 24));
+          [[a, -sweep], [b, sweep]].forEach(([ray, side], i) => { // on the dark table between the glass and the book, just outside the fan
+            const at = off => { const r = i ? scenes.tall ? .22 : .38 : .44, [x, y] = toScreen(s, [s.prism.pos[0] + ray.at[0] + ray.d[0] * r - ray.d[1] * off, 0, s.prism.pos[2] + ray.at[1] + ray.d[1] * r + ray.d[0] * off], aspect); return [x * W, y * H]; };
+            const [x, y] = at(side * .06), [u, v] = at(side * .26), l = Math.hypot(u - x, v - y) || 1, dx = (u - x) / l, dy = i ? 0 : (v - y) / l, far = 24 * Math.abs(dx) + 10 * Math.abs(dy) + 9; // clear of the light by the word's own size
+            put($$('span', rays)[i], clamp(x + dx * far, 30, W - 30), clamp(y + dy * far, 74, H - 24));
           });
         }
       }
@@ -236,8 +252,10 @@ async function start() {
     body.dataset.route = root.dataset.route = route; document.title = heads[route].title; $('link[rel=canonical]').href = heads[route].canonical; $('meta[name=description]').content = heads[route].about;
     $$('#menu a, header > a').forEach(a => { if (routeOf(a.href) === route) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     $('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--table').trim();
-    scrollTo(0, 0); began = performance.now(); pointer = null;
+    if (!root.classList.contains('booting')) scrollTo(0, 0); // whoever began reading early keeps their place
+    began = performance.now(); pointer = null;
     if (route === 'aura') sought = null, phase = turnTo(tonight > 180 ? tonight - 360 : tonight, phase, 1e9) && (tonight > 180 ? tonight - 360 : tonight);
+    dawnAt = route !== 'lumen' ? dawnAt : dawnAt ? -1e9 : performance.now() + (instant || !cur ? 500 : 1900); // once a visit
     if (instant || !cur) { flight = null; app.focus = !!instant && from !== route; return; }
     if (calm.matches) { cur = null; }
     else { const object = { expenses: 'book', aura: 'moon', lumen: 'prism' }[route]; flight = { place: between(from, route), from: cur, at: performance.now(), time: object ? 2500 : 1900, dive: from === 'home' && object ? .66 : .12, object: object || 'moon', home: from === 'home' }; }

@@ -122,6 +122,28 @@ function sheetArt() { // a ruled account sheet
   c.globalAlpha = .55; for (let y = 96; y < 980; y += 58) line(40, y, 472, y); for (const x of [40, 118, 330, 472]) line(x, 96, x, 966); c.globalAlpha = .9; line(40, 96, 472, 96); line(40, 102, 472, 102);
   return c.canvas;
 }
+function pageArt(large) { // the open spread: a story on the left, the question it leads to on the right
+  const W = 2048, H = 1476, c = document.createElement('canvas').getContext('2d'); c.canvas.width = W; c.canvas.height = H;
+  c.fillStyle = '#f3e9da'; c.fillRect(0, 0, W, H); c.textBaseline = 'alphabetic';
+  const ink = '#2b1424', rose = '#c20f52', write = (text, x, y, size, face = 'Manrope', weight = 500, colour = ink) => { c.font = `${weight} ${size}px ${face}`; c.fillStyle = colour; c.letterSpacing = face === 'Outfit' ? '-.02em' : '0px'; c.fillText(text, x, y); };
+  if (large) { // a phone shows the book small, so it says less, in larger type
+    ['What is', 'white light', 'made of?'].forEach((t, i) => write(t, 120, 330 + i * 158, 160, 'Outfit')); ['Every colour,', 'all at once.'].forEach((t, i) => write(t, 124, 960 + i * 112, 88, 'Manrope', 600));
+    ['Which colour', 'bends least?'].forEach((t, i) => write(t, 1140, 330 + i * 142, 138, 'Outfit'));
+    ['Red', 'Green', 'Violet'].forEach((t, i) => { c.strokeStyle = rose; c.lineWidth = 9; c.beginPath(); c.arc(1180, 700 + i * 160, 36, 0, TAU); c.stroke(); write(t, 1262, 732 + i * 160, 92, 'Manrope', 600); });
+    return c.canvas;
+  }
+  ['What is white', 'light made of?'].forEach((t, i) => write(t, 130, 250 + i * 112, 108, 'Outfit'));
+  ['Isaac Newton let a thin beam of', 'sunlight into a dark room and', 'through a glass prism. A band of', 'colours fell on the far wall.'].forEach((t, i) => write(t, 130, 530 + i * 70, 47));
+  ['He had not added the colours.', 'They were there all along.'].forEach((t, i) => write(t, 130, 870 + i * 70, 47, 'Manrope', 600));
+  // the experiment, drawn as a textbook would
+  const X = 1520, Y = 420, r = 190; c.lineWidth = 7; c.lineJoin = 'round'; c.strokeStyle = ink; c.beginPath(); for (let i = 0; i < 3; i++) c.lineTo(X + Math.cos(i * TAU / 3 - TAU / 4) * r, Y + Math.sin(i * TAU / 3 - TAU / 4) * r); c.closePath(); c.stroke();
+  const line = (a, b, x, y, colour, w = 7) => { c.strokeStyle = colour; c.lineWidth = w; c.beginPath(); c.moveTo(a, b); c.lineTo(x, y); c.stroke(); };
+  line(1190, 470, X - 104, 400, ink); ['#d2342c', '#e08a1e', '#d9b51f', '#3c9a4e', '#2f6fc4', '#6b3fb0'].forEach((k, i) => { line(X - 104, 400, X + 88 + i * 4, 378 + i * 9, k, 3); line(X + 88 + i * 4, 378 + i * 9, 1905, 440 + i * 34, k, 6); });
+  write('Which colour', 1160, 830, 92, 'Outfit'); write('bends least?', 1160, 928, 92, 'Outfit');
+  ['Red', 'Green', 'Violet'].forEach((t, i) => { c.strokeStyle = rose; c.lineWidth = 6; c.beginPath(); c.arc(1183, 1036 + i * 92, 22, 0, TAU); c.stroke(); write(t, 1236, 1053 + i * 92, 50, 'Manrope', 600); });
+  write('10', 130, 1370, 36, 'Manrope', 600, rose); write('11', 1880, 1370, 36, 'Manrope', 600, rose);
+  return c.canvas;
+}
 function coinArt() { // the Expenses mark, struck in relief
   const S = 1024, make = () => { const c = document.createElement('canvas'); c.width = c.height = S; return c.getContext('2d'); };
   const r = make(); r.fillStyle = '#000'; r.fillRect(0, 0, S, S);
@@ -165,7 +187,7 @@ function paperNoise() {
 }
 
 // ---------- renderer ----------
-export async function createEngine(canvas, { moon, icons, satin, maxScale = 1.6, onLost, place = 'all' } = {}) {
+export async function createEngine(canvas, { moon, icons, satin, tall = false, maxScale = 1.6, onLost, place = 'all' } = {}) {
   const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
   if (!gl || !(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'))) return null;
   gl.getExtension('OES_texture_float_linear');
@@ -214,6 +236,8 @@ export async function createEngine(canvas, { moon, icons, satin, maxScale = 1.6,
   const iconTex = texture({ mip: true }); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, icons); gl.generateMipmap(gl.TEXTURE_2D); sharpen();
   const emblemTex = texture({}), mark = emblemField(); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, mark.S, mark.S, 0, gl.RED, gl.FLOAT, mark.data);
   const billTex = texture({ mip: true }); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, sheetArt()); gl.generateMipmap(gl.TEXTURE_2D); sharpen();
+  const pageTex = texture({ mip: true }); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, pageArt(tall)); gl.generateMipmap(gl.TEXTURE_2D); sharpen();
+  const print = large => { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, pageTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, pageArt(large)); gl.generateMipmap(gl.TEXTURE_2D); still = 0; };
   const satinTex = texture({ wrap: gl.MIRRORED_REPEAT, mip: true }); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, satin); gl.generateMipmap(gl.TEXTURE_2D); sharpen();
   const drape = image => { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, satinTex); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image); gl.generateMipmap(gl.TEXTURE_2D); still = 0; };
   const lens = document.createElement('canvas'); lens.width = lens.height = 512; { const c = lens.getContext('2d'); c.fillStyle = '#000'; c.fillRect(0, 0, 512, 512); c.fillStyle = '#fff'; c.filter = 'blur(2px)'; studs(c, 256, 256, 235, 1.1); }
@@ -254,8 +278,8 @@ export async function createEngine(canvas, { moon, icons, satin, maxScale = 1.6,
     },
     get scale() { return scale; }, get still() { return still; },
     resize(w, h, k = scale) { k = Math.min(k, maxScale); if (w === width && h === height && k === scale && targets) return; width = w; height = h; scale = k; allocate(); },
-    drape, // lay another photograph of the cloth, when the window turns from wide to tall
-    render(s, moving, name, drifting) {
+    print, drape, // lay another photograph of the cloth, when the window turns from wide to tall
+    render(s, moving, name, drifting, cut) { // cut: with reduced motion a view changes at once, so nothing of the last one is kept
       const pScene = name === 'studio' && places.all || places[name] || places.all; if (!pScene) return; // the studio's story passes every object, but opens without them
       if (!targets || gl.isContextLost()) return;
       still = moving ? 0 : drifting ? Math.min(still + 1, 6) : still + 1; frame++;
@@ -275,20 +299,22 @@ export async function createEngine(canvas, { moon, icons, satin, maxScale = 1.6,
         uPrismPos: s.prism.pos, uPrismA: s.prism.a, uPrismH: s.prism.h, uBeamDir: beams.dir, uBeamGain: s.prism.gain, uSlit: s.slit, uIor: [600 + 70 * hue, 510 + 70 * hue, 435 + 60 * hue].map(glassIndex), uTime: s.time || 0,
 
         uSilk: s.silk.turn, uSilkAt: [...s.silk.at, s.silk.on],
+        uDawn: s.dawn ?? 99, uHead: 49 / height,
         uDial: s.dial, uDialAt: s.moon.pos,
         uGloss: s.gloss, uMark: s.mark, uCamFoot: footOf(s),
         uMarkAt: [0, 2].map(i => s.eye[i] + (s.lamp[i] - s.eye[i]) * s.eye[1] / Math.max(.2, s.eye[1] - s.lamp[1])), // the middle stud lies behind the lamp itself
       });
       { const { pos, yaw } = s.book, a = Math.cos(yaw), b = Math.sin(yaw), t = yaw + .62, [x, z] = [-1.24, 1.10]; // the sheet keeps its place beside the ledger
         set(pScene, { uBook: [...pos, pos[1] > -.5 ? 1 : 0], uBookRot: [a, 0, -b, 0, 1, 0, b, 0, a], uBillAt: [pos[0] + x * a + z * b, pos[2] - x * b + z * a, Math.cos(t), Math.sin(t)] }); }
+      { const { pos, yaw } = s.pages, a = Math.cos(yaw), b = Math.sin(yaw); set(pScene, { uPages: [...pos, pos[1] > -.5 ? 1 : 0], uPagesRot: [a, 0, -b, 0, 1, 0, b, 0, a] }); }
       gl.uniform4fv(pScene.at.uHalo, s.tiles.flatMap(t => [...(t.halo || [0, 0, 0]), t.shine || 0]));
       gl.uniform4fv(pScene.at.uTile, s.tiles.flatMap(t => [...t.pos, t.size]));
       gl.uniformMatrix3fv(pScene.at.uTileRot, false, s.tiles.flatMap(({ yaw, tip }) => { const a = Math.cos(yaw), b = Math.sin(yaw), c = Math.cos(tip), d = Math.sin(tip); return [a, 0, -b, -b * d, c, -a * d, b * c, d, a * c]; }));
       gl.uniform2fv(pScene.at.uPrismN, beams.normals.flat()); gl.uniform4fv(pScene.at.uBeam, beams.beam);
       gl.uniform2fv(pScene.at.uBeamFace, beams.faces); gl.uniform1i(pScene.at.uPairs, beams.pairs); gl.uniform3fv(pScene.at.uSpectrum, spectrum.flat());
-      bind(pScene, 0, 'uCoinTex', coinTex); bind(pScene, 1, 'uMoonTex', moonTex); bind(pScene, 2, 'uNoise', noiseTex); bind(pScene, 4, 'uIcons', iconTex); bind(pScene, 5, 'uMarkTex', markTex); bind(pScene, 6, 'uEmblem', emblemTex); bind(pScene, 7, 'uBill', billTex); bind(pScene, 8, 'uSatin', satinTex);
+      bind(pScene, 0, 'uCoinTex', coinTex); bind(pScene, 1, 'uMoonTex', moonTex); bind(pScene, 2, 'uNoise', noiseTex); bind(pScene, 4, 'uIcons', iconTex); bind(pScene, 5, 'uMarkTex', markTex); bind(pScene, 6, 'uEmblem', emblemTex); bind(pScene, 7, 'uBill', billTex); bind(pScene, 8, 'uSatin', satinTex); bind(pScene, 9, 'uPageTex', pageTex);
       draw(raw);
-      const back = 1 - front; gl.useProgram(pBlend.program); gl.uniform1f(pBlend.at.uAmount, frame === 1 ? 1 : moving ? .55 : 1 / Math.min(still + 1.6, 40));
+      const back = 1 - front; gl.useProgram(pBlend.program); gl.uniform1f(pBlend.at.uAmount, frame === 1 || moving && cut ? 1 : moving ? .55 : 1 / Math.min(still + 1.6, 40));
       bind(pBlend, 0, 'uNew', raw.tex); bind(pBlend, 1, 'uOld', sum[front].tex); draw(sum[back]); front = back;
       gl.useProgram(pDown.program); let from = sum[front];
       glow.forEach((g, i) => { gl.uniform2f(pDown.at.uPixel, 1.3 / g.w, 1.3 / g.h); gl.uniform1f(pDown.at.uCut, i ? 0 : .95); bind(pDown, 0, 'uTex', from.tex); draw(g); from = g; });

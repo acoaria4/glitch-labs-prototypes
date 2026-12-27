@@ -6,7 +6,7 @@ The opening shows three app icons pressed into draped black satin, with the stud
 | --- | --- | --- |
 | Expenses | A leather ledger, then a brass coin | The app’s icon lands on the ledger’s cover and becomes its raised mark. Scroll to the coin beside it, then cut a ₹180 lunch between two to six people. |
 | AURA | The Moon | Opens at tonight’s phase over plum lacquer inlaid with a gold dial, and lights the table by itself. Scroll or drag through the 30 lunar days. |
-| Lumen | A cut-glass prism | A thin white beam enters the glass and leaves as a spectrum on a dark stage. Pick which colour bends least and see the angles. |
+| Lumen | A cut-glass prism and an open book | The page opens dim; once a visit, a thin white beam crosses the table, enters the glass and falls as a spectrum across the open pages. Pick which colour bends least and see the angles. |
 
 The studio page crosses the same table and stops at each app with the question behind it. The pointer is a lamp there, and it casts the studio’s 33 dots. Every page shares one header: Menu, the studio’s signature, and Studio.
 
@@ -20,7 +20,7 @@ Help, policy, install, contact and wrong-address pages are quiet: the app’s ob
 | Studio | Black leather | Cormorant Garamond, italic and capitals | DM Sans |
 | Expenses | Espresso, black leather, and gold | Manrope SemiBold | Manrope |
 | AURA | Plum lacquer, gold and ivory | Cormorant Garamond | DM Sans |
-| Lumen | Near-black plum; the light brings the colour, and buttons are magenta | Outfit | Manrope |
+| Lumen | Deep magenta-plum with cream pages; the light brings the rest of the colour, and buttons are magenta | Outfit | Manrope |
 
 Table and lamp colours are in `scenes.js`. Page colours and fonts are at the top of `style.css`; the quiet pages add `pages.css`.
 
@@ -53,6 +53,8 @@ python -m http.server 8097 --bind 127.0.0.1 --protocol HTTP/1.1
 - With reduced motion, scenes change without a flight and nothing drifts.
 - Without JavaScript or WebGL2, the page becomes a plain document with every app, store link, and policy link. The lunar dial and colour question are left out.
 - One scroll moves a story by one step, and one scroll back returns it. AURA’s lunar month is the exception: it follows the scroll. The app’s name stays in view at every step.
+- An app’s page and the studio’s page open at once with their words, buttons and a still picture of the scene from `assets/first`. The studio’s dots pulse until the live table fades in over the picture. In Lumen the beam then arrives, and in AURA the Moon runs on from a crescent to tonight.
+- Those pictures must match the live framing. After changing how an app’s opening is framed in `scenes.js`, retake them and check the sizes beside `--first` in `style.css`.
 - Every place has its own address. The page you open brings the others in, so moving between them never reloads the table. Old addresses such as `#aura` still work.
 - Each page ends with one section that fills a single screen: what else the app does, its store links, and its policies. One scroll past the interactive piece brings the whole section in, and one scroll up takes it back. The object above it is sized to the space the text leaves; on very small screens the section grows and gets a plain ground.
 - Velvett’s name on the opening is velvet, in the violet, lilac and petal pink of velvett.studio. Its sheen follows the same lamp, and a lighter stroke crosses the name once when you reach for it.

@@ -39,14 +39,17 @@ const shares = {
   studio: ['The Expenses, AURA and Lumen icons on draped black satin. gLitCh Labs: Small by choice. Thoughtful by nature.'],
   expenses: ['Expenses by gLitCh Labs. A black leather ledger carries the Expenses mark in brushed bronze.'],
   aura: ['AURA by gLitCh Labs. The Moon hangs over a gold dial of thirty lunar days.'],
-  lumen: ['Lumen by gLitCh Labs. A beam of white light leaves a glass prism as a spectrum.'],
+  lumen: ['Lumen by gLitCh Labs. A glass prism spreads a beam of white light across the pages of an open book.'],
 };
+// What a page needs for its first moment: the letters of its name and the still picture of its table.
+const letters = { expenses: ['manrope-semibold', 'manrope-medium'], aura: ['cormorant-garamond-medium-latin'], lumen: ['outfit-medium', 'manrope-medium'], studio: ['cormorant-garamond-medium-italic-latin'] };
+const first = (root, place) => letters[place].map(f => `\n  <link rel="preload" href="${root}assets/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join('') + [['', 'min-aspect-ratio: 82/100'], ['-tall', 'max-aspect-ratio: 8199/10000']].map(([size, media]) => `\n  <link rel="preload" href="${root}assets/first/${place}${size}.webp" as="image" media="(${media})">`).join('');
 // place: whose colours the page wears. live: whether it opens on the table.
 export function page({ path, place, title, description, main, live = false, head = '', skip = ['#main', 'Skip to content'] }) {
   // A host serves 404.html at whatever address was asked for, so on the live site its links start from the root.
   const root = path === '404.html' && production ? '/' : '../'.repeat(path.split('/').length - 1) || './', share = place in apps ? place : 'studio';
   const address = new URL(path.replace(/index\.html$/, ''), PUBLIC).href, image = `${PUBLIC}assets/share/${share}.jpg`, hidden = !production || path === '404.html' || path === 'expenses/invite.html';
-  const theme = { home: '#0a0a0b', studio: '#0a0a0b', expenses: '#150e09', aura: '#150a10', lumen: '#0d070c' }[place], here = href => href === path.replace(/index\.html$/, '') ? ' aria-current="page"' : '';
+  const theme = { home: '#0a0a0b', studio: '#0a0a0b', expenses: '#150e09', aura: '#150a10', lumen: '#12060c' }[place], here = href => href === path.replace(/index\.html$/, '') ? ' aria-current="page"' : '';
   return `<!doctype html>
 <html lang="en" data-route="${place}"${live ? '' : ' class="still"'}>
 <head>
@@ -73,9 +76,9 @@ export function page({ path, place, title, description, main, live = false, head
   <meta name="twitter:image" content="${image}">
   <meta name="twitter:image:alt" content="${text(shares[share][0])}">
   <link rel="icon" href="${root}assets/studio-favicon.ico">
-  <link rel="preload" href="${root}assets/fonts/dm-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${root}assets/fonts/dm-sans-regular.woff2" as="font" type="font/woff2" crossorigin>${live && place !== 'home' ? first(root, place) : ''}
   <link rel="stylesheet" href="${root}style.css">${live ? '' : `\n  <link rel="stylesheet" href="${root}pages.css">`}
-  <script>${live ? `{ const page = document.documentElement; page.classList.add('js', 'booting'); addEventListener('error', event => { if (!page.classList.contains('live') && event.target.tagName !== 'IMG') page.classList.remove('booting'); }, true); }` : `document.documentElement.classList.add('js')`}</script>
+  <script>${live ? `{ const page = document.documentElement; page.classList.add('js', 'booting'${place === 'home' ? '' : ", 'live'"}); history.scrollRestoration = 'manual'; addEventListener('error', event => { if (page.classList.contains('booting') && !['IMG', 'LINK'].includes(event.target.tagName)) page.classList.remove('booting', 'live'); }, true); }` : `document.documentElement.classList.add('js')`}</script>
   <script defer src="${root}menu.js"></script>${live ? `\n  <script type="module" src="${root}app.js"></script>` : ''}${head.replaceAll('@root/', root)}
 </head>
 <body data-route="${place}">

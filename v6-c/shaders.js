@@ -39,6 +39,8 @@ const vec3 TILE_SIDE[4] = vec3[4](vec3(.36, .215, .105), vec3(.36, .215, .105), 
 uniform sampler2D uSatin; uniform vec4 uSilk; uniform vec3 uSilkAt; uniform float uTime; // the opening's satin: how it lies on the table, its middle and whether it is out; and where the hand warms it
 uniform vec4 uBook; uniform mat3 uBookRot; uniform sampler2D uEmblem, uBill; uniform vec4 uBillAt; // the ledger: its foot, and whether it is out; a loose sheet: place and turn
 
+uniform vec4 uPages; uniform mat3 uPagesRot; uniform sampler2D uPageTex; uniform float uDawn, uHead; // the open book: its foot, and whether it is out; and how far past the glass the light has travelled; and the header's share of the screen
+
 float sat(float x){ return clamp(x, 0., 1.); }
 vec2 sphereHit(vec3 o, vec3 d, float r){
   float b = dot(o, d), h = b * b - dot(o, o) + r * r;
@@ -124,6 +126,26 @@ float bookShadow(vec3 p, vec3 l, float dl){
   return smoothstep(-1., 1., res);
 }
 
+// ---------- the open book ----------
+const vec2 LEAF = vec2(1.36, .98); // one page's width, and half its height
+float leafTop(float x){ float a = min(abs(x) / LEAF.x, 1.2); return .055 + .165 * (1. - exp(-a * 9.)) * (1. - .55 * a * a); } // the pages rise from the spine and fall away to the edge
+float pagesMap(vec3 p, out float cover){
+  float block = max(max(max(abs(p.x) - LEAF.x - (p.y - .05) * .12, abs(p.z) - LEAF.y), (p.y - leafTop(p.x)) * .58), -p.y);
+  cover = solid(vec2(plate(p.xz, LEAF + vec2(.075, .06), .05), abs(p.y - .021) - .021), .012); return min(block, cover);
+}
+bool pagesBox(vec3 o, vec3 d, out float a, out float b){
+  vec3 h = vec3(LEAF.x + .1, .13, LEAF.y + .08), i = 1. / (abs(d) + 1e-5) * sign(d + 1e-7), n = -i * (o - vec3(0., .115, 0.)), k = abs(i) * h, t1 = n - k, t2 = n + k;
+  a = max(max(t1.x, t1.y), t1.z); b = min(min(t2.x, t2.y), t2.z); return a < b && b > 0.;
+}
+// The colours leave the glass at a low slant, so the book's own curve catches some, and throws a shadow behind it.
+vec3 fanFrom(vec3 p){ vec2 f = normalize(uPrismPos.xz - p.xz); return normalize(vec3(f.x, uBeamDir.z, f.y)); }
+float pagesShadow(vec3 p, vec3 l){
+  if (!HAS_PAGES || uPages.w < .5) return 1.;
+  vec3 o = (p - uPages.xyz) * uPagesRot, d = l * uPagesRot; float a, b, cover, res = 1.; if (!pagesBox(o, d, a, b)) return 1.;
+  float t = max(a, .02); for (int i = 0; i < 14; i++) { float h = pagesMap(o + d * t, cover); res = min(res, .5 + h / (.006 + t * .05)); t += clamp(h, .025, .3); if (res < 0. || t > b) break; }
+  return smoothstep(0., 1., sat(res));
+}
+
 // ---------- shadows from the lamp ----------
 float softEdge(float d, float w){ return smoothstep(-w, w, d); }
 
@@ -166,6 +188,7 @@ float prismShadow(vec3 p, vec3 l, float dl){
   float y = max(first + .25 * (last - first), 0.) * slope;
   return 1. - side * (1. - smoothstep(uPrismH - w - .02, uPrismH + w + .02, y)) * .94;
 }
+vec3 thrown = vec3(0.); // the prism's colours at the point being shaded
 float lamplit = 1.; // how much of the lamp reaches the point being shaded; worked out once per hit
 // ---------- light thrown by the objects ----------
 // A coin is a small mirror. The patch it throws carries its engraving, as old
@@ -190,7 +213,7 @@ vec3 coinLight(vec3 p){
 // Each entry and exit face pair sends each wavelength in one direction. Walk that
 // path backwards from the paper and see whether it began at the lamp.
 vec3 prismLight(vec3 p){
-  if (!HAS_PRISM || uPrismA < .01 || uPairs == 0) return vec3(0.);
+  if (!HAS_PRISM || uPrismA < .01 || uPairs == 0 || uDawn < 0.) return vec3(0.);
   vec2 q = p.xz - uPrismPos.xz;
   if (dot(q, q) > 90.) return vec3(0.);
   vec3 sum = vec3(0.); float hs = uPrismA * 1.7320508, tanOut = uBeamDir.z, tanIn = uBeamDir.w;
@@ -215,7 +238,8 @@ vec3 prismLight(vec3 p){
       float w = .006 + s1 * uLampSize * .10;
       float c = sat((hs - abs(dot(e, vec2(-nj.y, nj.x)))) / w + .5) * sat((hs - abs(dot(a, vec2(-ni.y, ni.x)))) / w + .5);
       if (c <= 0.) continue;
-      c *= 1. - smoothstep(uPrismH - w * 2., uPrismH + w * 2., s1 * tanOut + s2 * tanIn);
+      c *= 1. - smoothstep(uPrismH - w * 2., uPrismH + w * 2., s1 * tanOut + s2 * tanIn + p.y);
+      c *= 1. - smoothstep(uDawn - .7, uDawn, s1);
       c *= 1. - smoothstep(uSlit.x - .008 - s1 * .006, uSlit.x + .008 + s1 * .012, abs(dot(a, across)));
       sum += uSpectrum[i] * c * T;
     }
@@ -226,6 +250,7 @@ vec3 prismLight(vec3 p){
 
 // The beam seen from the side, as it crosses the glass.
 float beamInside(vec3 o, vec3 d, float t, int ch){
+  if (uDawn < 0.) return 0.;
   float g = 0.; int i = ch == 0 ? 2 : ch == 1 ? 8 : 14;
   for (int k = 0; k < uPairs; k++) {
     vec4 b = uBeam[k * WL + i]; float T = length(b.zw); if (T <= .001) continue;
@@ -245,6 +270,7 @@ vec3 glassRoom(vec3 d){
   c += vec3(.92, .97, 1.08) * strip(d, normalize(vec3(-.80, .42, -.50)), vec2(.13, .85)) * 1.9;
   c += vec3(1.1, .42, .66) * strip(d, normalize(vec3(.93, .30, -.18)), vec2(.09, .80)) * 1.5;
   c += vec3(1., .95, .90) * strip(d, normalize(vec3(.25, .95, .30)), vec2(.34, .10)) * .9;
+  if (HAS_PAGES) { c += vec3(1., .26, .54) * .34 * smoothstep(-.15, .35, d.y) * (1. - smoothstep(.35, .95, d.y)); c += vec3(1., .96, .92) * (strip(d, normalize(vec3(-.30, .40, -.90)), vec2(.05, .9)) + .7 * strip(d, normalize(vec3(.42, .34, -.86)), vec2(.10, .7)) + .8 * strip(d, normalize(vec3(.10, .55, .85)), vec2(.30, .08))) * 1.4; } // a rosier room with more windows, so the cut glass sparkles
   return c;
 }
 
@@ -273,6 +299,7 @@ float ambientOcclusion(vec3 p){
   if (HAS_COIN && uCoinR > .01) { vec3 l = (p - uCoinPos) * uCoinRot; o *= mix(.35, 1., smoothstep(-.02, .5, coinMap(l))); }
   for (int i = 0; i < 4; i++) if (uTile[i].w > .01) { vec3 l = (p - uTile[i].xyz) * uTileRot[i]; o *= mix(.35, 1., smoothstep(-.02, uTile[i].w * .55, tileMap(l, uTile[i].w))); }
   if (HAS_BOOK && uBook.w > .5) { vec3 l = (p - uBook.xyz) * uBookRot; o *= mix(.25, 1., smoothstep(-.02, .6, plate(l.xz, BOOK, .1))); }
+  if (HAS_PAGES && uPages.w > .5) { vec3 l = (p - uPages.xyz) * uPagesRot; o *= mix(.22, 1., smoothstep(-.02, .42, plate(l.xz, LEAF + .07, .05))); }
   if (HAS_PRISM && uPrismA > .01) { vec2 q = p.xz - uPrismPos.xz; float d = max(dot(q, uPrismN[0]), max(dot(q, uPrismN[1]), dot(q, uPrismN[2]))) - uPrismA; o *= mix(.55, 1., smoothstep(-.05, .4, d)); }
   return o;
 }
@@ -344,12 +371,14 @@ vec3 shadeTable(vec3 p, vec3 n, vec3 rd){
     if (HAS_PRISM && uSlit.y > 0.) {
       vec2 q = p.xz - uPrismPos.xz;
       float lane = 1. - smoothstep(uSlit.x - .005, uSlit.x + .008, abs(dot(q, vec2(-uBeamDir.y, uBeamDir.x))));
+      lane *= 1. - smoothstep(uDawn - .9, uDawn, dot(q, uBeamDir.xy));
       rays = uLampColor * uBeamGain * .036 / (dl * dl) * lane * max(lamplit * 1.09 - .09, 0.) * uSlit.y; direct *= mix(1., .10, uSlit.y);
     }
   }
   float ao = ambientOcclusion(p); if (HAS_PRISM) { vec2 q = p.xz - uPrismPos.xz; ao *= 1. + uSlit.y * 2.6 * exp(-dot(q, q) * .075); } // a soft pool of light where the glass stands
   vec3 e = uLampColor * direct / (1. + .16 * direct * uLampColor.r) + uAmbient * ao * (.75 + .25 * n.y);
-  vec3 fan = p.y < .5 ? prismLight(p) : vec3(0.); rays += fan * uSlit.y;
+  vec3 fan = thrown; rays += fan * uSlit.y; // what reaches the book stays on the book
+  rays *= smoothstep(uHead, uHead * 2.4, 1. - gl_FragCoord.y / uRes.y); // the light rises out of the dark, clear of Menu and the studio's name
   if (p.y < .5) e += (coinLight(p) * max(n.y, 0.) + fan * (1. - uSlit.y));
   if (HAS_MOON && uMoonGlow > 0.) {
     vec3 m = uMoonPos - p; float dm = length(m); m /= dm;
@@ -444,35 +473,40 @@ void hitBook(vec3 o, vec3 d, inout Hit h){
     t += s; if (t > b) return;
   }
 }
+void hitPages(vec3 o, vec3 d, inout Hit h){
+  if (!HAS_PAGES || uPages.w < .5) return;
+  o = (o - uPages.xyz) * uPagesRot; d = d * uPagesRot; float a, b, c = 0., s = 1.; if (!pagesBox(o, d, a, b) || a > h.t) return;
+  float t = max(a, .002);
+  for (int i = 0; i < 48; i++) { s = pagesMap(o + d * t, c); t += s; if (s < .0008 || t > b) break; }
+  if (s >= .0008 || t > h.t) return;
+  vec3 p = o + d * t; vec2 e = abs(p.xz) - LEAF; bool board = c < .0012, top = board ? p.y > .036 : p.y > leafTop(p.x) - .006; // the shapes are simple enough to know which way each face looks
+  vec3 n = top ? vec3(board ? 0. : (leafTop(p.x - .004) - leafTop(p.x + .004)) / .008, 1., 0.) : e.x > e.y ? vec3(sign(p.x), 0., 0.) : vec3(0., 0., sign(p.z));
+  h = Hit(t, board ? 15 : top ? 13 : 14, uPagesRot * normalize(n), p.xz);
+}
 void hitMoon(vec3 o, vec3 d, inout Hit h){
   if (!HAS_MOON || uMoonR < .01) return;
   vec2 b = sphereHit(o - uMoonPos, d, uMoonR);
   if (b.x > .001 && b.x < h.t) h = Hit(b.x, 4, (o + d * b.x - uMoonPos) / uMoonR, vec2(0.));
 }
 void hitTiles(vec3 o, vec3 d, inout Hit h){
+  int which = -1;
   for (int i = 0; i < 4; i++) {
     float s = uTile[i].w; if (s < .01) continue;
     vec3 c = o - uTile[i].xyz; vec2 b = sphereHit(c, d, s * 1.32);
     if (b.y < 0. || b.x > h.t) continue;
-    vec3 lo = c * uTileRot[i], ld = d * uTileRot[i]; float t = max(b.x, .004);
-    for (int k = 0; k < 72; k++) {
-      float m = tileMap(lo + ld * t, s);
-      if (m < .0006) {
-        if (t < h.t) {
-          vec3 p = lo + ld * t; vec2 e = vec2(.0015, -.0015);
-          vec3 n = normalize(e.xyy * tileMap(p + e.xyy, s) + e.yyx * tileMap(p + e.yyx, s) + e.yxy * tileMap(p + e.yxy, s) + e.xxx * tileMap(p + e.xxx, s));
-          if (n.z > .7) { // the artwork stands proud of the tile
-            vec2 q = p.xy / s, f = vec2(.006, 0.);
-            vec2 g = vec2(textureLod(uIcons, iconUv(i, q + f, 2.), 1.).r - textureLod(uIcons, iconUv(i, q - f, 2.), 1.).r, textureLod(uIcons, iconUv(i, q + f.yx, 2.), 1.).r - textureLod(uIcons, iconUv(i, q - f.yx, 2.), 1.).r);
-            n = normalize(n - vec3(g, 0.) * .85);
-          }
-          h = Hit(t, 6 + i, uTileRot[i] * n, p.z > s * .11 ? p.xy / s : vec2(9.));
-        }
-        break;
-      }
-      t += m; if (t > b.y) break;
-    }
+    vec3 lo = c * uTileRot[i], ld = d * uTileRot[i]; float t = max(b.x, .004), m = 1.;
+    for (int k = 0; k < 72; k++) { m = tileMap(lo + ld * t, s); if (m < .0006) break; t += m; if (t > b.y) break; }
+    if (m < .0006 && t < h.t) { h.t = t; which = i; }
   }
+  if (which < 0) return; // the nearest one is finished once, after the search
+  float s = uTile[which].w; vec3 p = (o + d * h.t - uTile[which].xyz) * uTileRot[which]; vec2 e = vec2(.0015, -.0015);
+  vec3 n = normalize(e.xyy * tileMap(p + e.xyy, s) + e.yyx * tileMap(p + e.yyx, s) + e.yxy * tileMap(p + e.yxy, s) + e.xxx * tileMap(p + e.xxx, s));
+  if (n.z > .7) { // the artwork stands proud of the tile
+    vec2 q = p.xy / s, f = vec2(.006, 0.);
+    vec2 g = vec2(textureLod(uIcons, iconUv(which, q + f, 2.), 1.).r - textureLod(uIcons, iconUv(which, q - f, 2.), 1.).r, textureLod(uIcons, iconUv(which, q + f.yx, 2.), 1.).r - textureLod(uIcons, iconUv(which, q - f.yx, 2.), 1.).r);
+    n = normalize(n - vec3(g, 0.) * .85);
+  }
+  h = Hit(h.t, 6 + which, uTileRot[which] * n, p.z > s * .11 ? p.xy / s : vec2(9.));
 }
 // Polished edges catch light: bend the normal where two faces meet.
 vec3 prismNormal(vec3 p, int face){
@@ -509,8 +543,9 @@ vec3 shadeTile(vec3 p, vec3 n, vec2 q, int i, vec3 rd){
   vec3 sheen = mix(base, vec3(dot(base, vec3(.3, .59, .11))), .30); // polished metal is paler where it shines
   c += mix(vec3(fr * .5), sheen * mix(1.25, .34, face), metal) * (lamp * nl * mix(pow(nh, 220.) * 5., pow(nh, 36.) * 1.5, metal) + env * mix(.35, .55, metal));
   if (HAS_MOON && uMoonGlow > 0.) { vec3 m = uMoonPos - p; float dm = length(m); m /= dm; c += (base * (.35 + .65 * max(dot(n, m), 0.)) + base * metal * pow(max(dot(n, normalize(m - rd)), 0.), 30.) * 1.5) * uMoonGlow * vec3(1.02, .95, .88) / (1. + dm * dm * .16); }
+  if (HAS_MOON && uGloss < .3) c += base * uHalo[i].a * (.8 + .2 * n.y); // under the Moon alone an icon would dim with the month, so it keeps a little light of its own
 #ifndef HOME
-  if (p.y < 1.1) c += (.02 + base * .5) * prismLight(p) * .5;
+  if (p.y < 1.1) c += (.02 + base * .5) * thrown * .5;
 #endif
 #ifdef HOME
   if (face < .5) c *= mix(.42, 1., smoothstep(-.5, .35, dot(n, l))) * smoothstep(.0, .30, dot(n, -rd)); // the edges turned from the lamp are in their own shade
@@ -548,6 +583,21 @@ vec3 shadeBook(vec3 p, vec3 n, int id, vec3 rd){
   if (id == 11) return base * tone * (lamp * nl * .7 + uAmbient * (.55 + 3.2 * exp(-pow((g.x - .35) / .62, 2.))) * smoothstep(0., .12, p.y) + env * .2); // gilt edges, with the room's light caught in the middle
   return base * tone * (lamp * nl * (.13 + pow(nh, 10.) * .85 + pow(nh, 70.) * 1.6) + env * .42 + uAmbient * .22);
 }
+// Cream paper, printed; the edges are painted in the blue and gold of the app's own icon, and the boards are its magenta.
+vec3 shadePages(vec3 p, vec3 n, vec2 q, int id, vec3 rd){
+  float a = abs(q.x) / LEAF.x, ao = 1., print = 1.; vec3 base, l = fanFrom(p);
+  if (id == 13) {
+    float lod = max(0., log2(length(p - uEye) * 2. / (uRes.y * uFocal) * 2048. / (LEAF.x * 2.)) - .7);
+    base = pow(textureLod(uPageTex, clamp(q / LEAF * .5 + .5, .001, .999), lod).rgb, vec3(2.2)) * (1. + (texture(uNoise, q * 1.7).r - .5) * .06); ao = mix(.30, 1., smoothstep(0., .17, a));
+  } else if (id == 14) { float y = (p.y - uPages.y) * 260. + q.x * 3.; base = (q.x < 0. ? vec3(.035, .20, .62) : vec3(.86, .46, .07)) * (.62 + .38 * smoothstep(.1, .8, abs(fract(y * .5) - .5) * 2.)); ao = smoothstep(-.03, .16, p.y); }
+  else { base = vec3(.40, .010, .095); ao = .75; }
+  vec2 from = p.xz - uPrismPos.xz; float pool = 1. + uSlit.y * 1.5 * exp(-dot(from, from) * .06);
+  vec3 c = base * mix(vec3(dot(uAmbient, vec3(.3, .59, .11))) * vec3(1.06, 1., .90), uAmbient, .25) * 1.45 * ao * pool * (.62 + .38 * n.y + .55 * dot(n, vec3(-.45, 0., -.35)));
+  vec3 fan = thrown * uSlit.y; // light at a slant falls harder where the page leans towards it
+  if (fan.r + fan.g + fan.b > 1e-4) c += fan * (.03 + base) * .135 * clamp(dot(n, l) / l.y, 0., 1.9);
+  if (id != 13) c += (environment(reflect(rd, n)) * .10) * base;
+  return c;
+}
 vec3 shadeMoon(vec3 p, vec3 n, vec3 rd){
   vec3 m = n * uMoonRot; // selenographic frame: +z faces Earth, +y north
   float lon = atan(m.x, m.z), lat = asin(clamp(m.y, -1., 1.));
@@ -583,9 +633,14 @@ vec3 trace(vec3 o, vec3 d){
     for (int b = 0; b < (HAS_PRISM ? 8 : 4); b++) {
       Hit h = Hit(1e4, 0, vec3(0., 1., 0.), vec2(0.));
       hitPrism(ro, rd, inside, h);
-      if (!inside) { hitMoon(ro, rd, h); hitCoin(ro, rd, h); hitTiles(ro, rd, h); hitBook(ro, rd, h); hitTable(ro, rd, h); col += thr * lampGlow(ro, rd, h.t); }
+      if (!inside) { hitMoon(ro, rd, h); hitCoin(ro, rd, h); hitTiles(ro, rd, h); hitBook(ro, rd, h); hitPages(ro, rd, h); hitTable(ro, rd, h); col += thr * lampGlow(ro, rd, h.t); }
       vec3 p = ro + rd * h.t; if (HAS_PRISM && inside && uSlit.y > 0.) col[ch] += thr[ch] * beamInside(ro - uPrismPos, rd, h.t, ch) * uSlit.y * 1.1;
       if (h.id == 0) { col += thr * (glass ? glassRoom(rd) : environment(rd)); break; }
+      vec3 seen = p; // where to ask for the prism's colours: here or, for the glass, on the table it mirrors
+      if (HAS_PRISM && h.id == 5) { vec3 rf = reflect(rd, h.n); seen = inside || rf.y > -.02 ? vec3(0., 9., 0.) : p - rf * p.y / rf.y; }
+      thrown = seen.y < 1.1 ? prismLight(seen) : vec3(0.);
+      if (HAS_PAGES && h.id != 5 && thrown.r + thrown.g + thrown.b > 1e-4) { vec3 l = fanFrom(p); if (h.id < 13) l.y *= .3; thrown *= pagesShadow(p + h.n * .006, l); } // what reaches the book stays on the book
+      if (h.id >= 13) { col += thr * shadePages(p, h.n, h.q, h.id, rd); break; }
       if (h.id != 5) {
         vec3 l = uLamp - p; float dl = length(l); l /= dl; lamplit = dot(h.n, l) > -.05 ? 1. : 0.;
         if (lamplit > 0. && h.id != 4) lamplit = moonShadow(p, l, dl) * prismShadow(p, l, dl);
@@ -622,7 +677,7 @@ vec3 trace(vec3 o, vec3 d){
       float r0 = pow((ior - 1.) / (ior + 1.), 2.), fr = k < 0. ? 1. : r0 + (1. - r0) * pow(1. - (inside ? sqrt(max(k, 0.)) : cs), 5.);
       if (!inside) {
         vec3 l = normalize(uLamp - p), rf = reflect(rd, n);
-        col += thr * fr * glassRoom(rf); if (rf.y < -.02) col += thr * fr * prismLight(p - rf * p.y / rf.y) * uSlit.y * .15;
+        col += thr * fr * glassRoom(rf); col += thr * fr * thrown * uSlit.y * .15;
         col += thr * uLampColor * .016 * pow(max(dot(rf, l), 0.), 900.) * 6.;
         col += thr * lampGlow(p, rf, 1e4) * fr;
       }
@@ -645,7 +700,7 @@ void main(){
 }`;
 
 // One table, several programs. Each place compiles only the objects that can appear there, so it is ready sooner.
-const HOLDS = { home: [], studio: [], expenses: ['COIN', 'BOOK'], aura: ['MOON'], lumen: ['PRISM'], all: ['COIN', 'MOON', 'PRISM', 'BOOK'] };
+const HOLDS = { home: [], studio: [], expenses: ['COIN', 'BOOK'], aura: ['MOON'], lumen: ['PRISM', 'PAGES'], all: ['COIN', 'MOON', 'PRISM', 'BOOK', 'PAGES'] };
 export const programFor = place => scene.replace('precision highp float;', `${place === 'home' ? '#define HOME\n' : ''}${HOLDS.all.map(o => `#define HAS_${o} ${HOLDS[place].includes(o)}\n`).join('')}precision highp float;`);
 
 export const blend = `#version 300 es

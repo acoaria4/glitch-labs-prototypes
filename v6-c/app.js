@@ -58,7 +58,7 @@ async function start() {
   const note = $('.tonight'); $('span', note).textContent = `${now.phase.toLowerCase()}, ${now.lit}% of the disc`; note.hidden = false;
 
   let W = 0, H = 0, aspect = 1, scenes, cur, flight = null, last = performance.now(), began = last, scale = 0, slow = [], idle = 0, drawn = 0;
-  let pointer = null, parked = null, lamp = [0, 3, 0], phase = 0, turn = 0, hover = -1, lifts = [0, 0, 0], gap = 1, sharesShown = app.shares, cutting = null, settled = [], look = [0, 0], sought = null, warmed = false, dawnAt = 0, waxed = 0, lampAt = 0;
+  let pointer = null, parked = null, lamp = [0, 3, 0], phase = 0, turn = 0, hover = -1, lifts = [0, 0, 0], gap = 1, sharesShown = app.shares, cutting = null, settled = [], look = [0, 0], sought = null, warmed = false, dawnAt = 0, waxed = 0, lampAt = 0, held = -1, hold = 0, shownPower = null; // held: the icon waiting in the air for its page; hold: how far the light has gathered on it
 
   const chapterOf = route => $(`main > article[data-route=${route}]`);
   const ruler = body.appendChild(Object.assign(document.createElement('i'), { ariaHidden: 'true' })); ruler.style.cssText = 'position:fixed;visibility:hidden;width:100vw;height:var(--short)'; // what is left of the screen while a phone's browser shows its bars
@@ -133,6 +133,8 @@ async function start() {
     // After the logo's opening the light starts where the logo stood, low over the middle, and climbs to its own place while the icons are set down.
     const up = !root.classList.contains('opening') || app.route !== 'home' || calm.matches ? 1 : root.classList.contains('booting') ? 0 : 1, rise = lampAt ? clamp((time - lampAt - 400) / 1400) : up, climb = smooth(0, 1, rise);
     if (app.route === 'home' && climb < 1) to = mix([0, 5.4, -1.2], to, climb);
+    hold += ((held >= 0 && app.route === 'home' ? 1 : 0) - hold) * ease(held >= 0 ? 2.6 : 3.4); if (hold < .002) hold = 0;
+    if (held >= 0 && !calm.matches) { const [x, , z] = goal.tiles[held].pos, k = time / 1000; to = mix(to, [x - 1.15 + .16 * Math.sin(k * 1.1), 2.7, z - 1.05 + .13 * Math.cos(k * .9)], hold); } // the lamp comes down over the icon that was chosen, and the rest of the cloth falls back
     if (goal.orbit) { // the optics bench: the pointer swings the beam a little
       const c = goal.prism.pos, dx = base[0] - c[0], dz = base[2] - c[2], a = Math.atan2(dz, dx) + ((pointer ? (pointer[0] - .5) * -.10 : 0) + (alive ? Math.sin(time * .00042) * .03 : 0)) * goal.orbit, r = hypot(dx, dz);
       to = mix(to, [c[0] + Math.cos(a) * r, base[1], c[2] + Math.sin(a) * r], goal.orbit);
@@ -165,12 +167,12 @@ async function start() {
       if (t >= 1) flight = null;
     } else cur = mix(cur, goal, ease(9));
     { // three equals, until one is reached for
-      const chosen = app.route === 'home' ? hover : -1; // while a page is being readied, its icon waits in the air
-      lifts = lifts.map((v, i) => v + ((chosen === i ? 1 : 0) - v) * ease(4.5)); objects.forEach((el, i) => el.classList.toggle('on', i === chosen));
+      const chosen = app.route !== 'home' ? -1 : held >= 0 ? held : hover; // while a page is being readied, its icon waits in the air
+      lifts = lifts.map((v, i) => v + ((chosen === i ? held === i ? 2.1 : 1 : 0) - v) * ease(4.5)); objects.forEach((el, i) => el.classList.toggle('on', i === chosen));
     }
     if (!travelling) { const k = ease(6.5); lamp = lamp.map((v, i) => v + (to[i] - v) * k); }
     // Bringing the lamp nearer never makes it brighter: a hand would turn it down.
-    const reachOf = (l, at) => (l[0] - at[0]) ** 2 + (l[1] - at[1]) ** 2 + (l[2] - at[2]) ** 2, subject = cur.target, lampPower = travelling ? cur.lampPower : cur.lampPower * min(1, reachOf(lamp, subject) / max(.1, reachOf(goal.lamp, goal.target)));
+    const reachOf = (l, at) => (l[0] - at[0]) ** 2 + (l[1] - at[1]) ** 2 + (l[2] - at[2]) ** 2, subject = cur.target, lampPower = travelling ? cur.lampPower : cur.lampPower * min(1, reachOf(lamp, subject) / max(.1, reachOf(goal.lamp, goal.target))); shownPower = lampPower;
     { const on = app.route === 'home' && pointer && !flight && !calm.matches, k = ease(3.2); look = look.map((v, i) => v + ((on ? pointer[i] - .5 : 0) - v) * k); } // the icons shift a little against the pointer, which lifts them off the cloth
     const s = { ...cur, lamp, lampPower, coin: { ...cur.coin, pos: [...cur.coin.pos] }, book: cur.book, moon: { ...cur.moon, pos: [...cur.moon.pos] }, prism: { ...cur.prism, pos: [...cur.prism.pos] }, tiles: cur.tiles.map((t, i) => { const up = lifts[i] || 0; return { ...t, pos: [t.pos[0] - look[0] * .08, t.pos[1] + up * .20, t.pos[2] - look[1] * .06], tip: t.tip - up * .20 - look[1] * .03, shine: (t.shine || 0) * (1 + up * 1.4) }; }) };
 
@@ -199,6 +201,7 @@ async function start() {
       s.lampPower *= .03 + .97 * climb; s.exposure *= .28 + .72 * climb; for (const k of ['ambient', 'sky']) s[k] = s[k].map(v => v * (.25 + .75 * climb));
       s.tiles = s.tiles.map((t, i) => { const down = 1 - smooth(.06 + i * .11, .52 + i * .11, rise); return i > 2 || !down ? t : { ...t, pos: [t.pos[0], t.pos[1] + down * 1.1, t.pos[2]], yaw: t.yaw + down * .22 }; });
     }
+    if (hold) { s.lampPower *= 1 - .12 * hold; for (const k of ['ambient', 'sky']) s[k] = s[k].map(v => v * (1 - .72 * hold)); if (held >= 0 && !calm.matches) { const t = s.tiles[held], k = time / 1000; s.tiles[held] = { ...t, pos: [t.pos[0], t.pos[1] + .05 * hold * Math.sin(k * 1.9), t.pos[2]], yaw: t.yaw + .035 * hold * Math.sin(k * 1.3) }; } }
     // ---- draw only while something changes; then let the picture resolve and rest
     s.time = calm.matches ? 0 : time / 1000; const swaying = alive && app.route === 'lumen', adrift = alive && app.route === 'home' && !flight;
     const flat = [...s.eye, ...s.target, ...s.shift, ...(swaying || adrift ? [0, 0, 0] : lamp), s.fov, s.exposure, ...s.ground, ...s.ambient, swaying || adrift ? 0 : s.lampPower, s.coin.yaw, s.coin.tip, s.coin.gap, s.coin.shares, ...s.coin.pos, s.coin.mirror, ...s.moon.pos, s.moon.phase, s.moon.glow, ...s.prism.pos, s.prism.gain, swaying ? 0 : turn, ...s.dial, s.slit[0], s.slit[1], s.dawn, ...s.pages.pos, ...s.tiles.flatMap(t => [...t.pos, t.size, t.yaw]), s.mark[0], s.gloss, s.silk.on, climb, ...s.book.pos, ...lifts];
@@ -263,7 +266,7 @@ async function start() {
 
   // ---- moving between places
   function go(route, instant) {
-    const from = app.route; app.route = route; app.answer = null; answer(null, true); hover = -1;
+    const from = app.route; app.route = route; app.answer = null; answer(null, true); hover = held = -1;
     $$('[data-route]', $('main')).forEach(s => { s.hidden = s.dataset.route !== route; });
     body.dataset.route = root.dataset.route = route; document.title = heads[route].title; $('link[rel=canonical]').href = heads[route].canonical; $('meta[name=description]').content = heads[route].about;
     $$('#menu a, header > a').forEach(a => { if (routeOf(a.href) === route) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -274,17 +277,17 @@ async function start() {
     dawnAt = route !== 'lumen' ? dawnAt : dawnAt ? -1e9 : performance.now() + (instant || !cur ? 500 : 1900); // once a visit
     if (instant || !cur) { flight = null; app.focus = !!instant && from !== route; return; }
     if (calm.matches) { cur = null; }
-    else { const object = { expenses: 'book', aura: 'moon', lumen: 'prism' }[route]; flight = { place: between(from, route), from: cur, at: performance.now(), time: object ? 2500 : 1900, dive: from === 'home' && object ? .66 : .12, object: object || 'moon', home: from === 'home' }; }
+    else { const object = { expenses: 'book', aura: 'moon', lumen: 'prism' }[route]; flight = { place: between(from, route), from: { ...cur, lampPower: shownPower ?? cur.lampPower }, at: performance.now(), time: object ? 2500 : 1900, dive: from === 'home' && object ? .66 : .12, object: object || 'moon', home: from === 'home' }; }
     app.focus = route !== 'home';
     if (route === 'home') objects[['expenses', 'aura', 'lumen'].indexOf(from)]?.focus({ preventScroll: true, focusVisible: false });
   }
   const follow = () => { // the first seconds can pass before the other tables are ready: hold the chosen icon up until they are
-    const to = read(); if (to === app.route) { hover = -1; body.classList.remove('waiting'); return; }
+    const to = read(); if (to === app.route) { if (held >= 0) hover = held = -1; body.classList.remove('waiting'); return; }
     const flies = engine.has(between(app.route, to));
     if (flies || app.route !== 'home' && engine.has(to)) { body.classList.remove('waiting'); if (!flies) cur = null; return go(to, !flies); }
-    hover = ['expenses', 'aura', 'lumen'].indexOf(to); body.classList.add('waiting');
+    held = ['expenses', 'aura', 'lumen'].indexOf(to); body.classList.add('waiting'); begin(app.route === 'home' ? between('home', to) : to);
   };
-  const visit = route => { history.pushState(null, '', addressOf(route)); follow(); };
+  const visit = route => { history[body.classList.contains('waiting') ? 'replaceState' : 'pushState'](null, '', addressOf(route)); follow(); };
   addEventListener('popstate', follow); addEventListener('hashchange', () => { legacy(); follow(); }); history.scrollRestoration = 'manual';
   addEventListener('click', event => { // links between places move across the table; everything else is an ordinary link
     const a = event.target.closest?.('a[href]'), to = a && !a.target && !a.hash && routeOf(a.href); if (!to || app.plain || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -366,8 +369,23 @@ async function start() {
   $$('[data-colour]').forEach(b => b.addEventListener('click', () => answer(b.dataset.colour)));
 
   layout(); drawShares(); go(read(), true); requestAnimationFrame(step);
-  const ready = names => Promise.all(names.map(name => (['aura', 'all'].includes(name) ? hung : Promise.resolve(true)).then(ok => ok && engine.ready(name)).then(ok => { if (!ok) return app.plain || engine.has(name) || plain(); settled = []; follow(); })));
-  // behind the first view, what a visitor is likeliest to open next
-  setTimeout(() => ready(['studio', 'aura', 'expenses', 'lumen']).then(() => ready(['home', 'all'])).then(() => { warmed = true; slow = []; scale = sharpness(); engine.resize(W, H, scale); settled = []; }), 250); // preparing the other pages slows this one for a while, so its sharpness is judged again afterwards
-  window.table = { app, get scenes() { return scenes; }, get ready() { return ['home', 'studio', 'expenses', 'aura', 'lumen', 'all'].map(engine.has); }, get state() { return cur; }, get scale() { return scale; }, get idle() { return idle; }, engine };
+  // ---- behind the first view the other places are prepared, whatever a visitor reaches for first. Leaving or reloading has to wait for what is being prepared, so nothing is started that nobody may need.
+  const begun = new Set([read()]), lanes = 3; let busy = 0;
+  function begin(name) {
+    if (app.plain || begun.has(name) || engine.has(name)) return; begun.add(name); busy++; warmed = false;
+    (['aura', 'all'].includes(name) ? hung : Promise.resolve(true)).then(ok => ok && engine.ready(name)).then(ok => {
+      busy--; if (!ok) { if (!app.plain && !engine.has(name)) plain(); return; }
+      settled = []; follow(); tend();
+      if (!busy) { warmed = true; slow = []; scale = sharpness(); engine.resize(W, H, scale); settled = []; } // preparing slows this page for a while, so its sharpness is judged again afterwards
+    });
+  }
+  const likely = () => app.route === 'home' ? ['lumen', 'expenses', 'aura', 'studio', 'home'] : app.route === 'studio' ? ['expenses', 'aura', 'lumen', 'home', 'all'] : ['home', 'lumen', 'expenses', 'aura', 'studio', 'all']; // on Home the longest to prepare goes first, in the studio the order of its story; only a journey from one app to another needs them all together
+  function tend() {
+    if (held >= 0 || flight) return; // someone is waiting for one place, or on the way there
+    for (const name of likely()) if (busy < lanes) begin(name);
+  }
+  const reach = event => { const a = event.target.closest?.('a[href]'), to = a && !a.target && routeOf(a.href); if (to && to !== app.route) begin(app.route === 'home' || engine.has(to) ? between(app.route, to) : to); };
+  for (const type of ['pointerover', 'pointerdown', 'focusin']) addEventListener(type, reach, { passive: true });
+  setInterval(() => { if (!document.hidden && !root.classList.contains('booting') && performance.now() - began > 1100) tend(); }, 400);
+  window.table = { app, get scenes() { return scenes; }, get ready() { return likely().map(engine.has); }, get state() { return cur; }, get scale() { return scale; }, get idle() { return idle; }, engine };
 }

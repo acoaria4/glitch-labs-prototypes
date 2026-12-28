@@ -628,9 +628,9 @@ vec3 trace(vec3 o, vec3 d){
 #else
 vec3 trace(vec3 o, vec3 d){
   vec3 result = vec3(0.);
-  for (int ch = 0; ch < 3; ch++) {
+  for (int ch = 0; ch < (HAS_PRISM ? 3 : 1); ch++) {
     vec3 ro = o, rd = d, thr = vec3(1.), col = vec3(0.); bool inside = false, glass = false;
-    for (int b = 0; b < (HAS_PRISM ? 8 : 4); b++) {
+    for (int b = 0; b < (HAS_PRISM ? 8 : HAS_COIN ? 4 : 1); b++) { // only glass and the coin pass light on
       Hit h = Hit(1e4, 0, vec3(0., 1., 0.), vec2(0.));
       hitPrism(ro, rd, inside, h);
       if (!inside) { hitMoon(ro, rd, h); hitCoin(ro, rd, h); hitTiles(ro, rd, h); hitBook(ro, rd, h); hitPages(ro, rd, h); hitTable(ro, rd, h); col += thr * lampGlow(ro, rd, h.t); }

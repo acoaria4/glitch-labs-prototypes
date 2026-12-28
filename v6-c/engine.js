@@ -217,7 +217,7 @@ export async function createEngine(canvas, { moon, risen, icons, satin, tall = f
   }
   const [first] = await Promise.all([prepare([programFor(place), blend, down, finish]), pictures]);
   if (!first) return null;
-  const [pFirst, pBlend, pDown, pFinish] = first, places = { [place]: pFirst };
+  const [pFirst, pBlend, pDown, pFinish] = first, places = { [place]: pFirst }; let used = pFirst;
   const quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
@@ -283,7 +283,9 @@ export async function createEngine(canvas, { moon, risen, icons, satin, tall = f
     resize(w, h, k = scale) { k = Math.min(k, maxScale); if (w === width && h === height && k === scale && targets) return; width = w; height = h; scale = k; allocate(); },
     print, hang, drape, // lay another photograph of the cloth, when the window turns from wide to tall
     render(s, moving, name, drifting, cut) { // cut: with reduced motion a view changes at once, so nothing of the last one is kept
-      const pScene = name === 'studio' && places.all || places[name] || places.all; if (!pScene) return; // the studio's story passes every object, but opens without them
+      // The studio's story passes every object, one at a time: until the program that holds them all is ready, each is drawn by its own app's.
+      const away = o => Math.hypot(o.pos[0] - s.target[0], o.pos[2] - s.target[2]), near = name === 'studio' && !places.all && [['expenses', s.coin], ['aura', s.moon], ['lumen', s.prism]].sort((a, b) => away(a[1]) - away(b[1]))[0][0];
+      const pScene = name === 'studio' && (places.all || places[near]) || places[name] || places.all || used; used = pScene; // a place not yet ready is drawn for a moment by the program that brought the visitor there
       if (!targets || gl.isContextLost()) return;
       still = moving ? 0 : drifting ? Math.min(still + 1, 6) : still + 1; frame++;
       const hue = moving ? .5 : (frame * 5 % 8 + .5) / 8; // each frame looks through the glass in slightly different colours, so its fringes blend like real ones

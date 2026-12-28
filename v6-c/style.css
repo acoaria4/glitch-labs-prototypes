@@ -181,3 +181,6 @@ html.opening:not(.live) .objects { position: absolute; left: 0; right: 0; bottom
 html.opening:not(.live) .objects a { min-height: 3rem; } html.opening:not(.live) .objects b { font-size: calc(1.3rem * var(--swell)); line-height: 1; text-decoration: none; } html.opening:not(.live) .objects a:hover b { text-decoration: underline; text-underline-offset: .25em; }
 .risen.live .home .objects { animation: none; } .risen .objects b { transform-origin: 0 0; } .risen .objects em { animation: arrive .6s .7s both; } .risen.live #table { transition: opacity .42s .42s; } /* the logo crosses bare satin; the icons come up behind it */
 @media (prefers-reduced-motion: reduce) { .lamp i::before, .lamp i.lit::before { animation: none !important; } .risen .objects em { animation: none; } }
+/* An icon chosen before its page is ready waits in the lamplight; everything else on the cloth steps back. */
+.live .home :is(h1, .objects span, .velvett) { transition: opacity .7s; } .waiting.waiting .home :is(h1, .objects a:not(.on) span) { opacity: .28; } .waiting.waiting .home .velvett { opacity: .28; animation: none; } .waiting.waiting .home h1 { animation: none; }
+.tall.live .objects li:nth-child(2) b::after { content: none; }

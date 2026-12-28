@@ -42,7 +42,7 @@ Open the [version directory](http://127.0.0.1:8089/). No build step or package i
 
 | Version | Direction | Status |
 | --- | --- | --- |
-| [v1](v1/) | Studio site before v5 | Complete, restorable copy of the production release from 1 December 2026 |
+| [v1](v1/) | Studio site before v5 | Complete copy of the production release from 1 December 2026, hidden from search engines |
 | [v2](v2/README.md) | Everyday, considered — cinematic studio | Existing interactive prototype, moved intact from its former `v1/` location |
 | [v3](v3/README.md) | Portal, Signal, Orbit, and Nocturne / Folio / Chroma studies | Six direction tabs, nineteen current styles; eight earlier logo treatments under Drafts |
 | [v4](v4/README.md) | The app collection | Local hero preview for Expenses, AURA, and Lumen |
@@ -87,6 +87,8 @@ The checker validates local HTML/CSS resources, heading counts, unique IDs, frag
 ## Restore the pre-v5 studio
 
 On 2 December 2026, `v1/` was refreshed from the [deployed studio commit](https://github.com/acoaria4/gLitCh-Labs-Releases/commit/b0e57723d71e81771d4894719053e35730292c97). All 153 tracked files are preserved, including the 22 visitor pages, assets, Google ownership file, `CNAME`, `.nojekyll`, editable content, and build scripts. The 109 files in the studio's public release matched the live domain byte for byte. The [backup manifest](docs/v1-migration.json) records the source commit, Git tree, and file hashes.
+
+On 28 December 2026, the 37 HTML pages and fragments in `v1/` gained a `noindex,nofollow` tag, so search engines do not mistake this copy for the live site. Never publish the `v1/` folder itself: restore from the original Git tree, as below, which does not have the tag.
 
 To create a ZIP containing the original release at its root, run this in the prototypes repository:
 

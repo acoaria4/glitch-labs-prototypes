@@ -69,6 +69,9 @@ for proof in proofs:
 fragments = ROOT / 'v1' / 'content'
 pages = {p.resolve(): Page(p) for p in files if p.suffix == '.html' and p not in proofs and not p.is_relative_to(fragments)}
 checked = 0
+# These are previews. Search engines must not mistake them for theglitchlabs.com.
+visible = [p.relative_to(ROOT).as_posix() for p in files if p.suffix == '.html' and p not in proofs and not re.search(r'<meta name="robots" content="noindex,nofollow">', p.read_text(encoding='utf-8'))]
+assert not visible, f'Preview pages without noindex: {visible}'
 
 
 def check_url(path, url, navigation=False, canonical=False, base=None):

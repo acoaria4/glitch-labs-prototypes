@@ -55,7 +55,7 @@ const sunk = t => ({ ...t, pos: [t.pos[0], -t.size * 1.6, t.pos[2]] });
 const BRASS = [1, .60, .27];
 const AWAY = 17, HALO = [[.80, .37, .12], [.78, .49, .24], [1, .02, .30]];
 
-// room: how much of a phone's screen each closing section leaves free above its heading. The object is sized and placed to sit there.
+// room: how much of a phone's screen each closing section leaves free above its heading. The object is sized and placed to sit there. room.home: where the opening's icons may stand, from top to bottom.
 export function compose(aspect, height, room = {}) {
   const small = height < 640, narrow = Math.min(1, .56 / aspect); // small phones, and titles held to a phone's proportion on tablets
   const tall = aspect < .82, short = !tall && aspect > 1.95, pick = (wide, narrow) => tall ? narrow : wide;
@@ -142,8 +142,14 @@ export function compose(aspect, height, room = {}) {
   // On a phone they step down the page, each with its name beside it.
   const size = pick(.71, .66), step = min(.46 * 1.45, aspect) / .46, laid = (x, z, yaw, i) => ({ pos: [x, size * .10, z], size, yaw, tip: PI / 2, halo: HALO[i], shine: 0 });
   const places = pick([laid(-2.5, .10, .15, 0), laid(0, -.13, -.07, 1), laid(2.5, .06, .12, 2)], [laid(-1.02 * step, -1.72, .13, 0), laid(1.02 * step, 0, -.08, 1), laid(-1.02 * step, 1.72, .10, 2)]);
+  const over = { ...camera([0, 0, 0], pick(max(short ? 9 : 9.6, 6.42 / (.5735 * aspect * .72)), max(14.1, 3.72 / (.5735 * aspect))) * 2.33, 1.27, 14), shift: [0, pick(short ? .06 : .10, -.02)] };
+  if (tall && room.home) { // a phone's browser bars hide part of the page: the icons share the space that is really left between the line under the logo and Velvett
+    const [top, bottom] = room.home, box = r => toScreen(over, [0, r * .10, r * 1.15], aspect)[1] - toScreen(over, [0, r * .10, -r * 1.15], aspect)[1], full = box(size), row = min(full, (bottom - top) / 4.02), k = row / full;
+    const pitch = (toScreen(over, [0, 0, 1.72], aspect)[1] - toScreen(over, [0, 0, 0], aspect)[1]) * k, first = top + (bottom - top - 2 * pitch - row) * .44 + row / 2;
+    places.forEach((t, i) => { t.size *= k; t.pos[1] *= k; t.pos[2] = rayAt(over, .5, first + pitch * i, aspect, t.pos[1])[2]; });
+  }
   const home = put({
-    ...camera([0, 0, 0], pick(max(short ? 9 : 9.6, 6.42 / (.5735 * aspect * .72)), max(14.1, 3.72 / (.5735 * aspect))) * 2.33, 1.27, 14), shift: [0, pick(short ? .06 : .10, -.02)], sky: [.172, .170, .172], ambient: [.140, .137, .136],
+    ...over, sky: [.172, .170, .172], ambient: [.140, .137, .136],
     lamp: [-12, 9.6, -8.6], lampPower: 700, lampColor: [1, .95, .89], lampSize: 1.7, lampGlow: 0, mark: [0, 1.5, 2.3], reach: [-6, 6, -5, 5], follow: .16,
     coin: { pos: offL(.92), mirror: 0 }, moon: { pos: offR(1.05) }, prism: { pos: offR(0), gain: 0 }, tiles: [...places, sunk(base.tiles[3])],
   });

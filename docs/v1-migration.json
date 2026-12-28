@@ -3,7 +3,7 @@
   "source_head": "b0e57723d71e81771d4894719053e35730292c97",
   "source_tree": "ea57cea7769aa03de22f10124c72136be2b2b44e",
   "date": "2026-12-02",
-  "note": "Complete tracked tree of the studio release served by GitHub Pages. All files retain the original Git blob bytes and paths under v1/.",
+  "note": "Complete tracked tree of the studio release served by GitHub Pages, with its paths under v1/. The HTML pages and fragments carry an added robots tag; every other file retains its original Git blob bytes. source_tree holds the untouched release.",
   "files": [
     {
       "source": ".cursor/user-rule-templates/README.md",
@@ -128,8 +128,8 @@
       "source": "about.html",
       "target": "v1/about.html",
       "source_sha256": "4da5c8240306cd50a62b343492e4e9fd09f18b9655d308db1dd4eca1211c0883",
-      "target_sha256": "4da5c8240306cd50a62b343492e4e9fd09f18b9655d308db1dd4eca1211c0883",
-      "adaptation": null
+      "target_sha256": "52a636a1a82bdb67a119ba4dc4ef29631bfa076a78366c1046d68e4fb2873a6b",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "assets/aura-glitchlabs.webp",
@@ -646,155 +646,155 @@
       "source": "aura/data-controls.html",
       "target": "v1/aura/data-controls.html",
       "source_sha256": "4e7b728e013b91bc8c674ec1a36586db57f90a72202b70fd0bd55996057f054c",
-      "target_sha256": "4e7b728e013b91bc8c674ec1a36586db57f90a72202b70fd0bd55996057f054c",
-      "adaptation": null
+      "target_sha256": "1271ecf89f8e601a666d1c48854a4d79faf64107d37e546b7b415cf093a00c0c",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "aura/get/index.html",
       "target": "v1/aura/get/index.html",
       "source_sha256": "e4fd3baeb45ffe4d65ad09e94eecb67234094abb3130526c67f4646b705891c8",
-      "target_sha256": "e4fd3baeb45ffe4d65ad09e94eecb67234094abb3130526c67f4646b705891c8",
-      "adaptation": null
+      "target_sha256": "da18798867169ecd59f2710f158308f79c7a638bdca0738c4795f2885d255c35",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "aura/index.html",
       "target": "v1/aura/index.html",
       "source_sha256": "3f17add2d9ac96142bce90c4d98d4cf6be2b802d1f23eecdd22810c39eb1e137",
-      "target_sha256": "3f17add2d9ac96142bce90c4d98d4cf6be2b802d1f23eecdd22810c39eb1e137",
-      "adaptation": null
+      "target_sha256": "92a0f322d36329b07538a668cc0cbb0c406ccd6323facd281c6ad712cce3036f",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "aura/privacy.html",
       "target": "v1/aura/privacy.html",
       "source_sha256": "faeee91be98a53212b68f0f6e919d0c04f898492ce20016c0507608b28c2eb41",
-      "target_sha256": "faeee91be98a53212b68f0f6e919d0c04f898492ce20016c0507608b28c2eb41",
-      "adaptation": null
+      "target_sha256": "63dbb3222d4627aeabc18ac0d899ba827fb026fc4464e38c3f0ab1838634c7ae",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "aura/support.html",
       "target": "v1/aura/support.html",
       "source_sha256": "95c2258125a9f151b649c1a64f2ee269e304e4207c9e9eedfcb127a4066c82e0",
-      "target_sha256": "95c2258125a9f151b649c1a64f2ee269e304e4207c9e9eedfcb127a4066c82e0",
-      "adaptation": null
+      "target_sha256": "00a954b44277bc05c7767e877c4c33cf19e0e21f4661c6396040dfa9c4ebff50",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "aura/terms.html",
       "target": "v1/aura/terms.html",
       "source_sha256": "1db6ca8605d06607f32b08d6566792cbf4a1c7840c7ecc18bbe7d65b86e36ba7",
-      "target_sha256": "1db6ca8605d06607f32b08d6566792cbf4a1c7840c7ecc18bbe7d65b86e36ba7",
-      "adaptation": null
+      "target_sha256": "4d38af80c46a6e7d58c39e74feda961e25329dbb58d7f68270f444b93640a66f",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "contact.html",
       "target": "v1/contact.html",
       "source_sha256": "4438c78e8ba283297c7ca96f8c56c3c5f473bb5f0db2a4bb440104f511eefdf7",
-      "target_sha256": "4438c78e8ba283297c7ca96f8c56c3c5f473bb5f0db2a4bb440104f511eefdf7",
-      "adaptation": null
+      "target_sha256": "0b6c8cc61f8ebb92f40587b93625c9e3c86e7bcc7a10520ed4006bdef66a4510",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "content/aura/data-controls.html",
       "target": "v1/content/aura/data-controls.html",
       "source_sha256": "9c50c3744693f447f4b2808d8b71ebab3d02324eaea85bd685ff0d919478085b",
-      "target_sha256": "9c50c3744693f447f4b2808d8b71ebab3d02324eaea85bd685ff0d919478085b",
-      "adaptation": null
+      "target_sha256": "ad052387bffa7dfd845d9c1861ab209a386bddfd3e3c5a582e772a3cf54e8d3a",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "content/aura/privacy.html",
       "target": "v1/content/aura/privacy.html",
       "source_sha256": "990a42feee398383cd9eff6ad48230309f279b52f5f1822f026c6dd6b727b242",
-      "target_sha256": "990a42feee398383cd9eff6ad48230309f279b52f5f1822f026c6dd6b727b242",
-      "adaptation": null
+      "target_sha256": "b185a6a6eaeda0aac7b79428d0d0bee02d30d53021d9b7a3c6466dd9df3a6f0f",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "content/aura/support.html",
       "target": "v1/content/aura/support.html",
       "source_sha256": "b429ee0a5265d3abb04736d0b0e46abb238c9e2026671bc8e40fabc959a22926",
-      "target_sha256": "b429ee0a5265d3abb04736d0b0e46abb238c9e2026671bc8e40fabc959a22926",
-      "adaptation": null
+      "target_sha256": "65098e6bdb009f243b84c206fba35d45c935be023ac80cbd92123c4fea036be3",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "content/aura/terms.html",
       "target": "v1/content/aura/terms.html",
       "source_sha256": "bf4a2ed9f02e22a0e4ac2cd44be7983f62bc28294c910f663df0981357a940e9",
-      "target_sha256": "bf4a2ed9f02e22a0e4ac2cd44be7983f62bc28294c910f663df0981357a940e9",
-      "adaptation": null
+      "target_sha256": "bb6098dd684d9915af95c6126c94829b49de832329b0991b908c020697af9f61",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "content/expenses/delete-account.html",
       "target": "v1/content/expenses/delete-account.html",
       "source_sha256": "f3bb0b9bc74b7b548772f97c029de1605f3dd613524b07ec66db1081422b4cfc",
-      "target_sha256": "f3bb0b9bc74b7b548772f97c029de1605f3dd613524b07ec66db1081422b4cfc",
-      "adaptation": null
+      "target_sha256": "98933c4051d6d77638946af49e5f6ce0ddd08d4483035dfed7fc14a9e7abc2cf",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "content/expenses/invite.html",
       "target": "v1/content/expenses/invite.html",
       "source_sha256": "48a886558dc81a2f4c349192073e4c1b5d10095445ed386384b99a8608ce5304",
-      "target_sha256": "48a886558dc81a2f4c349192073e4c1b5d10095445ed386384b99a8608ce5304",
-      "adaptation": null
+      "target_sha256": "33319cd015894ced640503aa7823e6b60c2ff7161bd29217aa1c98ce0a419768",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "content/expenses/privacy.html",
       "target": "v1/content/expenses/privacy.html",
       "source_sha256": "2a4ce41d0a5ed79ddd5fc06beb9bd773075fcaf817a5339d4386ac7b97caf58e",
-      "target_sha256": "2a4ce41d0a5ed79ddd5fc06beb9bd773075fcaf817a5339d4386ac7b97caf58e",
-      "adaptation": null
+      "target_sha256": "4a3b7eac3ed4414d1a6a5333de7f3041df11a9f4f9b149f6b7a93ddc9fd3e3fd",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "content/expenses/support.html",
       "target": "v1/content/expenses/support.html",
       "source_sha256": "26fddc0d8fd955b26b899eca57f448ebe8e67548d7091c1d3a36f4137fab6af0",
-      "target_sha256": "26fddc0d8fd955b26b899eca57f448ebe8e67548d7091c1d3a36f4137fab6af0",
-      "adaptation": null
+      "target_sha256": "9b1cc8be029f0db576cd4850e742f44d8dd4671bcec33daad9c7492dfd2c4825",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "content/lumen/data-controls.html",
       "target": "v1/content/lumen/data-controls.html",
       "source_sha256": "76ca15a786560dba75303d89d859e23d156d4c9462cd8de7eb7f915363864106",
-      "target_sha256": "76ca15a786560dba75303d89d859e23d156d4c9462cd8de7eb7f915363864106",
-      "adaptation": null
+      "target_sha256": "59e1a46e6ea5e4fe595f382809870e4092f97528e88a61ef95daeadaa26b2e73",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "content/lumen/delete-account.html",
       "target": "v1/content/lumen/delete-account.html",
       "source_sha256": "0bdf0cac36a14a59108299fe5c55ec92136ccbed372c231fb80be764ae212d0b",
-      "target_sha256": "0bdf0cac36a14a59108299fe5c55ec92136ccbed372c231fb80be764ae212d0b",
-      "adaptation": null
+      "target_sha256": "f56017fae37dcf1d6411ac5366cca487938598526e16f5662bee6d13ec915b3d",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "content/lumen/privacy.html",
       "target": "v1/content/lumen/privacy.html",
       "source_sha256": "0ba870b1ea191449cd6cbbf6a592699fcce065fcb32b7e81419de5e4884f4d98",
-      "target_sha256": "0ba870b1ea191449cd6cbbf6a592699fcce065fcb32b7e81419de5e4884f4d98",
-      "adaptation": null
+      "target_sha256": "a23fafc52863018b1d9658d89dd26865f44c6ba7126f2c026dfbca551f5155da",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "content/lumen/support.html",
       "target": "v1/content/lumen/support.html",
       "source_sha256": "4e2129d81268d4b8e5da2a2bd1a9f8726da2d0f0ad3a032e4194609aada4d701",
-      "target_sha256": "4e2129d81268d4b8e5da2a2bd1a9f8726da2d0f0ad3a032e4194609aada4d701",
-      "adaptation": null
+      "target_sha256": "e359b5413c9dd7ad1a305601a8a0b87004585bd496c767c1a8be57aa2534478d",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "content/lumen/terms.html",
       "target": "v1/content/lumen/terms.html",
       "source_sha256": "5f3b46fe1b74459c5c6a2039692025d519a27c68cc76de4d65850702480455eb",
-      "target_sha256": "5f3b46fe1b74459c5c6a2039692025d519a27c68cc76de4d65850702480455eb",
-      "adaptation": null
+      "target_sha256": "e4a839826721535792b77aded6e6080466504af8cf8be6dd6a5d8fe998bd35a8",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "content/studio/about.html",
       "target": "v1/content/studio/about.html",
       "source_sha256": "46d9d280f257f07382677d66be80ebe42cb39e3b9e372b1dfcc272fea31bf180",
-      "target_sha256": "46d9d280f257f07382677d66be80ebe42cb39e3b9e372b1dfcc272fea31bf180",
-      "adaptation": null
+      "target_sha256": "9b9fd02675c0462cdd9af60c6e4760cd538763b94720df7b778cea815e324217",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "content/studio/contact.html",
       "target": "v1/content/studio/contact.html",
       "source_sha256": "7d1b6351a8a2de51f747fade307f6987f7a4d56c7d4981f2e44169157dbe0df6",
-      "target_sha256": "7d1b6351a8a2de51f747fade307f6987f7a4d56c7d4981f2e44169157dbe0df6",
-      "adaptation": null
+      "target_sha256": "b54191249928b50220c6bcc6a9fd443b017e5eaf0c0b0e2da563bce72501596f",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "documents.css",
@@ -807,43 +807,43 @@
       "source": "expenses/delete-account.html",
       "target": "v1/expenses/delete-account.html",
       "source_sha256": "481eb86e7d38d793d63710ade7b069e1937b0646ee94b63385f97e5b82661c41",
-      "target_sha256": "481eb86e7d38d793d63710ade7b069e1937b0646ee94b63385f97e5b82661c41",
-      "adaptation": null
+      "target_sha256": "49479b2d5062968e186e804bb3fed4f3ac035987eb9a1518995eb399951cac11",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "expenses/get/index.html",
       "target": "v1/expenses/get/index.html",
       "source_sha256": "03fda65070653767a5f76384a6dfa0d74bf6d66bc2b2ca96877d601c2b5adba5",
-      "target_sha256": "03fda65070653767a5f76384a6dfa0d74bf6d66bc2b2ca96877d601c2b5adba5",
-      "adaptation": null
+      "target_sha256": "9a7d5bd8208ce375e8105efb04a4e609d9e10a059b935a7e80dffbde7f1d6027",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "expenses/index.html",
       "target": "v1/expenses/index.html",
       "source_sha256": "689fe288b5bdefe9d7b4bed33ab6aedce2a9609fbaf1b053e9603bcc573110b2",
-      "target_sha256": "689fe288b5bdefe9d7b4bed33ab6aedce2a9609fbaf1b053e9603bcc573110b2",
-      "adaptation": null
+      "target_sha256": "c8cc9dceddb208ad081b2acda287b1b903509ef8f015fe1e4e18c19a5ae9321c",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "expenses/invite.html",
       "target": "v1/expenses/invite.html",
       "source_sha256": "acab1a505b9ac5fe29bfc46f1ccb2493dcdc171add2c931776c7f076c17321b2",
-      "target_sha256": "acab1a505b9ac5fe29bfc46f1ccb2493dcdc171add2c931776c7f076c17321b2",
-      "adaptation": null
+      "target_sha256": "c9fda731cc94a0df413852d3f5afe8afeeaad8cb1f7dc8204b453f60b1b7d934",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "expenses/privacy.html",
       "target": "v1/expenses/privacy.html",
       "source_sha256": "d1fe01a2e29311122a777ac872a7112f51a5abd7f5685a37fb4fa713909089d0",
-      "target_sha256": "d1fe01a2e29311122a777ac872a7112f51a5abd7f5685a37fb4fa713909089d0",
-      "adaptation": null
+      "target_sha256": "31c52b0b6a8b4fb4923f74b9795045357b24b3fce7fa16cb93fbc101913ebb70",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "expenses/support.html",
       "target": "v1/expenses/support.html",
       "source_sha256": "e851648fb49a01a7b692a5d6316a2f8c7b7bec23714a5213bb58c65ded06dbc3",
-      "target_sha256": "e851648fb49a01a7b692a5d6316a2f8c7b7bec23714a5213bb58c65ded06dbc3",
-      "adaptation": null
+      "target_sha256": "d5e98bfd438945800d44e884342298154d3ec637f256fba30d1fcdd6668e5783",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "fonts.css",
@@ -870,8 +870,8 @@
       "source": "index.html",
       "target": "v1/index.html",
       "source_sha256": "cdd6afb13052240fce3c7dba2e264e37c8b0b712120eb1a10d78f5afad4b8e5c",
-      "target_sha256": "cdd6afb13052240fce3c7dba2e264e37c8b0b712120eb1a10d78f5afad4b8e5c",
-      "adaptation": null
+      "target_sha256": "05910536ebb6f0fc49c150ebfbc273083ea00cadcc7faad488db0d4b62eaef42",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "invite.js",
@@ -884,50 +884,50 @@
       "source": "lumen/data-controls.html",
       "target": "v1/lumen/data-controls.html",
       "source_sha256": "e36f9ea44d1930c5e4e5cdd2e4e66c1b91e6ed5879c60777f914e1e9c12bc8c2",
-      "target_sha256": "e36f9ea44d1930c5e4e5cdd2e4e66c1b91e6ed5879c60777f914e1e9c12bc8c2",
-      "adaptation": null
+      "target_sha256": "4ad7a78e478a9c946b3399c70562d7cf02ba10e53b3f6335d86dc95a29e3cc42",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "lumen/delete-account.html",
       "target": "v1/lumen/delete-account.html",
       "source_sha256": "5b715eb59511f87ef58e4043de09ed479e18b0c807519d739a4d840e2946eb8a",
-      "target_sha256": "5b715eb59511f87ef58e4043de09ed479e18b0c807519d739a4d840e2946eb8a",
-      "adaptation": null
+      "target_sha256": "1c173ccee68828ec0580884ec4b57917fcab71b6d3b3bcc8a92b57198196a059",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "lumen/get/index.html",
       "target": "v1/lumen/get/index.html",
       "source_sha256": "3b3369977a7ade504bbb1b5d0c662c3502504bc0bef1521346c7c26e8f26c9d9",
-      "target_sha256": "3b3369977a7ade504bbb1b5d0c662c3502504bc0bef1521346c7c26e8f26c9d9",
-      "adaptation": null
+      "target_sha256": "4a52c2a3364289c119f9f7a6520681385dc95810bab273898b5eada23f14c7a1",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "lumen/index.html",
       "target": "v1/lumen/index.html",
       "source_sha256": "a4103e0318e8b7fd6ea144510b7dcc99351ebcc01b1a161044d814ff2d30655f",
-      "target_sha256": "a4103e0318e8b7fd6ea144510b7dcc99351ebcc01b1a161044d814ff2d30655f",
-      "adaptation": null
+      "target_sha256": "24a9fae799afe4b309d4fe9c0cbb037691c1dd9f17c116300cc8041c55e43d33",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "lumen/privacy.html",
       "target": "v1/lumen/privacy.html",
       "source_sha256": "912e3463185cf3c92f41a5b8d3008bdf8b2dd64d10f86d711785d81488e83b31",
-      "target_sha256": "912e3463185cf3c92f41a5b8d3008bdf8b2dd64d10f86d711785d81488e83b31",
-      "adaptation": null
+      "target_sha256": "360c6c495174ffec6a536984525aad4ad8d3ddb36e158921179f73e9d2b97067",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "lumen/support.html",
       "target": "v1/lumen/support.html",
       "source_sha256": "98c8dcaa22e770ca39ba183274a0b4a8b606d2191ee6cef05e692381b5698b8a",
-      "target_sha256": "98c8dcaa22e770ca39ba183274a0b4a8b606d2191ee6cef05e692381b5698b8a",
-      "adaptation": null
+      "target_sha256": "1790317074fc2511ae548444c228925a06b347e8dc5d8203ad61b6386c9b704b",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "lumen/terms.html",
       "target": "v1/lumen/terms.html",
       "source_sha256": "136d993fca6807d4819cc3a4ae12d35bb0a97db9c8553e3efe3b54eb8cec3cf5",
-      "target_sha256": "136d993fca6807d4819cc3a4ae12d35bb0a97db9c8553e3efe3b54eb8cec3cf5",
-      "adaptation": null
+      "target_sha256": "1412d6d6fcb4248be9a195ec8910f9ea870499617db2d227f2a46c2de80b85cb",
+      "adaptation": "Added a noindex,nofollow robots tag, so search engines do not mistake this copy for the live site."
     },
     {
       "source": "mobile.css",

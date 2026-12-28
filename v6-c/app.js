@@ -61,7 +61,7 @@ async function start() {
   let pointer = null, parked = null, lamp = [0, 3, 0], phase = 0, turn = 0, hover = -1, lifts = [0, 0, 0], gap = 1, sharesShown = app.shares, cutting = null, settled = [], look = [0, 0], sought = null, warmed = false, dawnAt = 0, waxed = 0, lampAt = 0;
 
   const chapterOf = route => $(`main > article[data-route=${route}]`);
-  const ruler = body.appendChild(Object.assign(document.createElement('i'), { ariaHidden: 'true' })); ruler.style.cssText = 'position:fixed;visibility:hidden;height:var(--short)'; // what is left of the screen while a phone's browser shows its bars
+  const ruler = body.appendChild(Object.assign(document.createElement('i'), { ariaHidden: 'true' })); ruler.style.cssText = 'position:fixed;visibility:hidden;width:100vw;height:var(--short)'; // what is left of the screen while a phone's browser shows its bars
   function layout() {
     const w = root.clientWidth, h = canvas.clientHeight || innerHeight;
     if (w < 40 || h < 40 || w === W && h === H) return; // a tab opened behind, or tools docking beside it, can leave the page without any size for a moment
@@ -80,6 +80,9 @@ async function start() {
     for (const id of Object.keys(plans)) {
       const article = chapterOf(id), more = $('.more', article), was = article.hidden; article.hidden = false;
       const tall = aspect < .82, top = $(tall ? 'h2' : 'dl', more).offsetTop / H; room[id] = top; more.classList.toggle('tight', top < (tall ? .22 : .42) || !tall && H < 480); if (id === 'lumen' || id === 'aura') room[id === 'aura' ? 'title' : 'words'] = $('.panel', article).offsetTop / H; article.hidden = was;
+    }
+    if (aspect < .82) { // Velvett stands at the foot of what is visible, the table is as tall as the page can ever be
+      const home = $('#home'), was = home.hidden; home.hidden = false; const line = $('h1', home), v = $('.velvett', home); room.home = [line.offsetTop + line.offsetHeight, v.offsetTop + min(0, ruler.offsetHeight - home.clientHeight)].map(y => y / H); home.hidden = was;
     }
     return room;
   }
@@ -205,7 +208,7 @@ async function start() {
     if (idle < 46 && (moving || !alive || time - drawn > 13)) { drawn = time; engine.render(s, moving, flight ? flight.place : app.route, alive, calm.matches); overlay(s, p, shown); } // 60 frames a second are plenty for a slow drift
     if ((moving || alive) && gapMs < 120) { slow.push(gapMs); if (slow.length > 36) { const mean = slow.sort((a, b) => a - b)[22]; slow = []; if (mean > (warmed ? 21 : 45) && scale > .42) { scale *= .82; engine.resize(W, H, scale); settled = []; } } }
     if (root.classList.contains('booting')) { // the first picture is ready: it fades in over the still one
-      const read = scrollY > H * .5, show = () => { root.classList.add('live'); root.classList.remove('booting'); };
+      const read = scrollY > H * .5, show = () => { root.classList.add('live'); root.classList.remove('booting'); if (app.route === 'home') { scenes = compose(aspect, H, spare()); cur = null; overlay(scenes.home, 0, []); } };
       if (app.route === 'home' && root.classList.contains('opening') && window.opening) { if (opening.arrive(show)) lampAt = time; } else { root.classList.remove('opening'); show(); }
       began = time; if (dawnAt > 0) dawnAt = time + 700; waxed = app.route === 'aura' && !calm.matches ? time + 500 : 0;
       scenes = compose(aspect, H, spare()); if (app.route !== 'home') { land(location.hash.slice(1)); if (read && !location.hash) scrollTo(0, marks().at(-1)[0]); } // someone already reading below stays there
@@ -330,6 +333,7 @@ async function start() {
   }, { passive: true });
   addEventListener('pointerdown', event => { if (event.pointerType !== 'mouse' && !event.target.closest('a, button, input')) pointer = [event.clientX / W, event.clientY / H]; }, { passive: true });
   addEventListener('resize', layout);
+  new ResizeObserver(() => { if (scenes && root.classList.contains('live')) { scenes = compose(aspect, H, spare()); settled = []; idle = 0; } }).observe(ruler); // the visible height can settle a moment after the resize itself
   objects.forEach((el, i) => {
     el.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') hover = i; }); el.addEventListener('pointerleave', () => { hover = -1; });
     el.addEventListener('focus', () => { if (el.matches(':focus-visible')) hover = i; }); el.addEventListener('blur', () => { hover = -1; });

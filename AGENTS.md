@@ -12,3 +12,17 @@
 - If the branch is behind and the working tree is clean, run `git pull --ff-only`. If it has diverged or has uncommitted changes, show the user and ask before combining anything.
 - Continue unfinished work on its existing branch. If more than one branch is unmerged, ask which to resume. Start new work from an up-to-date `main`.
 - Before finishing, tell the user about uncommitted or unpushed work. With their approval, commit it to the working branch and push with `git push -u origin HEAD`. Use a work-in-progress commit instead of a stash, which stays on one machine.
+
+# Commits and pull requests
+
+- Do not credit Claude or any other AI tool, here or in Releases. Leave out "Co-Authored-By" lines for it in commits and "Generated with" lines in pull requests, even when a tool's default asks for them.
+
+# v6-c art direction
+
+- **Home:** black satin, never brown. Light slides gently and subtly over still cloth. The cloth itself never bends, because that looks like water. Keep the page uncluttered, like Cartier's "Le Choeur des Pierres".
+- **Logo and icons:** a large studio logo with a small caption, on a dark area clear of bright folds. Big icons pressed into the cloth.
+- **Light and shadow:** one light source. Icons and folds are all shaded and shadowed away from it. No strong glow around objects and no extra glow under the pointer; check with the pointer moving, not only at rest.
+- **App pages:** each product keeps its own colours and may use its own fonts. Velvett's name wears the violet, lilac and petal pink of its own site, not gold foil.
+- **App icons:** they stand straight and belong with their name, beside it on phones and above it on desktop. They never lean or float.
+- **Closing section of every page:** one screen, reached in one scroll, with no link to the next app.
+- **Higgsfield:** quote the credits and get approval before generating anything.

@@ -24,6 +24,9 @@
   <meta name="twitter:image" content="https://theglitchlabs.com/assets/share/studio.jpg">
   <meta name="twitter:image:alt" content="The Expenses, AURA and Lumen icons on draped black satin. gLitCh Labs: Small by choice. Thoughtful by nature.">
   <link rel="icon" href="./assets/studio-favicon.ico">
+  <link rel="apple-touch-icon" href="./assets/touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
+  <script>addEventListener('error', ({ target: t }) => { try { const file = t.src || t.href; if ((t.tagName === 'SCRIPT' || t.rel === 'stylesheet') && navigator.onLine && sessionStorage.getItem('renewed') !== file) { sessionStorage.setItem('renewed', file); location.reload(); } } catch {} }, true); // a page kept from before a release asks for files that have gone: fetch it afresh, once</script>
   <link rel="preload" href="./assets/fonts/dm-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/cormorant-garamond-medium-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/first/studio.webp" as="image" media="(min-aspect-ratio: 82/100)">
@@ -33,7 +36,7 @@
   <link rel="modulepreload" href="./scenes.js">
   <link rel="modulepreload" href="./moon.js">
   <link rel="stylesheet" href="./style.css">
-  <script>{ const page = document.documentElement; page.classList.add('js', 'booting', 'live'); history.scrollRestoration = 'manual'; addEventListener('error', event => { if (page.classList.contains('booting') && !['IMG', 'LINK'].includes(event.target.tagName) && !/opening.js/.test(event.target.src)) page.classList.remove('booting', 'live', 'opening'); }, true); }</script>
+  <script>{ const page = document.documentElement; page.classList.add('js', 'booting', 'live'); history.scrollRestoration = 'manual'; addEventListener('error', event => { if (page.classList.contains('booting') && !['IMG', 'LINK'].includes(event.target.tagName) && !/opening./.test(event.target.src)) page.classList.remove('booting', 'live', 'opening'); }, true); }</script>
   <script defer src="./menu.js"></script>
   <script type="module" src="./app.js"></script>
 </head>

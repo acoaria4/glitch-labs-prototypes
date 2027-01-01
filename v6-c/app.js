@@ -4,7 +4,7 @@ import { elongation, lunarDay } from './moon.js';
 
 const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
 const root = document.documentElement, body = document.body, canvas = $('#table');
-const calm = matchMedia('(prefers-reduced-motion: reduce)'), coarse = matchMedia('(pointer: coarse)');
+const calm = matchMedia('(prefers-reduced-motion: reduce)'), coarse = matchMedia('(pointer: coarse)'), low = matchMedia('(max-height: 480px) and (min-aspect-ratio: 1/1)'); // low: a phone on its side
 const { PI, min, max, abs, exp, hypot, round } = Math, TAU = PI * 2;
 const clamp = (x, a = 0, b = 1) => min(b, max(a, x)), smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 const turnTo = (a, b, period) => a + ((b - a) % period + period * 1.5) % period - period / 2; // nearest equivalent angle
@@ -18,7 +18,8 @@ const plans = {
 };
 // Every place has an address of its own. The page it was opened on brings the others in, so moving between them never leaves the table.
 const base = new URL('./', import.meta.url), places = { home: '', expenses: 'expenses/', aura: 'aura/', lumen: 'lumen/', studio: 'about.html' }, routes = Object.keys(places);
-const addressOf = route => new URL(places[route], base).href, asset = name => new URL(`assets/${name}`, base).href;
+const published = {}; // the live build fills this in: the name each picture is published under
+const addressOf = route => new URL(places[route], base).href, asset = name => new URL(published[name] ?? `assets/${name}`, base).href;
 const routeOf = href => { const url = new URL(href, location.href); if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname)) return null; const tail = url.pathname.slice(base.pathname.length).replace(/index\.html$/, ''); return routes.find(r => places[r] === tail) ?? null; };
 const read = () => routeOf(location.href) || 'home';
 const legacy = () => { const r = location.hash.slice(1); if (routes.includes(r)) history.replaceState(null, '', addressOf(r)); }; // addresses from before each place had its own
@@ -41,7 +42,7 @@ async function gather() { // bring in the other places
   found.forEach(section => { section.hidden = true; $$('[data-mark]', section).forEach(el => el.removeAttribute('id')); $('main').append(section); });
 }
 
-const CRESCENT = 48; // degrees past new
+const CRESCENT = 48, GIBBOUS = 128; // degrees past new: the Moon AURA opens on, and the one above its closing words
 const between = (a, b) => a === b || a === 'home' ? b : b === 'home' ? a : 'all'; // which of the engine's programs a journey needs
 async function start() {
   let cloth = innerWidth / innerHeight < .82; const clothOf = tall => tall ? 'satin-tall' : 'satin'; // a phone's satin hangs lengthwise
@@ -58,27 +59,36 @@ async function start() {
   const note = $('.tonight'); $('span', note).textContent = `${now.phase.toLowerCase()}, ${now.lit}% of the disc`; note.hidden = false;
 
   let W = 0, H = 0, aspect = 1, scenes, cur, flight = null, last = performance.now(), began = last, scale = 0, slow = [], idle = 0, drawn = 0;
-  let pointer = null, parked = null, lamp = [0, 3, 0], phase = 0, turn = 0, hover = -1, lifts = [0, 0, 0], gap = 1, sharesShown = app.shares, cutting = null, settled = [], look = [0, 0], sought = null, warmed = false, dawnAt = 0, waxed = 0, lampAt = 0, held = -1, hold = 0, shownPower = null; // held: the icon waiting in the air for its page; hold: how far the light has gathered on it
+  let pointer = null, parked = null, lamp = [0, 3, 0], phase = 0, turn = 0, hover = -1, lifts = [0, 0, 0], gap = 1, sharesShown = app.shares, cutting = null, settled = [], look = [0, 0], sought = null, warmed = false, dawnAt = 0, waxed = 0, lampAt = 0, held = -1, hold = 0, shownPower = null, kept = 0; // held: the icon waiting in the air for its page; hold: how far the light has gathered on it; kept: how far through the story the last picture was
 
   const chapterOf = route => $(`main > article[data-route=${route}]`);
   const ruler = body.appendChild(Object.assign(document.createElement('i'), { ariaHidden: 'true' })); ruler.style.cssText = 'position:fixed;visibility:hidden;width:100vw;height:var(--short)'; // what is left of the screen while a phone's browser shows its bars
   function layout() {
     const w = root.clientWidth, h = canvas.clientHeight || innerHeight;
     if (w < 40 || h < 40 || w === W && h === H) return; // a tab opened behind, or tools docking beside it, can leave the page without any size for a moment
-    W = w; H = h; aspect = W / H; root.classList.toggle('tall', aspect < .82);
+    const was = H && h !== H && kept; W = w; H = h; aspect = W / H; root.classList.toggle('tall', aspect < .82);
     if (aspect < .82 !== cloth) { const tall = cloth = !cloth, image = Object.assign(new Image(), { src: asset(clothOf(tall) + '.webp') }); image.decode().then(() => { if (cloth === tall && !app.plain) { engine.drape(image); settled = []; } }); engine.print(tall); }
     scale = scale ? min(scale, sharpness()) : sharpness(); engine.resize(W, H, scale); settled = []; idle = 0; // a new size always needs a new picture
-    for (const [id, plan] of Object.entries(plans)) {
-      const article = chapterOf(id); article.style.setProperty('--length', plan.length); article.style.setProperty('--x', W * (cloth ? .055 : .065) + 'px');
-      const at = { studio: [.36, .43], expenses: [.34, .50], lumen: [.38, .52], aura: [.33, H < 600 ? .42 : H < 700 ? .48 : .51] }[id][+cloth];
-      $$('.panel', article).slice(1).forEach((p, i) => p.style.setProperty('--y', H * (id === 'expenses' && !cloth && i ? .36 : at) + 'px')); // the first panel stands where the style sheet puts it, so it never moves as the table arrives
-    }
-    scenes = compose(aspect, H, spare());
+    for (const [id, plan] of Object.entries(plans)) chapterOf(id).style.setProperty('--length', plan.length);
+    scenes = compose(aspect, H, spare()); if (was) stay(was);
+  }
+  function stay(p) { // the story keeps its place when a phone is turned or a window changes its shape
+    const { length, scrub } = plans[app.route], last = p > length + .5; glide = null;
+    scrollTo({ top: last ? marks().at(-1)[0] : (scrub && p > scrub[0] && p < scrub[1] ? p : round(p)) * H, behavior: 'instant' }); before = scrollY;
+  }
+  // Where the words of each later step begin, as a share of the height. A step whose words would run past what is visible starts higher instead. (The first panel stands where the style sheet puts it, so it never moves as the table arrives.)
+  function stand(id, article) {
+    const at = { studio: [.36, .43], expenses: [.34, .50], lumen: [.38, .52], aura: [.33, H < 600 ? .42 : H < 700 ? .48 : .51] }[id][+cloth], highest = 74 + (cloth ? .17 * H : 0);
+    return min(...$$('.panel', article).slice(1).map((p, i) => {
+      const said = $('#answer', p); let taller = 0;
+      if (said) { const twin = said.cloneNode(); twin.removeAttribute('id'); twin.removeAttribute('aria-live'); twin.textContent = longest; twin.style.cssText = `position:absolute;visibility:hidden;width:${said.offsetWidth}px`; said.after(twin); taller = max(0, twin.offsetHeight - said.offsetHeight); twin.remove(); } // leave room for the longest answer
+      const y = max(highest, min(H * (id === 'expenses' && !cloth && i ? .36 : at), ruler.offsetHeight - p.offsetHeight - taller - 16)); p.style.setProperty('--y', y + 'px'); return y;
+    })) / H;
   }
   function spare() { // the space each closing section leaves for its object; where there is hardly any, the section gets a plain ground instead
-    const room = {}; if (!root.classList.contains('live')) return room;
+    const room = { edge: parseFloat(getComputedStyle($('header')).paddingLeft) / W, low: low.matches }; if (!root.classList.contains('live')) return room; // edge: the one line everything on the left keeps to
     for (const id of Object.keys(plans)) {
-      const article = chapterOf(id), more = $('.more', article), was = article.hidden; article.hidden = false;
+      const article = chapterOf(id), more = $('.more', article), was = article.hidden; article.hidden = false; room[id + 'Step'] = stand(id, article);
       const tall = aspect < .82, top = $(tall ? 'h2' : 'dl', more).offsetTop / H; room[id] = top; more.classList.toggle('tight', top < (tall ? .22 : .42) || !tall && H < 480); if (id === 'lumen' || id === 'aura') room[id === 'aura' ? 'title' : 'words'] = $('.panel', article).offsetTop / H; article.hidden = was;
     }
     if (aspect < .82) { // Velvett stands at the foot of what is visible, the table is as tall as the page can ever be
@@ -103,10 +113,8 @@ async function start() {
 
   function lunar(p) { // elongation in degrees, following the scroll
     if (sought && abs(scrollY - sought[1]) < 1) return sought[0]; // a day chosen on the slider is exact, whatever a pixel of scrolling is worth
-    const [a, b] = plans.aura.scrub, start = tonight > 180 ? tonight - 360 : tonight;
-    if (p < a) return start * (1 - smooth(.1, a, p));
-    if (p <= b) return (p - a) / (b - a) * 360;
-    return 360 + 128 * smooth(plans.aura.length, plans.aura.length + .8, p);
+    const [a, b] = plans.aura.scrub; if (p < a) return turnTo(0, tonight, 360) * (1 - smooth(.1, a, p)); // from tonight's Moon the short way to the new Moon
+    return p <= b ? (p - a) / (b - a) * 360 : 360 + GIBBOUS * smooth(plans.aura.length, plans.aura.length + .8, p); // a whole month, from one new Moon to the next
   }
 
   function step(time) {
@@ -114,7 +122,7 @@ async function start() {
     requestAnimationFrame(step);
     const gapMs = time - last; last = time; if (document.hidden) return; if (!scenes) { layout(); if (!scenes) return; }
     if (root.classList.contains('booting')) began = time; // the lamp starts from where the still picture has it
-    const dt = clamp(gapMs / 1000, 0, .05), p = progress(), ease = rate => calm.matches ? 1 : 1 - exp(-dt * rate);
+    const dt = clamp(gapMs / 1000, 0, .05), p = kept = progress(), ease = rate => calm.matches ? 1 : 1 - exp(-dt * rate);
     let goal = wanted(p);
     const alive = !calm.matches && (app.route === 'home' || app.route === 'lumen' && p < .9); // the satin and the beam never quite hold still
 
@@ -183,10 +191,11 @@ async function start() {
     // ---- the Moon
     let degrees = app.route === 'aura' ? lunar(p) : phase; // opened directly, AURA begins with the crescent in its still picture, and the month runs on to tonight
     if (app.route === 'aura' && !calm.matches && (waxed || root.classList.contains('booting'))) { const k = waxed ? smooth(0, 1, (time - waxed) / 2400) : 0; if (k < 1 && p < .1) degrees = phase = mix(CRESCENT, tonight, k); else { waxed = 0; phase = turnTo(degrees, phase, 360); } }
-    phase += (degrees - phase) * ease(12);
+    phase += (turnTo(phase, degrees, 360) - phase) * ease(12); // the short way round, so choosing another day never spins it through a month
     s.moon.phase = phase * PI / 180; const lit = (1 - Math.cos(s.moon.phase)) / 2;
     s.moon.glow = cur.moon.glow * (.05 + 1.75 * lit ** .8);
-    const e = degrees < 0 && degrees > -.05 ? 0 : ((degrees % 360) + 360) % 360, shown = lunarDay(degrees > 359.5 && degrees < 361 ? 359.99 : Math.abs(degrees - 180) < .02 ? 179.99 : e); // the exact full Moon closes Purnima
+    const e = degrees < 0 && degrees > -.05 ? 0 : ((degrees % 360) + 360) % 360, shown = lunarDay(degrees > 359.5 && degrees < 361 ? 359.99 : abs(degrees - 180) < .02 ? 179.99 : e); // the exact full Moon closes Purnima, and the month's end closes Amavasya
+    shown.at = clamp(degrees, 0, 360); shown.tonight = abs(e - tonight) < .6;
     s.dial = [cur.dial[0], cur.dial[1], shown.day - 1, 0];
 
     // ---- the prism finds the light
@@ -235,8 +244,8 @@ async function start() {
       $$('span', shares).forEach((el, i) => { const a = (i + .5) / sharesShown * TAU, r = s.coin.r + .17 + (scenes.tall ? .24 : .30), [x, y] = toScreen(s, [s.coin.pos[0] + Math.cos(a) * r, 0, s.coin.pos[2] + Math.sin(a) * r], aspect); put(el, clamp(x * W, 34, W - 34), y * H); });
     }
     if (app.route === 'aura') {
-      $('#tithi').textContent = shown.name; $('#phase').textContent = `${shown.phase}, ${shown.lit}% lit`; $('#day').textContent = shown.day;
-      const [a, b] = plans.aura.scrub, v = round(clamp((p - a) / (b - a)) * 360); if (document.activeElement !== slider || !slider.matches(':active')) slider.value = v;
+      $('#tithi').textContent = shown.name; $('#phase').textContent = `${shown.phase}, ${shown.lit}% lit${shown.tonight ? ' tonight' : ''}`; $('#day').textContent = shown.day;
+      if (document.activeElement !== slider || !slider.matches(':active')) slider.value = round(shown.at);
       slider.setAttribute('aria-valuetext', `Lunar day ${shown.day}, ${shown.name}, ${shown.phase}`);
     }
     if (app.route === 'lumen') {
@@ -355,17 +364,17 @@ async function start() {
   slider.addEventListener('input', () => seek(+slider.value)); $('#tonight').addEventListener('click', () => seek(tonight));
   // ---- the optics question
   const replies = {
-    red: () => `Yes. Glass slows red light the least, so it turns the least. ${angles()}`,
-    green: () => `Green sits in the middle. Glass slows red light the least, so red turns the least. ${angles()}`,
-    violet: () => `Violet turns the most. Glass slows red light the least, so red turns the least. ${angles()}`,
-  };
+    red: 'Yes. Glass slows red light the least, so it turns the least.',
+    green: 'Green sits in the middle. Glass slows red light the least, so red turns the least.',
+    violet: 'Violet turns the most. Glass slows red light the least, so red turns the least.',
+  }, measured = (red, violet) => `On this table, red turns ${red}° and violet ${violet}°. We used stronger glass than your lab has, to spread the colours out.`, longest = `${replies.green} ${measured(35, 48)}`;
   function angles() {
     const b = traceBeams(lamp, { ...cur.prism, turn }), x = b.exits.find(e => e.out[0] && e.out[17]); if (!x) return '';
     const bend = d => round(Math.acos(clamp(b.dir[0] * d[0] + b.dir[1] * d[1], -1, 1)) * 180 / PI);
-    return `On this table, red turns ${bend(x.out[0].d)}° and violet ${bend(x.out[17].d)}°. We used stronger glass than your lab has, to spread the colours out.`;
+    return measured(bend(x.out[0].d), bend(x.out[17].d));
   }
   const prompt = $('#answer').textContent;
-  function answer(colour, quiet) { app.answer = colour; $$('[data-colour]').forEach(b => b.setAttribute('aria-pressed', b.dataset.colour === colour)); $('#answer').textContent = colour ? replies[colour]() : prompt; }
+  function answer(colour, quiet) { app.answer = colour; $$('[data-colour]').forEach(b => b.setAttribute('aria-pressed', b.dataset.colour === colour)); $('#answer').textContent = colour ? `${replies[colour]} ${angles()}` : prompt; }
   $$('[data-colour]').forEach(b => b.addEventListener('click', () => answer(b.dataset.colour)));
 
   layout(); drawShares(); go(read(), true); requestAnimationFrame(step);

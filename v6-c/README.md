@@ -10,7 +10,7 @@ The opening shows three app icons pressed into draped black satin, with the stud
 
 The studio page crosses the same table and stops at each app with the question behind it. The pointer is a lamp there, and it casts the studio’s 33 dots. Every page shares one header: Menu, the studio’s signature, and Studio.
 
-Help, policy, install, contact and wrong-address pages are quiet: the app’s object stands still above the words, in the app’s own colours and lettering. Their text comes unchanged from `scripts/v5-content`.
+Help, policy, install, contact and wrong-address pages are quiet: the app’s object stands still, and whole, beside or above the words, in the app’s own colours and lettering. Printed, a policy is black on white. An install page fits one screen at every size: upright, the object takes the height the words and links leave; wide, the sizes follow the window’s height. A reader’s larger text still scrolls. Their text comes unchanged from `scripts/v5-content`.
 
 ## Palettes and lettering
 
@@ -46,6 +46,7 @@ python -m http.server 8097 --bind 127.0.0.1 --protocol HTTP/1.1
 | `opening.js` | The home page's first moment. The page works without it. |
 | `shaders.js` | The renderer. Each page gets its own smaller version, so the first page opens quickly while the others get ready in the background. |
 | `moon.js` | Phase and lunar day from the date |
+| `site.webmanifest` | The name and icons a phone uses when someone adds the site to its home screen |
 
 ## Behaviour
 
@@ -54,7 +55,9 @@ python -m http.server 8097 --bind 127.0.0.1 --protocol HTTP/1.1
 - Away from the two moving scenes, rendering stops once the picture settles. Resolution drops on slower graphics hardware.
 - With reduced motion, scenes change without a flight and nothing drifts.
 - Without JavaScript or WebGL2, the page becomes a plain document with every app, store link, and policy link. The lunar dial and colour question are left out.
-- One scroll moves a story by one step, and one scroll back returns it. AURA’s lunar month is the exception: it follows the scroll. The app’s name stays in view at every step.
+- One scroll moves a story by one step, and one scroll back returns it. AURA’s lunar month is the exception: it follows the scroll, from one new moon to the next. The app’s name stays in view at every step. Turning a phone or resizing the window keeps the reader’s place.
+- The menu, the words and the closing section share one left edge, `--edge` in `style.css`; the live icons keep to it too. On monitors larger than about 1950 by 1100, words and buttons grow with the table.
+- On a short screen the words of a step start higher, and the object draws back until it is clear of them.
 - An app’s page and the studio’s page open at once with their words, buttons and a still picture of the scene from `assets/first`. The studio’s dots pulse until the live table fades in over the picture. In Lumen the beam then arrives, and in AURA the Moon runs on from a crescent to tonight.
 - Those pictures must match the live framing. After changing how an app’s opening is framed in `scenes.js`, retake them and check the sizes beside `--first` in `style.css`.
 - Home prepares the apps behind the first view, the slowest first, and whatever a visitor points at or touches before the rest. An icon chosen before its page is ready waits in the air under the lamp, then flies from there. The larger program for going straight from one app to another is prepared only once someone is inside an app, because leaving or reloading a page has to wait for anything still being prepared. Until then each chapter of the studio's story is drawn by the program of the app it is about.
@@ -69,7 +72,11 @@ The Moon’s phase uses the main terms from Jean Meeus’s *Astronomical Algorit
 
 ## Sources
 
-The Moon’s surface and relief come from NASA’s Lunar Reconnaissance Orbiter (LROC and LOLA), baked by `scripts/v6-c-bake-moon.py`. The icon tiles use the supplied icon sheet, with a relief and metal map baked by `scripts/v6-c-bake-icons.py`. The black satin on the home page is two images made with Higgsfield, one wide and one tall for phones, graded by `scripts/v6-c-bake-satin.py`. The still and share images are photographs of the live table. Cormorant Garamond, DM Sans, Manrope, and Outfit are self-hosted with their Open Font Licences in `assets/fonts/`.
+The Moon’s surface and relief come from NASA’s Lunar Reconnaissance Orbiter (LROC and LOLA), baked by `scripts/v6-c-bake-moon.py`. The icon tiles use the supplied icon sheet, with a relief and metal map baked by `scripts/v6-c-bake-icons.py`. The black satin on the home page is two images made with Higgsfield, one wide and one tall for phones, graded by `scripts/v6-c-bake-satin.py`. The still and share images are photographs of the live table. The phone icons are cut from the supplied studio icon in `v1/assets/glitchlabs.png`. Cormorant Garamond, DM Sans, Manrope, and Outfit are self-hosted with their Open Font Licences in `assets/fonts/`. The upright Cormorant is cut from `v5/assets/fonts/cormorant-garamond-medium.woff2` and keeps its full-height figures, for numbered headings.
+
+## Live build
+
+`node v6-c/build.mjs --stage-production` writes the live site to a new folder in `.cache`. There, every script, style sheet and picture has a mark made from its contents in its name, so nobody gets a new page with an old script after a release. A page kept from before a release fetches itself afresh, once. The share pictures, the favicon and the phone icons keep their names, because other sites and phones know them by name. Previews keep plain names throughout.
 
 ## Release checks
 

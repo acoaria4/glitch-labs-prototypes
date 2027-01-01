@@ -24,7 +24,7 @@ export const apps = {
     stores: [['android', 'Google Play', 'Invite only', 'https://play.google.com/apps/testing/com.glitchlabs.lumen'], ['ios', 'TestFlight', 'Beta', 'https://testflight.apple.com/join/hsANVXa9']],
     note: 'The Android beta is for invited testers. The iOS beta is open on TestFlight.',
     title: 'Ten questions, no timer', features: [['Daily Spark', 'Ten free questions a day, with every answer explained. No sign-in.'], ['Review your answers', 'Go back through a quiz and see which ideas you can explain yourself.'], ['Return to a chapter', 'With Lumen Pro, practise the available chapters for Grades 9–12.']],
-    links: [['Support', 'support'], ['Privacy', 'privacy'], ['Terms of use', 'terms'], ['Data controls', 'data-controls'], ['Delete account', 'delete-account']],
+    links: [['Support', 'support'], ['Privacy', 'privacy'], ['Terms of service', 'terms'], ['Data controls', 'data-controls'], ['Delete account', 'delete-account']],
     install: 'Google Play requires an invitation. Use the Google account we invited. On iPhone, join the beta through TestFlight.' },
 };
 const dots = `<svg class="mark" viewBox="-102 -102 204 204" aria-hidden="true">${MARK.map(([x, y, r]) => `<circle cx="${+(x * 100).toFixed(1)}" cy="${+(y * 100).toFixed(1)}" r="${+(r * 106).toFixed(1)}"/>`).join('')}</svg>`;
@@ -81,9 +81,12 @@ export function page({ path, place, title, description, main, live = false, head
   <meta name="twitter:image" content="${image}">
   <meta name="twitter:image:alt" content="${text(shares[share][0])}">
   <link rel="icon" href="${root}assets/studio-favicon.ico">
+  <link rel="apple-touch-icon" href="${root}assets/touch-icon.png">
+  <link rel="manifest" href="${root}site.webmanifest">
+  <script>addEventListener('error', ({ target: t }) => { try { const file = t.src || t.href; if ((t.tagName === 'SCRIPT' || t.rel === 'stylesheet') && navigator.onLine && sessionStorage.getItem('renewed') !== file) { sessionStorage.setItem('renewed', file); location.reload(); } } catch {} }, true); // a page kept from before a release asks for files that have gone: fetch it afresh, once</script>
   <link rel="preload" href="${root}assets/fonts/dm-sans-regular.woff2" as="font" type="font/woff2" crossorigin>${live ? first(root, place) : ''}
   <link rel="stylesheet" href="${root}style.css">${live ? '' : `\n  <link rel="stylesheet" href="${root}pages.css">`}
-  <script>${live ? `{ const page = document.documentElement; page.classList.add('js', 'booting'${place === 'home' ? '' : ", 'live'"}); history.scrollRestoration = 'manual';${place === 'home' ? " { let seen; try { seen = sessionStorage.getItem('opened') && performance.getEntriesByType('navigation')[0]?.type !== 'reload'; } catch {} if (!seen && !location.hash) page.classList.add('opening'); }" : ''} addEventListener('error', event => { if (page.classList.contains('booting') && !['IMG', 'LINK'].includes(event.target.tagName) && !/opening\.js/.test(event.target.src)) page.classList.remove('booting', 'live', 'opening'); }, true); }` : `document.documentElement.classList.add('js')`}</script>
+  <script>${live ? `{ const page = document.documentElement; page.classList.add('js', 'booting'${place === 'home' ? '' : ", 'live'"}); history.scrollRestoration = 'manual';${place === 'home' ? " { let seen; try { seen = sessionStorage.getItem('opened') && performance.getEntriesByType('navigation')[0]?.type !== 'reload'; } catch {} if (!seen && !location.hash) page.classList.add('opening'); }" : ''} addEventListener('error', event => { if (page.classList.contains('booting') && !['IMG', 'LINK'].includes(event.target.tagName) && !/opening\./.test(event.target.src)) page.classList.remove('booting', 'live', 'opening'); }, true); }` : `document.documentElement.classList.add('js')`}</script>
   ${place === 'home' ? `<script defer src="${root}opening.js"></script>\n  ` : ''}<script defer src="${root}menu.js"></script>${live ? `\n  <script type="module" src="${root}app.js"></script>` : ''}${head.replaceAll('@root/', root)}
 </head>
 <body data-route="${place}">

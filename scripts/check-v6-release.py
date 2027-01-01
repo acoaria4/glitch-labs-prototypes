@@ -6,7 +6,10 @@ python scripts/check-v6-release.py --reference v1
 python scripts/check-v6-release.py --production --root .cache/v6-rehearsal-XXXXXX --reference v1
 """
 import argparse
+import hashlib
 import importlib.util
+import json
+import re
 from pathlib import Path
 from xml.etree import ElementTree
 
@@ -15,6 +18,50 @@ spec = importlib.util.spec_from_file_location('release', REPO / 'scripts' / 'che
 release = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(release)
 require = release.require
+
+LASTING = re.compile(r'assets/(share/|studio-favicon\.ico$|touch-icon\.png$|icon-\w+\.png$)')  # known by name elsewhere
+
+
+def check_phone_icons(root):
+    manifest = json.loads((root / 'site.webmanifest').read_text(encoding='utf-8'))
+    require(manifest['name'] == 'gLitCh Labs' and manifest['icons'], 'site.webmanifest: name or icons')
+    for name in ['assets/touch-icon.png', *(icon['src'] for icon in manifest['icons'])]:
+        require((root / name).is_file(), f'{name}: missing phone icon')
+
+
+def check_app_facts(pages):
+    for app in release.RESOURCES:
+        page = pages[f'{app}/index.html']
+        facts = [node for node in page.structured_data if node.get('@type') == 'MobileApplication']
+        require(len(facts) == 1, f'{app}: one set of app details for search engines')
+        require(facts[0]['url'] == page.canonical and facts[0]['description'] == page.meta['description']
+                and set(facts[0]['installUrl']) == page.stores(), f'{app}: app details differ from the page')
+
+
+def check_published_names(root, pages):
+    """Every script, style sheet and picture on the live site is named after its contents, and is really there."""
+    sources = [root / path for path in pages]
+    seen = set()
+    while sources:
+        source = sources.pop()
+        text = source.read_text(encoding='utf-8')
+        found = re.findall(r'''["'(]((?:\.{0,2}/)*(?:assets/[\w./-]+|[\w.-]+\.(?:js|css)))["')]''', text)
+        for name in found:
+            # Scripts name pictures from the top folder, where the scripts and style sheets also live.
+            target = (root / name.lstrip('/') if name.startswith('/') else source.parent / name).resolve()
+            require(target.is_file() and target.is_relative_to(root), f'{source.relative_to(root)}: missing {name}')
+            path = target.relative_to(root).as_posix()
+            if path in seen:
+                continue
+            seen.add(path)
+            if not LASTING.match(path):
+                require(re.search(r'\.[0-9a-f]{10}\.\w+$', path), f'{source.relative_to(root)}: {path} has no mark')
+                if path.startswith('assets/') or path.endswith('.css'):
+                    mark = hashlib.sha256(target.read_bytes()).hexdigest()[:10]
+                    require(f'.{mark}.' in path, f'{path}: the mark does not match the contents')
+            if path.endswith(('.js', '.css')):
+                sources.append(target)
+    require(any(path.startswith('app.') for path in seen) and any('satin-tall.' in path for path in seen), 'Live site: no table')
 
 
 def main():
@@ -31,8 +78,11 @@ def main():
         release.check_metadata(page, path, release.PRODUCTION, args.production, root)
         require(page.velvett_links and all(classes == {'velvett'} for classes in page.velvett_links), f'{path}: Velvett link')
     release.check_studio_identity(pages['index.html'])
+    check_phone_icons(root)
+    check_app_facts(pages)
     if args.production:
         release.check_sitemap(root, pages)
+        check_published_names(root, pages)
     for path in release.DOCUMENTS:
         require(pages[path].article_text and 'content' in pages[path].ids, f'{path}: public article')
         require(release.RETIRED_TRACKERS.keys().isdisjoint(pages[path].links), f'{path}: retired issue tracker')

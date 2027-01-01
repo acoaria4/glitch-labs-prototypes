@@ -11,14 +11,16 @@
 [data-route=expenses] { --table: #150e09; --ink: #f8efe2; --quiet: #e2cfb6; --solid: #e6c398; --on-solid: #1b120a; --rule: #e6c39852; --body: Manrope, system-ui, sans-serif; }
 [data-route=aura] { --table: #150a10; --ink: #f7efe4; --quiet: #e2d0cd; --solid: #f3ece1; --on-solid: #2c1420; --rule: #e7bb8557; }
 [data-route=lumen] { --table: #12060c; --ink: #fbf1f5; --quiet: #e3ccd7; --solid: #d3125a; --on-solid: #fff; --rule: #f3c4d83d; --body: Manrope, system-ui, sans-serif; }
-[data-route=expenses], [data-type=expenses] { --display: Manrope, system-ui, sans-serif; --slant: normal; --weight: 600; --track: -.05em; --swell: .92; --dot: #d99a5b; }
+[data-route=expenses], [data-type=expenses] { --display: Manrope, system-ui, sans-serif; --slant: normal; --weight: 600; --track: -.04em; --swell: .92; --dot: #d99a5b; }
 [data-route=aura], [data-type=aura] { --display: 'Cormorant Garamond', Georgia, serif; --slant: normal; --weight: 500; --track: -.02em; --swell: 1.16; --dot: #dfae62; }
 [data-route=lumen], [data-type=lumen] { --display: Outfit, system-ui, sans-serif; --slant: normal; --weight: 500; --track: -.035em; --swell: .98; --dot: #ff3d86; }
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--table); -webkit-text-size-adjust: 100%; scrollbar-gutter: auto; }
+@media (min-aspect-ratio: 82/100) { html { font-size: max(100%, min(.82vw, 1.46vh)); } } /* past about 1950 by 1100, words and buttons grow with the table, so a large monitor shows the same page and not a small one in a wide room */
 body { margin: 0; color: var(--ink); background: var(--table); font: 500 1.0625rem/1.55 var(--body); -webkit-font-smoothing: antialiased; transition: color .7s, background-color .9s; }
 h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; } ul { list-style: none; }
-h1, h2, h3, dt, [data-type]:is(b, span) { font-family: var(--display); font-style: var(--slant); font-weight: var(--weight); line-height: 1.04; letter-spacing: var(--track); text-wrap: balance; }
+dt, h3, .sign span, .belongs span, .objects b, .help li span, .apps span span { --loose: .45; word-spacing: .05em; }
+h1, h2, h3, dt, [data-type]:is(b, span) { font-family: var(--display); font-style: var(--slant); font-weight: var(--weight); line-height: 1.04; letter-spacing: calc(var(--track) * var(--loose, 1)); text-wrap: balance; }
 a { color: inherit; } strong { font-weight: 600; } button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; border-radius: 2px; } [tabindex='-1']:focus { outline: 0; }
 .skip { position: fixed; z-index: 9; left: 1rem; top: -5rem; padding: .7rem 1rem; background: var(--solid); color: var(--on-solid); } .skip:focus { top: 1rem; }
@@ -29,17 +31,19 @@ a { color: inherit; } strong { font-weight: 600; } button { font: inherit; color
 :root { --short: 100vh; --short: 100svh; --full: 100vh; --full: 100lvh; }
 .live:not(.opened) body:not([data-route=home])::before { content: ''; position: fixed; inset: 0 0 auto; height: var(--full); background: var(--first) var(--at, 50% 0) / auto var(--size, 100%) no-repeat; -webkit-mask: var(--fade, none); mask: var(--fade, none); }
 [data-route=expenses] { --first: url(assets/first/expenses.webp); --at: 71.5% 0; } [data-route=aura] { --first: url(assets/first/aura.webp); --at: 70% 0; } [data-route=lumen] { --first: url(assets/first/lumen.webp); --at: 68% 0; } [data-route=studio] { --first: url(assets/first/studio.webp); --at: 73% 0; }
-.chapter { --length: 0; --x: 6.5vw; } #expenses { --top: 45; } #aura { --top: 45; } #lumen { --top: 47; } #studio { --top: 36; }
+.chapter { --length: 0; --x: var(--edge); } #expenses { --top: 45; } #aura { --top: 45; } #lumen { --top: 47; } #studio { --top: 36; }
 .panel:first-child { --y: calc(var(--top) * var(--full) / 100); }
 @media (max-aspect-ratio: 8199/10000) {
-  .chapter { --x: 5.5vw; } .panel:first-child { --y: min(calc(var(--top) * var(--full) / 100), calc(var(--short) - var(--needs))); } /* --needs: how much height the words take, so a phone's own bars never cover a button */
-  #expenses { --top: 56; --needs: 15.6rem; } #aura { --top: 57.5; --needs: 17rem; } #studio { --top: 43; --needs: 16rem; } #lumen { --top: 68; --needs: var(--foot); } :root { --foot: 11.8rem; } @media (max-width: 22.4rem) { :root { --foot: 14rem; } } /* Lumen's two buttons stand one above the other on the narrowest phones */
-  @media (max-height: 640px) { #aura { --needs: 19.4rem; } }
-  [data-route=aura] { /* on the shortest screens the Moon stands further off, just as moonHero has it in scenes.js: --tiny is the full height there, and nothing elsewhere */
-    --tiny: clamp(0px, (640px - var(--full)) * 999, var(--full));
+  .panel:first-child { --y: min(calc(var(--top) * var(--full) / 100), calc(var(--short) - var(--needs))); } /* --needs: how much height the words take, so a phone's own bars never cover a button */
+  #expenses { --top: 56; --needs: 15.6rem; } #aura { --top: 57.5; --needs: var(--lines); } #studio { --top: 43; --needs: 16rem; } #lumen { --top: 68; --needs: var(--foot); } :root { --foot: 12.2rem; --lines: 16.2rem; } @media (max-width: 22.4rem) { :root { --foot: 14.4rem; } } /* Lumen's two buttons stand one above the other on the narrowest phones */
+  @media (max-width: 24.3rem) { :root { --lines: 17.6rem; } } @media (max-width: 20.6rem) { :root { --lines: 21.3rem; } } /* --lines: how tall AURA's opening words are, from the name down */
+  @media (max-height: 640px) { :root { --lines: 14.4rem; } } @media (max-height: 640px) and (max-width: 24.3rem) { :root { --lines: 15.8rem; } } @media (max-height: 640px) and (max-width: 20.6rem) { :root { --lines: 19rem; } }
+  [data-route=aura] { /* the Moon and its dial draw back until the name is clear of them, just as moonHero has it in scenes.js. --tiny is the full height when they do, and nothing otherwise: only then does the picture need its edges softened */
+    --words: min(calc(57.5 * var(--full) / 100), calc(var(--short) - var(--lines))); --drawn: min(var(--full), calc((var(--words) - 8px - .105 * var(--full)) / .46));
+    --tiny: clamp(0px, (var(--full) - 2px - var(--drawn)) * 999, var(--full));
     --fade: linear-gradient(transparent calc(.05 * var(--tiny)), #000 calc(.12 * var(--tiny)), #000 calc(var(--full) - .4 * var(--tiny)), transparent calc(var(--full) - .22 * var(--tiny)));
   }
-  [data-route=expenses] { --first: url(assets/first/expenses-tall.webp); --at: 50% 0; } [data-route=aura] { --first: url(assets/first/aura-tall.webp); --size: calc(var(--full) - .265 * var(--tiny)); --at: 50% calc(.0487 * var(--tiny)); } [data-route=studio] { --first: url(assets/first/studio-tall.webp); --at: 50% 0; } 
+  [data-route=expenses] { --first: url(assets/first/expenses-tall.webp); --at: 50% 0; } [data-route=aura] { --first: url(assets/first/aura-tall.webp); --size: var(--drawn); --at: 50% calc(.105 * (var(--full) - var(--drawn))); } [data-route=studio] { --first: url(assets/first/studio-tall.webp); --at: 50% 0; }
   [data-route=lumen] { /* here the glass and book grow to fill the space above the words, just as fit() has them do in scenes.js */
     --words: min(calc(68 * var(--full) / 100), calc(var(--short) - var(--foot))); --group: min(calc(var(--words) - 104px), 122.24vw);
     --first: url(assets/first/lumen-tall.webp); --size: calc(var(--group) / .3); --at: 50% calc(var(--words) / 2 + 32px - var(--group));
@@ -54,8 +58,8 @@ header > * { flex: 1; } header > .aside { text-align: right; } header button, he
 header button { pointer-events: auto; display: flex; align-items: center; gap: .7rem; min-height: 2.75rem; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; }
 #open-menu i { width: 1.35rem; height: 7px; border-block: 1px solid; transition: height .3s cubic-bezier(.2, .8, .2, 1); } #open-menu:hover i { height: 3px; }
 header > .aside { line-height: 2.75rem; } header > .aside[aria-current], header > .aside:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .4em; }
-header > .brand { flex: none; } .brand { display: flex; align-items: center; gap: .46em; min-height: 3rem; font-size: 1.3rem; transition: font-size .9s cubic-bezier(.3, .7, .2, 1); } .mark { width: 1.92em; height: 1.92em; fill: currentColor; flex: none; }
-[data-route=home] .brand { font-size: clamp(1.45rem, min(2.75vw, 5vh), 3.2rem); } /* the opening belongs to the studio, so its signature is written large */
+header > .brand { flex: none; } .brand { display: flex; align-items: center; gap: .46em; min-height: 3rem; font-size: 1.3rem; transition: font-size .9s cubic-bezier(.3, .7, .2, 1); } .mark { width: 1.92em; height: 1.92em; fill: currentColor; flex: none; } @media (max-width: 19rem) { header .mark { display: none; } }
+[data-route=home] { --brand: clamp(1.45rem, min(2.75vw, 5vh), 3.2rem); } [data-route=home] .brand { font-size: var(--brand); } /* the opening belongs to the studio, so its signature is written large */
 .brand span { display: grid; gap: .14em; font: 400 1em/1 'DM Sans', sans-serif; letter-spacing: .05em; } .brand small { display: flex; align-items: center; gap: .5em; font-size: .433em; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; } .brand small::before, .brand small::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: .6; } .brand small::after { margin-left: -.24em; }
 .brand circle { transition: r .3s cubic-bezier(.2, .8, .2, 1); } .brand:hover circle { r: 8; }
 .icon { display: block; object-fit: contain; }
@@ -95,7 +99,7 @@ h1 i, [data-type] i { font-style: normal; color: var(--dot); } .live :is(#expens
 .live [data-route]:is(section, article) { padding: 0; border: 0; } .live [data-route][hidden] { display: none; }
 .live .home { touch-action: none; position: fixed; inset: 0; overflow: hidden; }
 .home h1 { font-size: clamp(1.05rem, min(2.35vw, 4.2vh), 2.6rem); line-height: 1.1; letter-spacing: -.012em; font-style: normal; text-align: center; white-space: nowrap; } .home h1 i { color: #e3c59b; font-style: italic; }
-.live .home h1 { position: absolute; left: 0; right: 0; top: calc(max(1.1rem, env(safe-area-inset-top)) + max(3rem, clamp(1.45rem, min(2.75vw, 5vh), 3.2rem) * 1.92) + clamp(.4rem, 1.8vh, 1.3rem)); pointer-events: none; }
+.live .home h1 { position: absolute; left: 0; right: 0; top: calc(max(1.1rem, env(safe-area-inset-top)) + max(3rem, var(--brand) * 1.92) + clamp(.4rem, 1.8vh, 1.3rem)); pointer-events: none; }
 .live .objects a { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .live .objects a:focus-visible { outline-offset: 6px; border-radius: 22%; }
 .live .objects span { position: absolute; left: 50%; top: calc(100% + clamp(.2rem, 1.1vh, .9rem)); display: grid; justify-items: center; gap: .3rem; translate: -50% 0; text-align: center; white-space: nowrap; }
@@ -116,8 +120,8 @@ h1 i, [data-type] i { font-style: normal; color: var(--dot); } .live :is(#expens
 .stepper output { min-width: 6.2rem; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
 .shares span, .rays span { position: absolute; left: 0; top: 0; translate: -50% -50%; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; opacity: 0; transition: opacity .3s; } .shares.on span, .rays.on span { opacity: 1; }
 .shares span { display: grid; justify-items: center; line-height: 1.15; font-size: 1.25rem; } .shares small { font-size: .8125rem; font-weight: 500; }
-.reading { display: grid; gap: .1rem; font-size: 1rem; color: var(--quiet); } .reading strong { font: 500 2.5rem/1.05 var(--display); color: var(--ink); }
-.slider { display: grid; gap: .3rem; font-size: .9375rem; } .slider output { display: inline-block; min-width: 1.4em; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.reading { display: grid; gap: .1rem; font-size: 1rem; color: var(--quiet); } .reading strong { font: 500 clamp(1.9rem, 9.4vw, 2.5rem)/1.05 var(--display); color: var(--ink); }
+.slider { display: grid; gap: .3rem; font-size: .9375rem; } .slider input { position: relative; z-index: 1; } .slider output { display: inline-block; min-width: 1.4em; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
 input[type=range] { appearance: none; width: 100%; height: 2.75rem; margin: 0; background: linear-gradient(var(--rule), var(--rule)) center / 100% 2px no-repeat; cursor: grab; } input[type=range]:active { cursor: grabbing; }
 input[type=range]::-webkit-slider-thumb { appearance: none; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #ffd9a3; box-shadow: 0 0 18px #ffb65c99; } input[type=range]::-moz-range-thumb { width: 1.5rem; height: 1.5rem; border: 0; border-radius: 50%; background: #ffd9a3; box-shadow: 0 0 18px #ffb65c99; }
 .quiet { justify-self: start; min-height: 2.75rem; padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; cursor: pointer; }
@@ -131,11 +135,11 @@ input[type=range]::-webkit-slider-thumb { appearance: none; width: 1.5rem; heigh
 .more footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2rem; padding-top: .5rem; border-top: 1px solid var(--rule); font-size: .9375rem; }
 .more footer nav { display: flex; flex-wrap: wrap; gap: 0 1.4rem; } .more footer a { padding: .65rem 0; text-underline-offset: .3em; text-decoration-thickness: 1px; }
 .live .more > * { opacity: 0; translate: 0 1.6rem; transition: opacity .7s, translate .9s cubic-bezier(.2, .8, .2, 1); } .live .more.here > * { opacity: 1; translate: 0 0; } .live .more.here > :nth-child(2) { transition-delay: .09s; } .live .more.here > :nth-child(3) { transition-delay: .18s; } .live .more.here > :nth-child(n + 4) { transition-delay: .27s; }
-.more.tight { z-index: 0; } .live .more.tight::before { content: ''; position: absolute; z-index: -1; inset: -7rem 0 0; background: linear-gradient(transparent, var(--table) 7rem); }
+.more.tight { z-index: 0; } .live .more.tight::before { content: ''; position: absolute; z-index: -1; inset: -7rem 0 0; background: linear-gradient(transparent, var(--table) 7rem); opacity: 0; pointer-events: none; transition: opacity .5s; } .live .more.tight.here::before { opacity: 1; } /* it reaches up over the last step, so it waits until that step's words have gone and never takes a tap from them */
 .letters { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem clamp(1.5rem, 3.4vw, 3.5rem); }
 .letter { display: grid; gap: .45rem; justify-items: start; align-content: start; max-width: 34rem; } .letter h3 { font-size: calc(1.6rem * var(--swell)); } .letter p { color: var(--quiet); } .mail, .open { min-height: 2.75rem; display: inline-flex; align-items: center; font-weight: 600; text-underline-offset: .3em; text-decoration-thickness: 1px; }
 .live .panel > .icon, .live .objects .icon { display: none; } /* on the table, the icons are solid */
-@media (max-aspect-ratio: 8199/10000) { /* on a phone AURA's and Lumen's icons stand beside their names; named() in scenes.js puts the solid ones in the same place */
+@media (max-aspect-ratio: 8199/10000), (max-height: 480px) and (min-aspect-ratio: 1/1) { /* on a phone AURA's and Lumen's icons stand beside their names; named() in scenes.js puts the solid ones in the same place */
   .live #lumen-name { padding-left: 1.2em; } .live #aura-name { padding-left: 1.12em; }
   .live:not(.opened) :is(#aura, #lumen) .panel:first-child > .icon { display: block; position: absolute; left: 0; top: 0; width: var(--one); height: var(--one); margin: 0; --one: clamp(3.6rem, min(9.4vw, 17vh), 11rem); border-radius: 22%; }
   .live:not(.opened) #aura .panel:first-child > .icon { --one: calc(.9 * clamp(4rem, min(10.8vw, 20vh), 12.6rem)); top: calc(-.05 * var(--one) / .9); }
@@ -145,17 +149,19 @@ input[type=range]::-webkit-slider-thumb { appearance: none; width: 1.5rem; heigh
 
 
 @media (max-aspect-ratio: 82/100) {
-  body { font-size: 1rem; } header { padding-inline: 1.35rem; } .brand { font-size: 1.15rem; } [data-route=home] .brand { font-size: clamp(1.1rem, 6vw, 2.4rem); }
+  body { font-size: 1rem; } .brand { font-size: 1.15rem; } [data-route=home] { --brand: clamp(1.1rem, 6vw, 2.4rem); }
   .home h1 { font-size: clamp(1.05rem, 5.5vw, 2.4rem); }
   .stores { gap: .5rem; } .stores a { gap: .45rem; padding: .3rem .8rem .3rem .7rem; font-size: .9375rem; } .stores small { margin-left: .1rem; }
   .live .panel { width: calc(100vw - 2 * var(--x)); gap: .9rem; } .lead { font-size: 1.0625rem; }
-  .more { grid-template-columns: minmax(0, 1fr); } :is(.more, #lumen) .stores { gap: .45rem; } :is(.more, #lumen) .stores a { gap: .4rem; padding-inline: .65rem; } :is(.more, #lumen) .stores small { font-size: .75rem; margin-left: 0; } .more footer { justify-content: start; gap: 0 1.4rem; } .more footer nav { display: contents; }
+  .live #tonight { position: absolute; right: 0; bottom: 2.45rem; } /* on a phone it shares a line with the day it changes, and the slider below keeps the whole of its own height */
+  .more { grid-template-columns: minmax(0, 1fr); } :is(.more, #lumen, #aura) .stores { gap: .45rem; } :is(.more, #lumen, #aura) .stores a { gap: .4rem; padding-inline: .65rem; } :is(.more, #lumen, #aura) .stores small { font-size: .75rem; margin-left: 0; } .more footer { justify-content: start; gap: 0 1.4rem; } .more footer nav { display: contents; }
   .more dl, .letters { grid-template-columns: 1fr; gap: .8rem; } .letters { gap: 1.2rem; } .more dl div { gap: .1rem; padding-top: .65rem; } .more :is(dd, .letter p) { font-size: .9375rem; line-height: 1.4; } .more dt { font-size: calc(1.2rem * var(--swell)); } .more h2 { font-size: calc(clamp(1.9rem, 8.4vw, 3.4rem) * var(--swell)); } .more { gap: clamp(.8rem, 2vh, 1.6rem); }
 }
-@media (max-height: 640px) and (max-aspect-ratio: 82/100) { .live .panel { gap: .6rem; } .lead { font-size: 1rem; line-height: 1.4; } .stores a { min-height: 2.75rem; } }
-@media (max-width: 22rem) { .stores a { padding-inline: .75rem; } }
-@media (max-width: 24rem) { :is(.more, #lumen) .stores a { padding-inline: .5rem; gap: .3rem; font-size: .875rem; } :is(.more, #lumen) .stores small { font-size: .71875rem; } }
-@media (max-height: 480px) and (min-aspect-ratio: 1/1) { .live .panel { gap: .6rem; } .sign { font-size: 1.2rem; } .sign .icon { width: 1.5rem; height: 1.5rem; } .more { padding-top: 4.4rem; padding-bottom: .3rem; gap: .7rem; } .more h2 { font-size: calc(1.7rem * var(--swell)); } .more dt { font-size: calc(1.1rem * var(--swell)); } .more :is(dd, .letter p) { font-size: .875rem; line-height: 1.4; } .more dl div { gap: .15rem; padding-top: .55rem; } .letter { gap: .1rem; } .letter h3 { font-size: calc(1.2rem * var(--swell)); } .more .get p { font-size: .875rem; } .more footer { padding-top: 0; } .live .panel { gap: .55rem; } .slider { gap: 0; } .live .panel .quiet { position: absolute; right: 0; top: 0; } .live .panel .cue { display: none; } .lead { font-size: 1rem; } .stores a { min-height: 2.75rem; } .live .home > .velvett { flex-direction: row; bottom: .5rem; } .live .objects span { top: calc(100% + .1rem); gap: .1rem; } .live .objects em { font-size: .8125rem; } #menu[open] nav { grid-template-columns: auto auto; gap: 1rem 3rem; } }
+@media (max-height: 640px) and (max-aspect-ratio: 82/100) { .live .panel { gap: .6rem; } .lead { font-size: 1rem; line-height: 1.4; } .stores a, .choices button { min-height: 2.75rem; } #answer { font-size: .9375rem; line-height: 1.4; } }
+@media (max-width: 22rem) { .stores a { padding-inline: .75rem; } .live :is(.slider, #tonight) { font-size: .875rem; } }
+@media (max-width: 24rem) { :is(.more, #lumen, #aura) .stores a { padding-inline: .5rem; gap: .3rem; font-size: .875rem; } :is(.more, #lumen, #aura) .stores small { font-size: .71875rem; } }
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) { .live .panel { gap: .6rem; } .sign { font-size: 1.2rem; } .sign .icon { width: 1.5rem; height: 1.5rem; } .more { padding-top: 4.4rem; padding-bottom: .3rem; gap: .7rem; } .more h2 { font-size: calc(1.7rem * var(--swell)); } .more dt { font-size: calc(1.1rem * var(--swell)); } .more :is(dd, .letter p) { font-size: .875rem; line-height: 1.4; } .more dl div { gap: .15rem; padding-top: .55rem; } .letter { gap: .1rem; } .letter h3 { font-size: calc(1.2rem * var(--swell)); } .more .get p { font-size: .875rem; } .more footer { padding-top: 0; } .live .panel { gap: .55rem; } .slider { gap: 0; } .live #tonight { position: absolute; right: 0; bottom: 2.2rem; } .live .panel .cue { display: none; } .live #lumen .cast { max-width: none; } .live #aura .panel:has(.slider) { width: min(21rem, 47vw); } #answer { font-size: .9375rem; line-height: 1.45; } .lead { font-size: 1rem; } .stores a { min-height: 2.75rem; } .live .home > .velvett { flex-direction: row; bottom: .5rem; } .live .objects span { top: calc(100% + .1rem); gap: .1rem; } .live .objects em { font-size: .8125rem; } #menu[open] nav { grid-template-columns: auto auto; gap: 1rem 3rem; } }
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) { .panel:first-child { --y: min(calc(var(--top) * var(--full) / 100), calc(var(--short) - var(--needs))); } #expenses { --needs: 10.5rem; } #aura { --needs: 13.6rem; } #lumen { --needs: 11.6rem; } #studio { --needs: 9rem; } } /* a phone on its side has little height, and its browser takes some of that */
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; } }
 .live .home { --quiet: #faf8f3; } /* the light passes behind these captions, so they are set in a brighter white */
 /* Velvett is written in velvet, in the deep violet and wine of its own site, with its rose only where the light falls. Velvet has no hard shine: it pales softly where its pile leans to the lamp, and a hand drawn across it leaves a lighter stroke. */

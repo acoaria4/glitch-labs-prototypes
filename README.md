@@ -27,6 +27,18 @@ the first deployment that passed live verification. The source tag alone means t
 selected for promotion. Check [the live version](https://theglitchlabs.com/version.json) for the
 current production version and source SHA, including after a rollback.
 
+## Work on more than one machine
+
+GitHub holds the latest work. Push before leaving a machine, and check before starting on the next one.
+
+```powershell
+python scripts/check-sync.py
+```
+
+It fetches, then reports whether the branch is behind, has unpushed or uncommitted work, or another
+branch is unfinished. It never pulls or switches branches. Claude Code runs it when a session opens,
+once the folder is trusted on that machine. Run `python scripts/test-check-sync.py` for offline tests.
+
 ## Open locally
 
 In PowerShell:

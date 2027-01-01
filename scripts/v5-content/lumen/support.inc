@@ -1,6 +1,6 @@
 <h1>Support</h1>
 <p>Need help with Lumen, a question or your subscription? Let us know.</p>
-<p><a class="doc-action" href="mailto:glitchlabsio@gmail.com?subject=Lumen%20support">Email Lumen support ↗</a></p>
+<p><a class="doc-action" href="mailto:hello@theglitchlabs.com?subject=Lumen%20support">Email Lumen support ↗</a></p>
 <h2>Report a problem or question error</h2>
 <p>Include your device model, operating system and app version. For a quiz issue, include the grade, chapter, question text and what seemed incorrect.</p>
 <p>Remove names, photos and account details from screenshots. Never send passwords, sign-in codes or full payment-card details.</p>
@@ -16,4 +16,4 @@
 <p>Local practice progress is separate from sign-in, ranked records and platform backups. Sign-in and purchase restoration do not restore quiz history. Where available, use <strong>Settings → Data and privacy</strong> for separate progress backup and restore controls. Your leaderboard nickname, preset avatar, score and rank may be visible to other signed-in learners. Read <a href="data-controls.html">Data controls</a> before resetting or clearing storage.</p>
 <p>For account removal, follow <a href="delete-account.html">Delete account</a>, including the email option if you cannot access the app. Account deletion and local reset are separate actions.</p>
 <h2>Privacy questions</h2>
-<p>Read the <a href="privacy.html">Privacy Policy</a> for sign-in, subscription processing, local data and retention. Email <a href="mailto:glitchlabsio@gmail.com?subject=Lumen%20privacy">glitchlabsio@gmail.com</a> for private requests.</p>
+<p>Read the <a href="privacy.html">Privacy Policy</a> for sign-in, subscription processing, local data and retention. Email <a href="mailto:hello@theglitchlabs.com?subject=Lumen%20privacy">hello@theglitchlabs.com</a> for private requests.</p>

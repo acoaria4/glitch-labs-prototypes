@@ -1,6 +1,6 @@
 <h1>Support</h1>
 <p>Need help with AURA? Tell us what you were doing and what happened. We can help with charts, saved profiles, the calendar, or accessing the beta.</p>
-<p><a class="doc-action" href="mailto:glitchlabsio@gmail.com?subject=AURA%20support">Email AURA support ↗</a></p>
+<p><a class="doc-action" href="mailto:hello@theglitchlabs.com?subject=AURA%20support">Email AURA support ↗</a></p>
 <h2>Report a problem</h2>
 <p>Include your device model, operating system, app version, and the steps that led to the issue. If a screenshot helps, remove names and birth details before sharing it.</p>
 <h2>Check a chart or location</h2>

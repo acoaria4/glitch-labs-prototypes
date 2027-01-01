@@ -2,7 +2,8 @@
 //   node v6-c/build.mjs                      refresh the preview pages in place
 //   node v6-c/build.mjs --check              fail if a page is out of date
 //   node v6-c/build.mjs --stage-production   write the live site to a new folder in .cache
-import { cp, mkdir, mkdtemp, readFile, readdir, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { cp, mkdir, mkdtemp, readFile, readdir, rename, unlink, writeFile } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { apps, dawn, email, icon, named, page, production, PUBLIC, stores, velvett } from './shell.mjs';
 import { documents } from './documents.mjs';
@@ -75,12 +76,17 @@ const home = `${dawn}
 </main>`;
 const about = 'gLitCh Labs is a small studio. We make Expenses, AURA and Lumen, three apps that each began with an everyday question.';
 const identity = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
-  { '@type': 'Organization', '@id': PUBLIC + '#organization', name: 'gLitCh Labs', url: PUBLIC },
+  { '@type': 'Organization', '@id': PUBLIC + '#organization', name: 'gLitCh Labs', url: PUBLIC, logo: PUBLIC + 'assets/icon-512.png' },
   { '@type': 'WebSite', '@id': PUBLIC + '#website', name: 'gLitCh Labs', url: PUBLIC, description: about, inLanguage: 'en', publisher: { '@id': PUBLIC + '#organization' } }] });
+// What a search engine is told about each app: only what its page already says.
+const kinds = { expenses: 'FinanceApplication', aura: 'LifestyleApplication', lumen: 'EducationalApplication' };
+const facts = (id, a) => JSON.stringify({ '@context': 'https://schema.org', '@type': 'MobileApplication', '@id': `${PUBLIC}${id}/#app`, name: a.name, url: `${PUBLIC}${id}/`, description: a.intro, image: `${PUBLIC}assets/share/${id}.jpg`,
+  applicationCategory: kinds[id], operatingSystem: 'Android, iOS', inLanguage: 'en', featureList: a.features.map(([t]) => t), installUrl: a.stores.map(s => s[3]), publisher: { '@type': 'Organization', '@id': PUBLIC + '#organization', name: 'gLitCh Labs', url: PUBLIC } });
 const files = new Map([
   ['index.html', page({ path: 'index.html', place: 'home', live: true, title: 'gLitCh Labs · Small by choice. Thoughtful by nature.', description: about, main: home, skip: ['#main', 'Skip to the apps'],
     head: `\n  <script type="application/ld+json">${identity}</script>` })],
-  ...Object.entries(apps).map(([id, a]) => [`${id}/index.html`, page({ path: `${id}/index.html`, place: id, live: true, title: `${a.name} · ${a.tag} · gLitCh Labs`, description: a.intro, main: chapter(id) })]),
+  ...Object.entries(apps).map(([id, a]) => [`${id}/index.html`, page({ path: `${id}/index.html`, place: id, live: true, title: `${a.name} · ${a.tag} · gLitCh Labs`, description: a.intro, main: chapter(id),
+    head: `\n  <script type="application/ld+json">${facts(id, a)}</script>` })]),
   ['about.html', page({ path: 'about.html', place: 'studio', live: true, title: 'The studio · gLitCh Labs', description: 'Meet gLitCh Labs and see how everyday questions shape Expenses, AURA, Lumen and Velvett.', main: studio })],
   ...await documents(),
 ]);
@@ -89,10 +95,31 @@ const here = new URL('./', import.meta.url), check = process.argv.includes('--ch
 if (production) {
   const cache = new URL('../.cache/', here); await mkdir(cache, { recursive: true });
   out = new URL(pathToFileURL(await mkdtemp(fileURLToPath(new URL('v6-rehearsal-', cache)))).href + '/');
-  for (const entry of await readdir(here, { withFileTypes: true })) if (entry.name === 'assets' || /\.(js|css)$/.test(entry.name) || ['CNAME', '.nojekyll', 'googleb368479d645c4aab.html'].includes(entry.name)) await cp(new URL(entry.name, here), new URL(entry.name, out), { recursive: entry.isDirectory() });
+  for (const entry of await readdir(here, { withFileTypes: true })) if (entry.name === 'assets' || /\.(js|css)$/.test(entry.name) || ['CNAME', '.nojekyll', 'googleb368479d645c4aab.html', 'site.webmanifest'].includes(entry.name)) await cp(new URL(entry.name, here), new URL(entry.name, out), { recursive: entry.isDirectory() });
   const listed = [...files].filter(([, html]) => html.includes('content="index,follow"')).map(([path]) => PUBLIC + path.replace(/index\.html$/, ''));
   files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map(url => `  <url><loc>${url}</loc></url>`).join('\n')}\n</urlset>\n`);
   files.set('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${PUBLIC}sitemap.xml\n`);
+  await publish();
+}
+// A host lets browsers keep each file for a while, so just after a release a visitor could be given a new page with an old script. On the live site every
+// script, style sheet and picture therefore carries a mark made from its contents: a changed file has a new name, and an unchanged one stays in the cache.
+async function publish() {
+  const names = {}, mark = data => createHash('sha256').update(data).digest('hex').slice(0, 10), marked = (path, m) => path.replace(/(\.\w+)$/, `.${m}$1`);
+  const lasting = /^assets\/(share\/|studio-favicon\.ico|touch-icon\.png|icon-\w+\.png)/; // other sites and phones know these by name
+  const list = async folder => (await Promise.all((await readdir(new URL(folder, out), { withFileTypes: true })).map(e => e.isDirectory() ? list(`${folder}${e.name}/`) : [folder + e.name]))).flat();
+  const read = path => readFile(new URL(path, out), 'utf8');
+  const linked = (text, where) => text.replace(/(["'(])((?:\.{0,2}\/)*)(assets\/[\w./-]+|[\w-]+\.(?:js|css))(?=["')])/g, (all, open, way, path) => {
+    if (lasting.test(path)) return all; if (!names[path]) throw new Error(`${where}: ${path} is not part of the live site`); return open + way + names[path]; });
+  for (const path of await list('assets/')) if (!lasting.test(path) && !path.endsWith('.path')) { names[path] = marked(path, mark(await readFile(new URL(path, out)))); await rename(new URL(path, out), new URL(names[path], out)); }
+  const top = (await readdir(out)).filter(f => /\.(js|css)$/.test(f)), text = Object.fromEntries(await Promise.all(top.map(async f => [f, await read(f)])));
+  const slot = 'const published = {};'; if (text['app.js'].split(slot).length !== 2) throw new Error('app.js: nowhere to put the published names');
+  text['app.js'] = text['app.js'].replace(slot, `const published = ${JSON.stringify(Object.fromEntries(['moon', 'icons', 'satin', 'satin-tall'].map(n => [n + '.webp', names[`assets/${n}.webp`]])))};`);
+  const scripts = top.filter(f => f.endsWith('.js')), together = mark(scripts.map(f => text[f]).join('\0')); // the scripts call on one another, so they share one mark
+  for (const f of scripts) names[f] = marked(f, together);
+  for (const f of scripts) text[f] = text[f].replace(/(from |import )'\.\/([\w-]+\.js)'/g, (all, verb, file) => `${verb}'./${names[file]}'`);
+  for (const f of top.filter(f => f.endsWith('.css'))) { text[f] = linked(text[f], f); names[f] = marked(f, mark(text[f])); }
+  for (const f of top) { await unlink(new URL(f, out)); await writeFile(new URL(names[f], out), text[f]); }
+  for (const [path, html] of files) if (path.endsWith('.html')) files.set(path, linked(html, path));
 }
 for (const [path, html] of files) {
   const file = new URL(path, out);

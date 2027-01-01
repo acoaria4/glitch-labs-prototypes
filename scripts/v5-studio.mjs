@@ -82,7 +82,7 @@ function contactPage() {
       </div>
       <div class="letter-address">
         <div class="studio-postage" aria-hidden="true"></div>
-        <a class="studio-email" href="mailto:glitchlabsio@gmail.com">glitchlabsio@gmail.com <span aria-hidden="true">↗</span></a>
+        <a class="studio-email" href="mailto:hello@theglitchlabs.com">hello@theglitchlabs.com <span aria-hidden="true">↗</span></a>
       </div>
     </div></header>
     <div class="studio-help">

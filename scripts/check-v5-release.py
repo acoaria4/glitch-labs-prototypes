@@ -13,6 +13,8 @@ from xml.etree import ElementTree
 REPO = Path(__file__).resolve().parents[1]
 TESTER_URL = 'https://acoaria4.github.io/glitch-labs-prototypes/v5/'
 PRODUCTION = 'https://theglitchlabs.com/'
+EMAIL = 'hello@theglitchlabs.com'
+RETIRED_EMAIL = 'glitchlabsio@gmail.com'
 GOOGLE = 'googleb368479d645c4aab.html'
 IDENTITY = {
     'CNAME': b'theglitchlabs.com',
@@ -129,6 +131,7 @@ class Page(HTMLParser):
 
 def check_metadata(page, path, base, production, root):
     expected = urljoin(base, path.removesuffix('index.html'))
+    require(RETIRED_EMAIL not in (root / path).read_text(encoding='utf-8'), f'{path}: use {EMAIL}')
     require(page.canonical == page.meta.get('og:url') == expected, f'{path}: canonical or share URL')
     for name in ('title', 'description', 'image'):
         value = page.meta.get('og:' + name)
@@ -169,10 +172,9 @@ def check_product(app, pages, base):
             require(urljoin(base, f'{app}/{name}.html') in links, f'{path}: missing local {name} link')
     deletion = 'data-controls' if app == 'aura' else 'delete-account'
     label = 'AURA' if app == 'aura' else app.title()
-    contact = 'hello@theglitchlabs.com' if app == 'expenses' else 'glitchlabsio@gmail.com'
-    support = f'mailto:{contact}?subject={label}%20support'
+    support = f'mailto:{EMAIL}?subject={label}%20support'
     require(support in pages[f'{app}/support.html'].article_links, f'{app}: support email')
-    email = f'mailto:{contact}?subject={label}%20account%20deletion%20request'
+    email = f'mailto:{EMAIL}?subject={label}%20account%20deletion%20request'
     require(email in pages[f'{app}/{deletion}.html'].links, f'{app}: private deletion request link')
 
 
@@ -206,8 +208,8 @@ def compare_reference(reference, root, pages):
             require(digest == EXPENSES_ARTICLES[path],
                     f'{path}: review changed wording or links before updating the article digest ({digest})')
         elif path in DOCUMENTS:
-            wording = ' '.join(old.article_text)
-            links = old.article_links
+            wording = ' '.join(old.article_text).replace(RETIRED_EMAIL, EMAIL)
+            links = [link.replace(RETIRED_EMAIL, EMAIL) for link in old.article_links]
             if path in SUPPORT_EDITS:
                 for original, replacement in SUPPORT_EDITS[path]:
                     wording = wording.replace(original, replacement, 1)

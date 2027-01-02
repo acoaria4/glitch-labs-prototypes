@@ -36,7 +36,7 @@ uniform sampler2D uMarkTex; uniform vec2 uMarkAt, uCamFoot; uniform vec3 uMark; 
 uniform sampler2D uIcons; uniform vec4 uTile[4]; uniform mat3 uTileRot[4]; // xyz and half-width
 const vec3 TILE_SIDE[4] = vec3[4](vec3(.36, .215, .105), vec3(.36, .215, .105), vec3(.36, .215, .105), vec3(.018, .018, .019)) /* one bronze edge, so they read as a set */;
 
-uniform sampler2D uSatin; uniform vec4 uSilk; uniform vec3 uSilkAt; uniform float uTime; // the opening's satin: how it lies on the table, its middle and whether it is out; and where the hand warms it
+uniform sampler2D uSatin; uniform vec4 uSilk; uniform vec3 uSilkAt; uniform vec2 uGlide; uniform float uTime; // the opening's satin: how it lies on the table, its middle and whether it is out; and where the hand warms it
 uniform vec4 uBook; uniform mat3 uBookRot; uniform sampler2D uEmblem, uBill; uniform vec4 uBillAt; // the ledger: its foot, and whether it is out; a loose sheet: place and turn
 
 uniform vec4 uPages; uniform mat3 uPagesRot; uniform sampler2D uPageTex; uniform float uDawn, uHead; // the open book: its foot, and whether it is out; and how far past the glass the light has travelled; and the header's share of the screen
@@ -315,9 +315,9 @@ vec3 environment(vec3 d){
 // The opening lies on draped satin. The folds are photographed; the light, the shadows and the
 // hollow each icon presses into the cloth are worked out here.
 // The cloth itself never moves. One lamp, high on the upper left, lights the icons and the folds alike, so every shadow falls away from it.
-// It drifts a little, and faint cloud passes in front of it.
-float band(vec2 q, float t){ return .5 + .5 * sin(dot(q, vec2(.26, .78)) + t + .9 * sin(dot(q, vec2(.40, -.22)) + t * .6)); }
-float daylight(vec2 q){ return band(q, uTime * .17 + .6) * band(q * vec2(1.2, 1.45) + vec2(2.6, -1.1), 2.1 - uTime * .13); }
+// Soft bars of light and shade, as from leaves or a window high above, travel over it. They cross the folds, so the light runs along each one.
+float bar(vec2 q, vec2 across, float bend){ return smoothstep(.10, .90, .5 + .5 * sin(dot(q, across) + bend * sin(dot(q, vec2(-across.y, across.x)) * .55))); }
+float daylight(vec2 q){ return .62 * bar(q + uGlide + vec2(.9, 0.), vec2(.98, -.34), .8) + .38 * bar(q + uGlide * 1.5 + vec2(-1.7, .6), vec2(1.52, .30), 1.1); } // what hangs higher casts a shade that travels further
 float relief(vec2 uv){ return texture(uSatin, uv).g; }
 vec3 shadeSatin(vec3 p){
   vec2 q = p.xz - uSilkAt.xy, press = vec2(0.); float near = 1.;
@@ -336,7 +336,7 @@ vec3 shadeSatin(vec3 p){
   vec3 y = pow(texture(uSatin, uv, -.4).rrr, vec3(2.2)), B = .59 * y - .03, A = 2.43 * y - 2.51; // undo the film curve, so the photograph keeps its own tones
   vec3 c = max((-B - sqrt(max(B * B - .56 * A * y, 0.))) / (2. * A), 0.); c = min(c, 1.6); float lum = dot(c, vec3(.3, .59, .11));
   vec2 hem = abs(uv - .5) - .5; c = mix(c, vec3(.0062, .0063, .0066), smoothstep(-.02, .035, max(hem.x, hem.y))); // past the photograph the cloth falls into shadow
-  c *= vec3(.985, 1., 1.02) * (1. + thread * .15) * (.58 + 1.1 * daylight(q));
+  c *= vec3(.985, 1., 1.02) * (1. + thread * .15) * (.32 + 1.20 * daylight(q));
   vec2 to = normalize(uLamp.xz - p.xz), way = mat2(uSilk.xy, uSilk.zw) * to; float here = relief(uv), block = 0.;
   float facing = relief(uv - way * .18) - relief(uv + way * .18); // slopes that rise away from the lamp face it
   for (int i = 1; i < 7; i++) { float t = float(i) * .16; block += smoothstep(-.02, .34, textureLod(uSatin, uv + way * t, 4.).g - here - t * .16) * .30; } // a fold nearer the lamp stands in its way
@@ -715,7 +715,7 @@ void main(){ vec3 s = vec3(0.);
 
 export const finish = `#version 300 es
 precision highp float; in vec2 uv; out vec4 o;
-uniform sampler2D uTex, uB0, uB1, uB2; uniform vec2 uPixel; uniform float uExposure, uSmooth, uVeil, uBloom; uniform vec3 uVeilColor;
+uniform sampler2D uTex, uB0, uB1, uB2; uniform vec2 uPixel; uniform float uExposure, uSmooth, uVeil, uBloom; uniform vec3 uVeilColor; uniform vec4 uSoft[3]; // an icon that steps back: its middle, its reach and how far out of focus it is
 float luma(vec3 c){ return dot(c / (1. + c), vec3(.3, .59, .11)); }
 vec3 curve(vec3 x){ return clamp((x * (2.51 * x + .03)) / (x * (2.43 * x + .59) + .14), 0., 1.); }
 void main(){
@@ -724,6 +724,12 @@ void main(){
     vec3 n = texture(uTex, uv + vec2(0., uPixel.y)).rgb, s = texture(uTex, uv - vec2(0., uPixel.y)).rgb, e = texture(uTex, uv + vec2(uPixel.x, 0.)).rgb, w = texture(uTex, uv - vec2(uPixel.x, 0.)).rgb;
     float ln = luma(n), ls = luma(s), le = luma(e), lw = luma(w), lc = luma(c), range = max(max(ln, ls), max(max(le, lw), lc)) - min(min(ln, ls), min(min(le, lw), lc));
     c = mix(c, (n + s + e + w + c * 2.) / 6., smoothstep(.04, .16, range) * uSmooth);
+  }
+  for (int i = 0; i < 3; i++) {
+    if (uSoft[i].w < .01) continue;
+    vec2 wide = vec2(uPixel.y / uPixel.x, 1.); float k = 1. - smoothstep(.72, 1., length((uv - uSoft[i].xy) * wide) / uSoft[i].z); if (k < .01) continue;
+    vec3 sum = c; for (int j = 1; j < 20; j++) { float a = float(j) * 2.39996; sum += texture(uTex, uv + vec2(cos(a), sin(a)) * sqrt(float(j) / 19.) * .0038 * uSoft[i].w * k / wide).rgb; }
+    c = sum / 20.;
   }
   c += (texture(uB0, uv).rgb * .5 + texture(uB1, uv).rgb * .55 + texture(uB2, uv).rgb * .6) * uBloom;
   vec2 q = uv - .5; c *= 1. - dot(q, q) * .55;

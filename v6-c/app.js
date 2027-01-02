@@ -59,7 +59,7 @@ async function start() {
   const note = $('.tonight'); $('span', note).textContent = `${now.phase.toLowerCase()}, ${now.lit}% of the disc`; note.hidden = false;
 
   let W = 0, H = 0, aspect = 1, scenes, cur, flight = null, last = performance.now(), began = last, scale = 0, slow = [], idle = 0, drawn = 0;
-  let pointer = null, parked = null, lamp = [0, 3, 0], phase = 0, turn = 0, hover = -1, lifts = [0, 0, 0], gap = 1, sharesShown = app.shares, cutting = null, settled = [], look = [0, 0], sought = null, warmed = false, dawnAt = 0, waxed = 0, lampAt = 0, held = -1, hold = 0, shownPower = null, kept = 0; // held: the icon waiting in the air for its page; hold: how far the light has gathered on it; kept: how far through the story the last picture was
+  let pointer = null, parked = null, lamp = [0, 3, 0], phase = 0, turn = 0, hover = -1, lifts = [0, 0, 0], gap = 1, sharesShown = app.shares, cutting = null, settled = [], look = [0, 0], sought = null, warmed = false, dawnAt = 0, waxed = 0, lampAt = 0, held = -1, hold = 0, shownPower = null, kept = 0, swing = [0, 0], backs = [0, 0, 0], apart = [[0, 0], [0, 0], [0, 0]], beside = 0; // held: the icon waiting in the air for its page; hold: how far the light has gathered on it; kept: how far through the story the last picture was
 
   const chapterOf = route => $(`main > article[data-route=${route}]`);
   const ruler = body.appendChild(Object.assign(document.createElement('i'), { ariaHidden: 'true' })); ruler.style.cssText = 'position:fixed;visibility:hidden;width:100vw;height:var(--short)'; // what is left of the screen while a phone's browser shows its bars
@@ -130,11 +130,14 @@ async function start() {
     const base = goal.lamp, limit = goal.reach; let to = [...base];
     if (pointer && goal.follow) {
       const at = rayAt(cur || goal, pointer[0], pointer[1], aspect, base[1]);
-      to = mix(base, [clamp(at[0], limit[0], limit[1]), base[1], clamp(at[2], limit[2], limit[3])], goal.follow);
+      to = app.route === 'home' ? to : mix(base, [clamp(at[0], limit[0], limit[1]), base[1], clamp(at[2], limit[2], limit[3])], goal.follow);
     } else if (app.route === 'home') { // the daylight comes in once as the page opens
       if (!calm.matches && !pointer && !lampAt) to[0] -= 9 * (1 - smooth(0, 3, (time - began) / 1000));
     }
-    if (app.route === 'home') { if (!calm.matches) { const k = time / 1000; to[0] += 1.1 * Math.sin(k * .21); to[2] += 1.3 * Math.sin(k * .16 + 1); } } // the lamp drifts a little, and every shadow swings the other way
+    { // the pointer leads the lamp, and every shade on the cloth swings the other way, much further than the icons shift
+      const on = app.route === 'home' && pointer && !calm.matches, k = ease(2.2); swing = swing.map((v, i) => v + ((on ? pointer[i] - .5 : 0) - v) * k);
+    }
+    if (app.route === 'home') { if (!calm.matches) { const k = time / 1000; to[0] += 4.4 * swing[0] + 1.1 * Math.sin(k * .21); to[2] += 4.4 * swing[1] + 1.3 * Math.sin(k * .16 + 1); } } // it drifts a little by itself
     else if (!pointer && goal.follow && !calm.matches && time - began < 24000) {
       const k = (time - began) / 1000; to = [base[0] + (scenes.tall ? .16 : .5) * (1 - Math.cos(k * .42)), base[1], base[2] + Math.sin(k * .33) * .45];
     }
@@ -177,12 +180,14 @@ async function start() {
     { // three equals, until one is reached for
       const chosen = app.route !== 'home' ? -1 : held >= 0 ? held : hover; // while a page is being readied, its icon waits in the air
       lifts = lifts.map((v, i) => v + ((chosen === i ? held === i ? 2.1 : 1 : 0) - v) * ease(4.5)); objects.forEach((el, i) => el.classList.toggle('on', i === chosen));
+      backs = backs.map((v, i) => v + ((chosen >= 0 && chosen !== i ? 1 : 0) - v) * ease(3.6)).map(v => v < .002 ? 0 : v); // the other two step back a little and lose their edge
+      apart = [0, 1, 2].map(i => { const a = goal.tiles[i].pos, b = goal.tiles[chosen >= 0 ? beside = chosen : beside].pos, d = [a[0] - b[0], a[2] - b[2]], l = hypot(...d) || 1, far = calm.matches || i === beside ? 0 : backs[i] * .11; return [d[0] / l * far, d[1] / l * far]; });
     }
     if (!travelling) { const k = ease(6.5); lamp = lamp.map((v, i) => v + (to[i] - v) * k); }
     // Bringing the lamp nearer never makes it brighter: a hand would turn it down.
     const reachOf = (l, at) => (l[0] - at[0]) ** 2 + (l[1] - at[1]) ** 2 + (l[2] - at[2]) ** 2, subject = cur.target, lampPower = travelling ? cur.lampPower : cur.lampPower * min(1, reachOf(lamp, subject) / max(.1, reachOf(goal.lamp, goal.target))); shownPower = lampPower;
     { const on = app.route === 'home' && pointer && !flight && !calm.matches, k = ease(3.2); look = look.map((v, i) => v + ((on ? pointer[i] - .5 : 0) - v) * k); } // the icons shift a little against the pointer, which lifts them off the cloth
-    const s = { ...cur, lamp, lampPower, coin: { ...cur.coin, pos: [...cur.coin.pos] }, book: cur.book, moon: { ...cur.moon, pos: [...cur.moon.pos] }, prism: { ...cur.prism, pos: [...cur.prism.pos] }, tiles: cur.tiles.map((t, i) => { const up = lifts[i] || 0; return { ...t, pos: [t.pos[0] - look[0] * .08, t.pos[1] + up * .20, t.pos[2] - look[1] * .06], tip: t.tip - up * .20 - look[1] * .03, shine: (t.shine || 0) * (1 + up * 1.4) }; }) };
+    const s = { ...cur, lamp, lampPower, coin: { ...cur.coin, pos: [...cur.coin.pos] }, book: cur.book, moon: { ...cur.moon, pos: [...cur.moon.pos] }, prism: { ...cur.prism, pos: [...cur.prism.pos] }, tiles: cur.tiles.map((t, i) => { const up = lifts[i] || 0; return { ...t, pos: [t.pos[0] - look[0] * .11 + (apart[i]?.[0] || 0), t.pos[1] + up * .20, t.pos[2] - look[1] * .09 + (apart[i]?.[1] || 0)], tip: t.tip - up * .20 - look[1] * .03, shine: (t.shine || 0) * (1 + up * 1.4) }; }) };
 
     // ---- the coin comes apart into shares
     if (cutting) { gap += (0 - gap) * ease(16); if (gap < .02) { sharesShown = app.shares; cutting = null; drawShares(); } } else gap += (1 - gap) * ease(8);
@@ -211,9 +216,13 @@ async function start() {
       s.tiles = s.tiles.map((t, i) => { const down = 1 - smooth(.06 + i * .11, .52 + i * .11, rise); return i > 2 || !down ? t : { ...t, pos: [t.pos[0], t.pos[1] + down * 1.1, t.pos[2]], yaw: t.yaw + down * .22 }; });
     }
     if (hold) { s.lampPower *= 1 - .12 * hold; for (const k of ['ambient', 'sky']) s[k] = s[k].map(v => v * (1 - .72 * hold)); if (held >= 0 && !calm.matches) { const t = s.tiles[held], k = time / 1000; s.tiles[held] = { ...t, pos: [t.pos[0], t.pos[1] + .05 * hold * Math.sin(k * 1.9), t.pos[2]], yaw: t.yaw + .035 * hold * Math.sin(k * 1.3) }; } }
+    { // light and shade travel over the cloth: slowly by themselves, and further when the pointer leads the lamp
+      const k = calm.matches ? 0 : time / 1000; s.glide = [k * .105 + 1.5 * swing[0], .22 * Math.sin(k * .09) + 1.1 * swing[1]];
+      s.soft = s.tiles.slice(0, 3).map((t, i) => { const [x, y] = toScreen(s, t.pos, aspect), [, v] = toScreen(s, [t.pos[0], t.pos[1], t.pos[2] + t.size], aspect); return [x, 1 - y, max(.01, abs(v - y) * 1.9), backs[i]]; });
+    }
     // ---- draw only while something changes; then let the picture resolve and rest
     s.time = calm.matches ? 0 : time / 1000; const swaying = alive && app.route === 'lumen', adrift = alive && app.route === 'home' && !flight;
-    const flat = [...s.eye, ...s.target, ...s.shift, ...(swaying || adrift ? [0, 0, 0] : lamp), s.fov, s.exposure, ...s.ground, ...s.ambient, swaying || adrift ? 0 : s.lampPower, s.coin.yaw, s.coin.tip, s.coin.gap, s.coin.shares, ...s.coin.pos, s.coin.mirror, ...s.moon.pos, s.moon.phase, s.moon.glow, ...s.prism.pos, s.prism.gain, swaying ? 0 : turn, ...s.dial, s.slit[0], s.slit[1], s.dawn, ...s.pages.pos, ...s.tiles.flatMap(t => [...t.pos, t.size, t.yaw]), s.mark[0], s.gloss, s.silk.on, climb, ...s.book.pos, ...lifts];
+    const flat = [...s.eye, ...s.target, ...s.shift, ...(swaying || adrift ? [0, 0, 0] : lamp), s.fov, s.exposure, ...s.ground, ...s.ambient, swaying || adrift ? 0 : s.lampPower, s.coin.yaw, s.coin.tip, s.coin.gap, s.coin.shares, ...s.coin.pos, s.coin.mirror, ...s.moon.pos, s.moon.phase, s.moon.glow, ...s.prism.pos, s.prism.gain, swaying ? 0 : turn, ...s.dial, s.slit[0], s.slit[1], s.dawn, ...s.pages.pos, ...s.tiles.flatMap(t => [...t.pos, t.size, t.yaw]), s.mark[0], s.gloss, s.silk.on, climb, ...s.book.pos, ...lifts, ...backs];
     if (!flat.every(Number.isFinite)) { cur = flight = pointer = null; look = [0, 0]; phase = turn = 0; settled = []; return; } // one bad number would otherwise stay in the light for good: begin again from the scene itself
     const moving = travelling || flat.some((v, i) => abs(v - (settled[i] ?? 1e9)) > 4e-4); settled = moving ? flat : settled;
     if (moving || alive) idle = 0; else idle++;
@@ -236,6 +245,7 @@ async function start() {
       nap.style.setProperty('--sheen', 57 - 10 * (s.lamp[0] + 12) + '%'); // the velvet catches the same lamp as the satin
       scenes.home.tiles.slice(0, 3).forEach(({ pos: [x, y, z], size: r }, i) => {
         const [x0, y0] = toScreen(s, [x - r * 1.15, y, z - r * 1.15], aspect), [x1, y1] = toScreen(s, [x + r * 1.15, y, z + r * 1.15], aspect), el = objects[i].style;
+        const [u, v] = toScreen(s, [x + apart[i][0], y, z + apart[i][1]], aspect), [u0, v0] = toScreen(s, [x, y, z], aspect); el.setProperty('--aside', `${((u - u0) * W).toFixed(2)}px ${((v - v0) * H).toFixed(2)}px`); // a name goes with its icon
         el.setProperty('--x', x0 * W + 'px'); el.setProperty('--y', y0 * H + 'px'); el.setProperty('--w', (x1 - x0) * W + 'px'); el.setProperty('--h', (y1 - y0) * H + 'px');
       });
     }

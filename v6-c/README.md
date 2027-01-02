@@ -1,6 +1,6 @@
 # The studio’s light
 
-The opening shows three app icons pressed into draped black satin, with the studio’s signature above and Velvett below. One lamp, high on the upper left, lights the icons and the folds alike, so every shadow falls away from it. The cloth stays still while the lamp drifts a little and faint cloud passes in front of it. Reaching for an icon lifts it off the cloth. Choosing it carries the icon into its own page, where the app’s object appears. The scene is drawn live in WebGL2 with no libraries.
+The opening shows three app icons pressed into draped black satin, with the studio’s signature above and Velvett below. One lamp, high on the upper left, lights the icons and the folds alike, so every shadow falls away from it. The cloth stays still while soft bars of light and shade travel over it, slowly by themselves and further when the pointer leads the lamp, several times as far as the icons shift. Reaching for an icon lifts it off the cloth, and the other two step back and lose their edge. Choosing it carries the icon into its own page, where the app’s object appears. The scene is drawn live in WebGL2 with no libraries.
 
 | App | Object | What it does |
 | --- | --- | --- |

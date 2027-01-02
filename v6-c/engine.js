@@ -303,7 +303,7 @@ export async function createEngine(canvas, { moon, risen, icons, satin, tall = f
         uSun: [0, 1, 2].map(i => right[i] * Math.sin(s.moon.phase) - face[2][i] * Math.cos(s.moon.phase) + face[1][i] * .05),
         uPrismPos: s.prism.pos, uPrismA: s.prism.a, uPrismH: s.prism.h, uBeamDir: beams.dir, uBeamGain: s.prism.gain, uSlit: s.slit, uIor: [600 + 70 * hue, 510 + 70 * hue, 435 + 60 * hue].map(glassIndex), uTime: s.time || 0,
 
-        uSilk: s.silk.turn, uSilkAt: [...s.silk.at, s.silk.on],
+        uGlide: s.glide || [0, 0], uSilk: s.silk.turn, uSilkAt: [...s.silk.at, s.silk.on],
         uDawn: s.dawn ?? 99, uHead: 49 / height,
         uDial: s.dial, uDialAt: s.moon.pos,
         uGloss: s.gloss, uMark: s.mark, uCamFoot: footOf(s),
@@ -325,6 +325,7 @@ export async function createEngine(canvas, { moon, risen, icons, satin, tall = f
       glow.forEach((g, i) => { gl.uniform2f(pDown.at.uPixel, 1.3 / g.w, 1.3 / g.h); gl.uniform1f(pDown.at.uCut, i ? 0 : .95); bind(pDown, 0, 'uTex', from.tex); draw(g); from = g; });
       gl.useProgram(pFinish.program);
       set(pFinish, { uPixel: [1 / raw.w, 1 / raw.h], uExposure: s.exposure, uBloom: s.bloom, uSmooth: moving ? 1 : clamp(1 - still / 5), uVeil: s.veil || 0, uVeilColor: s.veilColor || [0, 0, 0] });
+      gl.uniform4fv(pFinish.at.uSoft, (s.soft || [[0, 0, 1, 0], [0, 0, 1, 0], [0, 0, 1, 0]]).flat());
       bind(pFinish, 0, 'uTex', sum[front].tex); glow.forEach((g, i) => bind(pFinish, i + 1, 'uB' + i, g.tex)); draw(null);
     },
   };
